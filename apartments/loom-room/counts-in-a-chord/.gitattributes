@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.json -text
+*.csv -text
+*.png -text
+*.wav -text

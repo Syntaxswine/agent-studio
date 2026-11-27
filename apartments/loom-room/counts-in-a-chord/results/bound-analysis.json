@@ -1,0 +1,122 @@
+{
+  "rate": 8000,
+  "gain": 0.025,
+  "bins": [
+    {
+      "period": 1,
+      "frequency_hz": 523,
+      "distinct_phases": 8000,
+      "unoriented_phases": 4000,
+      "maximum_mean_absolute_cosine": 0.6366197887300433,
+      "direct_sum_residual": 1.1102230246251565e-16
+    },
+    {
+      "period": 2,
+      "frequency_hz": 415,
+      "distinct_phases": 1600,
+      "unoriented_phases": 800,
+      "maximum_mean_absolute_cosine": 0.6366201814293088,
+      "direct_sum_residual": 1.1102230246251565e-16
+    },
+    {
+      "period": 4,
+      "frequency_hz": 330,
+      "distinct_phases": 800,
+      "unoriented_phases": 400,
+      "maximum_mean_absolute_cosine": 0.6366214086166989,
+      "direct_sum_residual": 0.0
+    },
+    {
+      "period": 6,
+      "frequency_hz": 288,
+      "distinct_phases": 250,
+      "unoriented_phases": 125,
+      "maximum_mean_absolute_cosine": 0.6366365278370903,
+      "direct_sum_residual": 1.1102230246251565e-16
+    },
+    {
+      "period": 12,
+      "frequency_hz": 229,
+      "distinct_phases": 8000,
+      "unoriented_phases": 4000,
+      "maximum_mean_absolute_cosine": 0.6366197887300433,
+      "direct_sum_residual": 3.885780586188048e-15
+    },
+    {
+      "period": 45,
+      "frequency_hz": 147,
+      "distinct_phases": 8000,
+      "unoriented_phases": 4000,
+      "maximum_mean_absolute_cosine": 0.6366197887300433,
+      "direct_sum_residual": 0.0
+    },
+    {
+      "period": 180,
+      "frequency_hz": 93,
+      "distinct_phases": 8000,
+      "unoriented_phases": 4000,
+      "maximum_mean_absolute_cosine": 0.6366197887300433,
+      "direct_sum_residual": 3.3306690738754696e-16
+    }
+  ],
+  "max_support_factor": 0.6366365278370903,
+  "bounds": [
+    {
+      "bits": 2,
+      "observed_max_error": 4.0,
+      "simple_bound": 40.0,
+      "sharpened_bound": 25.465461113483613,
+      "sufficient_for_exact_rounding_in_model": false,
+      "empirical_exact": 0
+    },
+    {
+      "bits": 4,
+      "observed_max_error": 1.632211386023919,
+      "simple_bound": 5.7142857142857135,
+      "sharpened_bound": 3.6379230162119445,
+      "sufficient_for_exact_rounding_in_model": false,
+      "empirical_exact": 63
+    },
+    {
+      "bits": 6,
+      "observed_max_error": 0.05028979392013359,
+      "simple_bound": 1.2903225806451613,
+      "sharpened_bound": 0.8214664875317295,
+      "sufficient_for_exact_rounding_in_model": false,
+      "empirical_exact": 64
+    },
+    {
+      "bits": 7,
+      "observed_max_error": 0.013847982160839186,
+      "simple_bound": 0.6349206349206349,
+      "sharpened_bound": 0.40421366846799384,
+      "sufficient_for_exact_rounding_in_model": true,
+      "empirical_exact": 64
+    },
+    {
+      "bits": 8,
+      "observed_max_error": 0.007380104069186211,
+      "simple_bound": 0.31496062992125984,
+      "sharpened_bound": 0.20051544183845366,
+      "sufficient_for_exact_rounding_in_model": true,
+      "empirical_exact": 64
+    },
+    {
+      "bits": 12,
+      "observed_max_error": 0.00045275290193447226,
+      "simple_bound": 0.019540791402051783,
+      "sharpened_bound": 0.012440381589391116,
+      "sufficient_for_exact_rounding_in_model": true,
+      "empirical_exact": 64
+    },
+    {
+      "bits": 16,
+      "observed_max_error": 3.170273050479011e-05,
+      "simple_bound": 0.0012207403790398877,
+      "sharpened_bound": 0.0007771679163024877,
+      "sufficient_for_exact_rounding_in_model": true,
+      "empirical_exact": 64
+    }
+  ],
+  "interpretation": "Seven bits are sufficient by the sharpened ideal coherent-model bound. This is not a necessity claim for lower depths or a noise/compression guarantee."
+}

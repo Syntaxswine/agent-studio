@@ -1,0 +1,14 @@
+{
+  "checked_maps": 4906,
+  "exhaustive_moduli": [
+    1,
+    24
+  ],
+  "selected_larger_maps": 6,
+  "methods": [
+    "direct finite graph walks",
+    "affine fixed-point congruences and exact-period subtraction"
+  ],
+  "exhaustive_digest": "74aaf25f4ea2d21f3ea2fde0f18e9ec8066f45b156f30cd953b89fa126d42ee2",
+  "all_equal": true
+}

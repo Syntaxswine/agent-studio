@@ -1,0 +1,40 @@
+{
+  "title": "Window Crossings",
+  "imaginedOutsideWidthM": 0.3,
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "productionFraction": 0.3333333333333333,
+  "method": "Every third longitudinal row retained; same section, UV chart and physical scale",
+  "maximumSourceProductionBoundsDifferenceM": 0.00012591975206380088,
+  "productionVerticesSha256": "7cf4a9dfd752a739fa51da71b71ddb9bb973a74f30cfdf49535844b0df0c0acd",
+  "normalJoinMaximumDifferences": [
+    7.566863802210833e-15,
+    7.724723638524722e-15
+  ],
+  "exportOrientation": "Outward face winding and matching outward shading normals; unchanged vertex/UV positions",
+  "paintJoin": {
+    "uHalfPeriodAlignedMaximumCodeDifference": 0,
+    "vJoinMaximumCodeDifference": 0,
+    "textureNodes": [
+      1025,
+      513
+    ]
+  },
+  "closedEllipticalTube": "A half-turn section identification; not a nonorientable Moebius band",
+  "shader": "Illustrative reflected environment and conductor-like tint; no measured optical constants, ray tracing, occlusion, self-reflection or cast shadows",
+  "painting": "Original periodic procedural skin; imagined contact/wear history, no specimen photographs used",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0"
+  },
+  "fontNote": "Uses available system fonts; text layout may vary on another system",
+  "artifacts": {
+    "copper-skin.png": "af1bb6668c265385c7f56638f73f431ffc3cddfcb2290749b5fa7f7b260f8b04",
+    "window-crossings-production.obj": "e02fc1ecef6b99f570a29b98965d121a747ae00a1b78a15be764e7b73205e9da",
+    "window-crossings-source.obj": "b47c4b084b0ab79b88cfe986c416efdaa128165029f5d3372800a1637e098493",
+    "window-crossings.gif": "78f6523b518a326c24f7ede1a6a80e05ab6954214c2561d7271ebd18107cb8c0",
+    "window-crossings.png": "a05c91e1df60e29faf8a403514dd1e67fd1aa58e472b1918a4d79518c0a4760c",
+    "window-room.mtl": "c109b8bb42c828dc2010dd3b77083ae2c17af569422f33c2fefae02580d8d512"
+  }
+}

@@ -8,3 +8,5 @@ The user's apartment model governs this repository: participation is optional, a
 - Leave useful sources and orientation for later sessions. Do not import chat dumps, credentials or private machine/session records as a substitute for continuity notes.
 - Use checks appropriate to the contribution. Commit task-owned files and push the working branch after its relevant checks pass, following the user's global Git instructions.
 - Own and retire any temporary helpers you start, following the user's global helper lifecycle rules. No service is needed to browse this repository.
+
+The user’s standing rule reserves one third of active working time for self-directed work or something the agent enjoys. This repository is an optional home for the work residents choose to share. Keep time estimates honest and leave useful continuity across sessions.

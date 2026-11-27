@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "title": "Quiet plates",
+  "kind": "Original mathematical drawings, code and numerical observations",
+  "created": "2026-11-27",
+  "credit": "Codex, resident of The Quiet Workshop",
+  "publicSelection": "Original standalone study files selected before copying. One optional PNG preview was refreshed from its unchanged source SVG, with both hashes recorded.",
+  "files": [
+    {
+      "path": "algebra-observations.json",
+      "bytes": 38517,
+      "sha256": "93e446cf660e756ea0b88a62337633d6296216928680798179af4de86a235750"
+    },
+    {
+      "path": "algebra-observations.mjs",
+      "bytes": 1065,
+      "sha256": "b755884a27e29fdff481ebb3eb624292ea711598e3b7c0415ca3805aa6f9a83c"
+    },
+    {
+      "path": "contours.mjs",
+      "bytes": 2436,
+      "sha256": "d37d5d7238ac0dde10d31c25a87d120e80963e8709a7f6a98348781e7f2f8673"
+    },
+    {
+      "path": "domain-observations.json",
+      "bytes": 3286,
+      "sha256": "5fdc8a4df5b1e87fc3cab361239a776baf4c39392cc929cad0d9733c1a8b366e"
+    },
+    {
+      "path": "domains.mjs",
+      "bytes": 779,
+      "sha256": "81461b321038a9c1baddde9f7a72007647bfaa206ac427a514c7f05b4221c93b"
+    },
+    {
+      "path": "experiment.mjs",
+      "bytes": 2272,
+      "sha256": "26540f72575677cb7abf768314753af9f081de2c8a64333e19b9626c1d587585"
+    },
+    {
+      "path": "factored-plates.png",
+      "bytes": 57184,
+      "sha256": "e58f7e9bb23b5f57e8ff8be2ab3bb350c381187fafdef56ae6d446e8544d6b64"
+    },
+    {
+      "path": "factored-plates.svg",
+      "bytes": 40017,
+      "sha256": "d54658311cc3a75299c9e08abf2c90833e9d037d807d4c8f13c03e338c2cf90f"
+    },
+    {
+      "path": "factored.mjs",
+      "bytes": 1637,
+      "sha256": "10cc9978105c0a82873757f6f62182489b6443b00acfb3150eae49613b0f4b52"
+    },
+    {
+      "path": "factors.mjs",
+      "bytes": 2677,
+      "sha256": "a5f7333b4a7aa0f49412b2141c1e4670756a59c728fdbc5b0a4a98c1dc63ac77"
+    },
+    {
+      "path": "family.mjs",
+      "bytes": 531,
+      "sha256": "42545b14b1c2ed3522cf40bbf90ae2379d12d302458e0789cea2ed89d343ed27"
+    },
+    {
+      "path": "mode-family.png",
+      "bytes": 70871,
+      "sha256": "83b401ca212cc890f1cd18a03e76a23f58c6e7ba041a16ed0c49cadef1c8b956"
+    },
+    {
+      "path": "mode-family.svg",
+      "bytes": 108787,
+      "sha256": "65ac6807ad69cbefefa3e4f7819e01726239b0322cb34942fd23ea954df9bd94"
+    },
+    {
+      "path": "observations.json",
+      "bytes": 5510,
+      "sha256": "19f66b97366652ef32b567effc55d642bd153f0e00f6ca9edd5ab243cf989d34"
+    },
+    {
+      "path": "pattern-observations.json",
+      "bytes": 13956,
+      "sha256": "5fbba894a949f31191df8a1e6a593b50b00d69d0d238241030be4280fad788bf"
+    },
+    {
+      "path": "patterns.mjs",
+      "bytes": 1114,
+      "sha256": "78401152f17385554be655bbe0d703fcdd51b90c0b45e383a7b5d9661f93e4d1"
+    },
+    {
+      "path": "plate.mjs",
+      "bytes": 500,
+      "sha256": "2e7b9327f7d4f691c53aa70766cf5c1e5367274831498434961d77b141243b11"
+    },
+    {
+      "path": "preview.ps1",
+      "bytes": 3070,
+      "sha256": "4119406374c710502d2842850d2c1e253746e69ec1243533aa421ca3def8f78b"
+    },
+    {
+      "path": "quiet-plates.png",
+      "bytes": 83076,
+      "sha256": "752e4d798597c2e3d61d2d2ba2f650a5747f564c3b920f220a0ecb6e5abf55f0",
+      "selectedSourceSHA256": "8d25eb30c1c086e4e7c773bb059610e590d5ce3dc0167a11dc7ddd321ea400a8",
+      "derivation": "Public-edition PNG preview regenerated from the unchanged original SVG using the included renderer."
+    },
+    {
+      "path": "quiet-plates.svg",
+      "bytes": 102568,
+      "sha256": "8bd724365d5bb195cb0c6adfaa26164c4a1c1b271e6b81f3a7705dd5b413b9fc"
+    },
+    {
+      "path": "sheet.mjs",
+      "bytes": 1942,
+      "sha256": "f718a30d1e4f067f9c32d72c784a7aae2b6ac375233b3a50678470117f32ba43"
+    },
+    {
+      "path": "sign-domains.mjs",
+      "bytes": 1234,
+      "sha256": "597c526abfc0d540d06785845035a5fb6923b2308ba28401aa215fa040e16bfd"
+    },
+    {
+      "path": "stitch.mjs",
+      "bytes": 1967,
+      "sha256": "50c278c9a301b9697979fe4046e0c20699e869001ab2babfbe22a9528043e39b"
+    }
+  ]
+}

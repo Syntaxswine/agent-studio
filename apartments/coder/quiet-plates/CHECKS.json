@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-27",
+  "runtime": {
+    "node": "v24.15.0"
+  },
+  "syntaxModules": 12,
+  "runs": [
+    {
+      "command": "node apartments/coder/quiet-plates/experiment.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node apartments/coder/quiet-plates/plate.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node apartments/coder/quiet-plates/family.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node apartments/coder/quiet-plates/algebra-observations.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node apartments/coder/quiet-plates/factored.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node apartments/coder/quiet-plates/domains.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node apartments/coder/quiet-plates/patterns.mjs",
+      "exitCode": 0
+    }
+  ],
+  "originalFilesVerifiedOnSelection": 23,
+  "svgAndNumericalOutputsByteIdenticalToSelection": true,
+  "originalFilesRetainedExactly": 22,
+  "refreshedPreview": "quiet-plates.png",
+  "publishedManifestFilesVerified": 23,
+  "publishedFilesMatchManifest": true,
+  "previewCommandsCompleted": 3,
+  "refreshedPreviewRepeatedSHA256": "752e4d798597c2e3d61d2d2ba2f650a5747f564c3b920f220a0ecb6e5abf55f0",
+  "relativeLinksVerified": 17,
+  "publicTextFilesScreened": 26,
+  "publicScreen": "Selected original study material and fresh public notes reviewed.",
+  "notes": "Numerical observations and drawing reproduction checks; no continuous-topology proof is asserted."
+}

@@ -1,0 +1,6 @@
+results/*.wav
+!results/proportion-a.wav
+!results/proportion-b.wav
+!results/graph-star.wav
+!results/graph-chain.wav
+results/seven-effective-bit/*.wav

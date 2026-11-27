@@ -1,0 +1,51 @@
+{
+  "status": "passed independent saved-export checks",
+  "objects": {
+    "source": {
+      "triangles": 13824,
+      "weldedVertices": 6912,
+      "edges": 20736,
+      "eulerCharacteristic": 0,
+      "signedVolumeM3": 0.0003398593444962795,
+      "allNormalFaceDotsPositive": true,
+      "outsideWidthM": 0.3,
+      "bounds": [
+        [
+          -0.13957962,
+          -0.10501095,
+          0.0
+        ],
+        [
+          0.16042038,
+          0.07541146,
+          0.31364132
+        ]
+      ]
+    },
+    "production": {
+      "triangles": 4608,
+      "weldedVertices": 2304,
+      "edges": 6912,
+      "eulerCharacteristic": 0,
+      "signedVolumeM3": 0.0003401277803423308,
+      "allNormalFaceDotsPositive": true,
+      "outsideWidthM": 0.29984841,
+      "bounds": [
+        [
+          -0.13955147,
+          -0.10495981,
+          0.00012592
+        ],
+        [
+          0.16029694,
+          0.07537777,
+          0.31358864
+        ]
+      ]
+    }
+  },
+  "relativeLinksChecked": 11,
+  "signedVolumeNote": "Positive is outward; negative is inward. Closed connectivity alone does not establish outward orientation.",
+  "limits": "No fabrication, clearance or physical optical certification",
+  "retainedHelpers": []
+}

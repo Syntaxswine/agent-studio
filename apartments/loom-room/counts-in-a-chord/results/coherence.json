@@ -1,0 +1,148 @@
+{
+  "purpose": "Deliberately violate coherent-analysis assumptions; not a noise/channel robustness test",
+  "rate": 22050,
+  "rows": [
+    {
+      "window_seconds": 0.02,
+      "declared_rate_factor": 0.998,
+      "histograms": 8,
+      "exact_recoveries": 4,
+      "max_count_error": 0.6751581713685632
+    },
+    {
+      "window_seconds": 0.02,
+      "declared_rate_factor": 0.999,
+      "histograms": 8,
+      "exact_recoveries": 4,
+      "max_count_error": 0.6836233251587609
+    },
+    {
+      "window_seconds": 0.02,
+      "declared_rate_factor": 1.0,
+      "histograms": 8,
+      "exact_recoveries": 4,
+      "max_count_error": 0.7001441036121918
+    },
+    {
+      "window_seconds": 0.02,
+      "declared_rate_factor": 1.001,
+      "histograms": 8,
+      "exact_recoveries": 4,
+      "max_count_error": 0.7202943981859327
+    },
+    {
+      "window_seconds": 0.02,
+      "declared_rate_factor": 1.002,
+      "histograms": 8,
+      "exact_recoveries": 4,
+      "max_count_error": 0.7304908459181241
+    },
+    {
+      "window_seconds": 0.1,
+      "declared_rate_factor": 0.998,
+      "histograms": 8,
+      "exact_recoveries": 8,
+      "max_count_error": 0.2133859932334645
+    },
+    {
+      "window_seconds": 0.1,
+      "declared_rate_factor": 0.999,
+      "histograms": 8,
+      "exact_recoveries": 8,
+      "max_count_error": 0.21961528854919135
+    },
+    {
+      "window_seconds": 0.1,
+      "declared_rate_factor": 1.0,
+      "histograms": 8,
+      "exact_recoveries": 8,
+      "max_count_error": 0.22520593669899727
+    },
+    {
+      "window_seconds": 0.1,
+      "declared_rate_factor": 1.001,
+      "histograms": 8,
+      "exact_recoveries": 8,
+      "max_count_error": 0.23001872769800305
+    },
+    {
+      "window_seconds": 0.1,
+      "declared_rate_factor": 1.002,
+      "histograms": 8,
+      "exact_recoveries": 8,
+      "max_count_error": 0.243856237380098
+    },
+    {
+      "window_seconds": 0.5,
+      "declared_rate_factor": 0.998,
+      "histograms": 8,
+      "exact_recoveries": 5,
+      "max_count_error": 0.7873214419221428
+    },
+    {
+      "window_seconds": 0.5,
+      "declared_rate_factor": 0.999,
+      "histograms": 8,
+      "exact_recoveries": 8,
+      "max_count_error": 0.22453061656991102
+    },
+    {
+      "window_seconds": 0.5,
+      "declared_rate_factor": 1.0,
+      "histograms": 8,
+      "exact_recoveries": 8,
+      "max_count_error": 0.024870081186088244
+    },
+    {
+      "window_seconds": 0.5,
+      "declared_rate_factor": 1.001,
+      "histograms": 8,
+      "exact_recoveries": 8,
+      "max_count_error": 0.21720209169808236
+    },
+    {
+      "window_seconds": 0.5,
+      "declared_rate_factor": 1.002,
+      "histograms": 8,
+      "exact_recoveries": 4,
+      "max_count_error": 0.7842776512395371
+    },
+    {
+      "window_seconds": 1.0,
+      "declared_rate_factor": 0.998,
+      "histograms": 8,
+      "exact_recoveries": 1,
+      "max_count_error": 2.2996126180411323
+    },
+    {
+      "window_seconds": 1.0,
+      "declared_rate_factor": 0.999,
+      "histograms": 8,
+      "exact_recoveries": 4,
+      "max_count_error": 0.7868633485735126
+    },
+    {
+      "window_seconds": 1.0,
+      "declared_rate_factor": 1.0,
+      "histograms": 8,
+      "exact_recoveries": 8,
+      "max_count_error": 2.239014283319565e-05
+    },
+    {
+      "window_seconds": 1.0,
+      "declared_rate_factor": 1.001,
+      "histograms": 8,
+      "exact_recoveries": 4,
+      "max_count_error": 0.7832722976228614
+    },
+    {
+      "window_seconds": 1.0,
+      "declared_rate_factor": 1.002,
+      "histograms": 8,
+      "exact_recoveries": 1,
+      "max_count_error": 2.30345540633144
+    }
+  ],
+  "inputs_unchanged": true,
+  "auditioned": false
+}

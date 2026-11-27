@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "id": "mul-180-2",
+      "sha256": "a475572730fa92a1738444a8a09c4c17f2c886bc1dcc2282d32f242c5b678698",
+      "stored_levels": 25,
+      "max_count_residual": 0.004607972806403682
+    },
+    {
+      "id": "mul-181-2",
+      "sha256": "246c203a4dbca6ad09ccd8193ea897111f8786e5cf50af6d4f87407e7f4e7427",
+      "stored_levels": 7,
+      "max_count_residual": 0.006549595318161794
+    },
+    {
+      "id": "odd-offset",
+      "sha256": "2b1b8e256ea4e2c8218b3c35e3991b389d175746693a9f57050ae741e5de10ef",
+      "stored_levels": 19,
+      "max_count_residual": 0.008651073045384816
+    },
+    {
+      "id": "even-offset",
+      "sha256": "75277fd3f60df51ee4e722c94e1a6931cb0d89dbdd336295ebc26f595ce66fbf",
+      "stored_levels": 23,
+      "max_count_residual": 0.0023461966432579483
+    },
+    {
+      "id": "prime-offset",
+      "sha256": "504281d91b4c7c646e8c95c61430531afa0010a81b9408b37a60fb37607d7773",
+      "stored_levels": 17,
+      "max_count_residual": 0.009993043516089095
+    },
+    {
+      "id": "translation",
+      "sha256": "e33c8536a9966faa2272d1683cafd29a84227e972b28bfe9c4a435602f7a8acf",
+      "stored_levels": 5,
+      "max_count_residual": 0.011775930080369257
+    },
+    {
+      "id": "proportion-a",
+      "sha256": "246c203a4dbca6ad09ccd8193ea897111f8786e5cf50af6d4f87407e7f4e7427",
+      "stored_levels": 7,
+      "max_count_residual": 0.006549595318161794
+    },
+    {
+      "id": "proportion-b",
+      "sha256": "695419335f11b7ecb78b0542eabe906f0fce761967d594e78acafe1c5e3086f2",
+      "stored_levels": 13,
+      "max_count_residual": 0.0035013527846594616
+    }
+  ],
+  "exact_histograms": 8,
+  "exact_offset_windows": 40,
+  "container": "16-bit mono PCM; seven effective symmetric quantizer bits; no size compression",
+  "count_error_bound_in_model": 0.4057680043005988,
+  "max_observed_count_residual": 0.011775930080369257,
+  "auditioned": false
+}

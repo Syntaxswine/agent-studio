@@ -1,0 +1,113 @@
+{
+  "records": [
+    {
+      "family": 1,
+      "a": 0.4838641508003274,
+      "b": 5.799321156379259,
+      "unitBinormal": [
+        0.33360444660414573,
+        -0.3336044466041454,
+        0.8817120541377913
+      ],
+      "spatialDistance": 8.252325904466733e-16
+    },
+    {
+      "family": 1,
+      "a": 2.5782592531935222,
+      "b": 1.6105309515928674,
+      "unitBinormal": [
+        -0.4557121488767116,
+        -0.12210770227256681,
+        0.8817120541377917
+      ],
+      "spatialDistance": 1.5624688148904798e-15
+    },
+    {
+      "family": 1,
+      "a": 4.672654355586719,
+      "b": 3.7049260539860622,
+      "unitBinormal": [
+        0.12210770227256607,
+        0.45571214887671285,
+        0.8817120541377913
+      ],
+      "spatialDistance": 9.777686967753793e-16
+    },
+    {
+      "family": 2,
+      "a": 0.5620230134326212,
+      "b": 5.721162293746965,
+      "unitBinormal": [
+        0.3945845444617062,
+        -0.394584544461706,
+        0.8298229175817547
+      ],
+      "spatialDistance": 1.1801832636420706e-15
+    },
+    {
+      "family": 2,
+      "a": 2.656418115825815,
+      "b": 1.5323720889605745,
+      "unitBinormal": [
+        -0.5390125116753989,
+        -0.14442796721369405,
+        0.8298229175817561
+      ],
+      "spatialDistance": 2.084626663581601e-15
+    },
+    {
+      "family": 2,
+      "a": 4.750813218219012,
+      "b": 3.6267671913537693,
+      "unitBinormal": [
+        0.14442796721369425,
+        0.5390125116754005,
+        0.8298229175817551
+      ],
+      "spatialDistance": 1.3089336417583916e-15
+    },
+    {
+      "family": 3,
+      "a": 1.100226743498177,
+      "b": 5.182958563681409,
+      "unitBinormal": [
+        -0.6263129220330765,
+        0.6263129220330748,
+        -0.4641812656589892
+      ],
+      "spatialDistance": 8.586123501512914e-15
+    },
+    {
+      "family": 3,
+      "a": 3.1946218458913727,
+      "b": 0.9941683588950188,
+      "unitBinormal": [
+        0.8555593622156437,
+        0.22924644018257131,
+        -0.46418126565898776
+      ],
+      "spatialDistance": 4.031443614227416e-15
+    },
+    {
+      "family": 3,
+      "a": 5.2890169482845675,
+      "b": 3.0885634612882136,
+      "unitBinormal": [
+        -0.22924644018256998,
+        -0.8555593622156416,
+        -0.46418126565899265
+      ],
+      "spatialDistance": 8.036665142642833e-15
+    }
+  ],
+  "families": [
+    0.967728301600655,
+    1.1240460268652426,
+    2.200453486996354
+  ],
+  "parameterUnit": "radians",
+  "directionGroupsAtTolerance1eMinus9": 9,
+  "provenance": "symmetry-pairs.json; analytic reflection polynomial with independently matched numerical roots",
+  "interpretation": "Each chord joins two source parameters whose analytic unit binormals agree numerically. The corresponding shared direction is marked in the left projection.",
+  "scope": "Reflection families constructed analytically; reflection-root-count.json certifies three roots and reflection-height-bounds.json encloses their heights. Arbitrary non-reflection coincidences remain unclassified."
+}

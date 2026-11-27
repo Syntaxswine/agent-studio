@@ -1,0 +1,44 @@
+{
+  "samples": 31,
+  "p": 2,
+  "q": 3,
+  "records": [
+    {
+      "yaw": 10,
+      "tilt": 15,
+      "caption": "a certain beginning",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7275389290313554,
+        0.7680086379622175,
+        0.7299436290893133
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 55,
+      "caption": "another way through",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7377536466566137,
+        0.7224058581715432,
+        0.8714295221886519
+      ]
+    },
+    {
+      "yaw": 120,
+      "tilt": 80,
+      "caption": "a little less certain",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        1.8432564568668854,
+        0.8494555147710455,
+        1.2265642571791409,
+        1.1046485848561338,
+        1.0529423379501675,
+        0.8294327740917127
+      ]
+    }
+  ],
+  "note": "Counts describe the sampled polygon projections, not a general knot classifier."
+}

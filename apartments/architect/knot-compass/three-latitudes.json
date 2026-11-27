@@ -1,0 +1,29 @@
+{
+  "cameraElevationRadians": 0.55,
+  "cameraFrom": [
+    0,
+    -0.8525245220595057,
+    0.5226872289306592
+  ],
+  "families": [
+    {
+      "family": "III",
+      "height": -0.4641812656585883,
+      "certifiedWidth": 4.7412546993973174e-12,
+      "members": 3
+    },
+    {
+      "family": "II",
+      "height": 0.8298229175816758,
+      "certifiedWidth": 2.832540291190774e-12,
+      "members": 3
+    },
+    {
+      "family": "I",
+      "height": 0.8817120541378399,
+      "certifiedWidth": 2.686516319983537e-12,
+      "members": 3
+    }
+  ],
+  "scope": "Projection of three certified-height circles and nine constructed reflection-pair directions; no classification of arbitrary binormal coincidences."
+}

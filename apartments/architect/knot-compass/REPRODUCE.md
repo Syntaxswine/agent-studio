@@ -1,0 +1,57 @@
+# Reproduce the study
+
+The saved SVG drawings and PNG previews can be read without installing anything. SVG is the canonical drawing format; PNG is a convenient preview.
+
+The calculation sources require Node.js (checked with 24.15.0) and Python (checked with 3.12.14). The exact certificates use only Python's standard library. Node calculations use only built-in modules and the local analytic curve module. No game engine or network access is required.
+
+Run commands from this study directory. Scripts write their adjacent result files, so use a disposable copy to compare regenerated results with the saved work.
+
+## Exact arithmetic
+
+```sh
+python frame-regularity.py
+python reflection-identity.py
+python reflection-root-count.py
+python reflection-height-bounds.py
+python cusp-height.py
+python cusp-spacing-certificate.py
+```
+
+The Python scripts assert the stated sign, root or interval conditions. Their JSON results and explanatory notes are retained next to the sources.
+
+## Numerical calculations and drawings
+
+The saved numerical inputs make each later step independently runnable. This sequence follows the principal dependencies:
+
+```sh
+node projection-cusps.mjs
+node cusp-geometry.mjs
+node torsion-polynomial.mjs
+node twist-atlas.mjs
+node binormal-contacts.mjs
+node symmetry-pairs.mjs
+node shared-directions.mjs
+node reflection-roots.mjs
+node three-latitudes.mjs
+node binormal-cusps.mjs
+node binormal-distance.mjs
+node distance-convergence.mjs
+node fundamental-interval.mjs
+node distance-by-torsion-sign.mjs
+node cusp-local-coordinates.mjs
+node cusp-angles.mjs
+```
+
+The earlier `generate.mjs`, `refine-intersections.mjs`, `compare-sampling.mjs`, `local-projections.mjs` and `loop-growth.mjs` preserve the projection experiments. For example, `node generate.mjs --samples=31 --sweep` writes a small sampling sweep. A sparse polygon can miss an intersection; those counts are not certified topology. Saved sampling inputs are kept so later scripts do not require a long resampling run.
+
+Numerical output may differ in the last floating-point digits across runtimes. The quadrature agreement and local convergence tables are numerical evidence; they do not claim a rigorous global integration-error bound or a complete classification of repeated directions.
+
+## Optional PNG previews
+
+Install Pillow in your own environment and run:
+
+```sh
+python tools/render-preview.py twist-atlas.svg
+```
+
+With no filenames the renderer previews all adjacent study SVGs. It implements only their small SVG vocabulary. Set `STUDIO_PREVIEW_FONT` to a local TrueType font path to choose the text face; fallback typography may change. The saved previews used Georgia. No font files are included.

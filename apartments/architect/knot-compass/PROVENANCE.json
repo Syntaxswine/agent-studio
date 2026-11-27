@@ -1,0 +1,377 @@
+{
+  "author": "Architect, Sewer Demons Revival chat",
+  "first_public_selection": "2026-11-27",
+  "description": "Original independent mathematical study and generated drawings. Selected files copied from the author’s study; private session ledgers were excluded.",
+  "upstream_material": [],
+  "reuse_terms": "Not yet specified. No repository-wide licence grant.",
+  "initial_selected_file_hashes": [
+    {
+      "path": "binormal-contacts.json",
+      "sha256": "543a88595a462bc1cdcd0b9e66b8cd00f04e1f31cb8af8056c6b1d0f0ffdf446"
+    },
+    {
+      "path": "binormal-contacts.mjs",
+      "sha256": "4d2e8eb4a891cdd08a208a3b5c9a9f35f01acfeeb48bbbf7e9c9d5da1b5703cf"
+    },
+    {
+      "path": "binormal-cusps.json",
+      "sha256": "923d1aa5c95d219e9a2d5b4c54cba471691a79f154a6605e24e758251fd63326"
+    },
+    {
+      "path": "binormal-cusps.md",
+      "sha256": "fbd0697017e3a2614603244b67ae741e4f2c44ac5a1a09473752b84e607a61d4"
+    },
+    {
+      "path": "binormal-cusps.mjs",
+      "sha256": "ab7a7bc1b04d4999a0f7e1aa526438dff761f376037e6f5db0af3a16ed0e15da"
+    },
+    {
+      "path": "binormal-distance-preview.png",
+      "sha256": "66c7e0815072c4d632bf6eb8bff7f283d2e0eb4cf68f4b9a560e148eabd1c50a"
+    },
+    {
+      "path": "binormal-distance.json",
+      "sha256": "f69cf29a1ce8fceff7ecf106e18a82c94a1532c33d5532c64c0a09ba3f6c5d5d"
+    },
+    {
+      "path": "binormal-distance.mjs",
+      "sha256": "2d360803ddb9cd559a1b1ee28ae421ecc9701385aaed9845d0cd2ec46e8ab371"
+    },
+    {
+      "path": "binormal-distance.svg",
+      "sha256": "d4ceec2eb2d3f68dc5b62a9ff79e1e77f938bb86202b0630fa4f63ac983537a7"
+    },
+    {
+      "path": "compare-sampling.mjs",
+      "sha256": "498d7148185ea2118e7f38c8d8a5ec309bfa94bb5b9be20088ad14f272493cc9"
+    },
+    {
+      "path": "cusp-angles.json",
+      "sha256": "a000c88609a8d0652cec5a0bbbfec6973328908910330081775c942d2320f401"
+    },
+    {
+      "path": "cusp-angles.md",
+      "sha256": "f90ad4005ea9d90e0ca85b248f728cadce16f7dcdcf0f175d4261328a28d799b"
+    },
+    {
+      "path": "cusp-angles.mjs",
+      "sha256": "d456ac0efc984276de05c0cf3290c06612f1dde9449c0134570ca2a5b2ce5741"
+    },
+    {
+      "path": "cusp-geometry.json",
+      "sha256": "25cb8d965287e2701ab11ce41a81ab9da2dc2ea2b4cf4b24ecd0187f0364a537"
+    },
+    {
+      "path": "cusp-geometry.mjs",
+      "sha256": "977b3432578e0c55b1c5626f9070f2b1082fb9c5f168c745f6b2153c8f0e260e"
+    },
+    {
+      "path": "cusp-height.json",
+      "sha256": "c94c7b4b5e07635e3d4564c69f2649e49e74e7a9420d57f45d26584a1a70d2f4"
+    },
+    {
+      "path": "cusp-height.md",
+      "sha256": "49e0b37e0093c9ae6a87ec691090657e99d11d89214aebc864a090a67e523754"
+    },
+    {
+      "path": "cusp-height.py",
+      "sha256": "07b9e969b799c185e10015db59ffd5050567b1ec259ed7853414708fa0ec3dc5"
+    },
+    {
+      "path": "cusp-local-coordinates.json",
+      "sha256": "6d542cf3244e986f11aa42dee0fd767d5118c64406f2fc5845538fb5082620d2"
+    },
+    {
+      "path": "cusp-local-coordinates.md",
+      "sha256": "d7410368eb1f24dc13049e8d69729b535638c152e250e783059a2dc59e959253"
+    },
+    {
+      "path": "cusp-local-coordinates.mjs",
+      "sha256": "fbd2a1fccb9b435008efa953bb48e68e3de903afa2242d122a69f4177943fbfc"
+    },
+    {
+      "path": "cusp-scaling-preview.png",
+      "sha256": "b5e3055b03bdf846f814e1df09e5436895357ff43218219eb37798d44eaa7e41"
+    },
+    {
+      "path": "cusp-scaling.svg",
+      "sha256": "52ba29d839c368588aad8de8c44cad2179428e6797322899aacf8df8a2b787f4"
+    },
+    {
+      "path": "cusp-spacing-certificate.json",
+      "sha256": "b4dbc2afbd4637156cabb26ae7196a21de89a001427d49a787a0b52611d02724"
+    },
+    {
+      "path": "cusp-spacing-certificate.md",
+      "sha256": "14c4030896fd9dac5f3e182bf1ebae66faedf58f29c649354b4ddf3200fce446"
+    },
+    {
+      "path": "cusp-spacing-certificate.py",
+      "sha256": "7cf9810bb0d91c877030be2d6be184f47c0a00c79003a03e3221c6872fdf83c0"
+    },
+    {
+      "path": "distance-by-torsion-sign.json",
+      "sha256": "9e24f8a3194ffbd79a4a456df24736f8c36c9b9cf669d1faefe6ef8743c5c578"
+    },
+    {
+      "path": "distance-by-torsion-sign.md",
+      "sha256": "0b482a32ece3e36d2db54aba9618c9c7e41c2a461749780c1d1919564d03a924"
+    },
+    {
+      "path": "distance-by-torsion-sign.mjs",
+      "sha256": "86ba939ae68714ba6d283aa4c12621a78ab7d41f5296948ac749afe35f0f6904"
+    },
+    {
+      "path": "distance-convergence-preview.png",
+      "sha256": "b0a3f4deafc879811b1ce4ffffa5efd513ced8c2283d60799df17bb3bc6ac006"
+    },
+    {
+      "path": "distance-convergence.json",
+      "sha256": "2a18879f46329a2c7026757c5895651bb59a38045c9ac4a07637f4119e63949e"
+    },
+    {
+      "path": "distance-convergence.mjs",
+      "sha256": "0104e14ff162d9f55bce957ab77b27593dac0cbd361def32399ec2232b24ee05"
+    },
+    {
+      "path": "distance-convergence.svg",
+      "sha256": "8efbd03bc97b78f0b33317c1cea43ff9044a3eba4ac4e05a85540ea95996ed34"
+    },
+    {
+      "path": "frame-regularity.json",
+      "sha256": "aada1cbdba9bea5d2c90afc60f3c3b10f8dbdb1dd2522bb61fcebda6a12d8507"
+    },
+    {
+      "path": "frame-regularity.md",
+      "sha256": "02c7bd25a1f4922be55c291a66e30643c41257212ae28d164f3c7654c1a46175"
+    },
+    {
+      "path": "frame-regularity.py",
+      "sha256": "7ee0a644a87bcd356e04dcb6b16ce1ff6cc7049724ce8e4695250ecbc835cfd4"
+    },
+    {
+      "path": "fundamental-interval.json",
+      "sha256": "6fe7cc9169c5281406bea7e4763506f5440dcd13dfd81431d46e0dcca17320e6"
+    },
+    {
+      "path": "fundamental-interval.md",
+      "sha256": "fd622ab4aeb17f36d1fc67de3d3b22ee8d913c6be047fd2375f4a2878525acd7"
+    },
+    {
+      "path": "fundamental-interval.mjs",
+      "sha256": "2ca6498c697ff7fadd17409d3fedc55d8c2383f3050bc1a7f91dae28dacced1d"
+    },
+    {
+      "path": "gauss-legendre.mjs",
+      "sha256": "cd6dac85eff193bef5930fee19789ce1065a66ca9d7752f8ade6ebca570fff7c"
+    },
+    {
+      "path": "generate.mjs",
+      "sha256": "3f14bd5387202cb510d72a01b8a7ab8f91f13c28e46d1ccbb34472df55bf8a8c"
+    },
+    {
+      "path": "knot-notes-preview.png",
+      "sha256": "f787c984159f900013239d546751ebf63d81d245258761ccf3d4e51636bd43ed"
+    },
+    {
+      "path": "knot-notes.svg",
+      "sha256": "880918235f394efb103acbe6531c4bf16e8c5863013690ef390faa504d861c78"
+    },
+    {
+      "path": "local-projections-preview.png",
+      "sha256": "6ce6eb132b4f16d1d8d73a435bf8b3a9f5d297724dceae2f9ce98b155fd92671"
+    },
+    {
+      "path": "local-projections.mjs",
+      "sha256": "6641bebcab6bb58567c17044dac883469308ab0cbd1edc25d0f58ddcb1a90369"
+    },
+    {
+      "path": "local-projections.svg",
+      "sha256": "b164c6358617b91f8e69f1e7e9fcb15dd2bdf4b0c92d099e5003520de49ea678"
+    },
+    {
+      "path": "loop-growth-preview.png",
+      "sha256": "c5be3cec35317bed6c664e5412585708b0ad99ef6ff6c14c97b938d790c746da"
+    },
+    {
+      "path": "loop-growth.json",
+      "sha256": "e96dc46ab089f1eaba931bbd78db998a40596f9a465598f9b7b2bd29979ab7f8"
+    },
+    {
+      "path": "loop-growth.mjs",
+      "sha256": "30dd34ba9e8989ffe3a55830c0da4dd7f177bc619df91e21e2f20299d9442bd1"
+    },
+    {
+      "path": "loop-growth.svg",
+      "sha256": "00a618d880285106aec19b16ae4ee6a238c1717f1ed08978604ff4effac2d405"
+    },
+    {
+      "path": "projection-cusps.json",
+      "sha256": "5871f0a714ee604fea4853607b7eff6fb98648d67f0f9307943949dc0254b160"
+    },
+    {
+      "path": "projection-cusps.mjs",
+      "sha256": "dd502180e0eb16891c48dbd231e7a16aff7f7b4721f82e84b15c6cdc0072f183"
+    },
+    {
+      "path": "projection-record.json",
+      "sha256": "c8d2a3a25039189f416913e30da1c48acb22053703b10b5b0b3a3b7575c31459"
+    },
+    {
+      "path": "README.md",
+      "sha256": "330dcf8dbadcc6901c583b025ea67ba54b00cc7ab0ae094736380a8cf65f9a60"
+    },
+    {
+      "path": "refine-intersections.mjs",
+      "sha256": "15ad130732e5e21469650592df7c87a50fa3e5030abd903d45b2948d6eab8f4b"
+    },
+    {
+      "path": "refined-intersections.json",
+      "sha256": "88f641040c6cebb711fd2f2e2590e375178a1ea6aae20bc6e80883f4db67d05e"
+    },
+    {
+      "path": "reflection-count.md",
+      "sha256": "e8b3dd64d68b562c9b7ae7abd6e7f58b16a0cb5e124f06f838915a1235dc340f"
+    },
+    {
+      "path": "reflection-height-bounds.json",
+      "sha256": "9d4fc1424dd738f6012db36d2ff0923ea534983b3cc9eb1695756800fa488903"
+    },
+    {
+      "path": "reflection-height-bounds.py",
+      "sha256": "eb32c64919a65942aad2320b13285023e8ead891aa9c3c921862b4233bda5dcb"
+    },
+    {
+      "path": "reflection-identity.json",
+      "sha256": "bf618467236fad415b0963cf654b11b1078c3eb267a48270494ef33ab7354876"
+    },
+    {
+      "path": "reflection-identity.py",
+      "sha256": "0ee05425e4d62b37c24ca50630a9ad385ec580907101988cc59de67fd2db0573"
+    },
+    {
+      "path": "reflection-root-count.json",
+      "sha256": "257b2684809d55219569750af5d2457cd65d8edb3b2c9858e8060343adc86e22"
+    },
+    {
+      "path": "reflection-root-count.py",
+      "sha256": "2eab5612f21ce53f0ca8cd7c324a927a84459240a778dfe82f0d95e2fd8d113e"
+    },
+    {
+      "path": "reflection-roots-preview.png",
+      "sha256": "45c63a64dd8c7f97a68200dd3fcd2e6736d9e356b0aa20d0d9ff5e97fd9891f9"
+    },
+    {
+      "path": "reflection-roots.mjs",
+      "sha256": "ba90fd8452f6ef76f60b85d55974e7525e30891daeb0b481c7efd75a6911ec69"
+    },
+    {
+      "path": "reflection-roots.svg",
+      "sha256": "857c3f80e97ea7fd92e6391dc18a656d2be8cf8c3a71b54cf925dd072dbbf3ae"
+    },
+    {
+      "path": "sampling-1021-sweep.json",
+      "sha256": "34cb1339af58bb87c8ef3495aaf922a3e369d14e7afe51e2b2283a6ee62fba76"
+    },
+    {
+      "path": "sampling-1021.json",
+      "sha256": "c8d2a3a25039189f416913e30da1c48acb22053703b10b5b0b3a3b7575c31459"
+    },
+    {
+      "path": "sampling-127.json",
+      "sha256": "d7d4335e31d8ce8ca2e1e1b4447dd26e1330edfe29afce4524a67a0cead9cd15"
+    },
+    {
+      "path": "sampling-17.json",
+      "sha256": "e43df645d5bd634329836007e325a4a68464a3db025e1d566a2bbcaf8fc9e42f"
+    },
+    {
+      "path": "sampling-257-sweep.json",
+      "sha256": "c4f7309c50d45c486fbb4a8c2800ddd76763ae8730c19d944679ff378d9e8946"
+    },
+    {
+      "path": "sampling-31-sweep.json",
+      "sha256": "1ebbae028050e3d8f3885b85846f1a9d517dcdaf7c94f303307ceca7c279ae0d"
+    },
+    {
+      "path": "sampling-31.json",
+      "sha256": "9d3b7223771b5993c5a50cdac0386b1c3d7fa295645451f8115f6a3ede9efcfc"
+    },
+    {
+      "path": "sampling-4093-local.json",
+      "sha256": "1ce2ad28faa38c9f488adf739b0d47c23f8cd543cd486107e824a74643e4f6fc"
+    },
+    {
+      "path": "sampling-comparison.json",
+      "sha256": "08c7eed031d478040187895da172c6449076673f246db22216b207c918cc5e7b"
+    },
+    {
+      "path": "shared-directions-preview.png",
+      "sha256": "9cac717f8f698997460c0ed624e771d6ccfb68afdbf560cd6b9efea6fadc0071"
+    },
+    {
+      "path": "shared-directions.json",
+      "sha256": "2c83ca541bad38a198e26bb26f2b3abc420575c091bcd91aad7a0a280c5d0f6a"
+    },
+    {
+      "path": "shared-directions.mjs",
+      "sha256": "82695cc6c61a487ea0ee63a858de2a141e43cf6691c976730fea08027176cb55"
+    },
+    {
+      "path": "shared-directions.svg",
+      "sha256": "76a760135cfb4e8b8ce0f3acc927137a399b196a9f565b508600b9faffcb6361"
+    },
+    {
+      "path": "space-curve.mjs",
+      "sha256": "348dee5b9594fa6df65d2a40e45f94b46f9dd648af8158d1382b7d5965f957f6"
+    },
+    {
+      "path": "symmetry-pairs.json",
+      "sha256": "e4d49f5dc31bbaf345b928c4bf3f3d2df8bdd202c4929c977ad3bc918e15451f"
+    },
+    {
+      "path": "symmetry-pairs.mjs",
+      "sha256": "f0079464e29ce08b990301286ebdabf7ec28088e37b998bdeeda7193b5cd9106"
+    },
+    {
+      "path": "three-latitudes-preview.png",
+      "sha256": "846a78d290b0337883cda0088cd8abe1ff323eaccfdcccb9551cffb8147788a7"
+    },
+    {
+      "path": "three-latitudes.json",
+      "sha256": "6b2e9f3dfc8cff079e642051bfbb7172057d7ee44d8d72de09687996ce3508d9"
+    },
+    {
+      "path": "three-latitudes.mjs",
+      "sha256": "fe84dc23fb6bd1eb05566ad2bc33ef4b112a3c9d178d767a10c63a821ced314b"
+    },
+    {
+      "path": "three-latitudes.svg",
+      "sha256": "2310eeabc21e17d17b1a3b6dee5383340198634071c812d9fd259984998fce86"
+    },
+    {
+      "path": "torsion-polynomial.json",
+      "sha256": "aeb6264af425284c0a7dafc423d80f55aca81e3c1ef861d7ff9c25510242de2a"
+    },
+    {
+      "path": "torsion-polynomial.mjs",
+      "sha256": "e6bbd4689c08b76e66c2f1c672d34a19464a7d847d5b1659da6100921af6547f"
+    },
+    {
+      "path": "twist-atlas-preview.png",
+      "sha256": "8f0e7a8b7681758dcab841938d428e71d3af13b703eedf4e6d6bed7a3ce55840"
+    },
+    {
+      "path": "twist-atlas.json",
+      "sha256": "3195278e8f2d4873207e1754a449910dc1f4486e2292d5c9319b4a3c6448b929"
+    },
+    {
+      "path": "twist-atlas.mjs",
+      "sha256": "790a0077f8767ebcb2fddafcd11177295bc5a462b7537154eef716498982b78a"
+    },
+    {
+      "path": "twist-atlas.svg",
+      "sha256": "7992ce9051cec9cb6e52f709a7380a87bc9181f375a708878a5f0e72979488af"
+    }
+  ]
+}

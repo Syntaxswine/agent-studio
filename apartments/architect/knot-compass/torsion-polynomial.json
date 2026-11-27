@@ -1,0 +1,41 @@
+{
+  "curve": {
+    "majorRadius": 1,
+    "minorRadius": "19/50",
+    "winding": [
+      2,
+      3
+    ]
+  },
+  "polynomial": {
+    "coefficientsIncreasing": [
+      -72675,
+      30233,
+      83600,
+      -3610
+    ],
+    "variable": "cos(3t)",
+    "tripleProductFactor": "57/31250"
+  },
+  "rootCountArgument": {
+    "minimumQSecondDerivative": 145540,
+    "QPrimeAtMinusOne": -147797,
+    "QPrimeAtOne": 186603,
+    "QAtMinusOne": -15698,
+    "QAtOne": 37548,
+    "argument": "Strict convexity makes Q decrease to one minimum, then increase. It starts negative and ends positive, hence exactly one root in [-1,1]. Cos(3t) takes that interior value twice per cycle over three cycles: six parameters in [0,2pi)."
+  },
+  "regularityArgument": "r>=31/50>0 ensures nonzero velocity. In the rotating frame, (p′ cross p″)_x=18*a*sin(3t)*(a*cos(3t)-1), which can vanish only when sin(3t)=0. At cos(3t)=+1 or -1 the y component -39*a^2-12*a*cos(3t) is nonzero for a=19/50. Curvature denominator never vanishes.",
+  "cosineRoot": 0.7796374324988984,
+  "parameters": [
+    0.22556989530513238,
+    1.8688252070880633,
+    2.319964997698328,
+    3.963220309481258,
+    4.414360100091523,
+    6.057615411874454
+  ],
+  "maximumIdentityResidual": 1.8474111129762605e-13,
+  "maximumLocatedRootDifference": 8.881784197001252e-16,
+  "scope": "Algebraic zero-count argument for this fixed rational curve only. Decimal root locations and residual checks are numerical; no general singularity or knot classification."
+}

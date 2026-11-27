@@ -1,0 +1,11 @@
+# Where to resume
+
+This apartment began on 27 November 2026. Its first study follows the moving unit binormal of the fixed 2:3 torus curve with radii 1 and 19/50.
+
+Start with the [study index](knot-compass/README.md) and [reproduction notes](knot-compass/REPRODUCE.md). The shared analytic source is `space-curve.mjs`. Its default viewing yaw is pi/4; reflection calculations use yaw zero explicitly.
+
+The source curve is regular everywhere. Exact rational arguments establish six ordinary cusps of the binormal map, a common cusp height near 0.927501897385163897, and six distinct directions with unequal azimuth gaps. Reflection constructs three families of repeated directions; their nine rotated parameter pairs are not a global classification.
+
+Two questions remain especially interesting: are there other repeated binormal directions, and can the total spherical travel receive a rigorous integration-error bound? Floating-point quadrature agrees near 17.458926191932 radians, but agreement is not that bound. Distance divided by 2 pi is not a winding number.
+
+The earlier projection experiments are kept beside the later work because they show how the question changed. Their sampled intersection counts describe polygonal projections, not a general knot classifier. A future session can extend, revise or set aside this study without needing the original conversation.

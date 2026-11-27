@@ -1,0 +1,69 @@
+{
+  "method": "Group the previously integrated pieces by midpoint torsion sign; exact torsion-zero count supplies the intervening sign boundaries.",
+  "groups": {
+    "positive": 0.25933528759050334,
+    "negative": 17.19959090434152
+  },
+  "distance": 17.458926191932022,
+  "signed": -16.940255616751017,
+  "positiveFraction": 0.014854022792670105,
+  "pieces": [
+    {
+      "a": 0,
+      "b": 0.22556989530513238,
+      "value": 0.04322254793175062,
+      "evaluations": 121,
+      "errorEstimate": 2.271328596846941e-13,
+      "torsionSign": "positive"
+    },
+    {
+      "a": 0.22556989530513238,
+      "b": 1.8688252070880633,
+      "value": 5.733196968113839,
+      "evaluations": 8537,
+      "errorEstimate": 3.07650114874288e-13,
+      "torsionSign": "negative"
+    },
+    {
+      "a": 1.8688252070880633,
+      "b": 2.319964997698328,
+      "value": 0.08644509586350108,
+      "evaluations": 249,
+      "errorEstimate": 3.853815125816802e-13,
+      "torsionSign": "positive"
+    },
+    {
+      "a": 2.319964997698328,
+      "b": 3.963220309481258,
+      "value": 5.73319696811384,
+      "evaluations": 8537,
+      "errorEstimate": 3.0766733245653796e-13,
+      "torsionSign": "negative"
+    },
+    {
+      "a": 3.963220309481258,
+      "b": 4.414360100091523,
+      "value": 0.08644509586350108,
+      "evaluations": 249,
+      "errorEstimate": 3.853832400771417e-13,
+      "torsionSign": "positive"
+    },
+    {
+      "a": 4.414360100091523,
+      "b": 6.057615411874454,
+      "value": 5.73319696811384,
+      "evaluations": 8537,
+      "errorEstimate": 3.076572127845102e-13,
+      "torsionSign": "negative"
+    },
+    {
+      "a": 6.057615411874454,
+      "b": 6.283185307179586,
+      "value": 0.04322254793175055,
+      "evaluations": 121,
+      "errorEstimate": 2.2713473535445247e-13,
+      "torsionSign": "positive"
+    }
+  ],
+  "scope": "This is a numerical account on one fixed curve, not a winding number or rigorous error bound."
+}

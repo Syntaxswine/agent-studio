@@ -1,0 +1,63 @@
+{
+  "referenceAdaptiveSimpson": 17.458926191932026,
+  "intervals": 7,
+  "records": [
+    {
+      "nodesPerInterval": 8,
+      "total": 13.3999968962195,
+      "absoluteDifferenceFromAdaptiveSimpson": 4.058929295712526,
+      "zerothMoment": 2,
+      "secondMoment": 0.6666666666666666,
+      "maximumRootResidual": 4.440892098500626e-16
+    },
+    {
+      "nodesPerInterval": 16,
+      "total": 16.038012743592652,
+      "absoluteDifferenceFromAdaptiveSimpson": 1.4209134483393733,
+      "zerothMoment": 2.0000000000000004,
+      "secondMoment": 0.6666666666666669,
+      "maximumRootResidual": 2.0261570199409107e-15
+    },
+    {
+      "nodesPerInterval": 32,
+      "total": 17.32448922741668,
+      "absoluteDifferenceFromAdaptiveSimpson": 0.13443696451534493,
+      "zerothMoment": 2.0000000000000004,
+      "secondMoment": 0.6666666666666669,
+      "maximumRootResidual": 4.912736883966318e-15
+    },
+    {
+      "nodesPerInterval": 64,
+      "total": 17.457875964470666,
+      "absoluteDifferenceFromAdaptiveSimpson": 0.0010502274613592988,
+      "zerothMoment": 1.9999999999999998,
+      "secondMoment": 0.6666666666666662,
+      "maximumRootResidual": 2.7707003358301563e-14
+    },
+    {
+      "nodesPerInterval": 128,
+      "total": 17.458926128766397,
+      "absoluteDifferenceFromAdaptiveSimpson": 6.316562917163537e-8,
+      "zerothMoment": 2.0000000000000004,
+      "secondMoment": 0.6666666666666676,
+      "maximumRootResidual": 1.8534826451421793e-13
+    },
+    {
+      "nodesPerInterval": 256,
+      "total": 17.458926191932026,
+      "absoluteDifferenceFromAdaptiveSimpson": 0,
+      "zerothMoment": 1.999999999999999,
+      "secondMoment": 0.6666666666666662,
+      "maximumRootResidual": 2.08753153652097e-13
+    },
+    {
+      "nodesPerInterval": 512,
+      "total": 17.45892619193201,
+      "absoluteDifferenceFromAdaptiveSimpson": 1.4210854715202004e-14,
+      "zerothMoment": 1.9999999999999991,
+      "secondMoment": 0.6666666666666667,
+      "maximumRootResidual": 6.974100116852178e-13
+    }
+  ],
+  "scope": "Numerical agreement between Gauss-Legendre and the earlier adaptive Simpson integration. This is not a rigorous error certificate."
+}

@@ -1,0 +1,230 @@
+{
+  "records": [
+    {
+      "initial": {
+        "firstParameter": 0.4838910479701922,
+        "secondParameter": 5.799294259209394,
+        "upperParameter": 0.4838910479701922,
+        "depthDifference": 1.1102230246251565e-16
+      },
+      "refined": {
+        "a": 0.4838641508003294,
+        "b": 5.799321156379257,
+        "iteration": 2,
+        "projectedResidual": 3.7238012298709097e-16,
+        "spatialDistance": 3.925231146709438e-16,
+        "parameterSeparation": 0.9677283016006586,
+        "classification": "same unit direction numerically"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 0.5620216255965181,
+        "secondParameter": 5.721163681583068,
+        "upperParameter": 5.721163681583068,
+        "depthDifference": 0
+      },
+      "refined": {
+        "a": 0.5620230134326222,
+        "b": 5.721162293746964,
+        "iteration": 2,
+        "projectedResidual": 1.5700924586837752e-16,
+        "spatialDistance": 1.5700924586837752e-16,
+        "parameterSeparation": 1.1240460268652444,
+        "classification": "same unit direction numerically"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 0.9941564023257685,
+        "secondParameter": 3.1946338024606225,
+        "upperParameter": 0.9941564023257685,
+        "depthDifference": 9.43689570931383e-16
+      },
+      "refined": {
+        "a": 0.9941683588950186,
+        "b": 3.194621845891372,
+        "iteration": 2,
+        "projectedResidual": 1.5700924586837751e-15,
+        "spatialDistance": 3.2652638748082423e-15,
+        "parameterSeparation": 2.2004534869963535,
+        "classification": "same unit direction numerically"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 1.0189528028898973,
+        "secondParameter": 3.3185735452695337,
+        "upperParameter": 3.3185735452695337,
+        "depthDifference": 0.893899278085523
+      },
+      "refined": {
+        "a": 1.0189534776693783,
+        "b": 3.318517513663059,
+        "iteration": 2,
+        "projectedResidual": 6.753223014464258e-16,
+        "spatialDistance": 0.8937656446979511,
+        "parameterSeparation": 2.299564035993681,
+        "classification": "distinct directions sharing this projection"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 1.0728928387585515,
+        "secondParameter": 5.096415656405543,
+        "upperParameter": 5.096415656405543,
+        "depthDifference": 0.7462290649630359
+      },
+      "refined": {
+        "a": 1.0729253560480405,
+        "b": 5.096667102432877,
+        "iteration": 3,
+        "projectedResidual": 2.630197779681017e-15,
+        "spatialDistance": 0.7450223217120492,
+        "parameterSeparation": 2.25944356079475,
+        "classification": "distinct directions sharing this projection"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 1.100238700067427,
+        "secondParameter": 5.182946607112159,
+        "upperParameter": 5.182946607112159,
+        "depthDifference": 2.609024107869118e-15
+      },
+      "refined": {
+        "a": 1.1002267434981767,
+        "b": 5.18295856368141,
+        "iteration": 2,
+        "projectedResidual": 6.24198150805748e-15,
+        "spatialDistance": 7.859289101209309e-15,
+        "parameterSeparation": 2.2004534869963535,
+        "classification": "same unit direction numerically"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 1.5323734767966737,
+        "secondParameter": 2.6564167279897175,
+        "upperParameter": 1.5323734767966737,
+        "depthDifference": 3.3306690738754696e-16
+      },
+      "refined": {
+        "a": 1.5323720889605754,
+        "b": 2.656418115825815,
+        "iteration": 2,
+        "projectedResidual": 5.9787339602818175e-16,
+        "spatialDistance": 8.238311188599652e-16,
+        "parameterSeparation": 1.1240460268652397,
+        "classification": "same unit direction numerically"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 1.6105040544230038,
+        "secondParameter": 2.5782861503633865,
+        "upperParameter": 2.5782861503633865,
+        "depthDifference": 0
+      },
+      "refined": {
+        "a": 1.610530951592866,
+        "b": 2.578259253193525,
+        "iteration": 2,
+        "projectedResidual": 1.6653345369377348e-16,
+        "spatialDistance": 3.663841114510704e-16,
+        "parameterSeparation": 0.9677283016006588,
+        "classification": "same unit direction numerically"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 1.6570664310613255,
+        "secondParameter": 5.266790433372574,
+        "upperParameter": 1.6570664310613255,
+        "depthDifference": 1.620720192480733
+      },
+      "refined": {
+        "a": 1.6568657729719167,
+        "b": 5.266778505079785,
+        "iteration": 2,
+        "projectedResidual": 3.4136063283979824e-14,
+        "spatialDistance": 1.620834648924289,
+        "parameterSeparation": 2.673272575071718,
+        "classification": "distinct directions sharing this projection"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 2.522497217458415,
+        "secondParameter": 5.268000022819046,
+        "upperParameter": 2.522497217458415,
+        "depthDifference": 1.615539441307869
+      },
+      "refined": {
+        "a": 2.5227435081556178,
+        "b": 5.267981390365024,
+        "iteration": 3,
+        "projectedResidual": 2.171330583734304e-15,
+        "spatialDistance": 1.615673241992442,
+        "parameterSeparation": 2.745237882209406,
+        "classification": "distinct directions sharing this projection"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 3.088551504718964,
+        "secondParameter": 5.289028904853819,
+        "upperParameter": 3.088551504718964,
+        "depthDifference": 2.220446049250313e-16
+      },
+      "refined": {
+        "a": 3.088563461288214,
+        "b": 5.289016948284568,
+        "iteration": 2,
+        "projectedResidual": 2.886713301208607e-15,
+        "spatialDistance": 2.9817550193249e-15,
+        "parameterSeparation": 2.2004534869963543,
+        "classification": "same unit direction numerically"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 3.626768579189866,
+        "secondParameter": 4.750811830382916,
+        "upperParameter": 3.626768579189866,
+        "depthDifference": 2.220446049250313e-16
+      },
+      "refined": {
+        "a": 3.626767191353767,
+        "b": 4.750813218219014,
+        "iteration": 2,
+        "projectedResidual": 1.4325749365178209e-15,
+        "spatialDistance": 1.4443570596498132e-15,
+        "parameterSeparation": 1.1240460268652472,
+        "classification": "same unit direction numerically"
+      }
+    },
+    {
+      "initial": {
+        "firstParameter": 3.7048991568162,
+        "secondParameter": 4.672681252756582,
+        "upperParameter": 4.672681252756582,
+        "depthDifference": 0
+      },
+      "refined": {
+        "a": 3.704926053986061,
+        "b": 4.6726543555867215,
+        "iteration": 2,
+        "projectedResidual": 3.510833468576701e-16,
+        "spatialDistance": 5.087681048627601e-16,
+        "parameterSeparation": 0.9677283016006606,
+        "classification": "same unit direction numerically"
+      }
+    }
+  ],
+  "counts": {
+    "same unit direction numerically": 9,
+    "distinct directions sharing this projection": 4
+  },
+  "scope": "Refines sampled diagram contacts only. Numerical equality of unit directions is not a general intersection/completeness proof; near-diagonal or ill-conditioned results stay unresolved."
+}

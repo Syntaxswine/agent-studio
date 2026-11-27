@@ -1,0 +1,68 @@
+{
+  "coarseSamples": 31,
+  "fineSamples": 257,
+  "views": 179,
+  "differences": [
+    {
+      "yaw": 45,
+      "tilt": 68.5,
+      "coarse": 5,
+      "fine": 3
+    },
+    {
+      "yaw": 45,
+      "tilt": 69,
+      "coarse": 5,
+      "fine": 3
+    },
+    {
+      "yaw": 45,
+      "tilt": 76.5,
+      "coarse": 5,
+      "fine": 6
+    },
+    {
+      "yaw": 45,
+      "tilt": 77,
+      "coarse": 5,
+      "fine": 6
+    },
+    {
+      "yaw": 45,
+      "tilt": 77.5,
+      "coarse": 5,
+      "fine": 6
+    },
+    {
+      "yaw": 45,
+      "tilt": 78,
+      "coarse": 5,
+      "fine": 6
+    },
+    {
+      "yaw": 45,
+      "tilt": 78.5,
+      "coarse": 5,
+      "fine": 6
+    },
+    {
+      "yaw": 45,
+      "tilt": 79,
+      "coarse": 5,
+      "fine": 6
+    },
+    {
+      "yaw": 45,
+      "tilt": 82.5,
+      "coarse": 5,
+      "fine": 6
+    },
+    {
+      "yaw": 45,
+      "tilt": 88,
+      "coarse": 6,
+      "fine": 8
+    }
+  ],
+  "interpretation": "Agreement in three views does not establish agreement in every view. Near a crossing transition, the polygon and smooth curve are different numerical objects."
+}

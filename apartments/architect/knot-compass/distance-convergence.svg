@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1000" viewBox="0 0 1160 1000"><rect width="1160" height="1000" fill="#f2eedf"/><g font-family="Georgia, serif" fill="#304844">
+<text x="62" y="73" font-size="34">Two quadratures, one path</text>
+<text x="64" y="113" font-size="15">A numerical cross-check of the binormal distance, split at six located pauses.</text>
+<text x="64" y="208" font-size="16">Nodes per interval</text><text x="370" y="208" font-size="16">Spherical distance</text><text x="770" y="208" font-size="16">Difference from Simpson</text>
+<text x="64" y="272" font-size="21">8</text><text x="370" y="272" font-size="21">13.399996896220</text><text x="770" y="272" font-size="21" fill="#ad6347">4.059e+0</text>
+<text x="64" y="347" font-size="21">16</text><text x="370" y="347" font-size="21">16.038012743593</text><text x="770" y="347" font-size="21" fill="#ad6347">1.421e+0</text>
+<text x="64" y="422" font-size="21">32</text><text x="370" y="422" font-size="21">17.324489227417</text><text x="770" y="422" font-size="21" fill="#ad6347">1.344e-1</text>
+<text x="64" y="497" font-size="21">64</text><text x="370" y="497" font-size="21">17.457875964471</text><text x="770" y="497" font-size="21" fill="#ad6347">1.050e-3</text>
+<text x="64" y="572" font-size="21">128</text><text x="370" y="572" font-size="21">17.458926128766</text><text x="770" y="572" font-size="21" fill="#ad6347">6.317e-8</text>
+<text x="64" y="647" font-size="21">256</text><text x="370" y="647" font-size="21">17.458926191932</text><text x="770" y="647" font-size="21" fill="#ad6347">0.000e+0</text>
+<text x="64" y="722" font-size="21">512</text><text x="370" y="722" font-size="21">17.458926191932</text><text x="770" y="722" font-size="21" fill="#ad6347">1.421e-14</text>
+<text x="64" y="840" font-size="14">Fine decimals show numerical convergence, not certified accuracy; no rigorous global error bound is supplied.</text>
+<text x="64" y="871" font-size="14">Node residuals, positive weights and the first even moments are checked separately.</text>
+<path d="M64 940L1096 940" fill="none" stroke="#304844" stroke-width=".8" stroke-opacity=".3"/>
+<text x="64" y="973" font-size="12">Study 13 / independent quadrature rule / seven smooth pieces / illustration units on the unit sphere</text></g></svg>

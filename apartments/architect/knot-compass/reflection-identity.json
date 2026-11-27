@@ -1,0 +1,42 @@
+{
+  "status": "exact-coefficient-identity",
+  "method": "Laurent polynomials with rational complex coefficients; time derivative multiplies coefficient k by i*k",
+  "curveRadii": [
+    "1",
+    "19/50"
+  ],
+  "winding": [
+    2,
+    3
+  ],
+  "identity": "(p_prime cross p_second)_x = (57/625) sin(t) P(cos(t))",
+  "reflectionParity": [
+    "odd",
+    "even",
+    "even"
+  ],
+  "polynomialIncreasing": [
+    -75,
+    0,
+    150,
+    969,
+    -200,
+    -2280,
+    0,
+    1520
+  ],
+  "matchedNonzeroLaurentCoefficients": 10,
+  "coefficientSupport": [
+    -8,
+    -5,
+    -4,
+    -2,
+    -1,
+    1,
+    2,
+    4,
+    5,
+    8
+  ],
+  "scope": "Exact numerator identity and reflection parity. Root isolation and nonzero-curvature argument are recorded separately."
+}

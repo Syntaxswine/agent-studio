@@ -1,0 +1,92 @@
+{
+  "a": "19/50",
+  "variables": {
+    "c": "cos(3t)",
+    "s": "sin(3t)"
+  },
+  "velocityCylindrical": [
+    [
+      {
+        "cPower": 0,
+        "sPower": 1,
+        "coefficient": "-57/50"
+      }
+    ],
+    [
+      {
+        "cPower": 0,
+        "sPower": 0,
+        "coefficient": "2"
+      },
+      {
+        "cPower": 1,
+        "sPower": 0,
+        "coefficient": "19/25"
+      }
+    ],
+    [
+      {
+        "cPower": 1,
+        "sPower": 0,
+        "coefficient": "57/50"
+      }
+    ]
+  ],
+  "crossCylindrical": [
+    [
+      {
+        "cPower": 0,
+        "sPower": 1,
+        "coefficient": "-171/25"
+      },
+      {
+        "cPower": 1,
+        "sPower": 1,
+        "coefficient": "3249/1250"
+      }
+    ],
+    [
+      {
+        "cPower": 0,
+        "sPower": 0,
+        "coefficient": "-9747/2500"
+      },
+      {
+        "cPower": 1,
+        "sPower": 0,
+        "coefficient": "-114/25"
+      },
+      {
+        "cPower": 2,
+        "sPower": 0,
+        "coefficient": "-1083/625"
+      }
+    ],
+    [
+      {
+        "cPower": 0,
+        "sPower": 0,
+        "coefficient": "8249/625"
+      },
+      {
+        "cPower": 1,
+        "sPower": 0,
+        "coefficient": "323/25"
+      },
+      {
+        "cPower": 2,
+        "sPower": 0,
+        "coefficient": "-361/250"
+      }
+    ]
+  ],
+  "radialCrossFactor": "18*a*s*(a*c-1)",
+  "thetaCrossAtEndpoints": {
+    "-1": "-2679/2500",
+    "1": "-25479/2500"
+  },
+  "minimumAzimuthalVelocity": "31/25",
+  "proof": "Velocity azimuthal component is at least31/25. Cross radial component is nonzero when s is nonzero; when s=0, c is plus or minus1 and the cross azimuthal component is nonzero. Hence the Frenet frame is defined throughout.",
+  "symmetry": "Adding2pi/3 preserves c,s and rotates the position through4pi/3 about the vertical axis. Proper rotation commutes with derivatives and cross products, so unit-binormal speed and torsion have period2pi/3.",
+  "scope": "Exact rational algebra for this fixed curve. This does not bound quadrature error or classify all self-contacts."
+}

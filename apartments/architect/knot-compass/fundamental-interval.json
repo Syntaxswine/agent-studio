@@ -1,0 +1,61 @@
+{
+  "period": 2.0943951023931953,
+  "cuts": [
+    0,
+    0.22556989530513238,
+    1.8688252070880633,
+    2.0943951023931953
+  ],
+  "records": [
+    {
+      "nodesPerInterval": 32,
+      "onePeriod": 5.774829742472225,
+      "full": 17.324489227416674,
+      "absoluteDifference": 0.13443696451535203,
+      "integrandEvaluations": 96,
+      "pieces": [
+        0.04322254793175046,
+        5.688384646608723,
+        0.043222547931750364
+      ]
+    },
+    {
+      "nodesPerInterval": 64,
+      "onePeriod": 5.819291988156889,
+      "full": 17.457875964470666,
+      "absoluteDifference": 0.0010502274613592988,
+      "integrandEvaluations": 192,
+      "pieces": [
+        0.04322254793175041,
+        5.732846892293388,
+        0.04322254793175035
+      ]
+    },
+    {
+      "nodesPerInterval": 128,
+      "onePeriod": 5.819642042922133,
+      "full": 17.4589261287664,
+      "absoluteDifference": 6.31656256189217e-8,
+      "integrandEvaluations": 384,
+      "pieces": [
+        0.0432225479317504,
+        5.733196947058632,
+        0.043222547931750364
+      ]
+    },
+    {
+      "nodesPerInterval": 256,
+      "onePeriod": 5.819642063977342,
+      "full": 17.458926191932026,
+      "absoluteDifference": 0,
+      "integrandEvaluations": 768,
+      "pieces": [
+        0.04322254793175041,
+        5.73319696811384,
+        0.04322254793175036
+      ]
+    }
+  ],
+  "reference": 17.458926191932026,
+  "scope": "The proper-rotation identity established in frame-regularity.md makes the true full integral three times one period. Quadrature agreement remains numerical, with no rigorous error certificate or timing claim."
+}

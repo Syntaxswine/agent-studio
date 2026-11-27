@@ -1,0 +1,80 @@
+{
+  "yaw": 0,
+  "points": [
+    {
+      "parameterIndex": 3,
+      "t": 3.963220309481258,
+      "B": [
+        0.34238945302248863,
+        0.15003230587404168,
+        0.927501897385164
+      ],
+      "angleDegrees": 23.6626462934947,
+      "cubicImaginary": 0.04938792248222364
+    },
+    {
+      "parameterIndex": 4,
+      "t": 4.414360100091523,
+      "B": [
+        0.3011265147865216,
+        0.2215018113683129,
+        0.927501897385164
+      ],
+      "angleDegrees": 36.33735370650528,
+      "cubicImaginary": 0.049387922482223595
+    },
+    {
+      "parameterIndex": 1,
+      "t": 1.8688252070880633,
+      "B": [
+        -0.3011265147865216,
+        0.221501811368313,
+        0.9275018973851639
+      ],
+      "angleDegrees": 143.66264629349473,
+      "cubicImaginary": 0.04938792248222361
+    },
+    {
+      "parameterIndex": 2,
+      "t": 2.319964997698328,
+      "B": [
+        -0.34238945302248847,
+        0.15003230587404162,
+        0.9275018973851639
+      ],
+      "angleDegrees": 156.33735370650535,
+      "cubicImaginary": 0.049387922482223574
+    },
+    {
+      "parameterIndex": 5,
+      "t": 6.057615411874454,
+      "B": [
+        -0.041262938235966745,
+        -0.3715341172423545,
+        0.9275018973851639
+      ],
+      "angleDegrees": 263.66264629349473,
+      "cubicImaginary": 0.04938792248222361
+    },
+    {
+      "parameterIndex": 0,
+      "t": 0.22556989530513238,
+      "B": [
+        0.041262938235967044,
+        -0.3715341172423546,
+        0.9275018973851639
+      ],
+      "angleDegrees": 276.3373537065053,
+      "cubicImaginary": 0.0493879224822236
+    }
+  ],
+  "gapsDegrees": [
+    12.674707413010594,
+    107.32529258698946,
+    12.674707413010651,
+    107.32529258698935,
+    12.674707413010594,
+    107.32529258698938
+  ],
+  "scope": "Numerical azimuths in the explicit unrotated reflection frame, without the analytic module default viewing yaw. Exact distinctness/nonregularity signs are separately certified by cusp-spacing-certificate.py; the gap decimal values here remain numerical."
+}

@@ -1,0 +1,52 @@
+{
+  "parameter": 0.22556989530513238,
+  "predicted": {
+    "normal": 1.2819679080826112,
+    "tangent": -2.572635666683394
+  },
+  "records": [
+    {
+      "delta": 0.08,
+      "normal": 1.264332838197646,
+      "tangent": -2.559807271614918,
+      "normalAbsError": 0.017635069884965215,
+      "tangentAbsError": 0.012828395068475995
+    },
+    {
+      "delta": 0.04,
+      "normal": 1.2775564524008474,
+      "tangent": -2.5694426024450685,
+      "normalAbsError": 0.004411455681763821,
+      "tangentAbsError": 0.003193064238325327
+    },
+    {
+      "delta": 0.02,
+      "normal": 1.2808648799290034,
+      "tangent": -2.5718382784139213,
+      "normalAbsError": 0.0011030281536077435,
+      "tangentAbsError": 0.0007973882694725098
+    },
+    {
+      "delta": 0.01,
+      "normal": 1.2816921408383546,
+      "tangent": -2.572436374489714,
+      "normalAbsError": 0.00027576724425659727,
+      "tangentAbsError": 0.00019929219367975648
+    },
+    {
+      "delta": 0.005,
+      "normal": 1.281898965636087,
+      "tangent": -2.5725858472502834,
+      "normalAbsError": 0.00006894244652411174,
+      "tangentAbsError": 0.0000498194331104429
+    },
+    {
+      "delta": 0.0025,
+      "normal": 1.2819506724355076,
+      "tangent": -2.572623208393192,
+      "normalAbsError": 0.00001723564710354175,
+      "tangentAbsError": 0.000012458290201688982
+    }
+  ],
+  "scope": "Direct binormal vectors from the physical curve are compared with the earlier Frenet expansion. Symmetric pairs isolate even quadratic and odd cubic coordinates. These floating-point samples illustrate local convergence; the exact nondegeneracy argument is in binormal-cusps.md."
+}

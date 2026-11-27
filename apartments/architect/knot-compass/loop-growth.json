@@ -1,0 +1,496 @@
+{
+  "title": "Growing a loop",
+  "records": [
+    {
+      "index": 1,
+      "cusp": {
+        "parameter": 6.036357600633208,
+        "tiltDegrees": 72.53157769210418,
+        "projectedDerivativeResidual": 7.993605777301127e-15
+      },
+      "loopSide": 1,
+      "halfSpanSquaredPerRadian": 33.89001097743206,
+      "areaCoefficient": 0.18105297214142402,
+      "displayedOffsetFit": {
+        "offsetDegrees": [
+          0.01,
+          0.08
+        ],
+        "spanExponent": 0.42476456482805874,
+        "areaExponent": 2.2968848651646168
+      },
+      "nearCuspFit": {
+        "offsetDegrees": [
+          0.0001,
+          0.0008
+        ],
+        "spanExponent": 0.4986030855918828,
+        "areaExponent": 2.496614515456574
+      },
+      "rows": [
+        {
+          "offsetDegrees": 0.0001,
+          "tiltDegrees": 72.53167769210418,
+          "a": 6.0286602149876884,
+          "b": 6.044035387494775,
+          "residual": 1.355199909595506e-15,
+          "parameterSpan": 0.015375172507086532,
+          "loopArea": 4.866669517779328e-12,
+          "leadingArea": 4.871675487085463e-12,
+          "measuredToLeadingArea": 0.9989724337510975,
+          "relativeAreaSamplingDifference": 8.94361084624709e-7
+        },
+        {
+          "offsetDegrees": 0.0002,
+          "tiltDegrees": 72.53177769210417,
+          "a": 6.025470735966335,
+          "b": 6.047205298531322,
+          "residual": 1.609057532482493e-14,
+          "parameterSpan": 0.02173456256498696,
+          "loopArea": 2.750181332337498e-11,
+          "leadingArea": 2.7558358181267263e-11,
+          "measuredToLeadingArea": 0.9979481775539618,
+          "relativeAreaSamplingDifference": 8.941867679995547e-7
+        },
+        {
+          "offsetDegrees": 0.0004,
+          "tiltDegrees": 72.53197769210418,
+          "a": 6.02096281535058,
+          "b": 6.051674174976315,
+          "residual": 8.005932084973443e-16,
+          "parameterSpan": 0.030711359625735568,
+          "loopArea": 1.552557978854038e-10,
+          "leadingArea": 1.558936155867348e-10,
+          "measuredToLeadingArea": 0.9959086348794307,
+          "relativeAreaSamplingDifference": 8.943575840165751e-7
+        },
+        {
+          "offsetDegrees": 0.0008,
+          "tiltDegrees": 72.53237769210418,
+          "a": 6.014599817594437,
+          "b": 6.057959447464189,
+          "residual": 4.47545209131181e-16,
+          "parameterSpan": 0.043359629869751615,
+          "loopArea": 8.746934589216234e-10,
+          "leadingArea": 8.818674618005524e-10,
+          "measuredToLeadingArea": 0.9918649874389497,
+          "relativeAreaSamplingDifference": 8.946273689621601e-7
+        },
+        {
+          "offsetDegrees": 0.01,
+          "tiltDegrees": 72.54157769210417,
+          "a": 5.961414686891738,
+          "b": 6.109472764112496,
+          "residual": 1.722322367486121e-14,
+          "parameterSpan": 0.14805807722075848,
+          "loopArea": 4.433222370160836e-7,
+          "leadingArea": 4.871675487085464e-7,
+          "measuredToLeadingArea": 0.9099995231441539,
+          "relativeAreaSamplingDifference": 8.996629917644725e-7
+        },
+        {
+          "offsetDegrees": 0.02,
+          "tiltDegrees": 72.55157769210417,
+          "a": 5.933195213789505,
+          "b": 6.136070943210257,
+          "residual": 2.2887833992611187e-16,
+          "parameterSpan": 0.20287572942075194,
+          "loopArea": 0.0000023128022509533936,
+          "leadingArea": 0.0000027558358181267268,
+          "measuredToLeadingArea": 0.8392380401404013,
+          "relativeAreaSamplingDifference": 9.03227413570635e-7
+        },
+        {
+          "offsetDegrees": 0.04,
+          "tiltDegrees": 72.57157769210417,
+          "a": 5.896877054940444,
+          "b": 6.169553150749828,
+          "residual": 1.4936523181711916e-15,
+          "parameterSpan": 0.2726760958093841,
+          "loopArea": 0.000011426579476858034,
+          "leadingArea": 0.000015589361558673486,
+          "measuredToLeadingArea": 0.7329728952562912,
+          "relativeAreaSamplingDifference": 9.072194216050603e-7
+        },
+        {
+          "offsetDegrees": 0.08,
+          "tiltDegrees": 72.61157769210418,
+          "a": 5.851878700216586,
+          "b": 6.2098509527066845,
+          "residual": 4.0029660424867215e-16,
+          "parameterSpan": 0.35797225249009834,
+          "loopArea": 0.00005250867646483667,
+          "leadingArea": 0.00008818674618005526,
+          "measuredToLeadingArea": 0.5954259425518104,
+          "relativeAreaSamplingDifference": 9.097847710539379e-7
+        },
+        {
+          "offsetDegrees": 0.16,
+          "tiltDegrees": 72.69157769210418,
+          "a": 5.797854904943869,
+          "b": 6.256440394089052,
+          "residual": 4.577566798522237e-16,
+          "parameterSpan": 0.4585854891451824,
+          "loopArea": 0.00022180346582897909,
+          "leadingArea": 0.0004988595698775515,
+          "measuredToLeadingArea": 0.444621050135256,
+          "relativeAreaSamplingDifference": 9.083292011191776e-7
+        },
+        {
+          "offsetDegrees": 0.32,
+          "tiltDegrees": 72.85157769210419,
+          "a": 5.734228756767107,
+          "b": 6.308669627584622,
+          "residual": 2.9976021664879227e-15,
+          "parameterSpan": 0.574440870817515,
+          "loopArea": 0.0008580756581003109,
+          "leadingArea": 0.0028219758777617682,
+          "measuredToLeadingArea": 0.30406909742293337,
+          "relativeAreaSamplingDifference": 9.005463367240126e-7
+        },
+        {
+          "offsetDegrees": 0.64,
+          "tiltDegrees": 73.17157769210418,
+          "a": 5.659783351696736,
+          "b": 6.365885680033462,
+          "residual": 1.0053497077208614e-15,
+          "parameterSpan": 0.7061023283367263,
+          "loopArea": 0.0030458769718162844,
+          "leadingArea": 0.01596350623608165,
+          "measuredToLeadingArea": 0.1908025045858544,
+          "relativeAreaSamplingDifference": 8.851263757638555e-7
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cusp": {
+        "parameter": 1.4540291672094998,
+        "tiltDegrees": 79.15609117688483,
+        "projectedDerivativeResidual": 5.9787339602818175e-16
+      },
+      "loopSide": -1,
+      "halfSpanSquaredPerRadian": -0.8193284861258887,
+      "areaCoefficient": 2.8480868496838063,
+      "displayedOffsetFit": {
+        "offsetDegrees": [
+          0.01,
+          0.08
+        ],
+        "spanExponent": 0.499777162934608,
+        "areaExponent": 2.4977153911650785
+      },
+      "nearCuspFit": {
+        "offsetDegrees": [
+          0.0001,
+          0.0008
+        ],
+        "spanExponent": 0.4999977511754876,
+        "areaExponent": 2.4999771104189086
+      },
+      "rows": [
+        {
+          "offsetDegrees": 0.0001,
+          "tiltDegrees": 79.15599117688484,
+          "a": 1.452832255770745,
+          "b": 1.4552239045944637,
+          "residual": 3.510833468576701e-16,
+          "parameterSpan": 0.002391648823718784,
+          "loopArea": 6.964479412920776e-15,
+          "leadingArea": 6.96452952487571e-15,
+          "measuredToLeadingArea": 0.9999928046891386,
+          "relativeAreaSamplingDifference": 8.935997327291337e-7
+        },
+        {
+          "offsetDegrees": 0.0002,
+          "tiltDegrees": 79.15589117688484,
+          "a": 1.452335843197412,
+          "b": 1.4557181431091346,
+          "residual": 1.5700924586837752e-16,
+          "parameterSpan": 0.003382299911722564,
+          "loopArea": 3.939677316974589e-14,
+          "leadingArea": 3.939732843850831e-14,
+          "measuredToLeadingArea": 0.9999859059285381,
+          "relativeAreaSamplingDifference": 8.944799421341948e-7
+        },
+        {
+          "offsetDegrees": 0.0004,
+          "tiltDegrees": 79.15569117688483,
+          "a": 1.4516331751203682,
+          "b": 1.4564164630541485,
+          "residual": 2.220446049250313e-16,
+          "parameterSpan": 0.004783287933780356,
+          "loopArea": 2.228587290742098e-13,
+          "leadingArea": 2.2286494479602272e-13,
+          "measuredToLeadingArea": 0.9999721099169786,
+          "relativeAreaSamplingDifference": 8.941413359828428e-7
+        },
+        {
+          "offsetDegrees": 0.0008,
+          "tiltDegrees": 79.15529117688484,
+          "a": 1.4506381847711087,
+          "b": 1.4574027570805221,
+          "residual": 3.376611507232129e-16,
+          "parameterSpan": 0.006764572309413408,
+          "loopArea": 1.260644564087786e-12,
+          "leadingArea": 1.260714510032266e-12,
+          "measuredToLeadingArea": 0.9999445188074515,
+          "relativeAreaSamplingDifference": 8.940609210044369e-7
+        },
+        {
+          "offsetDegrees": 0.01,
+          "tiltDegrees": 79.14609117688484,
+          "a": 1.4419630103972143,
+          "b": 1.4658778943694517,
+          "residual": 3.3306690738754696e-16,
+          "parameterSpan": 0.0239148839722374,
+          "loopArea": 6.95972587774885e-10,
+          "leadingArea": 6.964529524875712e-10,
+          "measuredToLeadingArea": 0.99931026968732,
+          "relativeAreaSamplingDifference": 8.940220291770757e-7
+        },
+        {
+          "offsetDegrees": 0.02,
+          "tiltDegrees": 79.13609117688483,
+          "a": 1.4369024795552952,
+          "b": 1.4707209464238453,
+          "residual": 5.551115123125783e-17,
+          "parameterSpan": 0.03381846686855017,
+          "loopArea": 3.934302367293981e-9,
+          "leadingArea": 3.939732843850832e-9,
+          "measuredToLeadingArea": 0.9986216129945646,
+          "relativeAreaSamplingDifference": 8.939739884285891e-7
+        },
+        {
+          "offsetDegrees": 0.04,
+          "tiltDegrees": 79.11609117688484,
+          "a": 1.429684114847115,
+          "b": 1.4775042055796215,
+          "residual": 2.220446049250313e-16,
+          "parameterSpan": 0.04782009073250637,
+          "loopArea": 2.2225131325351768e-8,
+          "leadingArea": 2.2286494479602278e-8,
+          "measuredToLeadingArea": 0.9972466215219863,
+          "relativeAreaSamplingDifference": 8.938780239207163e-7
+        },
+        {
+          "offsetDegrees": 0.08,
+          "tiltDegrees": 79.07609117688483,
+          "a": 1.4193538937445964,
+          "b": 1.4869636196529046,
+          "residual": 1.2412670766236364e-15,
+          "parameterSpan": 0.06760972590830816,
+          "loopArea": 1.2537880083232135e-7,
+          "leadingArea": 1.2607145100322663e-7,
+          "measuredToLeadingArea": 0.9945058919732149,
+          "relativeAreaSamplingDifference": 8.936879033050477e-7
+        },
+        {
+          "offsetDegrees": 0.16,
+          "tiltDegrees": 78.99609117688483,
+          "a": 1.4045046658802114,
+          "b": 1.5000688174476395,
+          "residual": 3.3306690738754696e-16,
+          "parameterSpan": 0.09556415156742815,
+          "loopArea": 7.053666053012366e-7,
+          "leadingArea": 7.131678233472729e-7,
+          "measuredToLeadingArea": 0.989061174956799,
+          "relativeAreaSamplingDifference": 8.933117758679103e-7
+        },
+        {
+          "offsetDegrees": 0.32,
+          "tiltDegrees": 78.83609117688484,
+          "a": 1.3830329226271163,
+          "b": 1.518042574829499,
+          "residual": 1.2412670766236366e-16,
+          "parameterSpan": 0.1350096522023827,
+          "loopArea": 0.0000039468092813286125,
+          "leadingArea": 0.000004034286432103252,
+          "measuredToLeadingArea": 0.9783165741335244,
+          "relativeAreaSamplingDifference": 8.92576592744127e-7
+        },
+        {
+          "offsetDegrees": 0.64,
+          "tiltDegrees": 78.51609117688483,
+          "a": 1.3517364804466918,
+          "b": 1.5423011950331749,
+          "residual": 5.551115123125783e-17,
+          "parameterSpan": 0.19056471458648305,
+          "loopArea": 0.000021848956248942265,
+          "leadingArea": 0.000022821370347112732,
+          "measuredToLeadingArea": 0.9573901968470753,
+          "relativeAreaSamplingDifference": 8.911747834602373e-7
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cusp": {
+        "parameter": 2.5203697570140537,
+        "tiltDegrees": 82.42010196609237,
+        "projectedDerivativeResidual": 1.790180836524724e-15
+      },
+      "loopSide": 1,
+      "halfSpanSquaredPerRadian": 2.438747050746203,
+      "areaCoefficient": 1.854094994694121,
+      "displayedOffsetFit": {
+        "offsetDegrees": [
+          0.01,
+          0.08
+        ],
+        "spanExponent": 0.4984225998069657,
+        "areaExponent": 2.493391032696903
+      },
+      "nearCuspFit": {
+        "offsetDegrees": [
+          0.0001,
+          0.0008
+        ],
+        "spanExponent": 0.4999840491522127,
+        "areaExponent": 2.4999333508008403
+      },
+      "rows": [
+        {
+          "offsetDegrees": 0.0001,
+          "tiltDegrees": 82.42020196609238,
+          "a": 2.5183081236222375,
+          "b": 2.52243432073392,
+          "residual": 2.0014830212433607e-16,
+          "parameterSpan": 0.004126197111682384,
+          "loopArea": 6.930003282105178e-14,
+          "leadingArea": 6.930144552737694e-14,
+          "measuredToLeadingArea": 0.9999796150525517,
+          "relativeAreaSamplingDifference": 8.94197585907718e-7
+        },
+        {
+          "offsetDegrees": 0.0002,
+          "tiltDegrees": 82.42030196609238,
+          "a": 2.51745503940125,
+          "b": 2.523290335256369,
+          "residual": 0,
+          "parameterSpan": 0.005835295855119327,
+          "loopArea": 3.9201231065695706e-13,
+          "leadingArea": 3.92028176627507e-13,
+          "measuredToLeadingArea": 0.9999595284943893,
+          "relativeAreaSamplingDifference": 8.938469769837593e-7
+        },
+        {
+          "offsetDegrees": 0.0004,
+          "tiltDegrees": 82.42050196609237,
+          "a": 2.5162494799879602,
+          "b": 2.524501755192897,
+          "residual": 2.2887833992611187e-16,
+          "parameterSpan": 0.008252275204936765,
+          "loopArea": 2.2174674214087012e-12,
+          "leadingArea": 2.2176462568760622e-12,
+          "measuredToLeadingArea": 0.9999193579829035,
+          "relativeAreaSamplingDifference": 8.940793025036776e-7
+        },
+        {
+          "offsetDegrees": 0.0008,
+          "tiltDegrees": 82.42090196609237,
+          "a": 2.5145463503919334,
+          "b": 2.526216605516591,
+          "residual": 7.771561172376096e-16,
+          "parameterSpan": 0.01167025512465747,
+          "loopArea": 1.2542882254545481e-11,
+          "leadingArea": 1.2544901652080224e-11,
+          "measuredToLeadingArea": 0.9998390264355395,
+          "relativeAreaSamplingDifference": 8.940526120545201e-7
+        },
+        {
+          "offsetDegrees": 0.01,
+          "tiltDegrees": 82.43010196609237,
+          "a": 2.4998950263282587,
+          "b": 2.541137389208241,
+          "residual": 1.5700924586837752e-16,
+          "parameterSpan": 0.04124236287998251,
+          "loopArea": 6.916249051038929e-9,
+          "leadingArea": 6.930144552737696e-9,
+          "measuredToLeadingArea": 0.9979949189236929,
+          "relativeAreaSamplingDifference": 8.938766950737749e-7
+        },
+        {
+          "offsetDegrees": 0.02,
+          "tiltDegrees": 82.44010196609236,
+          "a": 2.4915137344071057,
+          "b": 2.549811318346896,
+          "residual": 5.551115123125783e-17,
+          "parameterSpan": 0.05829758393979034,
+          "loopArea": 3.9045930519818166e-8,
+          "leadingArea": 3.92028176627507e-8,
+          "measuredToLeadingArea": 0.9959980646217274,
+          "relativeAreaSamplingDifference": 8.936846280212123e-7
+        },
+        {
+          "offsetDegrees": 0.04,
+          "tiltDegrees": 82.46010196609237,
+          "a": 2.4797714644209354,
+          "b": 2.562138075602809,
+          "residual": 2.7755575615628914e-16,
+          "parameterSpan": 0.0823666111818735,
+          "loopArea": 2.1999670668792718e-7,
+          "leadingArea": 2.2176462568760628e-7,
+          "measuredToLeadingArea": 0.9920279485774728,
+          "relativeAreaSamplingDifference": 8.933011801044851e-7
+        },
+        {
+          "offsetDegrees": 0.08,
+          "tiltDegrees": 82.50010196609237,
+          "a": 2.463405893397768,
+          "b": 2.5796695118904736,
+          "residual": 1.9389211565826713e-15,
+          "parameterSpan": 0.1162636184927055,
+          "loopArea": 0.0000012346450760016066,
+          "leadingArea": 0.0000012544901652080224,
+          "measuredToLeadingArea": 0.9841807534592151,
+          "relativeAreaSamplingDifference": 8.92539129988177e-7
+        },
+        {
+          "offsetDegrees": 0.16,
+          "tiltDegrees": 82.58010196609237,
+          "a": 2.4407927710794115,
+          "b": 2.604602234517115,
+          "residual": 1.6653345369377348e-16,
+          "parameterSpan": 0.16380946343770342,
+          "loopArea": 0.000006875400097471117,
+          "leadingArea": 0.000007096468022003401,
+          "measuredToLeadingArea": 0.9688481757619654,
+          "relativeAreaSamplingDifference": 8.91034797656242e-7
+        },
+        {
+          "offsetDegrees": 0.32,
+          "tiltDegrees": 82.74010196609237,
+          "a": 2.409998789218554,
+          "b": 2.639989227874773,
+          "residual": 3.376611507232129e-16,
+          "parameterSpan": 0.22999043865621926,
+          "loopArea": 0.000037717101468823014,
+          "leadingArea": 0.00004014368528665672,
+          "measuredToLeadingArea": 0.9395525398202473,
+          "relativeAreaSamplingDifference": 8.881019240123024e-7
+        },
+        {
+          "offsetDegrees": 0.64,
+          "tiltDegrees": 83.06010196609236,
+          "a": 2.3690827131453798,
+          "b": 2.689923478926495,
+          "residual": 2.220446049250313e-16,
+          "parameterSpan": 0.3208407657811154,
+          "loopArea": 0.0002011734566599654,
+          "leadingArea": 0.00022708697670410883,
+          "measuredToLeadingArea": 0.8858872471673777,
+          "relativeAreaSamplingDifference": 8.825202222645627e-7
+        }
+      ]
+    }
+  ],
+  "leadingModel": {
+    "expansion": "P(s)=A*s^2/2+B*(s^3-d^2*s)/6 in a locally shifted frame",
+    "halfSpanSquared": "d^2=-6*det(A,C)*epsilon/det(A,B)",
+    "area": "abs(2*det(A,B)*d^5/45)",
+    "definitions": "A=P_tt, B=P_ttt, C=P_t_theta at the projected tangent zero; epsilon is signed tilt change in radians.",
+    "scope": "Leading local expansion only, with higher-order terms omitted. The exact curve supplies the measured roots and areas."
+  },
+  "scope": "Numerical local roots and polygon-area estimates. Fits and leading-model ratios support local scaling; they are not a proof or a complete crossing classification."
+}

@@ -1,0 +1,148 @@
+{
+  "samples": 1800,
+  "locatedZeroes": [
+    {
+      "parameter": 0.22556989530513216,
+      "residual": 2.842170943040401e-14
+    },
+    {
+      "parameter": 1.8688252070880633,
+      "residual": 2.842170943040401e-14
+    },
+    {
+      "parameter": 2.319964997698328,
+      "residual": 2.8421709430404007e-13
+    },
+    {
+      "parameter": 3.963220309481259,
+      "residual": 1.9895196601282805e-13
+    },
+    {
+      "parameter": 4.414360100091523,
+      "residual": 1.4210854715202004e-13
+    },
+    {
+      "parameter": 6.057615411874455,
+      "residual": 1.9895196601282805e-13
+    }
+  ],
+  "maximumFrameResidual": 2.220446049250313e-16,
+  "viewRecords": [
+    {
+      "view": "position",
+      "tilt": 1.02,
+      "sampledCrossings": 3,
+      "ambiguousDepthContacts": 0,
+      "minimumCrossingDepthDifference": 0.7618229790380169,
+      "crossings": [
+        {
+          "firstParameter": 0.26191428793559324,
+          "secondParameter": 3.2685105859809163,
+          "upperParameter": 0.26191428793559324,
+          "depthDifference": 0.783403412622506
+        },
+        {
+          "firstParameter": 1.9271778402921944,
+          "secondParameter": 5.034477280239175,
+          "upperParameter": 5.034477280239175,
+          "depthDifference": 0.7618229790380169
+        },
+        {
+          "firstParameter": 2.9785032723834486,
+          "secondParameter": 5.545514200110297,
+          "upperParameter": 2.9785032723834486,
+          "depthDifference": 0.9226418023162806
+        }
+      ]
+    },
+    {
+      "view": "binormal",
+      "tilt": 0.35,
+      "sampledCrossings": 13,
+      "ambiguousDepthContacts": 9,
+      "minimumCrossingDepthDifference": 0,
+      "crossings": [
+        {
+          "firstParameter": 0.4838910479701922,
+          "secondParameter": 5.799294259209394,
+          "upperParameter": 0.4838910479701922,
+          "depthDifference": 1.1102230246251565e-16
+        },
+        {
+          "firstParameter": 0.5620216255965181,
+          "secondParameter": 5.721163681583068,
+          "upperParameter": 5.721163681583068,
+          "depthDifference": 0
+        },
+        {
+          "firstParameter": 0.9941564023257685,
+          "secondParameter": 3.1946338024606225,
+          "upperParameter": 0.9941564023257685,
+          "depthDifference": 9.43689570931383e-16
+        },
+        {
+          "firstParameter": 1.0189528028898973,
+          "secondParameter": 3.3185735452695337,
+          "upperParameter": 3.3185735452695337,
+          "depthDifference": 0.893899278085523
+        },
+        {
+          "firstParameter": 1.0728928387585515,
+          "secondParameter": 5.096415656405543,
+          "upperParameter": 5.096415656405543,
+          "depthDifference": 0.7462290649630359
+        },
+        {
+          "firstParameter": 1.100238700067427,
+          "secondParameter": 5.182946607112159,
+          "upperParameter": 5.182946607112159,
+          "depthDifference": 2.609024107869118e-15
+        },
+        {
+          "firstParameter": 1.5323734767966737,
+          "secondParameter": 2.6564167279897175,
+          "upperParameter": 1.5323734767966737,
+          "depthDifference": 3.3306690738754696e-16
+        },
+        {
+          "firstParameter": 1.6105040544230038,
+          "secondParameter": 2.5782861503633865,
+          "upperParameter": 2.5782861503633865,
+          "depthDifference": 0
+        },
+        {
+          "firstParameter": 1.6570664310613255,
+          "secondParameter": 5.266790433372574,
+          "upperParameter": 1.6570664310613255,
+          "depthDifference": 1.620720192480733
+        },
+        {
+          "firstParameter": 2.522497217458415,
+          "secondParameter": 5.268000022819046,
+          "upperParameter": 2.522497217458415,
+          "depthDifference": 1.615539441307869
+        },
+        {
+          "firstParameter": 3.088551504718964,
+          "secondParameter": 5.289028904853819,
+          "upperParameter": 3.088551504718964,
+          "depthDifference": 2.220446049250313e-16
+        },
+        {
+          "firstParameter": 3.626768579189866,
+          "secondParameter": 4.750811830382916,
+          "upperParameter": 3.626768579189866,
+          "depthDifference": 2.220446049250313e-16
+        },
+        {
+          "firstParameter": 3.7048991568162,
+          "secondParameter": 4.672681252756582,
+          "upperParameter": 4.672681252756582,
+          "depthDifference": 0
+        }
+      ]
+    }
+  ],
+  "construction": "A 2:3 torus curve and its unit binormal, each orthographically projected. Same torsion-sign colors and located zero markers in both views.",
+  "scope": "Art study using a finite set of sign-changing roots; no completeness or knot-classification claim."
+}

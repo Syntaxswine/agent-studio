@@ -1,0 +1,21 @@
+{
+  "yawDegrees": 45,
+  "candidates": [
+    {
+      "parameter": 6.036357600633208,
+      "tiltDegrees": 72.53157769210418,
+      "projectedDerivativeResidual": 7.993605777301127e-15
+    },
+    {
+      "parameter": 1.4540291672094998,
+      "tiltDegrees": 79.15609117688483,
+      "projectedDerivativeResidual": 5.9787339602818175e-16
+    },
+    {
+      "parameter": 2.5203697570140537,
+      "tiltDegrees": 82.42010196609237,
+      "projectedDerivativeResidual": 1.790180836524724e-15
+    }
+  ],
+  "scope": "Projected tangent zeros only; not a complete classification of diagram transitions or knot type."
+}

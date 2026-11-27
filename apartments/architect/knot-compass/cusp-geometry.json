@@ -1,0 +1,71 @@
+{
+  "records": [
+    {
+      "cusp": 1,
+      "torsion": -0.02038696819911681,
+      "projectedDeterminant": -4.073691873182042,
+      "signedSpeed": 2.8032591555955806,
+      "tripleProduct": -11.419614040573407,
+      "projectionIdentityResidual": 5.364597654988756e-13,
+      "nearestLocatedTorsionZero": {
+        "parameter": 6.057615411874455,
+        "residual": 1.9895196601282805e-13,
+        "parameterDistance": 0.021257811241246927
+      }
+    },
+    {
+      "cusp": 2,
+      "torsion": -1.0015819718013692,
+      "projectedDeterminant": 64.08195411788566,
+      "signedSpeed": -2.0795084944949696,
+      "tripleProduct": -133.25896793198007,
+      "projectionIdentityResidual": 5.684341886080802e-14,
+      "nearestLocatedTorsionZero": {
+        "parameter": 1.8688252070880633,
+        "residual": 2.842170943040401e-14,
+        "parameterDistance": 0.4147960398785635
+      }
+    },
+    {
+      "cusp": 3,
+      "torsion": -0.3015008480315786,
+      "projectedDeterminant": -41.717137380617714,
+      "signedSpeed": 2.495075413278973,
+      "tripleProduct": -104.0874037907603,
+      "projectionIdentityResidual": 1.4210854715202004e-13,
+      "nearestLocatedTorsionZero": {
+        "parameter": 2.319964997698328,
+        "residual": 2.8421709430404007e-13,
+        "parameterDistance": 0.20040475931572566
+      }
+    }
+  ],
+  "locatedSignChangingTorsionZeroes": [
+    {
+      "parameter": 0.22556989530513216,
+      "residual": 2.842170943040401e-14
+    },
+    {
+      "parameter": 1.8688252070880633,
+      "residual": 2.842170943040401e-14
+    },
+    {
+      "parameter": 2.319964997698328,
+      "residual": 2.8421709430404007e-13
+    },
+    {
+      "parameter": 3.963220309481259,
+      "residual": 1.9895196601282805e-13
+    },
+    {
+      "parameter": 4.414360100091523,
+      "residual": 1.4210854715202004e-13
+    },
+    {
+      "parameter": 6.057615411874455,
+      "residual": 1.9895196601282805e-13
+    }
+  ],
+  "interpretation": "For a tangent-aligned orthographic view, the projected second/third derivative determinant equals the spatial triple product divided by signed speed. The first selected cusp is close to a located torsion zero, consistent with its larger half-span coefficient and slower approach to the leading model.",
+  "scope": "Sign-changing numerator roots located from a finite grid plus bisection; no assertion that non-sign-changing roots are absent."
+}

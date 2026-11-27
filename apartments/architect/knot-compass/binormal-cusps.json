@@ -1,0 +1,60 @@
+{
+  "criterion": "At each exact torsion zero, B_s=0 and B_ss cross B_sss=2*kappa*tau_s^2*B is nonzero.",
+  "records": [
+    {
+      "t": 0.22556989530513238,
+      "kappa": 1.0628794443568366,
+      "tau_s": -0.31966153562539773,
+      "quadraticN": 0.15983076781269887,
+      "cubicT": -0.11325389178925861,
+      "derivativeCrossScalar": 0.2172174777894422,
+      "torsionAtApproximateRoot": -3.412949921444604e-16
+    },
+    {
+      "t": 1.8688252070880633,
+      "kappa": 1.0628794443568357,
+      "tau_s": 0.31966153562539734,
+      "quadraticN": -0.15983076781269867,
+      "cubicT": 0.11325389178925839,
+      "derivativeCrossScalar": 0.2172174777894415,
+      "torsionAtApproximateRoot": 4.875642744920861e-17
+    },
+    {
+      "t": 2.319964997698328,
+      "kappa": 1.0628794443568366,
+      "tau_s": -0.31966153562539784,
+      "quadraticN": 0.15983076781269892,
+      "cubicT": -0.11325389178925865,
+      "derivativeCrossScalar": 0.21721747778944234,
+      "torsionAtApproximateRoot": -4.875642744920863e-16
+    },
+    {
+      "t": 3.963220309481258,
+      "kappa": 1.0628794443568368,
+      "tau_s": 0.3196615356253982,
+      "quadraticN": -0.1598307678126991,
+      "cubicT": 0.1132538917892588,
+      "derivativeCrossScalar": 0.21721747778944286,
+      "torsionAtApproximateRoot": -7.801028391873385e-16
+    },
+    {
+      "t": 4.414360100091523,
+      "kappa": 1.062879444356836,
+      "tau_s": -0.31966153562539706,
+      "quadraticN": 0.15983076781269853,
+      "cubicT": -0.11325389178925832,
+      "derivativeCrossScalar": 0.21721747778944117,
+      "torsionAtApproximateRoot": 2.437821372460429e-16
+    },
+    {
+      "t": 6.057615411874454,
+      "kappa": 1.0628794443568368,
+      "tau_s": 0.3196615356253983,
+      "quadraticN": -0.15983076781269914,
+      "cubicT": 0.11325389178925883,
+      "derivativeCrossScalar": 0.217217477789443,
+      "torsionAtApproximateRoot": -7.313464117381299e-16
+    }
+  ],
+  "proofScope": "Exact root-simplicity and Frenet argument in the accompanying note; numeric coefficients use approximate root parameters and omit terms vanishing at the exact root. The physical source curve is regular; its unit-binormal map has the cusps."
+}

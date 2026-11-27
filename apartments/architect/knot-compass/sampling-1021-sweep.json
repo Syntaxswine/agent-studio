@@ -1,0 +1,2095 @@
+{
+  "samples": 1021,
+  "p": 2,
+  "q": 3,
+  "records": [
+    {
+      "yaw": 45,
+      "tilt": 0.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599751918246881,
+        0.7599924440835326,
+        0.759996539525793
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 1,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.759992454886099,
+        0.760021807665167,
+        0.7600478545143015
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 1.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599786644696462,
+        0.7600663914133483,
+        0.760131115824445
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 2,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600169309751121,
+        0.7601222683086499,
+        0.7602722994010687
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 2.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599944859142056,
+        0.7602130289465105,
+        0.7604286173130559
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 3,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.760024020454396,
+        0.7603072833708338,
+        0.7606361822410991
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 3.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600187487702139,
+        0.7604436069782102,
+        0.7608747481575631
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 4,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600396649505259,
+        0.7605674145406026,
+        0.7611275927545176
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 4.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600479812872104,
+        0.7607263405625535,
+        0.7614386112258296
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.760060589602086,
+        0.7608709447547359,
+        0.7617756130942629
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 5.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600715483935627,
+        0.7610642133602651,
+        0.7621527660268856
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 6,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600839713135201,
+        0.7612513446919728,
+        0.7625867041901395
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 6.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600882535842521,
+        0.7614715661708631,
+        0.7630180326836233
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 7,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.760107444272979,
+        0.7616763926406389,
+        0.7634964665842849
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 7.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601045843652265,
+        0.7619093309565139,
+        0.7640107269349081
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 8,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601291040016229,
+        0.7621541985517848,
+        0.7645551592935729
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 8.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601186956400767,
+        0.7624156215443838,
+        0.765158679476561
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 9,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601475098285368,
+        0.7626805272182033,
+        0.7657766652767615
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 9.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601292067512361,
+        0.7629432561198355,
+        0.7664247661815986
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 10,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601609026697698,
+        0.7632394807131913,
+        0.7671119846719877
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 10.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601352020005475,
+        0.7635262508280112,
+        0.7678216977900922
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 11,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601647193528756,
+        0.7638394290795658,
+        0.76859131074829
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 11.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601362294466334,
+        0.7641219564313411,
+        0.7693805607810922
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 12,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601592291779761,
+        0.7644485668748776,
+        0.7702006163480983
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 12.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601322979507009,
+        0.764763028313089,
+        0.771055513016537
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 13,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.760146726213011,
+        0.7650808843615478,
+        0.7719287670480421
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 13.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601238724679934,
+        0.7654011649306314,
+        0.7728629245559897
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 14,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601296233469993,
+        0.7657343274915889,
+        0.7738177495228107
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 14.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601118676073064,
+        0.7660670972963801,
+        0.7747988090590012
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 15,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601088938352606,
+        0.7663856560125707,
+        0.7758149983983268
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 15.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600976395053985,
+        0.7667366408424678,
+        0.7768502583607715
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 16,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600859512643579,
+        0.7670522536609599,
+        0.7779476078336944
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 16.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600829760862853,
+        0.767394391890737,
+        0.7790611551679208
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 17,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600626395131458,
+        0.7677100683572764,
+        0.7801912729022792
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 17.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600653130525833,
+        0.7680450066426272,
+        0.7813611324053193
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 18,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600412212025448,
+        0.7683559378958911,
+        0.7825570139148023
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 18.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.760032775420061,
+        0.7686796046323059,
+        0.7838163438006438
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 19,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600243647479491,
+        0.7689937013210808,
+        0.7850579723514839
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 19.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600042389247975,
+        0.7692904627612357,
+        0.7863465421079976
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 20,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600142728274387,
+        0.7696137644334211,
+        0.7876610917970301
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 20.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599829160595819,
+        0.7698822442570785,
+        0.7890163093125351
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 21,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600032945006266,
+        0.7701882562797868,
+        0.7904019212369187
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 21.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599723852828165,
+        0.7704476428801503,
+        0.7917829344208975
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 22,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599794742608194,
+        0.7707214295065027,
+        0.7932292951566124
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 22.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599765745352397,
+        0.7709775616019324,
+        0.7946781060885972
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 23,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599702917450785,
+        0.7712193827457009,
+        0.7961719511131744
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 23.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599972017322199,
+        0.7714608524508313,
+        0.7976612536410823
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 24,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7599801243945544,
+        0.7716764040451599,
+        0.7991971230955244
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 24.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600008960946931,
+        0.7719019295191459,
+        0.800768743394765
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 25,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600136537329417,
+        0.7720874629159017,
+        0.8023406414263006
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 25.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600286941563412,
+        0.7722927223076312,
+        0.8039461762118643
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 26,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600608536423034,
+        0.7724481191456176,
+        0.8055673599132225
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 26.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7600789528802375,
+        0.7726152154880829,
+        0.8072507268650035
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 27,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601045269724028,
+        0.7727509192961096,
+        0.8088879589702364
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 27.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601616942679355,
+        0.7728831427335144,
+        0.8105937010042403
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 28,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7601829326013415,
+        0.7729982808234992,
+        0.8123007925620445
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 28.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7602371435389386,
+        0.7730939500806142,
+        0.8140447586421586
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 29,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7603016527989286,
+        0.7731877636066088,
+        0.8157725522054391
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 29.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7603427118053652,
+        0.7732457896531097,
+        0.8175563317363758
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 30,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7604316340633872,
+        0.7733176340785841,
+        0.8193457242446802
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 30.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7604949241161381,
+        0.7733375111992519,
+        0.8211390787793813
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 31,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7605705233091951,
+        0.7733868560321121,
+        0.8229499799189572
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 31.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7606755211604339,
+        0.7733686495878371,
+        0.824807191514707
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 32,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7607627160162662,
+        0.7733895014475559,
+        0.8266301735057019
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 32.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7608658431076953,
+        0.7733394083623288,
+        0.8284928606874006
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 33,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7609917556854142,
+        0.7733260342313745,
+        0.8303733744536222
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 33.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7611115367026642,
+        0.7732506395161042,
+        0.832251581759224
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 34,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7612298961520643,
+        0.7732050095559481,
+        0.8341307556613522
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 34.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7613895660318437,
+        0.7731038197099709,
+        0.8360582041853586
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 35,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7615352898302143,
+        0.7730271384899907,
+        0.8379467090057806
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 35.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7616827024321737,
+        0.7729010232047047,
+        0.8398728608474555
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 36,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7618752036568888,
+        0.7727943943459873,
+        0.8417986841976417
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 36.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7620504175403273,
+        0.7726448918255095,
+        0.8437338666212263
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 37,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7622314384426089,
+        0.7725112903084372,
+        0.8456443412937192
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 37.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7624408704718181,
+        0.7723386023112941,
+        0.8476156552636043
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 38,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7626690695600146,
+        0.7721814160483205,
+        0.8495219100261754
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 38.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7628801386030736,
+        0.7719858314290503,
+        0.8514704813717423
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 39,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.763110704888356,
+        0.7718088303840519,
+        0.8534220999592437
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 39.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7633858086842884,
+        0.7715886668058807,
+        0.8553432322924585
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 40,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7636286187140964,
+        0.7713980234930184,
+        0.8572936320820408
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 40.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7638923326680579,
+        0.7711518109196931,
+        0.8592251034657188
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 41,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7641964354322568,
+        0.7709538780380611,
+        0.8611626221801937
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 41.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7644967864336292,
+        0.7706822234590267,
+        0.863088566259681
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 42,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7647935375327775,
+        0.7704644895573194,
+        0.8650110248428123
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 42.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7651171291329691,
+        0.7701852256003254,
+        0.8669176449528166
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 43,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7654730870660849,
+        0.7699429612264679,
+        0.8688446903042677
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 43.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7658206816392853,
+        0.769666436442204,
+        0.8707346588645921
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 44,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7661661845188216,
+        0.769399684508376,
+        0.8726268181948421
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 44.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7665546416124842,
+        0.7691317339454333,
+        0.8745225015488021
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 45,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7669727698398923,
+        0.7688413037152797,
+        0.8763784526851703
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 45.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7673516398486049,
+        0.768584090100167,
+        0.8782661603645938
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 46,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7677725687950494,
+        0.7682739585172745,
+        0.8801036944214076
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 46.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7682121663115484,
+        0.7680138003658347,
+        0.8819432951738618
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 47,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.768681610155408,
+        0.7677039586020626,
+        0.8837825981894057
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 47.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7691281883813367,
+        0.7674212970341134,
+        0.8855865430028381
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 48,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7695971869474588,
+        0.767133929080315,
+        0.8874093814763226
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 48.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7701081738673767,
+        0.7668334712470822,
+        0.8891954763652393
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 49,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7706344178664737,
+        0.7665729790530666,
+        0.8909721935662636
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 49.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7711361580869122,
+        0.7662568728297137,
+        0.892736540400185
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 50,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7716795377945342,
+        0.7659837130694839,
+        0.8944934343537629
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 50.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7722405625255385,
+        0.7656926602568712,
+        0.8962377801537971
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 51,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7728374868522723,
+        0.7654045259740918,
+        0.8979605232199207
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 51.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7734081004549826,
+        0.7651527605346913,
+        0.8996934346038358
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 52,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7740001919938777,
+        0.7648489708270466,
+        0.9013772179998487
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 52.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7746335443937038,
+        0.7645885858178834,
+        0.9030876847993631
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 53,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7752962950219207,
+        0.7643208125271533,
+        0.904764327582928
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 53.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7759326238692739,
+        0.7640473873604843,
+        0.9064289328511163
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 54,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7765992629048798,
+        0.7638167812299133,
+        0.9081199279040209
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 54.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.777290112562603,
+        0.7635409370325555,
+        0.9097488663746551
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 55,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7780146505123866,
+        0.7632958409816686,
+        0.9114106191768321
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 55.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7787473459109202,
+        0.7630781448773408,
+        0.9130491661078559
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 56,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7794682386670431,
+        0.7628205521248872,
+        0.9146798630593023
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 56.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7802274442772213,
+        0.7626034309313701,
+        0.9163110430462473
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 57,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.781027040713187,
+        0.7623918228680165,
+        0.9179418090436346
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 57.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7818400915856749,
+        0.7621639406387276,
+        0.9195753915762586
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 58,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7826350884567552,
+        0.7619773037231945,
+        0.9211820026748233
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 58.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7834682312400669,
+        0.7617792797130237,
+        0.9228308813994591
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 59,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.784323730310107,
+        0.7615797169200209,
+        0.9244410588865888
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 59.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7852208048576905,
+        0.7614243441292576,
+        0.9260754583537394
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 60,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7861167585329297,
+        0.7612471514652419,
+        0.927719795946901
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 60.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7870109462819086,
+        0.761075494922435,
+        0.929357443954124
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 61,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7879470245302012,
+        0.760951161235417,
+        0.931021740466244
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 61.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7889207954112177,
+        0.7607997683109475,
+        0.9326755162609083
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 62,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7899179687000824,
+        0.7606576205056368,
+        0.9343693635753276
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 62.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7908952212936007,
+        0.7605640780282834,
+        0.9360440661384222
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 63,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7919117007455935,
+        0.7604434092710943,
+        0.9377598582666893
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 63.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7929556512622435,
+        0.760332135170573,
+        0.9394915831395805
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 64,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.794043048477538,
+        0.7602691239895171,
+        0.941229853169401
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 64.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7951398089035142,
+        0.7601854346300662,
+        0.9430130992481143
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 65,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7962303333851075,
+        0.7601047708978894,
+        0.9447996565868646
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 65.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7973652460281331,
+        0.7600720302707852,
+        0.9466330700016126
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 66,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7985446969800436,
+        0.7600312592206064,
+        0.9484714533036159
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 66.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.7997546864078777,
+        0.7599809472392691,
+        0.9503618902870388
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 67,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.8009443344300864,
+        0.7599753167148992,
+        0.9522792967858987
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 67.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.8021763132212673,
+        0.7599859730532348,
+        0.9542259356829794
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 68,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.8034448505903313,
+        0.7599657703820059,
+        0.9562298962168418
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 68.5,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.8047563376175848,
+        0.759986592129355,
+        0.958251849312884
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 69,
+      "caption": "",
+      "sampledCrossings": 3,
+      "crossingDepthGaps": [
+        0.8060836751315086,
+        0.7600462571458848,
+        0.9603371986898097
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 69.5,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8074159854542191,
+        1.7949008340776378,
+        1.4473930359734224,
+        0.7600640339704302,
+        0.9624468939444386
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 70,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8087895197028179,
+        1.8821554980520991,
+        1.3745574946501498,
+        0.7601112527071139,
+        0.9646206448816239
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 70.5,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8102130305056618,
+        1.9515912929365693,
+        1.318109305337917,
+        0.7602001285479446,
+        0.9668403977207585
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 71,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8116839460316292,
+        2.0120072141386,
+        1.2691145000631505,
+        0.7602802215178674,
+        0.9691074562210363
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 71.5,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8131259130371855,
+        2.066620528403359,
+        1.2241848494964966,
+        0.7603538869315567,
+        0.9714466438081231
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 72,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8146198350831741,
+        2.116914568575778,
+        1.1815176281340776,
+        0.7604719637124653,
+        0.9738204831751394
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 72.5,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8161667682529953,
+        2.163777072534831,
+        1.1399389081633182,
+        0.7606176530380186,
+        0.9762780160889014
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 73,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        1.4937651126991405,
+        0.8177637020719686,
+        2.207734979864036,
+        1.098633964532593,
+        0.7607187886410393,
+        0.9787779909683952
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 73.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        1.671539582422061,
+        0.8193553611420905,
+        2.2491177155531776,
+        1.0567985865292986,
+        0.760866124748669,
+        0.9813572972498126
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 74,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        1.7470297020699541,
+        0.8209829662101555,
+        2.2880613336047424,
+        1.0138711860154068,
+        0.7610562568166848,
+        0.9840009372120375
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 74.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        1.7864805477873178,
+        0.8226674724208131,
+        2.3247122020750703,
+        0.9692425400663259,
+        0.7612099613232473,
+        0.9867139161246447
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 75,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        1.8087615293687336,
+        0.8244052317526924,
+        2.3591655568683727,
+        0.922129440250587,
+        0.7613866959088754,
+        0.989513527988009
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 75.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8261573697652715,
+        1.821749851827469,
+        2.3913356109939885,
+        0.8719812205087446,
+        0.7616038415100332,
+        0.9923696692265077
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 76,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8279350867654551,
+        1.8292215997747596,
+        2.4213447115083575,
+        0.8173830465269506,
+        0.7618311235816808,
+        0.9953274460785428
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 76.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8297746527857549,
+        1.8332417988965957,
+        2.4490748119706236,
+        0.7573800352649491,
+        0.7620374893254024,
+        0.9983475768993898
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 77,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8316742064977019,
+        1.8350482036152544,
+        2.4746018801415657,
+        0.6897578873062105,
+        0.7622822521927878,
+        1.001469636376067
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 77.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8335952502406578,
+        1.835413987081709,
+        2.4977363073327723,
+        0.6116401542722081,
+        0.7625669634719964,
+        1.0046697193836647
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 78,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8355433234227483,
+        1.8347965723891693,
+        2.5185617559755675,
+        0.5174375344707465,
+        0.762822051851451,
+        1.0079636167994124
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 78.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8375595057416843,
+        1.8335781215243763,
+        2.5370111602105427,
+        0.3947710199215605,
+        0.7630951881809174,
+        1.0113611265512912
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 79,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.839644897520011,
+        1.8319479986520633,
+        2.5529631396745867,
+        0.19442472384494713,
+        0.7634104159197103,
+        1.0148470150015634
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 79.5,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8417448795591245,
+        1.830009774077602,
+        2.566457714315008,
+        0.7637436729309359,
+        1.0184466677488282
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 80,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8438882386229862,
+        1.8278945709070924,
+        2.577466219436279,
+        0.7640460980973226,
+        1.0221305233297282
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 80.5,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8461076070823959,
+        1.8255872850007409,
+        2.58597363547569,
+        0.7643925521162213,
+        1.0259488276347313
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 81,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8484064626180909,
+        2.591923933072152,
+        1.8231325661180167,
+        0.7647856852202596,
+        1.0298551904042705
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 81.5,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8506976623712788,
+        2.595374422998159,
+        1.820462105215182,
+        0.7651381874845247,
+        1.0338963827947125
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 82,
+      "caption": "",
+      "sampledCrossings": 5,
+      "crossingDepthGaps": [
+        0.8530670585419085,
+        2.5963490568873153,
+        1.8175383889815602,
+        0.7655167245497416,
+        1.038037018805225
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 82.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8555224375179267,
+        2.5948823547362307,
+        1.8141959399418617,
+        0.7659422776707654,
+        0.2872630830839685,
+        1.042312883026257
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 83,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.858026022547157,
+        2.5910240598703185,
+        1.810336840271721,
+        0.7663744272726802,
+        0.7317833898480025,
+        1.046710028798566
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 83.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8605644306078359,
+        2.5848388566538154,
+        1.8056933449810044,
+        0.7667860645466379,
+        0.9474070996381454,
+        1.051247535779904
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 84,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.86319795162789,
+        2.576405749423673,
+        1.799939759566324,
+        0.7672446387238655,
+        1.0926032633879266,
+        1.0559087625152117
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 84.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8659272268854521,
+        2.5658171229493325,
+        1.7926708913027114,
+        0.7677398436981532,
+        1.2003308605374285,
+        1.0607148790526393
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 85,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8686531162689384,
+        2.5531775157136716,
+        1.783280064839504,
+        0.7682034919031641,
+        1.2845776816088337,
+        1.0656538260046768
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 85.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8714832098939789,
+        2.538602146784834,
+        1.7710449854424213,
+        0.7686965209381129,
+        1.3529029924007638,
+        1.070749932341375
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 86,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8744258052026392,
+        2.522181424701696,
+        1.7549550360168162,
+        0.7692279517366463,
+        1.4099009382464902,
+        1.0759932028800927
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 86.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.877391439312956,
+        2.50404914554084,
+        1.7339474569362876,
+        0.7697717252583506,
+        1.458535642251738,
+        1.0814023943339324
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 87,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        0.8804523196811473,
+        2.4843302089129935,
+        1.7070954590149934,
+        0.7703010158568337,
+        1.5009110844624707,
+        1.0869572184790628
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 87.5,
+      "caption": "",
+      "sampledCrossings": 6,
+      "crossingDepthGaps": [
+        2.463175845339803,
+        0.8836355028627376,
+        1.6742256090688024,
+        0.7708703665278376,
+        1.5385025079389647,
+        1.0926930763292493
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 88,
+      "caption": "",
+      "sampledCrossings": 8,
+      "crossingDepthGaps": [
+        2.440657722021098,
+        0.886852821176696,
+        1.6363493826032378,
+        1.4805399616315653,
+        1.654989312430892,
+        0.7714895473193131,
+        1.5724009570052435,
+        1.0985779604977215
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 88.5,
+      "caption": "",
+      "sampledCrossings": 8,
+      "crossingDepthGaps": [
+        2.4169930359248433,
+        0.8901712070381498,
+        1.5959094985498987,
+        1.3902713655886296,
+        1.776794812976753,
+        0.7720608311996433,
+        1.6035502304732208,
+        1.104652597514958
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 89,
+      "caption": "",
+      "sampledCrossings": 8,
+      "crossingDepthGaps": [
+        2.39227718061126,
+        0.893627363428372,
+        1.5553736849725466,
+        1.3391905546517406,
+        1.8581384326015202,
+        0.7726700122330387,
+        1.6325107244059445,
+        1.1108985509356413
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 89.5,
+      "caption": "",
+      "sampledCrossings": 8,
+      "crossingDepthGaps": [
+        2.3665912115959733,
+        0.8971189535996523,
+        1.516450346571696,
+        1.301289382906813,
+        1.9253322509520396,
+        0.7733300030711161,
+        1.6599393698359735,
+        1.1173399758489806
+      ]
+    }
+  ],
+  "note": "Counts describe the sampled polygon projections, not a general knot classifier."
+}

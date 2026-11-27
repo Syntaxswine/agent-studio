@@ -1,0 +1,87 @@
+{
+  "records": [
+    {
+      "yaw": 45,
+      "tilt": 72.2,
+      "polygonCrossings": 5,
+      "refinedRootCount": 5,
+      "maxResidual": 1.03429133129011e-13,
+      "localRoots": [
+        {
+          "a": 1.0496668427604474,
+          "b": 1.6823471321392924,
+          "residual": 3.469446951953614e-17,
+          "iterations": 2
+        }
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 72.8,
+      "polygonCrossings": 6,
+      "refinedRootCount": 6,
+      "maxResidual": 3.808593004371569e-14,
+      "localRoots": [
+        {
+          "a": 0.011742521573495786,
+          "b": 5.751323689021538,
+          "residual": 8.473409486550037e-16,
+          "iterations": 2
+        },
+        {
+          "a": 1.0748522642200276,
+          "b": 1.67589405452737,
+          "residual": 5.661048867003677e-16,
+          "iterations": 2
+        }
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 79,
+      "polygonCrossings": 6,
+      "refinedRootCount": 6,
+      "maxResidual": 5.244097965089343e-13,
+      "localRoots": [
+        {
+          "a": 1.405133375325834,
+          "b": 1.4995253975026617,
+          "residual": 2.2887833992611187e-16,
+          "iterations": 2
+        }
+      ]
+    },
+    {
+      "yaw": 45,
+      "tilt": 79.3,
+      "polygonCrossings": 5,
+      "refinedRootCount": 5,
+      "maxResidual": 4.0788129275273314e-14,
+      "localRoots": []
+    },
+    {
+      "yaw": 45,
+      "tilt": 82.2,
+      "polygonCrossings": 5,
+      "refinedRootCount": 5,
+      "maxResidual": 4.00178374257904e-13,
+      "localRoots": []
+    },
+    {
+      "yaw": 45,
+      "tilt": 82.6,
+      "polygonCrossings": 6,
+      "refinedRootCount": 6,
+      "maxResidual": 5.455057997777254e-13,
+      "localRoots": [
+        {
+          "a": 2.436215796699979,
+          "b": 2.6097537025331254,
+          "residual": 1.6653345369377348e-16,
+          "iterations": 2
+        }
+      ]
+    }
+  ],
+  "scope": "Newton refinement of roots already located in a sampled polygon. This confirms these roots, not completeness or knot type."
+}

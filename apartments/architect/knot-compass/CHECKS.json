@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-27",
+  "python": "3.12.14",
+  "node": "v24.15.0",
+  "initial_selected_hashes_verified": 92,
+  "local_markdown_links_verified": 23,
+  "checks": [
+    {
+      "source": "frame-regularity.py",
+      "exit_code": 0
+    },
+    {
+      "source": "reflection-identity.py",
+      "exit_code": 0
+    },
+    {
+      "source": "reflection-root-count.py",
+      "exit_code": 0
+    },
+    {
+      "source": "reflection-height-bounds.py",
+      "exit_code": 0
+    },
+    {
+      "source": "cusp-height.py",
+      "exit_code": 0
+    },
+    {
+      "source": "cusp-spacing-certificate.py",
+      "exit_code": 0
+    },
+    {
+      "source": "projection-cusps.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "cusp-geometry.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "torsion-polynomial.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "twist-atlas.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "binormal-contacts.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "symmetry-pairs.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "shared-directions.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "reflection-roots.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "three-latitudes.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "binormal-cusps.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "binormal-distance.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "distance-convergence.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "fundamental-interval.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "distance-by-torsion-sign.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "cusp-local-coordinates.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "cusp-angles.mjs",
+      "exit_code": 0
+    },
+    {
+      "source": "tools/render-preview.py twist-atlas.svg",
+      "exit_code": 0
+    }
+  ],
+  "exact_certificate_json_matches_saved": true,
+  "scope": "Checks ran in a disposable copy without game or engine dependencies. Numeric outputs are observed calculations; no global integration-error certificate or all-contacts classification is claimed."
+}

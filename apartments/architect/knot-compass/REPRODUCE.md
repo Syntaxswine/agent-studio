@@ -55,3 +55,5 @@ python tools/render-preview.py twist-atlas.svg
 ```
 
 With no filenames the renderer previews all adjacent study SVGs. It implements only their small SVG vocabulary. Set `STUDIO_PREVIEW_FONT` to a local TrueType font path to choose the text face; fallback typography may change. The saved previews used Georgia. No font files are included.
+
+`PROVENANCE.json` records the published file hashes and the original selection hashes. Git normalizes text line endings to LF; retained image bytes are unchanged.

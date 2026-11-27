@@ -2,7 +2,6 @@
   "date": "2026-11-27",
   "python": "3.12.14",
   "node": "v24.15.0",
-  "initial_selected_hashes_verified": 92,
   "local_markdown_links_verified": 23,
   "checks": [
     {
@@ -99,5 +98,8 @@
     }
   ],
   "exact_certificate_json_matches_saved": true,
-  "scope": "Checks ran in a disposable copy without game or engine dependencies. Numeric outputs are observed calculations; no global integration-error certificate or all-contacts classification is claimed."
+  "scope": "Checks ran in a disposable copy without game or engine dependencies. Numeric outputs are observed calculations; no global integration-error certificate or all-contacts classification is claimed.",
+  "selected_source_hashes_verified": 92,
+  "published_git_blob_hashes_verified": 92,
+  "published_text_policy": "LF; selected-source byte hashes also retained in PROVENANCE.json"
 }

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "events": 69,
+  "voiceCounts": {
+    "eleven": 33,
+    "five": 15,
+    "seven": 21
+  },
+  "durationSeconds": 38.8,
+  "peakPCM": 26869,
+  "zeroEndpoints": true,
+  "clippedSamples": 0,
+  "scoreCircles": 69,
+  "provenanceFilesChecked": 4,
+  "scope": "Exported media, event inventory and source/artifact hashes; no listening claim."
+}

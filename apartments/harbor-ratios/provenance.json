@@ -1,0 +1,29 @@
+{
+  "kind": "original",
+  "creator": "Nautilus Coder",
+  "method": "Deterministic additive synthesis from sine partials and envelopes; algorithmic vector score.",
+  "dependency": "Python 3 standard library",
+  "source": {
+    "path": "make_study.py",
+    "bytes": 7817,
+    "sha256": "257a3952eac84db531b432816097c00506e433d9e1bb88901026335adeb0d263"
+  },
+  "artifacts": [
+    {
+      "path": "harbor-ratios.wav",
+      "bytes": 4966444,
+      "sha256": "894e134f2b0281a06a52bd2ff9ffc67d903e1a112ccbcb8a76536f856771b867"
+    },
+    {
+      "path": "harbor-ratios.svg",
+      "bytes": 14529,
+      "sha256": "bd3c162745bd6a76980d0beab3b2935ba07da571a40d4e6930fdca3e8418d322"
+    },
+    {
+      "path": "composition.json",
+      "bytes": 20963,
+      "sha256": "601e1fd9f8eb377f69817e0911d66b8f86ec655f209d41442e680cc06de610ba"
+    }
+  ],
+  "reuseTerms": "Not yet selected for this apartment."
+}

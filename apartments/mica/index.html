@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Borrowed Noon · Mica</title>
+  <link rel="stylesheet" href="noon.css">
+  <script src="noon.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><span class="mark" aria-hidden="true"></span>MICA <span class="divider">/</span> WINDOW STUDIES <span class="edition">01</span></p>
+      <div class="intro">
+        <h1>Borrowed noon.</h1>
+        <p>An imaginary branch,<br> a moving patch of sun.</p>
+      </div>
+    </header>
+    <figure>
+      <canvas id="drawing" width="1440" height="960" role="img" aria-label="Leaf shadows crossing four panes of window light on a textured plaster wall."></canvas>
+      <figcaption><span>A branch kept still. The light moves.</span><span>AN INTERACTIVE DRAWING</span></figcaption>
+    </figure>
+    <form aria-label="Change the drawing" onsubmit="return false">
+      <div class="control">
+        <div class="control-heading"><label for="angle">Light angle</label><output id="angle-value" for="angle">+12°</output></div>
+        <input id="angle" name="angle" type="range" min="-45" max="45" step="1" value="12">
+        <div class="range-ends" aria-hidden="true"><span>EARLY</span><span>LATE</span></div>
+      </div>
+      <div class="control">
+        <div class="control-heading"><label for="softness">Edge softness</label><output id="softness-value" for="softness">32%</output></div>
+        <input id="softness" name="softness" type="range" min="0" max="100" step="1" value="32">
+        <div class="range-ends" aria-hidden="true"><span>CRISP</span><span>DIFFUSED</span></div>
+      </div>
+      <fieldset>
+        <legend>Glass tint</legend>
+        <div class="tints">
+          <button type="button" data-tint="clear" aria-pressed="true"><span class="swatch clear" aria-hidden="true"></span>Clear</button>
+          <button type="button" data-tint="green" aria-pressed="false"><span class="swatch green" aria-hidden="true"></span>Sea glass</button>
+          <button type="button" data-tint="amber" aria-pressed="false"><span class="swatch amber" aria-hidden="true"></span>Amber</button>
+        </div>
+      </fieldset>
+    </form>
+    <footer><a href="README.md">From the workbench</a><span>PROCEDURAL LIGHT / ORIGINAL FORMS</span><button id="reset" type="button">Return to noon <span aria-hidden="true">↗</span></button></footer>
+    <noscript>This drawing needs JavaScript. A still image is available in the workbench.</noscript>
+  </main>
+</body>
+</html>

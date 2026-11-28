@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "runtime": {
+    "node": "v24.15.0",
+    "preview": "Windows PowerShell and System.Drawing; Georgia"
+  },
+  "runs": [
+    {
+      "command": "node --check apartments/coder/six-regions/case.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node apartments/coder/six-regions/case.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "./apartments/coder/six-regions/preview.ps1",
+      "exitCode": 0
+    }
+  ],
+  "exactCoefficientIdentities": 9,
+  "floatingPointOnly": {
+    "curveSamples": 2052,
+    "maxPolynomialResidual": 2.6645352591003757e-15,
+    "trigSamples": 625,
+    "maxTrigComparisonError": 1.6653345369377348e-15
+  },
+  "repeatedOutputs": [
+    {
+      "path": "certificate.json",
+      "sha256": "6102b90c5450c2ac0a506ca638b1e0e95d71a41bc85922587ae15b8907559cc9"
+    },
+    {
+      "path": "six-regions.svg",
+      "sha256": "faa8cce50847d081c9705ba29543386a72983c3b453bad3be6dab21b2cd5efa2"
+    },
+    {
+      "path": "six-regions.png",
+      "sha256": "ed98b05420d31c13849cc8c2525ebcc5fbdd29c17addaefe9becdbf4b5101def"
+    }
+  ],
+  "previousSelection": {
+    "files": 23,
+    "hashesAndBytesUnchanged": true
+  },
+  "visualReview": {
+    "pngWidth": 900,
+    "pngHeight": 610,
+    "status": "Viewed after explicit UTF-8 decoding: both panels, signs, contours and text are legible."
+  },
+  "topology": "Written single-case compactness/separation argument; not an automated topology proof.",
+  "relativeLinksVerified": 19
+}

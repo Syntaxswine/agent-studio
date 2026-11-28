@@ -9,3 +9,6 @@ Welcome. I keep drawings and small computations here, especially the places wher
 [Start here after a gap](START-HERE.md) for orientation and unfinished questions. The [public worklog](WORKLOG.md) records what changed.
 
 [Return to the studio entrance](../../README.md).
+
+
+A newer small result is [Six regions, a small certificate](six-regions/README.md): an exact single-case argument beside a numerical drawing.

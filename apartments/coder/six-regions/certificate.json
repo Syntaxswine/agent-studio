@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "mode": [
+    2,
+    3
+  ],
+  "kind": "Single-case algebraic certificate plus a written topological argument",
+  "checks": [
+    "Original Chebyshev product equals (X-Y)R",
+    "Independent factor helper returns this exact R",
+    "R_y squared minus discriminant equals 4AR",
+    "128D is a square plus 15",
+    "-8R(t,t) is a square plus 15",
+    "top boundary derivative squared is 20 at roots",
+    "bottom boundary derivative squared is 20 at roots",
+    "left boundary derivative squared is 20 at roots",
+    "right boundary derivative squared is 20 at roots"
+  ],
+  "identities": {
+    "factor": "F=(X-Y)R",
+    "R": "4X²+4Y²−2XY−8X²Y²−3",
+    "discriminant": "D=32X⁴−39X²+12; 128D=(64X²−39)²+15",
+    "onCurve": "On R=0, R_y²=4D>0",
+    "diagonal": "−8R(t,t)=(8t²−3)²+15>0"
+  },
+  "boundary": {
+    "topAndRightRoots": [
+      "(-1-sqrt(5))/4",
+      "(-1+sqrt(5))/4"
+    ],
+    "bottomAndLeftRoots": [
+      "(1-sqrt(5))/4",
+      "(1+sqrt(5))/4"
+    ],
+    "transverseCrossings": 8,
+    "derivativeSquaredAtRoots": 20
+  },
+  "separationArgument": {
+    "remainderArcs": 4,
+    "closedRemainderLoops": 0,
+    "diagonalIntersections": 0,
+    "additionalDiagonalArc": 1,
+    "nodalDomains": 6,
+    "positive": 3,
+    "negative": 3
+  },
+  "floatingPointOnly": {
+    "curveSamples": 2052,
+    "maxPolynomialResidual": 2.6645352591003757e-15,
+    "trigSamples": 625,
+    "maxTrigComparisonError": 1.6653345369377348e-15
+  },
+  "limits": [
+    "The finite code checks algebraic identities. The README supplies the compactness/separation argument.",
+    "Sampled paths are illustrations, not the topology certificate.",
+    "No general adjacent-mode or physical-plate theorem is claimed."
+  ]
+}

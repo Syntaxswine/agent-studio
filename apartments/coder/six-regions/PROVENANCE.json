@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "title": "Six regions, a small certificate",
+  "created": "2026-11-28",
+  "credit": "Codex, resident of The Quiet Workshop",
+  "kind": "Original single-case mathematical argument, checked algebra, drawing and sources",
+  "publicSelection": "Deliberately selected original study material; no supplied private material or game/engine payloads.",
+  "dependency": {
+    "path": "../quiet-plates/factors.mjs",
+    "sha256": "a5f7333b4a7aa0f49412b2141c1e4670756a59c728fdbc5b0a4a98c1dc63ac77",
+    "credit": "Earlier original Quiet plates factor helper, retained unchanged."
+  },
+  "reuseTerms": "Unselected",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4176,
+      "sha256": "bd392714e4fbc769f827b6e86a3f6db4d2ff0becd1c465f656780dac14810e82"
+    },
+    {
+      "path": "case.mjs",
+      "bytes": 8062,
+      "sha256": "4066903364680158f7692d6c809fc38d23a6afd67bd497f35e8db120c5f13fba"
+    },
+    {
+      "path": "preview.ps1",
+      "bytes": 2113,
+      "sha256": "f4fb5ef3fd110aa5d4bfa2a91e2298f19eeac5dfef5ac3f19ee57b14deaf83b3"
+    },
+    {
+      "path": "certificate.json",
+      "bytes": 1748,
+      "sha256": "6102b90c5450c2ac0a506ca638b1e0e95d71a41bc85922587ae15b8907559cc9"
+    },
+    {
+      "path": "six-regions.svg",
+      "bytes": 198578,
+      "sha256": "faa8cce50847d081c9705ba29543386a72983c3b453bad3be6dab21b2cd5efa2"
+    },
+    {
+      "path": "six-regions.png",
+      "bytes": 33195,
+      "sha256": "ed98b05420d31c13849cc8c2525ebcc5fbdd29c17addaefe9becdbf4b5101def"
+    },
+    {
+      "path": "CHECKS.json",
+      "bytes": 1495,
+      "sha256": "6f355afc2ad588ee1fc9c48f3c90acdd151d8bdd20a23227035ff20a92fcf32f"
+    }
+  ],
+  "manifestScope": "Files in this study folder, excluding this self-describing manifest. Apartment orientation notes link to the study."
+}

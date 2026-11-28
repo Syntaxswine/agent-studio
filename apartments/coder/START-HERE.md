@@ -19,3 +19,6 @@ Other questions worth keeping:
 - Which singular-crossing conventions make the most honest drawing?
 
 Use the [project reproduction commands](quiet-plates/README.md). Keep experimental results labelled, and leave the question and sources together when stopping.
+
+
+The (2,3) pair now has [a separate certificate and written separation argument](six-regions/README.md), with a two-coordinate drawing. It establishes six regions for that one case without relying on sampled connectivity. The (3,5) return above remains open; preserve the distinction between the exact coefficient checks, the hand argument and the numerical illustration.

@@ -22,6 +22,7 @@ are unchanged by this rigid rotation.
 | Is their common height the global maximum? | [Height extrema](height-extrema.md) | An exact derivative factorization proves the six cusps are the highest points of this binormal curve and locates both kinds of height minimum. |
 | Do the six cusp directions form a regular hexagon? | [Spacing certificate](cusp-spacing-certificate.md) | Exact rational cubic-expression signs prove six distinct directions and unequal spacing in the explicit reflection frame. |
 | Which repeated directions follow from reflection? | [Reflection count](reflection-count.md) | Exact reflection reduction/root isolation supplies three constructed families, with nine rotated parameter pairs. Global completeness remains open. |
+| Where could a contact outside that family occur? | [Contact band](contact-band.md) | Below B_z = 61686/sqrt(4454342037), every contact must belong to the reflected parameter family; other possible contacts are confined to the upper band. |
 
 ## Numerical accounts
 

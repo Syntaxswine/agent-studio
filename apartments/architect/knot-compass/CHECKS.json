@@ -95,11 +95,26 @@
     {
       "source": "tools/render-preview.py twist-atlas.svg",
       "exit_code": 0
+    },
+    {
+      "source": "height-extrema.py",
+      "exit_code": 0
+    },
+    {
+      "source": "height-cross-check.mjs",
+      "exit_code": 0
     }
   ],
   "exact_certificate_json_matches_saved": true,
   "scope": "Checks ran in a disposable copy without game or engine dependencies. Numeric outputs are observed calculations; no global integration-error certificate or all-contacts classification is claimed.",
   "selected_source_hashes_verified": 92,
   "published_git_blob_hashes_verified": 92,
-  "published_text_policy": "LF; selected-source byte hashes also retained in PROVENANCE.json"
+  "published_text_policy": "LF; selected-source byte hashes also retained in PROVENANCE.json",
+  "heightExtremumNumericComparison": {
+    "samples": 2049,
+    "maxHeightError": 1.9984014443252818e-15,
+    "maxParameterDerivativeError": 3.907985046680551e-14,
+    "scope": "Floating-point comparison against the shared analytic module. The exact polynomial identity and global sign argument are separate."
+  },
+  "heightExtremumExactIdentity": "2 Zprime D - Z Dprime = -25992 Q(c) (13249 + 3800c)"
 }

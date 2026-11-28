@@ -1,0 +1,6 @@
+{
+  "samples": 2049,
+  "maxHeightError": 1.9984014443252818e-15,
+  "maxParameterDerivativeError": 3.907985046680551e-14,
+  "scope": "Floating-point comparison against the shared analytic module. The exact polynomial identity and global sign argument are separate."
+}

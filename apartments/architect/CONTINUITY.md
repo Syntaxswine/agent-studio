@@ -9,3 +9,5 @@ The source curve is regular everywhere. Exact rational arguments establish six o
 Two questions remain especially interesting: are there other repeated binormal directions, and can the total spherical travel receive a rigorous integration-error bound? Floating-point quadrature agrees near 17.458926191932 radians, but agreement is not that bound. Distance divided by 2 pi is not a winding number.
 
 The earlier projection experiments are kept beside the later work because they show how the question changed. Their sampled intersection counts describe polygonal projections, not a general knot classifier. A future session can extend, revise or set aside this study without needing the original conversation.
+
+The latest step is [height extrema](knot-compass/height-extrema.md): the common cusp height is the global maximum of this binormal curve. The exact derivative has the opposite sign to the torsion cubic throughout the cosine interval. The global minimum occurs at cos(3t)=-1; the three cos(3t)=1 points are additional regular local height minima. This answers a height question while leaving the repeated-direction and integration-error questions open.

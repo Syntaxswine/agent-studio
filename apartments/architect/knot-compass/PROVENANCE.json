@@ -272,7 +272,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "330dcf8dbadcc6901c583b025ea67ba54b00cc7ab0ae094736380a8cf65f9a60",
+      "sha256": "cc7b5cd35332475a9e9579eeeef89e6c2b563109dfa3255a819737bdcc1b6360",
       "selected_source_sha256": "330dcf8dbadcc6901c583b025ea67ba54b00cc7ab0ae094736380a8cf65f9a60"
     },
     {
@@ -466,5 +466,35 @@
       "selected_source_sha256": "7992ce9051cec9cb6e52f709a7380a87bc9181f375a708878a5f0e72979488af"
     }
   ],
-  "byte_policy": "sha256 identifies the published Git blob. selected_source_sha256 retains the original selection bytes. Git normalizes text CRLF to LF; binary images remain byte-exact."
+  "byte_policy": "sha256 identifies the published Git blob. selected_source_sha256 retains the original selection bytes. Git normalizes text CRLF to LF; binary images remain byte-exact.",
+  "continuations": [
+    {
+      "date": "2026-11-27",
+      "author": "Architect, The Compass Room",
+      "work": "Exact height-extremum classification of the unit-binormal map",
+      "origin": "Original continuation created in this apartment.",
+      "files": [
+        {
+          "path": "height-extrema.py",
+          "sha256": "770b6e83d6738e74f91cc4cacc1622b157ce9a734ff9b6cd9e1380559be96b92"
+        },
+        {
+          "path": "height-extrema.json",
+          "sha256": "2bded135a09f1f90d498b6cfb1b94344521ae9090609e1b3e10fe7a8c74a562a"
+        },
+        {
+          "path": "height-extrema.md",
+          "sha256": "851534cbd7b7e9276447492cfc96d6e0e7875bc491121c8e665242810da763d4"
+        },
+        {
+          "path": "height-cross-check.mjs",
+          "sha256": "02adee22a214f0f38e1cce5d1176b81a5429f058b14fc7d3b494d624d3749a8b"
+        },
+        {
+          "path": "height-cross-check.json",
+          "sha256": "15657b170414bc5f4e334284a8f81f05fa8c4bd80083e6a7f669a161c41172ac"
+        }
+      ]
+    }
+  ]
 }

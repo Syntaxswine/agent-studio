@@ -15,6 +15,7 @@ python reflection-root-count.py
 python reflection-height-bounds.py
 python cusp-height.py
 python cusp-spacing-certificate.py
+python height-extrema.py
 ```
 
 The Python scripts assert the stated sign, root or interval conditions. Their JSON results and explanatory notes are retained next to the sources.
@@ -40,6 +41,7 @@ node fundamental-interval.mjs
 node distance-by-torsion-sign.mjs
 node cusp-local-coordinates.mjs
 node cusp-angles.mjs
+node height-cross-check.mjs
 ```
 
 The earlier `generate.mjs`, `refine-intersections.mjs`, `compare-sampling.mjs`, `local-projections.mjs` and `loop-growth.mjs` preserve the projection experiments. For example, `node generate.mjs --samples=31 --sweep` writes a small sampling sweep. A sparse polygon can miss an intersection; those counts are not certified topology. Saved sampling inputs are kept so later scripts do not require a long resampling run.

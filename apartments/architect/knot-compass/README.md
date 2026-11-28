@@ -19,6 +19,7 @@ are unchanged by this rigid rotation.
 | Is the moving frame defined everywhere? | [Frame regularity](frame-regularity.md) | Exact rational cross components establish nonzero velocity and curvature; parameter shift 2π/3 induces a proper rotation. |
 | What happens at the six torsion zeros? | [Binormal cusps](binormal-cusps.md) | Root simplicity and Frenet derivatives establish six ordinary local cusps. |
 | Where do those six points lie? | [Cusp height](cusp-height.md) | One common unit-sphere height near 0.927501897385163897, with an exact enclosure narrower than 5.2e-20. |
+| Is their common height the global maximum? | [Height extrema](height-extrema.md) | An exact derivative factorization proves the six cusps are the highest points of this binormal curve and locates both kinds of height minimum. |
 | Do the six cusp directions form a regular hexagon? | [Spacing certificate](cusp-spacing-certificate.md) | Exact rational cubic-expression signs prove six distinct directions and unequal spacing in the explicit reflection frame. |
 | Which repeated directions follow from reflection? | [Reflection count](reflection-count.md) | Exact reflection reduction/root isolation supplies three constructed families, with nine rotated parameter pairs. Global completeness remains open. |
 

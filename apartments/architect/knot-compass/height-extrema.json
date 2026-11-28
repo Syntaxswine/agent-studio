@@ -1,0 +1,48 @@
+{
+  "coordinate": "h(c) = B_z, with c = cos(3t); not a latitude angle",
+  "crossComponentScale": 2500,
+  "rIncreasing": [
+    -17100,
+    6498
+  ],
+  "TIncreasing": [
+    -9747,
+    -11400,
+    -4332
+  ],
+  "ZIncreasing": [
+    32996,
+    32300,
+    -3610
+  ],
+  "DIncreasing": [
+    1476150025,
+    2131541600,
+    769280892,
+    87795200,
+    -10425680
+  ],
+  "derivativeIdentity": "2 Z' D - Z D' = -25992 Q(c) (13249 + 3800c)",
+  "identityCheckedExactly": true,
+  "denominator": "h' = [2 Z' D - Z D'] / [2 D^(3/2)]",
+  "uniqueRootBracket": [
+    "14381772187591186841/18446744073709551616",
+    "7190886093795593421/9223372036854775808"
+  ],
+  "maximumHeightEnclosureFromExistingCertificate": [
+    "0.92750189738516389713776621287707735",
+    "0.92750189738516389718963607399122734"
+  ],
+  "endpointHeightsNumerical": {
+    "-1": "-0.73616761710093381994454210783688245",
+    "1": "0.92426142649002498436653762578362299"
+  },
+  "classification": {
+    "increasing": "[-1,c_star)",
+    "decreasing": "(c_star,1]",
+    "globalMaximum": "c_star; six parameter values, exactly the six binormal cusps",
+    "globalMinimum": "c=-1; t=pi/3, pi, 5pi/3 modulo 2pi",
+    "otherHeightMinima": "c=1; t=0, 2pi/3, 4pi/3 are local height minima"
+  },
+  "scope": "Exact polynomial identity and sign argument for this fixed curve. The maximum value reuses the separately checked cusp-height certificate. No arbitrary-contact classification or quadrature-error bound."
+}

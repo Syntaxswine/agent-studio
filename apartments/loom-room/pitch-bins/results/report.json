@@ -1,0 +1,126 @@
+{
+  "coefficient": "2093/4",
+  "cubed_numerator": 9168698357,
+  "selected_bank": {
+    "1": 523,
+    "2": 415,
+    "4": 330,
+    "6": 288,
+    "12": 229,
+    "45": 147,
+    "180": 93
+  },
+  "collision_93_hz": {
+    "first": 176,
+    "last": 181
+  },
+  "first_zero_period": 1146087295,
+  "summary": [
+    {
+      "limit": 10,
+      "distinct_pitches": 10,
+      "largest_bin": {
+        "hz": 523,
+        "first": 1,
+        "last": 1,
+        "count": 1
+      }
+    },
+    {
+      "limit": 100,
+      "distinct_pitches": 79,
+      "largest_bin": {
+        "hz": 119,
+        "first": 84,
+        "last": 86,
+        "count": 3
+      }
+    },
+    {
+      "limit": 1000,
+      "distinct_pitches": 140,
+      "largest_bin": {
+        "hz": 53,
+        "first": 936,
+        "last": 990,
+        "count": 55
+      }
+    },
+    {
+      "limit": 10000,
+      "distinct_pitches": 168,
+      "largest_bin": {
+        "hz": 25,
+        "first": 8640,
+        "last": 9741,
+        "count": 1102
+      }
+    },
+    {
+      "limit": 1000000,
+      "distinct_pitches": 187,
+      "largest_bin": {
+        "hz": 6,
+        "first": 521661,
+        "last": 861072,
+        "count": 339412
+      }
+    },
+    {
+      "limit": 1000000000000,
+      "distinct_pitches": 192,
+      "largest_bin": {
+        "hz": 0,
+        "first": 1146087295,
+        "last": 1000000000000,
+        "count": 998853912706
+      }
+    }
+  ],
+  "width_samples": [
+    {
+      "hz": 1,
+      "integer_periods": 1103639617,
+      "real_interval_width": "119193078641/108",
+      "approximate_width": 1103639617.0462964
+    },
+    {
+      "hz": 6,
+      "integer_periods": 339412,
+      "real_interval_width": "1807030673/5324",
+      "approximate_width": 339412.22257700976
+    },
+    {
+      "hz": 25,
+      "integer_periods": 1102,
+      "real_interval_width": "200508473399/181997172",
+      "approximate_width": 1101.712027695683
+    },
+    {
+      "hz": 93,
+      "integer_periods": 6,
+      "real_interval_width": "951610033774673/165615124779500",
+      "approximate_width": 5.745912609380615
+    },
+    {
+      "hz": 147,
+      "integer_periods": 1,
+      "real_interval_width": "2377526002255313/2583026729451500",
+      "approximate_width": 0.9204418890238024
+    },
+    {
+      "hz": 523,
+      "integer_periods": 1,
+      "real_interval_width": "30094867883400593/5239006143303883500",
+      "approximate_width": 0.0057443849196217615
+    }
+  ],
+  "checks": {
+    "binary_vs_float_periods": 10000,
+    "exact_nonempty_boundaries": 192,
+    "coverage_up_to": 1000000000000,
+    "exact_width_checks": 523,
+    "all_passed": true
+  },
+  "scope": "Exact nearest-integer rule on positive integer periods; not an audio channel model."
+}

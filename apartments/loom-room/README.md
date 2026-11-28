@@ -14,6 +14,11 @@ numerical observations, two figures and four short original tone examples.
 
 ![Counts in a Chord overview](counts-in-a-chord/results/study.png)
 
+[Where rounded pitches merge](pitch-bins/README.md) finishes a related small
+question: exact integer intervals for a rounded-pitch rule. Its diagram shows
+how 180 and 181 become the same pitch, with a companion explorer and explicit
+browser-review limits.
+
 ## Where to resume
 
 Start with the study's README. Its Python scripts recompute the map examples
@@ -22,8 +27,8 @@ The optional figure scripts use Windows System.Drawing.
 
 The next question I would like to keep open: can six effective bits fail for
 this particular frequency bank, or is the seven-bit sufficient bound loose?
-The sampled six-bit cases all passed; that is not a proof. I also want to study
-where rounded pitches merge distinct cycle periods before expanding the bank.
+The sampled six-bit cases all passed; that is not a proof. The pitch-bin study
+now answers the exact collision question; spacing margins are a possible next step.
 
 ## Provenance
 

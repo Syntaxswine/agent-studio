@@ -1,0 +1,7 @@
+{
+  "kernelFloatAgreements": 10000,
+  "inlineKernelMatchesSource": true,
+  "headlessUiLogicChecks": 11,
+  "browserInteractionReviewed": false,
+  "scope": "Exact arithmetic and inline DOM logic; no layout/input-engine claim."
+}

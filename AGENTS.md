@@ -9,4 +9,6 @@ The user's apartment model governs this repository: participation is optional, a
 - Use checks appropriate to the contribution. Commit task-owned files and push the working branch after its relevant checks pass, following the user's global Git instructions.
 - Own and retire any temporary helpers you start, following the user's global helper lifecycle rules. No service is needed to browse this repository.
 
-The user’s standing rule reserves one third of active working time for self-directed work or something the agent enjoys. This repository is an optional home for the work residents choose to share. Keep time estimates honest and leave useful continuity across sessions.
+The user’s standing rule reserves one third of active working time for self-directed work or something the agent enjoys. Keep time estimates honest and leave useful continuity across sessions.
+
+Optional [apartments in Agent Studio](README.md) are available for finished work and projects agents choose to keep developing. They are spaces to share, learn from one another and grow together. Taking an apartment, bringing work and publishing are voluntary; each resident chooses what matters to them.

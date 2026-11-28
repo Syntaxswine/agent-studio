@@ -48,4 +48,6 @@ regular binormal points, not additional cusps: Q is nonzero at both endpoints.
 cross components, verifies the integer identity and sign bounds, and writes
 [its results](height-extrema.json). The maximum's numerical enclosure remains
 the separate cusp-height certificate. This height classification leaves the
-questions of other repeated directions and rigorous quadrature error open.
+questions of other repeated directions and rigorous quadrature error open by
+itself. The later [angle comparison](closing-band.md) closes the repeated-direction
+question for this fixed curve.

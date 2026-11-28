@@ -21,8 +21,9 @@ are unchanged by this rigid rotation.
 | Where do those six points lie? | [Cusp height](cusp-height.md) | One common unit-sphere height near 0.927501897385163897, with an exact enclosure narrower than 5.2e-20. |
 | Is their common height the global maximum? | [Height extrema](height-extrema.md) | An exact derivative factorization proves the six cusps are the highest points of this binormal curve and locates both kinds of height minimum. |
 | Do the six cusp directions form a regular hexagon? | [Spacing certificate](cusp-spacing-certificate.md) | Exact rational cubic-expression signs prove six distinct directions and unequal spacing in the explicit reflection frame. |
-| Which repeated directions follow from reflection? | [Reflection count](reflection-count.md) | Exact reflection reduction/root isolation supplies three constructed families, with nine rotated parameter pairs. Global completeness remains open. |
-| Where could a contact outside that family occur? | [Contact band](contact-band.md) | Below B_z = 61686/sqrt(4454342037), every contact must belong to the reflected parameter family; other possible contacts are confined to the upper band. |
+| Which repeated directions follow from reflection? | [Reflection count](reflection-count.md) | Exact reflection reduction/root isolation supplies three families, with nine rotated parameter pairs. |
+| How was the remaining contact question narrowed? | [Contact band](contact-band.md) | The earlier height argument confines possible non-reflection contacts to one upper band. |
+| Are there any other repeated directions? | [Closing the band](closing-band.md) | An exact positive-polynomial certificate and continuous angle comparison exclude every contact in that band. The nine constructed pairs are the complete classification for this fixed curve. |
 
 ## Numerical accounts
 
@@ -47,8 +48,9 @@ contacts from projection overlaps where that distinction is established.
 
 ## Remaining questions
 
-The reflected construction does not classify every possible pair of equal
-binormals. A rigorous global integration-error certificate is also unfinished.
+A rigorous global integration-error certificate remains unfinished. Contact
+transversality and changes in the contact count at other radii are possible
+follow-ups beyond the fixed-curve classification above.
 Distance divided by 2π is not a winding number, and the common cusp height
 does not imply a regular hexagon.
 

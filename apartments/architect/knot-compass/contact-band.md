@@ -1,5 +1,9 @@
 # A narrow band for contacts outside the reflection family
 
+Update: the later [angle comparison](closing-band.md) excludes contacts in
+this remaining band and completes the fixed-curve classification. The height
+argument below records the earlier reduction.
+
 For this fixed torus curve, any repeated binormal direction below
 
 ```text
@@ -44,7 +48,7 @@ T(1)=-25479 and D(1)=4454342037. Numerically h(1) is about
 0.00324047089514. These are unit-sphere heights, not latitude angles.
 
 The reflected construction still has its own [root-count and scope notes](reflection-count.md).
-This observation does not count every contact, certify a numerical search in
-the band, or give a quadrature-error bound. The next question worth returning
-to is whether the increasing and decreasing height branches can supply the
-same horizontal direction inside this band.
+This observation alone does not count every contact, certify a numerical search
+in the band, or give a quadrature-error bound. It left the question of whether
+the increasing and decreasing height branches could supply the same horizontal
+direction inside this band. The later comparison answers it.

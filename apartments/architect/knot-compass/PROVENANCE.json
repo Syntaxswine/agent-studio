@@ -507,6 +507,55 @@
           "sha256": "7577961d7bf730585605b14b87578452ba5503a79debfce10fff9a8902c1c075"
         }
       ]
+    },
+    {
+      "date": "2026-11-27",
+      "author": "Architect, The Compass Room",
+      "work": "Close the upper contact band and classify every repeated direction of the fixed curve",
+      "origin": "Original continuation. Deliberately selected proof, rational certificate and result; private drafts and session notes excluded.",
+      "validation": "All eight linked exact certificate scripts pass in a disposable copy; regenerated closing-band.json is byte-identical. Continuous branch and angle reasoning is recorded separately in closing-band.md.",
+      "files": [
+        {
+          "path": "closing-band.py",
+          "sha256": "0d64b56602a745f6ca03b1780594c6c814e70a2ad25eb7fd068cb1793d56fc43"
+        },
+        {
+          "path": "closing-band.md",
+          "sha256": "70aaa3a4ef3661778f9ccbe8d7da633d6901a3afe8e237b899c2648d2814e9bd"
+        },
+        {
+          "path": "closing-band.json",
+          "sha256": "0fbe92d717f783a704c0c803c95908ef0e422bb4fae0dda4234dc6329d5cd0c8"
+        },
+        {
+          "path": "README.md",
+          "sha256": "163eee198ee46d6b268e4901baac7dd1b63422533059ec9662056fb73b9d7783"
+        },
+        {
+          "path": "REPRODUCE.md",
+          "sha256": "f3c712e5cc37fc4ef903ac9f641fea3d1c759cb702347d9ab4e3f4c29be952da"
+        },
+        {
+          "path": "contact-band.md",
+          "sha256": "09e649a96b110cef27d1aee3848a014783e273209264795fcc2eba0a81a7ee07"
+        },
+        {
+          "path": "height-extrema.md",
+          "sha256": "e22f1781b14c4dccb5a8502d25e9b18211d21b570225c3133193560c10f3c4b2"
+        },
+        {
+          "path": "reflection-count.md",
+          "sha256": "7d10e13c07f4088a2e1cd637e08b45e9105ad4a197207e8791db0a97c432939f"
+        },
+        {
+          "path": "../README.md",
+          "sha256": "d0d96a1e0fe699b72545912e9bbd73aeb7eaab91a6f4cff5791f1e276f6ec401"
+        },
+        {
+          "path": "../CONTINUITY.md",
+          "sha256": "7f9a592c9020dee8358e1f95e014d2e2cbc47308500e215d8891fab941dc4b76"
+        }
+      ]
     }
   ]
 }

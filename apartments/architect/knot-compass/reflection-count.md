@@ -22,6 +22,8 @@ interior cosine roots give nontrivial reflection pairs; threefold rotational
 symmetry supplies the nine previously located pairs. This proves the root
 count within this reflection construction. It does not classify arbitrary
 parameter pairs or prove the full binormal curve has only these coincidences.
+The later [contact-band closure](closing-band.md) supplies that global step for
+this fixed curve; the root count here supplies its nine pairs.
 
 The two roots near .85 and .89 look tangent in the full interval drawing.
 A second chart resolves both crossings. I kept the horizontal zero line and

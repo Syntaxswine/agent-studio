@@ -1,0 +1,48 @@
+{
+  "curve": "radii1and19/50; winding2:3; unrotated frame",
+  "method": "Exact rational identities and positive Bernstein coefficients; continuous proof in closing-band.md",
+  "betaDerivative": "-4332*c*Q/(sqrt(1-c*c)*H)",
+  "heightDerivative": "-12996*Q*L/D^(3/2)",
+  "W": "c*D^(3/2)/(3*sqrt(1-c*c)*L*H)",
+  "WLogDerivativeDenominator": "2*c*(1-c*c)*D*L*H",
+  "PIncreasing": [
+    "15153708012975414562050",
+    "54704397379782647628000",
+    "42402268676420148350376",
+    "-42043788883354134092400",
+    "-47499655509286927059168",
+    "27966159302003316943200",
+    "40334735523499827677568",
+    "8766912250339476120000",
+    "-1120041052535131688160",
+    "-92848588520155776000",
+    "30082265111450361600",
+    "-1858681139207040000"
+  ],
+  "interval": [
+    "1/2",
+    "1"
+  ],
+  "BernsteinDegree": 11,
+  "BernsteinCoefficients": [
+    "371603263834496763919359/8",
+    "393062306075559460936323/8",
+    "22770875874497568247241883/440",
+    "23912470574002896460337067/440",
+    "12538696370153135646701643/220",
+    "9212915973242829377968245/154",
+    "9707039047075738105942929/154",
+    "3679465456739640497787486/55",
+    "3949347411229789699436754/55",
+    "4304301255766678826348892/55",
+    "956065301203051241796222/11",
+    "98600070695296725987066"
+  ],
+  "minimumBernsteinCoefficient": "371603263834496763919359/8",
+  "exactBasisRoundtrip": true,
+  "QAtHalf": "-148439/4",
+  "positiveSquaredHeightMargin": "305275268204244459/4",
+  "atanHalfArgumentSquared": "177147/336400",
+  "positiveTripleAngleMargin": "84250059569364723/38068692544000000",
+  "scope": "Algebra certificate for the fixed curve. Nine-contact conclusion also uses the linked exact height/reflection arguments. No general-radii or quadrature-error claim."
+}

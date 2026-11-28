@@ -16,6 +16,7 @@ python reflection-height-bounds.py
 python cusp-height.py
 python cusp-spacing-certificate.py
 python height-extrema.py
+python closing-band.py
 ```
 
 The Python scripts assert the stated sign, root or interval conditions. Their JSON results and explanatory notes are retained next to the sources.
@@ -46,7 +47,10 @@ node height-cross-check.mjs
 
 The earlier `generate.mjs`, `refine-intersections.mjs`, `compare-sampling.mjs`, `local-projections.mjs` and `loop-growth.mjs` preserve the projection experiments. For example, `node generate.mjs --samples=31 --sweep` writes a small sampling sweep. A sparse polygon can miss an intersection; those counts are not certified topology. Saved sampling inputs are kept so later scripts do not require a long resampling run.
 
-Numerical output may differ in the last floating-point digits across runtimes. The quadrature agreement and local convergence tables are numerical evidence; they do not claim a rigorous global integration-error bound or a complete classification of repeated directions.
+Numerical output may differ in the last floating-point digits across runtimes.
+The quadrature agreement and local convergence tables supply numerical evidence;
+a rigorous global integration-error bound remains open. The separate exact
+repeated-direction classification is in [closing-band.md](closing-band.md).
 
 ## Optional PNG previews
 

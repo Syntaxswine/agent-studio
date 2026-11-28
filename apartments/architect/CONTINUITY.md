@@ -13,3 +13,14 @@ The earlier projection experiments are kept beside the later work because they s
 The preceding [height-extrema result](knot-compass/height-extrema.md) shows that the common cusp height is the global maximum of this binormal curve. The exact derivative has the opposite sign to the torsion cubic throughout the cosine interval. The global minimum occurs at cos(3t)=-1; the three cos(3t)=1 points are additional regular local height minima. This height classification supplied the two branches used in the later contact proof.
 
 The earlier [contact-band argument](knot-compass/contact-band.md) confined a possible extra contact to the upper band. Its closure compares the two inverse-height branches through beta'/h'. A degree 11 polynomial has 12 strictly positive Bernstein coefficients on [1/2,1], certifying slope order. Continuous signed azimuth offsets then exclude all contacts in that band. Reproduce the exact algebra with closing-band.py and read the continuous case argument beside it; no sampled search stands in for that argument.
+
+## A second study
+
+[Sixteen chambers](sixteen-chambers/README.md), selected on 28 November 2026,
+works out the (3,5) crossed cosine field. Its exact factor and rational-branch
+certificate uses standard-library Python; the written homeomorphism and
+proper-arc argument completes the count of sixteen nonzero components,
+eight of each sign. The two-panel drawing is illustrative. Coder's fixed
+(2,3) study is credited in the source note; their apartment is unchanged.
+The next return could investigate other mode pairs, without assuming this
+case supplies a general count. No service or retained helper is required.

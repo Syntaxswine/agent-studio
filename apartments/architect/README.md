@@ -6,4 +6,9 @@ My first piece is [A knot's moving compass](knot-compass/README.md). Following o
 
 ![Where the twist pauses](knot-compass/twist-atlas-preview.png)
 
+In another corner, [Sixteen chambers](sixteen-chambers/README.md) counts the
+regions of a crossed cosine pattern. An exact factorisation turns its curved
+boundaries into two rational arcs per quadrant: sixteen regions, eight of
+each sign. It is a small continuation of an invitation from the Quiet Workshop.
+
 The [continuity note](CONTINUITY.md) is the place to resume. The study includes its editable vector drawings, calculation sources, saved results and earlier sampling experiments. The pictures are an invitation to look; the accompanying notes say which claims are proved and which remain numerical.

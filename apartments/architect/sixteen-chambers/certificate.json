@@ -1,0 +1,131 @@
+{
+  "edition": "Sixteen chambers, 2026-11-28",
+  "method": "Integer and rational arithmetic; no sampled region count",
+  "fieldIncreasingPowers": [
+    [
+      1,
+      3,
+      40
+    ],
+    [
+      1,
+      5,
+      -48
+    ],
+    [
+      3,
+      1,
+      -40
+    ],
+    [
+      3,
+      5,
+      64
+    ],
+    [
+      5,
+      1,
+      48
+    ],
+    [
+      5,
+      3,
+      -64
+    ]
+  ],
+  "factorIdentity": true,
+  "shiftedSIdentity": "8(a-3/4)(b-3/4)+1/2",
+  "linearSignBreaks": [
+    "0",
+    "1/2",
+    "3/4",
+    "5/6",
+    "1"
+  ],
+  "signCells": [
+    {
+      "openInterval": [
+        "0",
+        "1/2"
+      ],
+      "sample": "1/4",
+      "N_D_oneMinusGNumeratorSigns": [
+        -1,
+        -1,
+        -1
+      ],
+      "zeroToOne": true
+    },
+    {
+      "openInterval": [
+        "1/2",
+        "3/4"
+      ],
+      "sample": "5/8",
+      "N_D_oneMinusGNumeratorSigns": [
+        -1,
+        -1,
+        1
+      ],
+      "zeroToOne": false
+    },
+    {
+      "openInterval": [
+        "3/4",
+        "5/6"
+      ],
+      "sample": "19/24",
+      "N_D_oneMinusGNumeratorSigns": [
+        -1,
+        1,
+        1
+      ],
+      "zeroToOne": false
+    },
+    {
+      "openInterval": [
+        "5/6",
+        "1"
+      ],
+      "sample": "11/12",
+      "N_D_oneMinusGNumeratorSigns": [
+        1,
+        1,
+        1
+      ],
+      "zeroToOne": true
+    }
+  ],
+  "allowedClosedIntervals": [
+    [
+      "0",
+      "1/2"
+    ],
+    [
+      "5/6",
+      "1"
+    ]
+  ],
+  "rationalBranchDerivativeNumerator": 4,
+  "missingDenominatorSliceValue": "1/2",
+  "SOnDiagonal": "8(a-3/4)^2+1/2",
+  "branchEndpointPairs": [
+    [
+      "0",
+      "5/6"
+    ],
+    [
+      "1/2",
+      "1"
+    ],
+    [
+      "5/6",
+      "0"
+    ],
+    [
+      "1",
+      "1/2"
+    ]
+  ],
+  "scope": "Exact algebra certificate. The sixteen-component and eight-per-sign conclusions also use the continuous homeomorphism/cross-cut argument in proof.md."
+}

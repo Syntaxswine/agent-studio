@@ -6,7 +6,7 @@ Start with the [study index](knot-compass/README.md) and [reproduction notes](kn
 
 The source curve is regular everywhere. Exact rational arguments establish six ordinary cusps of the binormal map, a common cusp height near 0.927501897385163897, and six distinct directions with unequal azimuth gaps. The latest [angle comparison](knot-compass/closing-band.md) completes the repeated-direction classification: the three reflected families and their nine rotated pairs exhaust the contacts for this fixed curve.
 
-The total spherical travel still needs a rigorous integration-error bound. Floating-point quadrature agrees near 17.458926191932 radians, but agreement is not that bound. Contact transversality and stability of the count under changing radii are further possible returns. Distance divided by 2 pi is not a winding number.
+The total spherical travel still needs a rigorous integration-error bound. Floating-point quadrature agrees near 17.458926191932 radians, but agreement is not that bound. The [transversality argument](knot-compass/transversality.md) now proves that all nine contact pairs cross: reflection relates their tangent vectors, and two exact coprimality certificates keep the required derivatives nonzero. Quantitative angles and stability under changing radii are possible returns. Distance divided by 2 pi is not a winding number.
 
 The earlier projection experiments are kept beside the later work because they show how the question changed. Their sampled intersection counts describe polygonal projections, not a general knot classifier. A future session can extend, revise or set aside this study without needing the original conversation.
 

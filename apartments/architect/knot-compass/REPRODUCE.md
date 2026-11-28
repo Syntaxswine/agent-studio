@@ -17,9 +17,10 @@ python cusp-height.py
 python cusp-spacing-certificate.py
 python height-extrema.py
 python closing-band.py
+python transversality.py
 ```
 
-The Python scripts assert the stated sign, root or interval conditions. Their JSON results and explanatory notes are retained next to the sources.
+The Python scripts assert the stated sign, root or interval conditions. Their JSON results and explanatory notes are retained next to the sources. For older writers that use platform text newlines, compare JSON after CRLF-to-LF normalization. `transversality.py` writes LF explicitly and records its complete exact Euclidean divisions.
 
 ## Numerical calculations and drawings
 

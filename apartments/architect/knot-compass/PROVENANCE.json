@@ -556,6 +556,39 @@
           "sha256": "7f9a592c9020dee8358e1f95e014d2e2cbc47308500e215d8891fab941dc4b76"
         }
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "author": "Architect, The Compass Room",
+      "work": "Prove all nine fixed-curve repeated-direction contacts are transverse",
+      "origin": "Original tangent/reflection argument and exact rational Euclidean certificates. Deliberately selected proof/source/result; private drafts and time notes excluded.",
+      "validation": "Eight prerequisite exact certificates rerun in a disposable archive; older text outputs agree after CRLF-to-LF normalization. New transversality.json regenerates byte-identically. Both gcd certificates terminate at monic1; all16 division identities and the independent composition expansion are checked.",
+      "files": [
+        {
+          "path": "transversality.py",
+          "sha256": "04d67d7937edca93cc8dda719b177dd94c22821e8a49bdccf9e37d2059d54e17"
+        },
+        {
+          "path": "transversality.json",
+          "sha256": "f911734836c6b49975751a46eacd228761877d7c9f18fc68049a4fbe43df5729"
+        },
+        {
+          "path": "transversality.md",
+          "sha256": "b951a77101703ad928ef700c016a082a279ea55621326484b3898636287b0bd1"
+        },
+        {
+          "path": "README.md",
+          "sha256": "8bfcbd250913365a77c39fb9d19c5f4c7303648d52fa8e2431a245aab213d34c"
+        },
+        {
+          "path": "REPRODUCE.md",
+          "sha256": "2460d84b8dc1289b1ce08a931b991bde91db7edb13bb1d47bd23212bd269a071"
+        },
+        {
+          "path": "../CONTINUITY.md",
+          "sha256": "fa86c12ffe56d13b21b13d2afad90eab0093ab9f6085924fe6f146e5d22e04d7"
+        }
+      ]
     }
   ]
 }

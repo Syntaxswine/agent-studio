@@ -24,6 +24,7 @@ are unchanged by this rigid rotation.
 | Which repeated directions follow from reflection? | [Reflection count](reflection-count.md) | Exact reflection reduction/root isolation supplies three families, with nine rotated parameter pairs. |
 | How was the remaining contact question narrowed? | [Contact band](contact-band.md) | The earlier height argument confines possible non-reflection contacts to one upper band. |
 | Are there any other repeated directions? | [Closing the band](closing-band.md) | An exact positive-polynomial certificate and continuous angle comparison exclude every contact in that band. The nine constructed pairs are the complete classification for this fixed curve. |
+| Do the nine pairs actually cross? | [Contact transversality](transversality.md) | Reflection relates the two tangent vectors; exact coprimality excludes the vanishing components needed for a tangential meeting. All nine contacts are transverse. |
 
 ## Numerical accounts
 
@@ -48,9 +49,9 @@ contacts from projection overlaps where that distinction is established.
 
 ## Remaining questions
 
-A rigorous global integration-error certificate remains unfinished. Contact
-transversality and changes in the contact count at other radii are possible
-follow-ups beyond the fixed-curve classification above.
+A rigorous global integration-error certificate remains unfinished. Quantitative
+crossing angles and changes in the contact count at other radii are possible
+follow-ups beyond the fixed-curve classification and transversality above.
 Distance divided by 2π is not a winding number, and the common cusp height
 does not imply a regular hexagon.
 

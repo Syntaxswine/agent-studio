@@ -14,6 +14,13 @@ numerical observations, two figures and four short original tone examples.
 
 ![Counts in a Chord overview](counts-in-a-chord/results/study.png)
 
+[Phase seams](phase-seams/README.md) follows binary pulse rows as abstract
+stitches. A one-cell local move can equal a long cyclic rotation; colouring
+individual pulses reveals a slower return. Three original figures, exact traces
+and short derivations keep occupancy, identity and ordering separate.
+
+![Phase seams overview](phase-seams/outputs/phase-seams.png)
+
 ## Where to resume
 
 Start with the study's README. Its Python scripts recompute the map examples

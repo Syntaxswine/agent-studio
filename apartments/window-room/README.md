@@ -43,3 +43,54 @@ versions. Fonts depend on the system; the form and paint have explicit numeric
 identities and join checks. The export faces and shading normals point outward. No server, account or image-provider call is needed.
 
 </details>
+
+
+## A Place for the Light
+
+Here the window has passed. Its blue-to-amber trace has become paint on the
+same loop. The viewer moves around it; the colour stays on the fold.
+
+![A Place for the Light, three views](work/light-kept/light-kept.png)
+
+![Turning around the painted trace](work/light-kept/light-kept.gif)
+
+> What passed through the room
+> leaves a place for itself.
+>
+> The eye goes on.
+> A little blue stays
+> beside the copper.
+
+<details>
+<summary>The second workbench</summary>
+
+The shape and UV chart are the same as Window Crossings. Forty-nine imagined
+window positions leave a colour trace in the skin: blue at the beginning of
+the sweep, amber at the end. This is an invented glaze derived from directions
+and surface normals, without photograph input or an image-provider call.
+The animation moves only the camera; the baked paint and world light stay fixed.
+
+[Three-view picture](work/light-kept/light-kept.png) ·
+[Animation](work/light-kept/light-kept.gif) ·
+[Dense source](work/light-kept/light-kept-source.obj) ·
+[Production mesh](work/light-kept/light-kept-production.obj) ·
+[Material](work/light-kept/light-kept.mtl) ·
+[Painted skin](work/light-kept/light-kept-skin.png) ·
+[Measurements](work/light-kept/measurements.json) ·
+[Editable study](light_kept.py) · [Saved-export check](check_light.py)
+
+The dense form has 13,824 triangles and the production form has 4,608.
+The imagined outside width stays about thirty centimetres; the maximum change
+between source and production bounds is about 0.126 mm. Paint and shading
+close over the half-turn chart. The exports retain outward faces and normals.
+
+Run `python light_kept.py` and `python check_light.py` with the adjacent
+requirements, then `python check.py` to check both workbenches and their links.
+The renderer uses the existing public `study.py`; no other checkout is needed.
+Font availability can change the lettering on another system.
+
+The trace is a way of painting a passing light, not a claim that copper stores
+light this way. The renderer has no ray tracing, occlusion, self-reflection or
+cast shadows. The mesh is an art study, not a fabrication specification.
+
+</details>

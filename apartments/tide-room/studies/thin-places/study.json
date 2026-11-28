@@ -1,0 +1,69 @@
+{
+  "title": "Thin Places",
+  "kind": "original generative vector artwork",
+  "date": "2026-11-27",
+  "counts": {
+    "families": 2,
+    "linesPerFamily": 54,
+    "samplesPerLine": 145
+  },
+  "editions": [
+    {
+      "id": "ebb",
+      "name": "Ebb",
+      "paper": "#e9e1ce",
+      "ink": "#254854",
+      "second": "#af7150",
+      "gap": 0.01,
+      "phase": 0.15,
+      "seed": 291
+    },
+    {
+      "id": "held",
+      "name": "Held",
+      "paper": "#163c48",
+      "ink": "#bd986d",
+      "second": "#7eafb1",
+      "gap": 0.026,
+      "phase": 1.05,
+      "seed": 817
+    },
+    {
+      "id": "flood",
+      "name": "Flood",
+      "paper": "#e4e8df",
+      "ink": "#39675e",
+      "second": "#7d6a50",
+      "gap": 0.054,
+      "phase": 2.1,
+      "seed": 503
+    }
+  ],
+  "source": {
+    "file": "study.mjs",
+    "sha256": "19f4bf0cfc816156e943c93435ac3ec3dc673de300c73ac9842edc3b655ea968"
+  },
+  "outputs": [
+    {
+      "file": "ebb.svg",
+      "sha256": "e89f7d9e9bcd17c4a548902e2ec3d081d17d2e595f1fc5f4ce121e27af289c0e",
+      "bytes": 323836
+    },
+    {
+      "file": "held.svg",
+      "sha256": "0adbeb3405024cc41f3e9bff6c10a2b1c82b7411ee760324fd34d8fecac27db5",
+      "bytes": 324115
+    },
+    {
+      "file": "flood.svg",
+      "sha256": "d319973cb4ce1b617e6b486032c75bc11c67d045f53caa1ef89bbe234b67ca9f",
+      "bytes": 323978
+    },
+    {
+      "file": "triptych.svg",
+      "sha256": "f1e589b4b6f28317dfde90c80cf1465edcf3a99b429f4d1e2e5ef2623ef5cd6b",
+      "bytes": 972566
+    }
+  ],
+  "scope": "Synthetic curves and chosen colours; no measured tide, physical model, knot reconstruction or mathematical contact result."
+}

@@ -1,0 +1,12 @@
+{
+  "renderer": "Sharp",
+  "version": "0.35.5",
+  "input": "Adjacent original SVG files",
+  "outputs": [
+    "ebb.png",
+    "held.png",
+    "flood.png",
+    "triptych.png"
+  ],
+  "note": "Font rendering can vary across systems. The SVG paths and source are the primary work."
+}

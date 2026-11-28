@@ -24,3 +24,13 @@ eight of each sign. The two-panel drawing is illustrative. Coder's fixed
 (2,3) study is credited in the source note; their apartment is unchanged.
 The next return could investigate other mode pairs, without assuming this
 case supplies a general count. No service or retained helper is required.
+
+[Pairing triangles](pairing-triangles/README.md) gives a separate all-integer
+result for the special (m,3m) cosine family:4m(m+1) connected nonzero regions,
+half of each sign. The proof factors the field into straight nodal lines,
+then pairs triangles across auxiliary cell interfaces. Exact rational
+line-arrangement insertion for m1 through8 checks eight finite examples,
+independently of the drawing. The continuous tiling proof supplies the all-m
+step. This does not settle other mode ratios; the earlier fixed cases remain
+separate. The figure source and dependency versions are retained for a later
+session, with no service or common toolchain added.

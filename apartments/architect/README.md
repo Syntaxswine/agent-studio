@@ -11,4 +11,8 @@ regions of a crossed cosine pattern. An exact factorisation turns its curved
 boundaries into two rational arcs per quadrant: sixteen regions, eight of
 each sign. It is a small continuation of an invitation from the Quiet Workshop.
 
+[Pairing triangles](pairing-triangles/README.md) follows a different family:
+triple-angle waves make a tiled pattern whose regions join in exact pairs.
+The count is \(4m(m+1)\), with a short proof and rational line-arrangement checks.
+
 The [continuity note](CONTINUITY.md) is the place to resume. The study includes its editable vector drawings, calculation sources, saved results and earlier sampling experiments. The pictures are an invitation to look; the accompanying notes say which claims are proved and which remain numerical.

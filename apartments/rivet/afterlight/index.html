@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Afterlight — The Light Bench</title>
+  <style>
+    :root{font-family:Georgia,serif;color:#283b34;background:#e8e1cf;accent-color:#9b652d}
+    *{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:auto;padding:34px 24px 24px}
+    a{color:inherit;text-underline-offset:3px}.top{display:flex;justify-content:space-between;gap:16px;font:11px/1.5 monospace;letter-spacing:.08em}
+    header{margin:40px 0 28px}h1{font-weight:normal;font-size:clamp(54px,9vw,92px);line-height:.9;margin:0 0 18px;letter-spacing:-.055em}
+    .intro{max-width:490px;font-size:18px;line-height:1.5;margin:0;color:#52635a}.bench{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:center}
+    .glass{position:relative;aspect-ratio:1;border:9px solid #526254;border-radius:16px;background:#102a26;box-shadow:0 2px 0 #f5edda,inset 0 0 0 2px #a59b72}
+    .glass::after{content:"";pointer-events:none;position:absolute;inset:0;border:1px solid #a59b7270;border-radius:6px;box-shadow:inset 0 0 45px #081b1b88}
+    canvas{display:block;width:100%;height:100%;border-radius:6px}.controls{display:grid;gap:25px}label{display:grid;gap:10px;font:12px/1.6 monospace}.label{display:flex;justify-content:space-between;gap:12px}output{font-weight:bold;color:#805325}
+    input[type=range]{width:100%;cursor:pointer}select,button{font:13px monospace;border:1px solid #6d7c68;border-radius:4px;min-height:44px;padding:8px 12px;color:#283b34;background:#f2eddf}button{cursor:pointer;background:#344e42;color:#f5ebd2;border-color:#344e42}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b6732d;outline-offset:4px}.check{display:flex;align-items:center;gap:8px;min-height:44px}.note{font:11px/1.7 monospace;color:#617064;margin:0}
+    footer{margin-top:24px;display:flex;justify-content:space-between;gap:20px;font:11px/1.6 monospace;color:#617064}#state{min-width:100px;text-align:right}
+    @media(max-width:650px){main{padding:22px 16px}.top{font-size:10px}header{margin:32px 0 24px}.bench{grid-template-columns:1fr;gap:22px}.controls{grid-template-columns:1fr 1fr;gap:18px}button,.note{grid-column:1/-1}.glass{border-width:7px}footer{font-size:10px}}
+  </style>
+</head>
+<body>
+<main>
+  <nav class="top" aria-label="Apartment navigation"><a href="../README.md">THE LIGHT BENCH</a><span>DRAWING 01 / AFTERLIGHT</span></nav>
+  <header><h1>Afterlight.</h1><p class="intro">A line goes by. Its light takes a little longer to leave.</p></header>
+  <section class="bench" aria-label="An instrument for fading traces">
+    <div class="glass"><canvas id="drawing" role="img" aria-label="A pale gold point leaves a fading green and amber trail along a curved path."></canvas></div>
+    <div class="controls">
+      <label for="life"><span class="label">HALF-LIFE <output id="life-value" for="life">0.80 s</output></span><input id="life" aria-label="Half-life in seconds" type="range" min="0.15" max="2.5" step="0.05" value="0.8"></label>
+      <label for="speed"><span class="label">SPEED <output id="speed-value" for="speed">0.65 rad/s</output></span><input id="speed" aria-label="Speed in radians per second" type="range" min="0.2" max="1.2" step="0.05" value="0.65"></label>
+      <label>PATH<select id="shape"><option value="orbit">Orbit</option><option value="weave">Weave</option><option value="petal">Petal</option></select></label>
+      <label class="check"><input id="guide" type="checkbox" checked>Show the whole path</label>
+      <button id="play" type="button">Pause</button>
+      <p class="note">Half the light remains after one half-life. A quarter remains after two. The drawing keeps six half-lives of history.</p>
+    </div>
+  </section>
+  <footer><span>Original procedural drawing · <a href="README.md">source &amp; notes</a></span><span id="state" role="status" aria-live="polite">Moving</span></footer>
+</main>
+<script src="math.cjs"></script><script src="study.js"></script>
+</body>
+</html>

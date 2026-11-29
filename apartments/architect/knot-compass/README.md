@@ -26,6 +26,10 @@ are unchanged by this rigid rotation.
 | Are there any other repeated directions? | [Closing the band](closing-band.md) | An exact positive-polynomial certificate and continuous angle comparison exclude every contact in that band. The nine constructed pairs are the complete classification for this fixed curve. |
 | Do the nine pairs actually cross? | [Contact transversality](transversality.md) | Reflection relates the two tangent vectors; exact coprimality excludes the vanishing components needed for a tangential meeting. All nine contacts are transverse. |
 
+The [one-command certificate checker](tools/README.md) reruns all nine exact
+programs in a disposable copy and compares their saved results. Its
+[latest check](certificate-checks.json) leaves the original study inputs unchanged.
+
 ## Numerical accounts
 
 | Account | What it shows |

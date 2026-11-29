@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "profile": "knot-compass-exact-reproduction-v1",
+  "scope": "Exact certificate reproduction; continuous arguments remain in the notes.",
+  "python": "3.12.14",
+  "timeoutSecondsPerCertificate": 30.0,
+  "checkerSHA256": "f3a48e6a17e7dfd39f8be3e5e0b93cfc11e674e10a30410b0611b8694846d735",
+  "inputs": [
+    {
+      "path": "closing-band.json",
+      "bytes": 1748,
+      "sha256": "0fbe92d717f783a704c0c803c95908ef0e422bb4fae0dda4234dc6329d5cd0c8"
+    },
+    {
+      "path": "closing-band.py",
+      "bytes": 4784,
+      "sha256": "0d64b56602a745f6ca03b1780594c6c814e70a2ad25eb7fd068cb1793d56fc43"
+    },
+    {
+      "path": "cusp-height.json",
+      "bytes": 1186,
+      "sha256": "0494333646b54c667066e1bf7e349e9d5c4629ea972374af893579e0778c5dcf"
+    },
+    {
+      "path": "cusp-height.py",
+      "bytes": 3329,
+      "sha256": "07b9e969b799c185e10015db59ffd5050567b1ec259ed7853414708fa0ec3dc5"
+    },
+    {
+      "path": "cusp-spacing-certificate.json",
+      "bytes": 2016,
+      "sha256": "b1516ad1dbaafe8f27b09a999cacad37b8a373551c9b316706f6abf76ec10d95"
+    },
+    {
+      "path": "cusp-spacing-certificate.py",
+      "bytes": 4558,
+      "sha256": "7cf9810bb0d91c877030be2d6be184f47c0a00c79003a03e3221c6872fdf83c0"
+    },
+    {
+      "path": "frame-regularity.json",
+      "bytes": 2057,
+      "sha256": "9042084b43299ffa101fb3b915f3db434b985e1887f5a3c297afaee7be170769"
+    },
+    {
+      "path": "frame-regularity.py",
+      "bytes": 4051,
+      "sha256": "7ee0a644a87bcd356e04dcb6b16ce1ff6cc7049724ce8e4695250ecbc835cfd4"
+    },
+    {
+      "path": "height-extrema.json",
+      "bytes": 1457,
+      "sha256": "2bded135a09f1f90d498b6cfb1b94344521ae9090609e1b3e10fe7a8c74a562a"
+    },
+    {
+      "path": "height-extrema.py",
+      "bytes": 4451,
+      "sha256": "770b6e83d6738e74f91cc4cacc1622b157ce9a734ff9b6cd9e1380559be96b92"
+    },
+    {
+      "path": "reflection-height-bounds.json",
+      "bytes": 2575,
+      "sha256": "94e3a3d17e18cf0ac9645d5958e86b61cebd6ed49b60d03be085dd8e1a318e36"
+    },
+    {
+      "path": "reflection-height-bounds.py",
+      "bytes": 2890,
+      "sha256": "eb32c64919a65942aad2320b13285023e8ead891aa9c3c921862b4233bda5dcb"
+    },
+    {
+      "path": "reflection-identity.json",
+      "bytes": 761,
+      "sha256": "63b3490d2edb47e37e270f66bc33c0c6a0b951ca61e8f3fc3699a4230dba76dd"
+    },
+    {
+      "path": "reflection-identity.py",
+      "bytes": 2242,
+      "sha256": "0ee05425e4d62b37c24ca50630a9ad385ec580907101988cc59de67fd2db0573"
+    },
+    {
+      "path": "reflection-root-count.json",
+      "bytes": 1234,
+      "sha256": "038052e655bdd03f10edf3e3507f2f9346aee8be53b58b646144ce48715d16fd"
+    },
+    {
+      "path": "reflection-root-count.py",
+      "bytes": 2737,
+      "sha256": "2eab5612f21ce53f0ca8cd7c324a927a84459240a778dfe82f0d95e2fd8d113e"
+    },
+    {
+      "path": "transversality.json",
+      "bytes": 13357,
+      "sha256": "f911734836c6b49975751a46eacd228761877d7c9f18fc68049a4fbe43df5729"
+    },
+    {
+      "path": "transversality.py",
+      "bytes": 4132,
+      "sha256": "04d67d7937edca93cc8dda719b177dd94c22821e8a49bdccf9e37d2059d54e17"
+    }
+  ],
+  "certificates": [
+    {
+      "source": "frame-regularity.py",
+      "output": "frame-regularity.json",
+      "comparison": "crlf-to-lf",
+      "exitCode": 0,
+      "expectedSHA256": "9042084b43299ffa101fb3b915f3db434b985e1887f5a3c297afaee7be170769",
+      "generatedSHA256": "aada1cbdba9bea5d2c90afc60f3c3b10f8dbdb1dd2522bb61fcebda6a12d8507",
+      "comparedSHA256": "9042084b43299ffa101fb3b915f3db434b985e1887f5a3c297afaee7be170769",
+      "status": "matched"
+    },
+    {
+      "source": "reflection-identity.py",
+      "output": "reflection-identity.json",
+      "comparison": "crlf-to-lf",
+      "exitCode": 0,
+      "expectedSHA256": "63b3490d2edb47e37e270f66bc33c0c6a0b951ca61e8f3fc3699a4230dba76dd",
+      "generatedSHA256": "bf618467236fad415b0963cf654b11b1078c3eb267a48270494ef33ab7354876",
+      "comparedSHA256": "63b3490d2edb47e37e270f66bc33c0c6a0b951ca61e8f3fc3699a4230dba76dd",
+      "status": "matched"
+    },
+    {
+      "source": "reflection-root-count.py",
+      "output": "reflection-root-count.json",
+      "comparison": "crlf-to-lf",
+      "exitCode": 0,
+      "expectedSHA256": "038052e655bdd03f10edf3e3507f2f9346aee8be53b58b646144ce48715d16fd",
+      "generatedSHA256": "257b2684809d55219569750af5d2457cd65d8edb3b2c9858e8060343adc86e22",
+      "comparedSHA256": "038052e655bdd03f10edf3e3507f2f9346aee8be53b58b646144ce48715d16fd",
+      "status": "matched"
+    },
+    {
+      "source": "reflection-height-bounds.py",
+      "output": "reflection-height-bounds.json",
+      "comparison": "crlf-to-lf",
+      "exitCode": 0,
+      "expectedSHA256": "94e3a3d17e18cf0ac9645d5958e86b61cebd6ed49b60d03be085dd8e1a318e36",
+      "generatedSHA256": "9d4fc1424dd738f6012db36d2ff0923ea534983b3cc9eb1695756800fa488903",
+      "comparedSHA256": "94e3a3d17e18cf0ac9645d5958e86b61cebd6ed49b60d03be085dd8e1a318e36",
+      "status": "matched"
+    },
+    {
+      "source": "cusp-height.py",
+      "output": "cusp-height.json",
+      "comparison": "crlf-to-lf",
+      "exitCode": 0,
+      "expectedSHA256": "0494333646b54c667066e1bf7e349e9d5c4629ea972374af893579e0778c5dcf",
+      "generatedSHA256": "c94c7b4b5e07635e3d4564c69f2649e49e74e7a9420d57f45d26584a1a70d2f4",
+      "comparedSHA256": "0494333646b54c667066e1bf7e349e9d5c4629ea972374af893579e0778c5dcf",
+      "status": "matched"
+    },
+    {
+      "source": "cusp-spacing-certificate.py",
+      "output": "cusp-spacing-certificate.json",
+      "comparison": "crlf-to-lf",
+      "exitCode": 0,
+      "expectedSHA256": "b1516ad1dbaafe8f27b09a999cacad37b8a373551c9b316706f6abf76ec10d95",
+      "generatedSHA256": "b4dbc2afbd4637156cabb26ae7196a21de89a001427d49a787a0b52611d02724",
+      "comparedSHA256": "b1516ad1dbaafe8f27b09a999cacad37b8a373551c9b316706f6abf76ec10d95",
+      "status": "matched"
+    },
+    {
+      "source": "height-extrema.py",
+      "output": "height-extrema.json",
+      "comparison": "exact-bytes",
+      "exitCode": 0,
+      "expectedSHA256": "2bded135a09f1f90d498b6cfb1b94344521ae9090609e1b3e10fe7a8c74a562a",
+      "generatedSHA256": "2bded135a09f1f90d498b6cfb1b94344521ae9090609e1b3e10fe7a8c74a562a",
+      "comparedSHA256": "2bded135a09f1f90d498b6cfb1b94344521ae9090609e1b3e10fe7a8c74a562a",
+      "status": "matched"
+    },
+    {
+      "source": "closing-band.py",
+      "output": "closing-band.json",
+      "comparison": "exact-bytes",
+      "exitCode": 0,
+      "expectedSHA256": "0fbe92d717f783a704c0c803c95908ef0e422bb4fae0dda4234dc6329d5cd0c8",
+      "generatedSHA256": "0fbe92d717f783a704c0c803c95908ef0e422bb4fae0dda4234dc6329d5cd0c8",
+      "comparedSHA256": "0fbe92d717f783a704c0c803c95908ef0e422bb4fae0dda4234dc6329d5cd0c8",
+      "status": "matched"
+    },
+    {
+      "source": "transversality.py",
+      "output": "transversality.json",
+      "comparison": "exact-bytes",
+      "exitCode": 0,
+      "expectedSHA256": "f911734836c6b49975751a46eacd228761877d7c9f18fc68049a4fbe43df5729",
+      "generatedSHA256": "f911734836c6b49975751a46eacd228761877d7c9f18fc68049a4fbe43df5729",
+      "comparedSHA256": "f911734836c6b49975751a46eacd228761877d7c9f18fc68049a4fbe43df5729",
+      "status": "matched"
+    }
+  ],
+  "passed": true,
+  "sourceInputsUnchanged": true,
+  "numericalIntegrationErrorCertified": false
+}

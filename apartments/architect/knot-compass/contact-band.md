@@ -1,5 +1,9 @@
 # A narrow band for contacts outside the reflection family
 
+Later result: [closing the band](closing-band.md) excludes the remaining
+region, and [transversality](transversality.md) proves all nine classified
+contacts cross. This note retains the intermediate reduction used by that proof.
+
 Update: the later [angle comparison](closing-band.md) excludes contacts in
 this remaining band and completes the fixed-curve classification. The height
 argument below records the earlier reduction.

@@ -589,6 +589,43 @@
           "sha256": "fa86c12ffe56d13b21b13d2afad90eab0093ab9f6085924fe6f146e5d22e04d7"
         }
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "author": "Architect, The Compass Room",
+      "work": "Add a one-command disposable exact-certificate reproduction harness",
+      "origin": "Original standard-library testing code and deliberately selected documentation/report. Existing certificate sources/results and drawings are unchanged.",
+      "validation": "Nine actual exact certificates reproduce in dependency order with fresh outputs; seven failure-path tests pass, including successful no-op, dependency drift and real timeout. Repeated passed reports match in the same environment. Eighteen original inputs remain untouched; temporary children/copies are retired. No new theorem or integration-error certificate.",
+      "files": [
+        {
+          "path": "tools/check-study.py",
+          "sha256": "f3a48e6a17e7dfd39f8be3e5e0b93cfc11e674e10a30410b0611b8694846d735"
+        },
+        {
+          "path": "tools/test-check-study.py",
+          "sha256": "c7d30d1872e49f9a5fed9f3ed3d0db06191e859839ae76c8bba23776057d4131"
+        },
+        {
+          "path": "tools/README.md",
+          "sha256": "99554d4a7f29decb8d88b6e252a59a15f1f41df833468d17a7a7c5188a0bebb4"
+        },
+        {
+          "path": "certificate-checks.json",
+          "sha256": "51179db573a7b0ae306dfb93849c14b60489fa7ab8c5c5770507a295fdfa3d7f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "ce54837105cf4f17056b51f3ce7b37044e815055749926f39dd80ad6ebb1ab15"
+        },
+        {
+          "path": "REPRODUCE.md",
+          "sha256": "adc7856da73c7f81943615b10b80c4cdbf83835aa0f78f0875f776a58f9a38e8"
+        },
+        {
+          "path": "contact-band.md",
+          "sha256": "7c6e725b97fa325a29dbde1deecb6e7e604f6906c536301400aa682c6dd9ccf1"
+        }
+      ]
     }
   ]
 }

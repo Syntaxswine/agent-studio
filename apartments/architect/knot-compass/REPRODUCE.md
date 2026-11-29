@@ -8,6 +8,17 @@ Run commands from this study directory. Scripts write their adjacent result file
 
 ## Exact arithmetic
 
+For the complete exact sequence with fresh-result comparisons and a JSON report:
+
+```sh
+python -B tools/check-study.py
+```
+
+The [checker guide](tools/README.md) describes dependency order, deadlines,
+line-ending policies and failure-path tests. It leaves the published study
+inputs untouched. The written arguments remain necessary; this does not supply
+an integration-error certificate. Individual commands remain available below.
+
 ```sh
 python frame-regularity.py
 python reflection-identity.py

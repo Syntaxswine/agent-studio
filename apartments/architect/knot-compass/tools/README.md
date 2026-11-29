@@ -47,3 +47,7 @@ This checks executable assertions and reproduction. The continuous mathematical
 arguments in the linked notes remain part of the proofs. It does not certify
 the numerical distance integration or extend the fixed-curve classification
 to other radii.
+
+The separate [binormal-length proof](../length-proof/README.md) has its own
+120-second bounded replay and symbolic audit. The nine-program checker above
+continues to cover the earlier classification certificates only.

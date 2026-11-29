@@ -1,0 +1,60 @@
+{
+  "profile": "binormal-length-symbolic-audit-v1",
+  "curve": "R1,a19/50,m2,n3",
+  "checks": [
+    {
+      "name": "quotient-product-rule-order-1",
+      "exactPolynomialIdentity": true
+    },
+    {
+      "name": "quotient-product-rule-order-2",
+      "exactPolynomialIdentity": true
+    },
+    {
+      "name": "quotient-product-rule-order-3",
+      "exactPolynomialIdentity": true
+    },
+    {
+      "name": "quotient-product-rule-order-4",
+      "exactPolynomialIdentity": true
+    },
+    {
+      "name": "theta-chain-order-2",
+      "exactPolynomialIdentity": true
+    },
+    {
+      "name": "theta-chain-order-4",
+      "exactPolynomialIdentity": true
+    }
+  ],
+  "numeratorDegrees": [
+    3,
+    7,
+    12,
+    17,
+    22
+  ],
+  "wrongThetaCoefficientDistinguished": true,
+  "exactMachinTangentIdentity": true,
+  "saved4096EnclosureInsideTenDecimalRoundingCell": true,
+  "roundedValue": "17.4589261919",
+  "scope": "Complete polynomial identities, plus saved rational-bound audit; no numerical sampling or replay execution",
+  "sourceFiles": [
+    {
+      "name": "curve_laurent.py",
+      "sha256": "b1fc3a9a98dbb0fcf132fc063c60420d9760bb9c2f29b7e0c2c3bc38a42610e4"
+    },
+    {
+      "name": "length_certificate.py",
+      "sha256": "e06e3885e6c8f4e85d154b7a6f6e0f1f0e6a7e8fbcd0de6b1d9b6c501e849df4"
+    },
+    {
+      "name": "check_symbolic.py",
+      "sha256": "8df0fb678e2c8db2e5ee57d5457ddc1c3e6f310c146b9b49b48a184b898904d2"
+    }
+  ],
+  "savedReplaySHA256": "3261f1d89fcbde65ee59ce0349bf3c7baaf790f01c10a5d39c355d3833d49ef5",
+  "globalIntegrationCertificateComplete": true,
+  "publicReleaseSelected": true,
+  "retainedHelpers": []
+}

@@ -1,0 +1,67 @@
+{
+  "profile": "binormal-spherical-length-certificate-v1",
+  "curve": {
+    "R": "1",
+    "a": "19/50",
+    "majorMode": 2,
+    "minorMode": 3
+  },
+  "cells": 4096,
+  "arithmetic": "Fraction with outward dyadic160 interval operations",
+  "exactLaurentDerivation": true,
+  "fullCrossDerivativeIdentity": true,
+  "fullGramIdentity": true,
+  "PVD": [
+    [
+      "-165699/1250",
+      "1723281/31250",
+      "95304/625",
+      "-20577/3125"
+    ],
+    [
+      "13249/2500",
+      "76/25",
+      "361/625"
+    ],
+    [
+      "59046001/250000",
+      "5328854/15625",
+      "192320223/1562500",
+      "219488/15625",
+      "-130321/78125"
+    ]
+  ],
+  "piRationalBounds": [
+    "2295721403524109460692402599871655564227077512209/730750818665451459101842416358141509827966271488",
+    "4591442807048218921384805199743311128454155024419/1461501637330902918203684832716283019655932542976"
+  ],
+  "rationalBounds": [
+    "25516249215526870218684102273720768476713254945197/1461501637330902918203684832716283019655932542976",
+    "6379062303892300714146065006469513306035066147327/365375409332725729550921208179070754913983135744"
+  ],
+  "decimalOutwardBounds": [
+    "17.4589261919175398043538707827477221",
+    "17.4589261919465049706040219579932788"
+  ],
+  "stats": {
+    "smoothCells": 4136,
+    "rootRectangleCells": 1,
+    "refinements": 41,
+    "maximumDepth": 40,
+    "workCalls": 4178
+  },
+  "allLeavesIncluded": true,
+  "sourceFiles": [
+    {
+      "name": "curve_laurent.py",
+      "sha256": "b1fc3a9a98dbb0fcf132fc063c60420d9760bb9c2f29b7e0c2c3bc38a42610e4"
+    },
+    {
+      "name": "length_certificate.py",
+      "sha256": "e06e3885e6c8f4e85d154b7a6f6e0f1f0e6a7e8fbcd0de6b1d9b6c501e849df4"
+    }
+  ],
+  "globalIntegrationCertificateComplete": true,
+  "publicReleaseSelected": true,
+  "retainedHelpers": []
+}

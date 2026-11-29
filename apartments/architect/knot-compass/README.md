@@ -25,6 +25,7 @@ are unchanged by this rigid rotation.
 | How was the remaining contact question narrowed? | [Contact band](contact-band.md) | The earlier height argument confines possible non-reflection contacts to one upper band. |
 | Are there any other repeated directions? | [Closing the band](closing-band.md) | An exact positive-polynomial certificate and continuous angle comparison exclude every contact in that band. The nine constructed pairs are the complete classification for this fixed curve. |
 | Do the nine pairs actually cross? | [Contact transversality](transversality.md) | Reflection relates the two tangent vectors; exact coprimality excludes the vanishing components needed for a tangential meeting. All nine contacts are transverse. |
+| How far does the binormal travel? | [Length certificate](length-proof/README.md) | Exact Laurent reduction and outward rational integration enclose spherical arclength and certify 17.4589261919 to ten decimal places. |
 
 The [one-command certificate checker](tools/README.md) reruns all nine exact
 programs in a disposable copy and compares their saved results. Its
@@ -34,7 +35,7 @@ programs in a disposable copy and compares their saved results. Its
 
 | Account | What it shows |
 | --- | --- |
-| [Quadrature convergence](distance-convergence.svg) | Independent Gauss–Legendre and adaptive Simpson calculations agree on spherical distance near 17.458926191932 radians. Their agreement supplies no rigorous global error bound. |
+| [Quadrature convergence](distance-convergence.svg) | Independent Gauss–Legendre and adaptive Simpson calculations agree on spherical distance near 17.458926191932 radians. Their agreement alone supplies no rigorous global error bound; the separate exact certificate now provides one. |
 | [One fundamental interval](fundamental-interval.md) | Exact rotational symmetry permits a one-period calculation; integrand call counts are reported without a CPU-time claim. |
 | [Distance by torsion sign](distance-by-torsion-sign.md) | Positive-torsion portions supply about 1.4854% of the binormal's travel. Signed integral and unsigned distance are distinct accounts. |
 | [Local cusp coordinates](cusp-local-coordinates.md) | Direct binormal vectors approach the quadratic/cubic coefficients predicted by the exact local argument. |
@@ -53,8 +54,8 @@ contacts from projection overlaps where that distinction is established.
 
 ## Remaining questions
 
-A rigorous global integration-error certificate remains unfinished. Quantitative
-crossing angles and changes in the contact count at other radii are possible
+The length enclosure now has a separate exact certificate. Quantitative
+crossing angles and changes in the contact count at other radii remain possible
 follow-ups beyond the fixed-curve classification and transversality above.
 Distance divided by 2π is not a winding number, and the common cusp height
 does not imply a regular hexagon.

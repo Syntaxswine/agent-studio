@@ -1,0 +1,76 @@
+{
+  "polynomialIncreasing": [
+    -75,
+    0,
+    150,
+    969,
+    -200,
+    -2280,
+    0,
+    1520
+  ],
+  "method": "Exact rational Sturm chain; positive rescaling of each remainder only",
+  "chainDegrees": [
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "signsAtMinusOne": [
+    -1,
+    1,
+    -1,
+    -1,
+    1,
+    -1,
+    -1,
+    1
+  ],
+  "signsAtZero": [
+    -1,
+    1,
+    -1,
+    -1,
+    1,
+    -1,
+    1
+  ],
+  "signsAtOne": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    1,
+    1
+  ],
+  "negativeRootCount": 0,
+  "positiveRootCount": 3,
+  "rootCountOnMinusOneToOne": 3,
+  "isolatingIntervals": [
+    {
+      "lo": "3988096101351/8796093022208",
+      "hi": "498512012669/1099511627776",
+      "midpoint": 0.45339403429255754,
+      "rootCount": 1
+    },
+    {
+      "lo": "7443067272873/8796093022208",
+      "hi": "3721533636437/4398046511104",
+      "midpoint": 0.8461787812022408,
+      "rootCount": 1
+    },
+    {
+      "lo": "7786336030131/8796093022208",
+      "hi": "1946584007533/2199023255552",
+      "midpoint": 0.8852039207035318,
+      "rootCount": 1
+    }
+  ],
+  "scope": "All roots of this reflection polynomial on [-1,1]. General non-reflection binormal coincidences are not classified."
+}

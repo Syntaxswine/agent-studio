@@ -25,6 +25,7 @@ are unchanged by this rigid rotation.
 | How was the remaining contact question narrowed? | [Contact band](contact-band.md) | The earlier height argument confines possible non-reflection contacts to one upper band. |
 | Are there any other repeated directions? | [Closing the band](closing-band.md) | An exact positive-polynomial certificate and continuous angle comparison exclude every contact in that band. The nine constructed pairs are the complete classification for this fixed curve. |
 | Do the nine pairs actually cross? | [Contact transversality](transversality.md) | Reflection relates the two tangent vectors; exact coprimality excludes the vanishing components needed for a tangential meeting. All nine contacts are transverse. |
+| How separated are their tangent lines? | [Crossing cosines](crossing-cosines/README.md) | Exact original-curve derivative identities and rational root-box intervals enclose three acute-line cosines, each repeated by proper rotations. |
 | How far does the binormal travel? | [Length certificate](length-proof/README.md) | Exact Laurent reduction and outward rational integration enclose spherical arclength and certify 17.4589261919 to ten decimal places. |
 
 The [one-command certificate checker](tools/README.md) reruns all nine exact
@@ -54,9 +55,9 @@ contacts from projection overlaps where that distinction is established.
 
 ## Remaining questions
 
-The length enclosure now has a separate exact certificate. Quantitative
-crossing angles and changes in the contact count at other radii remain possible
-follow-ups beyond the fixed-curve classification and transversality above.
+Length and fixed-curve crossing-cosine enclosures now have separate exact
+certificates. Degree-rounded angle values and changes in the contact count at
+other radii remain possible follow-ups beyond the fixed-curve results above.
 Distance divided by 2π is not a winding number, and the common cusp height
 does not imply a regular hexagon.
 

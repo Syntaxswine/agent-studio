@@ -1,0 +1,52 @@
+{
+  "profile": "knot-compass-cosine-edition-replay-v1",
+  "savedCertificateSHA256": "d2649168c2c00ce8f44454c374191ab25ecddd712e67ff28e15280b8391df3de",
+  "normalAndOptimizedOutputByteIdentical": true,
+  "READMEBoundsChecked": true,
+  "failureCases": [
+    {
+      "case": "changed-root-input",
+      "refused": true,
+      "reason": "ArithmeticError: Changed root input bytes"
+    },
+    {
+      "case": "wrong-original-radius",
+      "refused": true,
+      "reason": "ArithmeticError: Derived integrand coefficients changed"
+    },
+    {
+      "case": "wrong-normal-derivative-sign",
+      "refused": true,
+      "reason": "ArithmeticError: Exact derivative before reducing at root"
+    },
+    {
+      "case": "wrong-Sturm-remainder-sign",
+      "refused": true,
+      "reason": "ArithmeticError: Exactly three positive contact roots"
+    }
+  ],
+  "subprocessTimeoutSeconds": 15,
+  "temporaryConsumerRemoved": true,
+  "sourceFiles": [
+    {
+      "name": "curve_laurent.py",
+      "sha256": "b1fc3a9a98dbb0fcf132fc063c60420d9760bb9c2f29b7e0c2c3bc38a42610e4"
+    },
+    {
+      "name": "reflection-roots.input.json",
+      "sha256": "038052e655bdd03f10edf3e3507f2f9346aee8be53b58b646144ce48715d16fd"
+    },
+    {
+      "name": "crossing_certificate.py",
+      "sha256": "f257f98862db961a5de62f11b861fc78919aa20b163f31ed70062870ace5d422"
+    },
+    {
+      "name": "check_edition.py",
+      "sha256": "aaf4eddd2941386ce443dcc8c623ddb4520c7d6f50825d5ab81cde51a58f340a"
+    },
+    {
+      "name": "README.md",
+      "sha256": "a6f6e6db11c26a9fc551fcf2d581c1072eec299e2adbaf502d983c66e289a3cd"
+    }
+  ]
+}

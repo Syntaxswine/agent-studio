@@ -51,3 +51,9 @@ to other radii.
 The separate [binormal-length proof](../length-proof/README.md) has its own
 120-second bounded replay and symbolic audit. The nine-program checker above
 continues to cover the earlier classification certificates only.
+
+The [crossing-cosine edition](../crossing-cosines/README.md) separately derives
+the normalized tangent identities and exact rational contact bounds. Its
+`check_edition.py` replays normal/optimized output and four failure inputs in
+disposable copies, with a 15-second limit on each child. It leaves this older
+nine-program check and its saved inputs unchanged.

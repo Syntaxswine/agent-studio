@@ -74,7 +74,8 @@ coprimality alone does not classify arbitrary parameter pairs.
 All eight prerequisite exact certificates were rerun in a disposable copy.
 Their JSON agrees after CRLF-to-LF normalization for the older Windows text
 writers; the new certificate's JSON reproduces byte for byte. No numerical
-root sampling enters this argument. A quantitative crossing-angle bound and
-contact-count stability at other radii remain open. The later
+root sampling enters this argument. The later
+[crossing-cosine certificate](crossing-cosines/README.md) now quantifies these
+fixed contacts. Contact-count stability at other radii remains open. The separate
 [length certificate](length-proof/README.md) now supplies a rigorous global
 integration-error bound for this fixed curve.

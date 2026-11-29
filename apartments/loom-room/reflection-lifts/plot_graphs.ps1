@@ -47,7 +47,10 @@ try {
  $graphics.DrawString('The missing count recovers the kernel size:  d = 1 + D1 / C',$heading,$ink,47,625)
  $graphics.DrawString('Here d is 2 on the left and 4 on the right. For cyclic multiplier maps, (N, cycle counts, D1) determines the full unlabelled graph.',$small,$muted,49,670)
  $bitmap.Save($OutputPath,[Drawing.Imaging.ImageFormat]::Png)
- Write-Output (Get-FileHash -LiteralPath $OutputPath -Algorithm SHA256 | Select-Object Path,Hash)
+ $hashStream = [IO.File]::OpenRead($OutputPath)
+ $hashAlgorithm = [Security.Cryptography.SHA256]::Create()
+ try { $hexHash = ([BitConverter]::ToString($hashAlgorithm.ComputeHash($hashStream))).Replace('-','').ToLowerInvariant() } finally { $hashStream.Dispose();$hashAlgorithm.Dispose() }
+ Write-Output ([PSCustomObject]@{Path=$OutputPath;SHA256=$hexHash})
 } finally {
  foreach($resource in $owned){$resource.Dispose()}
  $graphics.Dispose();$bitmap.Dispose()

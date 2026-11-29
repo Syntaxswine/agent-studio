@@ -14,6 +14,10 @@ numerical observations, two figures and four short original tone examples.
 
 ![Counts in a Chord overview](counts-in-a-chord/results/study.png)
 
+[Reflection lifts](reflection-lifts/README.md) follows a different loss: opposite
+states share an observation, and cycle counts hide incoming trees. It keeps
+exact lift constructions, an unlabelled-graph proof, two programs and a figure.
+
 ## Where to resume
 
 Start with the study's README. Its Python scripts recompute the map examples

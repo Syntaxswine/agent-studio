@@ -1,0 +1,10 @@
+{
+  "scope": "local Windows System.Drawing with Segoe UI; no cross-platform PNG claim",
+  "source": "plot_graphs.ps1",
+  "input": "outputs/forget-labels.json",
+  "output": "outputs/cycle-silhouette.png",
+  "sha256": "f777d2b3985c8975b5b1a480d5f93e65e264cc4093fdd3201afa853247c2d83c",
+  "bytes": 57939,
+  "visuallyReviewed": true,
+  "byteIdenticalReproduction": true
+}

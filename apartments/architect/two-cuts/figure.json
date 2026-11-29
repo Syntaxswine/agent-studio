@@ -1,0 +1,14 @@
+{
+  "scope": "Finite quadratic-root drawing of the exact two-arc description; no sampled topology count",
+  "innerSamples": 701,
+  "outerSamples": 701,
+  "alphaApprox": 0.42571087295564414,
+  "tminusApprox": 0.09549150281252627,
+  "tplusApprox": 0.6545084971874737,
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "outputs": {
+    "sector.png": "8f7346f5784b1baec4d9df952adc4ca4fbd3b3f717a6432a3c3d6c10b34c90f4",
+    "sector.svg": "0cdc463ba085528d3d2d297eba35ef432bab32d39adffdfb73af72a33da88abc"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "field": "cos(3*pi*x)cos(7*pi*y)-cos(7*pi*x)cos(3*pi*y)",
+  "exactFactor": "4XY(b-a)R(a,b), a=X^2,b=Y^2",
+  "ratioIdentity": "N(a)D(b)-N(b)D(a)=4(a-b)R(a,b)",
+  "criticalNumerator": [
+    -35,
+    168,
+    -256,
+    128
+  ],
+  "criticalRootBracket": [
+    "2/5",
+    "9/20"
+  ],
+  "criticalExtremaValues": [
+    "35/27",
+    "1"
+  ],
+  "poleSliceOfR": 1,
+  "endpointBrackets": [
+    [
+      "t_minus",
+      "1/16",
+      "1/8"
+    ],
+    [
+      "t_plus",
+      "5/8",
+      "2/3"
+    ],
+    [
+      "r",
+      "2/3",
+      "11/16"
+    ]
+  ],
+  "signWitnesses": [
+    {
+      "region": "below-inner",
+      "a": "1/10",
+      "b": "1/5",
+      "R": "-1877/125",
+      "sign": -1
+    },
+    {
+      "region": "between-cuts",
+      "a": "1/100",
+      "b": "18/25",
+      "R": "9631/15625",
+      "sign": 1
+    },
+    {
+      "region": "above-outer",
+      "a": "2/5",
+      "b": "99/100",
+      "R": "-3427/3125",
+      "sign": -1
+    }
+  ],
+  "band": {
+    "domain": "0<=a<=b;11/16<=b<=7/8",
+    "substitution": "a=b*s,b=11/16+(3/16)t;0<=s,t<=1",
+    "degrees": [
+      2,
+      3
+    ],
+    "patches": [
+      {
+        "sInterval": [
+          "0",
+          "1/2"
+        ],
+        "coefficients": [
+          [
+            "1/16",
+            "19/16",
+            "7/4",
+            "7/4"
+          ],
+          [
+            "203/256",
+            "155/128",
+            "63/64",
+            "7/32"
+          ],
+          [
+            "269/256",
+            "147/128",
+            "49/64",
+            "7/32"
+          ]
+        ]
+      },
+      {
+        "sInterval": [
+          "1/2",
+          "1"
+        ],
+        "coefficients": [
+          [
+            "269/256",
+            "147/128",
+            "49/64",
+            "7/32"
+          ],
+          [
+            "335/256",
+            "139/128",
+            "35/64",
+            "7/32"
+          ],
+          [
+            "35/32",
+            "15/16",
+            "7/8",
+            "7/4"
+          ]
+        ]
+      }
+    ],
+    "lowerBound": "1/16",
+    "bothPatchPowerReconstructionsExact": true
+  },
+  "scope": "Exact coefficient identities, rational brackets and strip positivity. The complete 24-region count uses the continuous inverse-branch/cross-cut argument in proof.md; finite sign witnesses and drawings do not count topology."
+}

@@ -15,4 +15,9 @@ each sign. It is a small continuation of an invitation from the Quiet Workshop.
 triple-angle waves make a tiled pattern whose regions join in exact pairs.
 The count is \(4m(m+1)\), with a short proof and rational line-arrangement checks.
 
+[Two cuts, three regions](two-cuts/README.md) returns to curved boundaries.
+For the (3,7) pattern, two arcs divide each sector into three pieces, giving
+24 nonzero regions. A separate exact control-net certificate keeps a whole
+strip between those arcs free of additional zeros.
+
 The [continuity note](CONTINUITY.md) is the place to resume. The study includes its editable vector drawings, calculation sources, saved results and earlier sampling experiments. The pictures are an invitation to look; the accompanying notes say which claims are proved and which remain numerical.

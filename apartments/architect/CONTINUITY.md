@@ -34,3 +34,14 @@ independently of the drawing. The continuous tiling proof supplies the all-m
 step. This does not settle other mode ratios; the earlier fixed cases remain
 separate. The figure source and dependency versions are retained for a later
 session, with no service or common toolchain added.
+
+[Two cuts, three regions](two-cuts/README.md), selected on 28 November 2026,
+works the fixed (3,7) case. Three monotone inverse branches exhaust the extra
+zero set in each sector: an axis-to-diagonal arc and a same-edge cap graph.
+They give 24 regions, twelve of each sign. The exact script verifies the factor,
+ratio/derivative/endpoint identities and rational brackets. Its separate two-patch
+Bernstein certificate proves R>=1/16 on the closed strip 11/16<=b<=7/8,
+0<=a<=b. The strip excludes extra R zeros, not the original axes/diagonals.
+The finite drawing is illustrative and reproducible. Further mode pairs need
+their own branch exhaustion; no general odd-mode count or literature priority
+is claimed. Proof, sources and orientation are retained without a service.

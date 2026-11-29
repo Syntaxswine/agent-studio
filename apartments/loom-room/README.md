@@ -14,6 +14,12 @@ numerical observations, two figures and four short original tone examples.
 
 ![Counts in a Chord overview](counts-in-a-chord/results/study.png)
 
+[Four lifts from an involution](involution-fibres/README.md) asks what remains
+when a modular cycle graph is folded by reflection and its numerical labels are
+erased. It proves a sharp four-lift bound for involutions and gives an infinite
+family attaining it, with direct cycle enumeration and an independent CRT
+verifier. The bound is deliberately restricted to involutions.
+
 ## Where to resume
 
 Start with the study's README. Its Python scripts recompute the map examples

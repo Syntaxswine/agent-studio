@@ -1,0 +1,2409 @@
+{
+  "exhaustive": {
+    "first_four_modulus": 24,
+    "maps": 4907,
+    "maximum_raw_lifts": 4,
+    "modulus_range": [
+      2,
+      1024
+    ],
+    "states": 4015752,
+    "weighted_class_lift_histogram": {
+      "1": 1,
+      "2": 2439,
+      "4": 7
+    }
+  },
+  "family": [
+    {
+      "fixed_sum": 14,
+      "m": 3,
+      "modulus": 24,
+      "multipliers": [
+        {
+          "a": 11,
+          "fixed_states": 2,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              11
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              5
+            ],
+            [
+              2,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "a": 13,
+          "fixed_states": 12,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              12
+            ],
+            [
+              1,
+              2,
+              6
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              5
+            ],
+            [
+              2,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "a": 7,
+          "fixed_states": 6,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              2,
+              9
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              5
+            ],
+            [
+              2,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "a": 17,
+          "fixed_states": 8,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              8
+            ],
+            [
+              1,
+              2,
+              8
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              5
+            ],
+            [
+              2,
+              2,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 46,
+      "m": 5,
+      "modulus": 240,
+      "multipliers": [
+        {
+          "a": 199,
+          "fixed_states": 6,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              2,
+              117
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              21
+            ],
+            [
+              2,
+              2,
+              49
+            ]
+          ]
+        },
+        {
+          "a": 41,
+          "fixed_states": 40,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              40
+            ],
+            [
+              1,
+              2,
+              100
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              21
+            ],
+            [
+              2,
+              2,
+              49
+            ]
+          ]
+        },
+        {
+          "a": 31,
+          "fixed_states": 30,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              30
+            ],
+            [
+              1,
+              2,
+              105
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              21
+            ],
+            [
+              2,
+              2,
+              49
+            ]
+          ]
+        },
+        {
+          "a": 209,
+          "fixed_states": 16,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              16
+            ],
+            [
+              1,
+              2,
+              112
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              21
+            ],
+            [
+              2,
+              2,
+              49
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 94,
+      "m": 7,
+      "modulus": 840,
+      "multipliers": [
+        {
+          "a": 251,
+          "fixed_states": 10,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              10
+            ],
+            [
+              1,
+              2,
+              415
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              45
+            ],
+            [
+              2,
+              2,
+              187
+            ]
+          ]
+        },
+        {
+          "a": 589,
+          "fixed_states": 84,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              84
+            ],
+            [
+              1,
+              2,
+              378
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              45
+            ],
+            [
+              2,
+              2,
+              187
+            ]
+          ]
+        },
+        {
+          "a": 71,
+          "fixed_states": 70,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              70
+            ],
+            [
+              1,
+              2,
+              385
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              45
+            ],
+            [
+              2,
+              2,
+              187
+            ]
+          ]
+        },
+        {
+          "a": 769,
+          "fixed_states": 24,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              24
+            ],
+            [
+              1,
+              2,
+              408
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              45
+            ],
+            [
+              2,
+              2,
+              187
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 158,
+      "m": 9,
+      "modulus": 2016,
+      "multipliers": [
+        {
+          "a": 1583,
+          "fixed_states": 14,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              14
+            ],
+            [
+              1,
+              2,
+              1001
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              77
+            ],
+            [
+              2,
+              2,
+              465
+            ]
+          ]
+        },
+        {
+          "a": 433,
+          "fixed_states": 144,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              144
+            ],
+            [
+              1,
+              2,
+              936
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              77
+            ],
+            [
+              2,
+              2,
+              465
+            ]
+          ]
+        },
+        {
+          "a": 127,
+          "fixed_states": 126,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              126
+            ],
+            [
+              1,
+              2,
+              945
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              77
+            ],
+            [
+              2,
+              2,
+              465
+            ]
+          ]
+        },
+        {
+          "a": 1889,
+          "fixed_states": 32,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              32
+            ],
+            [
+              1,
+              2,
+              992
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              77
+            ],
+            [
+              2,
+              2,
+              465
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 238,
+      "m": 11,
+      "modulus": 3960,
+      "multipliers": [
+        {
+          "a": 1099,
+          "fixed_states": 18,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              18
+            ],
+            [
+              1,
+              2,
+              1971
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              117
+            ],
+            [
+              2,
+              2,
+              931
+            ]
+          ]
+        },
+        {
+          "a": 2861,
+          "fixed_states": 220,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              220
+            ],
+            [
+              1,
+              2,
+              1870
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              117
+            ],
+            [
+              2,
+              2,
+              931
+            ]
+          ]
+        },
+        {
+          "a": 199,
+          "fixed_states": 198,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              198
+            ],
+            [
+              1,
+              2,
+              1881
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              117
+            ],
+            [
+              2,
+              2,
+              931
+            ]
+          ]
+        },
+        {
+          "a": 3761,
+          "fixed_states": 40,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              40
+            ],
+            [
+              1,
+              2,
+              1960
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              117
+            ],
+            [
+              2,
+              2,
+              931
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 334,
+      "m": 13,
+      "modulus": 6864,
+      "multipliers": [
+        {
+          "a": 5303,
+          "fixed_states": 22,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              22
+            ],
+            [
+              1,
+              2,
+              3421
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              165
+            ],
+            [
+              2,
+              2,
+              1633
+            ]
+          ]
+        },
+        {
+          "a": 1561,
+          "fixed_states": 312,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              312
+            ],
+            [
+              1,
+              2,
+              3276
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              165
+            ],
+            [
+              2,
+              2,
+              1633
+            ]
+          ]
+        },
+        {
+          "a": 287,
+          "fixed_states": 286,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              286
+            ],
+            [
+              1,
+              2,
+              3289
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              165
+            ],
+            [
+              2,
+              2,
+              1633
+            ]
+          ]
+        },
+        {
+          "a": 6577,
+          "fixed_states": 48,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              48
+            ],
+            [
+              1,
+              2,
+              3408
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              165
+            ],
+            [
+              2,
+              2,
+              1633
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 446,
+      "m": 15,
+      "modulus": 10920,
+      "multipliers": [
+        {
+          "a": 2939,
+          "fixed_states": 26,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              26
+            ],
+            [
+              1,
+              2,
+              5447
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              221
+            ],
+            [
+              2,
+              2,
+              2619
+            ]
+          ]
+        },
+        {
+          "a": 7981,
+          "fixed_states": 420,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              420
+            ],
+            [
+              1,
+              2,
+              5250
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              221
+            ],
+            [
+              2,
+              2,
+              2619
+            ]
+          ]
+        },
+        {
+          "a": 391,
+          "fixed_states": 390,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              390
+            ],
+            [
+              1,
+              2,
+              5265
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              221
+            ],
+            [
+              2,
+              2,
+              2619
+            ]
+          ]
+        },
+        {
+          "a": 10529,
+          "fixed_states": 56,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              56
+            ],
+            [
+              1,
+              2,
+              5432
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              221
+            ],
+            [
+              2,
+              2,
+              2619
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 574,
+      "m": 17,
+      "modulus": 16320,
+      "multipliers": [
+        {
+          "a": 12511,
+          "fixed_states": 30,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              30
+            ],
+            [
+              1,
+              2,
+              8145
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              285
+            ],
+            [
+              2,
+              2,
+              3937
+            ]
+          ]
+        },
+        {
+          "a": 3809,
+          "fixed_states": 544,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              544
+            ],
+            [
+              1,
+              2,
+              7888
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              285
+            ],
+            [
+              2,
+              2,
+              3937
+            ]
+          ]
+        },
+        {
+          "a": 511,
+          "fixed_states": 510,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              510
+            ],
+            [
+              1,
+              2,
+              7905
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              285
+            ],
+            [
+              2,
+              2,
+              3937
+            ]
+          ]
+        },
+        {
+          "a": 15809,
+          "fixed_states": 64,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              64
+            ],
+            [
+              1,
+              2,
+              8128
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              285
+            ],
+            [
+              2,
+              2,
+              3937
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 718,
+      "m": 19,
+      "modulus": 23256,
+      "multipliers": [
+        {
+          "a": 6155,
+          "fixed_states": 34,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              34
+            ],
+            [
+              1,
+              2,
+              11611
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              357
+            ],
+            [
+              2,
+              2,
+              5635
+            ]
+          ]
+        },
+        {
+          "a": 17101,
+          "fixed_states": 684,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              684
+            ],
+            [
+              1,
+              2,
+              11286
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              357
+            ],
+            [
+              2,
+              2,
+              5635
+            ]
+          ]
+        },
+        {
+          "a": 647,
+          "fixed_states": 646,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              646
+            ],
+            [
+              1,
+              2,
+              11305
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              357
+            ],
+            [
+              2,
+              2,
+              5635
+            ]
+          ]
+        },
+        {
+          "a": 22609,
+          "fixed_states": 72,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              72
+            ],
+            [
+              1,
+              2,
+              11592
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              357
+            ],
+            [
+              2,
+              2,
+              5635
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 878,
+      "m": 21,
+      "modulus": 31920,
+      "multipliers": [
+        {
+          "a": 24359,
+          "fixed_states": 38,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              38
+            ],
+            [
+              1,
+              2,
+              15941
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              437
+            ],
+            [
+              2,
+              2,
+              7761
+            ]
+          ]
+        },
+        {
+          "a": 7561,
+          "fixed_states": 840,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              840
+            ],
+            [
+              1,
+              2,
+              15540
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              437
+            ],
+            [
+              2,
+              2,
+              7761
+            ]
+          ]
+        },
+        {
+          "a": 799,
+          "fixed_states": 798,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              798
+            ],
+            [
+              1,
+              2,
+              15561
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              437
+            ],
+            [
+              2,
+              2,
+              7761
+            ]
+          ]
+        },
+        {
+          "a": 31121,
+          "fixed_states": 80,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              80
+            ],
+            [
+              1,
+              2,
+              15920
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              437
+            ],
+            [
+              2,
+              2,
+              7761
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 1054,
+      "m": 23,
+      "modulus": 42504,
+      "multipliers": [
+        {
+          "a": 11131,
+          "fixed_states": 42,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              42
+            ],
+            [
+              1,
+              2,
+              21231
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              525
+            ],
+            [
+              2,
+              2,
+              10363
+            ]
+          ]
+        },
+        {
+          "a": 31373,
+          "fixed_states": 1012,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              1012
+            ],
+            [
+              1,
+              2,
+              20746
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              525
+            ],
+            [
+              2,
+              2,
+              10363
+            ]
+          ]
+        },
+        {
+          "a": 967,
+          "fixed_states": 966,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              966
+            ],
+            [
+              1,
+              2,
+              20769
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              525
+            ],
+            [
+              2,
+              2,
+              10363
+            ]
+          ]
+        },
+        {
+          "a": 41537,
+          "fixed_states": 88,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              88
+            ],
+            [
+              1,
+              2,
+              21208
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              525
+            ],
+            [
+              2,
+              2,
+              10363
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 1246,
+      "m": 25,
+      "modulus": 55200,
+      "multipliers": [
+        {
+          "a": 41999,
+          "fixed_states": 46,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              46
+            ],
+            [
+              1,
+              2,
+              27577
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              621
+            ],
+            [
+              2,
+              2,
+              13489
+            ]
+          ]
+        },
+        {
+          "a": 13201,
+          "fixed_states": 1200,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              1200
+            ],
+            [
+              1,
+              2,
+              27000
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              621
+            ],
+            [
+              2,
+              2,
+              13489
+            ]
+          ]
+        },
+        {
+          "a": 1151,
+          "fixed_states": 1150,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              1150
+            ],
+            [
+              1,
+              2,
+              27025
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              621
+            ],
+            [
+              2,
+              2,
+              13489
+            ]
+          ]
+        },
+        {
+          "a": 54049,
+          "fixed_states": 96,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              96
+            ],
+            [
+              1,
+              2,
+              27552
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              621
+            ],
+            [
+              2,
+              2,
+              13489
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 1454,
+      "m": 27,
+      "modulus": 70200,
+      "multipliers": [
+        {
+          "a": 18251,
+          "fixed_states": 50,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              50
+            ],
+            [
+              1,
+              2,
+              35075
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              725
+            ],
+            [
+              2,
+              2,
+              17187
+            ]
+          ]
+        },
+        {
+          "a": 51949,
+          "fixed_states": 1404,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              1404
+            ],
+            [
+              1,
+              2,
+              34398
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              725
+            ],
+            [
+              2,
+              2,
+              17187
+            ]
+          ]
+        },
+        {
+          "a": 1351,
+          "fixed_states": 1350,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              1350
+            ],
+            [
+              1,
+              2,
+              34425
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              725
+            ],
+            [
+              2,
+              2,
+              17187
+            ]
+          ]
+        },
+        {
+          "a": 68849,
+          "fixed_states": 104,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              104
+            ],
+            [
+              1,
+              2,
+              35048
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              725
+            ],
+            [
+              2,
+              2,
+              17187
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 1678,
+      "m": 29,
+      "modulus": 87696,
+      "multipliers": [
+        {
+          "a": 66583,
+          "fixed_states": 54,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              54
+            ],
+            [
+              1,
+              2,
+              43821
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              837
+            ],
+            [
+              2,
+              2,
+              21505
+            ]
+          ]
+        },
+        {
+          "a": 21113,
+          "fixed_states": 1624,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              1624
+            ],
+            [
+              1,
+              2,
+              43036
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              837
+            ],
+            [
+              2,
+              2,
+              21505
+            ]
+          ]
+        },
+        {
+          "a": 1567,
+          "fixed_states": 1566,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              1566
+            ],
+            [
+              1,
+              2,
+              43065
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              837
+            ],
+            [
+              2,
+              2,
+              21505
+            ]
+          ]
+        },
+        {
+          "a": 86129,
+          "fixed_states": 112,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              112
+            ],
+            [
+              1,
+              2,
+              43792
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              837
+            ],
+            [
+              2,
+              2,
+              21505
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixed_sum": 1918,
+      "m": 31,
+      "modulus": 107880,
+      "multipliers": [
+        {
+          "a": 27899,
+          "fixed_states": 58,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              58
+            ],
+            [
+              1,
+              2,
+              53911
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              957
+            ],
+            [
+              2,
+              2,
+              26491
+            ]
+          ]
+        },
+        {
+          "a": 79981,
+          "fixed_states": 1860,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              1860
+            ],
+            [
+              1,
+              2,
+              53010
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              957
+            ],
+            [
+              2,
+              2,
+              26491
+            ]
+          ]
+        },
+        {
+          "a": 1799,
+          "fixed_states": 1798,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              1798
+            ],
+            [
+              1,
+              2,
+              53041
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              957
+            ],
+            [
+              2,
+              2,
+              26491
+            ]
+          ]
+        },
+        {
+          "a": 106081,
+          "fixed_states": 120,
+          "raw_cycles": [
+            [
+              1,
+              1,
+              120
+            ],
+            [
+              1,
+              2,
+              53880
+            ]
+          ],
+          "weighted_quotient_cycles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              957
+            ],
+            [
+              2,
+              2,
+              26491
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "family_states": 2759100,
+  "scope": "unit involutions only; finite checks support, not replace, the proof",
+  "sharp_classes_through_1024": [
+    {
+      "fixed_sum": 14,
+      "modulus": 24,
+      "multipliers": [
+        {
+          "a": 7,
+          "gcd_minus": 6,
+          "gcd_plus": 8
+        },
+        {
+          "a": 11,
+          "gcd_minus": 2,
+          "gcd_plus": 12
+        },
+        {
+          "a": 13,
+          "gcd_minus": 12,
+          "gcd_plus": 2
+        },
+        {
+          "a": 17,
+          "gcd_minus": 8,
+          "gcd_plus": 6
+        }
+      ],
+      "weighted_quotient_cycles": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          5
+        ],
+        [
+          2,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "fixed_sum": 34,
+      "modulus": 120,
+      "multipliers": [
+        {
+          "a": 29,
+          "gcd_minus": 4,
+          "gcd_plus": 30
+        },
+        {
+          "a": 49,
+          "gcd_minus": 24,
+          "gcd_plus": 10
+        },
+        {
+          "a": 71,
+          "gcd_minus": 10,
+          "gcd_plus": 24
+        },
+        {
+          "a": 91,
+          "gcd_minus": 30,
+          "gcd_plus": 4
+        }
+      ],
+      "weighted_quotient_cycles": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          15
+        ],
+        [
+          2,
+          2,
+          22
+        ]
+      ]
+    },
+    {
+      "fixed_sum": 46,
+      "modulus": 240,
+      "multipliers": [
+        {
+          "a": 31,
+          "gcd_minus": 30,
+          "gcd_plus": 16
+        },
+        {
+          "a": 41,
+          "gcd_minus": 40,
+          "gcd_plus": 6
+        },
+        {
+          "a": 199,
+          "gcd_minus": 6,
+          "gcd_plus": 40
+        },
+        {
+          "a": 209,
+          "gcd_minus": 16,
+          "gcd_plus": 30
+        }
+      ],
+      "weighted_quotient_cycles": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          21
+        ],
+        [
+          2,
+          2,
+          49
+        ]
+      ]
+    },
+    {
+      "fixed_sum": 62,
+      "modulus": 336,
+      "multipliers": [
+        {
+          "a": 55,
+          "gcd_minus": 6,
+          "gcd_plus": 56
+        },
+        {
+          "a": 97,
+          "gcd_minus": 48,
+          "gcd_plus": 14
+        },
+        {
+          "a": 239,
+          "gcd_minus": 14,
+          "gcd_plus": 48
+        },
+        {
+          "a": 281,
+          "gcd_minus": 56,
+          "gcd_plus": 6
+        }
+      ],
+      "weighted_quotient_cycles": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          29
+        ],
+        [
+          2,
+          2,
+          69
+        ]
+      ]
+    },
+    {
+      "fixed_sum": 98,
+      "modulus": 720,
+      "multipliers": [
+        {
+          "a": 89,
+          "gcd_minus": 8,
+          "gcd_plus": 90
+        },
+        {
+          "a": 161,
+          "gcd_minus": 80,
+          "gcd_plus": 18
+        },
+        {
+          "a": 559,
+          "gcd_minus": 18,
+          "gcd_plus": 80
+        },
+        {
+          "a": 631,
+          "gcd_minus": 90,
+          "gcd_plus": 8
+        }
+      ],
+      "weighted_quotient_cycles": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          47
+        ],
+        [
+          2,
+          2,
+          156
+        ]
+      ]
+    },
+    {
+      "fixed_sum": 82,
+      "modulus": 840,
+      "multipliers": [
+        {
+          "a": 41,
+          "gcd_minus": 40,
+          "gcd_plus": 42
+        },
+        {
+          "a": 349,
+          "gcd_minus": 12,
+          "gcd_plus": 70
+        },
+        {
+          "a": 491,
+          "gcd_minus": 70,
+          "gcd_plus": 12
+        },
+        {
+          "a": 799,
+          "gcd_minus": 42,
+          "gcd_plus": 40
+        }
+      ],
+      "weighted_quotient_cycles": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          39
+        ],
+        [
+          2,
+          2,
+          190
+        ]
+      ]
+    },
+    {
+      "fixed_sum": 94,
+      "modulus": 840,
+      "multipliers": [
+        {
+          "a": 71,
+          "gcd_minus": 70,
+          "gcd_plus": 24
+        },
+        {
+          "a": 251,
+          "gcd_minus": 10,
+          "gcd_plus": 84
+        },
+        {
+          "a": 589,
+          "gcd_minus": 84,
+          "gcd_plus": 10
+        },
+        {
+          "a": 769,
+          "gcd_minus": 24,
+          "gcd_plus": 70
+        }
+      ],
+      "weighted_quotient_cycles": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          45
+        ],
+        [
+          2,
+          2,
+          187
+        ]
+      ]
+    }
+  ]
+}

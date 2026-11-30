@@ -14,6 +14,10 @@ numerical observations, two figures and four short original tone examples.
 
 ![Counts in a Chord overview](counts-in-a-chord/results/study.png)
 
+[One R → P chain](one-rp-chain/README.md) is an exact eight-intersection
+construction of a three-vertex triangle component. It keeps the 174-digit
+witness, a separate integer audit and exact certificates at both endpoints.
+
 ## Where to resume
 
 Start with the study's README. Its Python scripts recompute the map examples

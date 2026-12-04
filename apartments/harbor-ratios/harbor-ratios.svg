@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="620" viewBox="0 0 1440 620">
+<rect width="1440" height="620" fill="#162329"/>
+<g font-family="Georgia,serif" fill="#eee6d5">
+<text x="60" y="70" font-size="38">Harbor ratios</text>
+<text x="62" y="103" font-family="sans-serif" font-size="16" fill="#adbfc2">5 : 7 : 11 · three twelve-second cycles · tonic 147 Hz</text>
+<path d="M150.0 140 V520" stroke="#75888c" stroke-opacity=".4"/>
+<text x="150.0" y="553" text-anchor="middle" font-family="sans-serif" font-size="14">0s</text>
+<path d="M560.0 140 V520" stroke="#75888c" stroke-opacity=".4"/>
+<text x="560.0" y="553" text-anchor="middle" font-family="sans-serif" font-size="14">12s</text>
+<path d="M970.0 140 V520" stroke="#75888c" stroke-opacity=".4"/>
+<text x="970.0" y="553" text-anchor="middle" font-family="sans-serif" font-size="14">24s</text>
+<path d="M1380.0 140 V520" stroke="#75888c" stroke-opacity=".4"/>
+<text x="1380.0" y="553" text-anchor="middle" font-family="sans-serif" font-size="14">36s</text>
+<text x="60" y="205" font-size="24" fill="#c9a45d">five</text>
+<path d="M150 205 H1380" stroke="#c9a45d" stroke-opacity=".2"/>
+<path d="M150.00 247 V229.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="150.00" cy="229.00" r="5.99" fill="#c9a45d"><title>five · 1/1 · 73.50 Hz · 0.000s</title></circle>
+<path d="M232.00 247 V215.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="232.00" cy="215.00" r="6.13" fill="#c9a45d"><title>five · 6/5 · 88.20 Hz · 2.400s</title></circle>
+<path d="M314.00 247 V201.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="314.00" cy="201.00" r="5.94" fill="#c9a45d"><title>five · 3/2 · 110.25 Hz · 4.800s</title></circle>
+<path d="M396.00 247 V194.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="396.00" cy="194.00" r="6.11" fill="#c9a45d"><title>five · 8/5 · 117.60 Hz · 7.200s</title></circle>
+<path d="M478.00 247 V215.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="478.00" cy="215.00" r="6.14" fill="#c9a45d"><title>five · 6/5 · 88.20 Hz · 9.600s</title></circle>
+<path d="M560.00 247 V215.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="560.00" cy="215.00" r="6.15" fill="#c9a45d"><title>five · 6/5 · 117.60 Hz · 12.000s</title></circle>
+<path d="M642.00 247 V201.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="642.00" cy="201.00" r="6.19" fill="#c9a45d"><title>five · 3/2 · 147.00 Hz · 14.400s</title></circle>
+<path d="M724.00 247 V194.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="724.00" cy="194.00" r="6.19" fill="#c9a45d"><title>five · 8/5 · 156.80 Hz · 16.800s</title></circle>
+<path d="M806.00 247 V215.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="806.00" cy="215.00" r="5.92" fill="#c9a45d"><title>five · 6/5 · 117.60 Hz · 19.200s</title></circle>
+<path d="M888.00 247 V229.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="888.00" cy="229.00" r="5.99" fill="#c9a45d"><title>five · 1/1 · 98.00 Hz · 21.600s</title></circle>
+<path d="M970.00 247 V201.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="970.00" cy="201.00" r="6.02" fill="#c9a45d"><title>five · 3/2 · 110.25 Hz · 24.000s</title></circle>
+<path d="M1052.00 247 V194.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="1052.00" cy="194.00" r="5.99" fill="#c9a45d"><title>five · 8/5 · 117.60 Hz · 26.400s</title></circle>
+<path d="M1134.00 247 V215.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="1134.00" cy="215.00" r="6.14" fill="#c9a45d"><title>five · 6/5 · 88.20 Hz · 28.800s</title></circle>
+<path d="M1216.00 247 V229.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="1216.00" cy="229.00" r="6.09" fill="#c9a45d"><title>five · 1/1 · 73.50 Hz · 31.200s</title></circle>
+<path d="M1298.00 247 V215.00" stroke="#c9a45d" stroke-opacity=".25"/>
+<circle cx="1298.00" cy="215.00" r="5.92" fill="#c9a45d"><title>five · 6/5 · 88.20 Hz · 33.600s</title></circle>
+<text x="60" y="337" font-size="24" fill="#71a7a3">seven</text>
+<path d="M150 337 H1380" stroke="#71a7a3" stroke-opacity=".2"/>
+<path d="M150.00 379 V312.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="150.00" cy="312.00" r="5.15" fill="#71a7a3"><title>seven · 2/1 · 294.00 Hz · 0.000s</title></circle>
+<path d="M208.57 379 V333.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="208.57" cy="333.00" r="5.20" fill="#71a7a3"><title>seven · 3/2 · 220.50 Hz · 1.714s</title></circle>
+<path d="M267.14 379 V340.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="267.14" cy="340.00" r="5.13" fill="#71a7a3"><title>seven · 4/3 · 196.00 Hz · 3.429s</title></circle>
+<path d="M325.71 379 V354.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="325.71" cy="354.00" r="5.07" fill="#71a7a3"><title>seven · 9/8 · 165.38 Hz · 5.143s</title></circle>
+<path d="M384.29 379 V326.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="384.29" cy="326.00" r="5.19" fill="#71a7a3"><title>seven · 8/5 · 235.20 Hz · 6.857s</title></circle>
+<path d="M442.86 379 V347.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="442.86" cy="347.00" r="5.13" fill="#71a7a3"><title>seven · 6/5 · 176.40 Hz · 8.571s</title></circle>
+<path d="M501.43 379 V333.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="501.43" cy="333.00" r="5.12" fill="#71a7a3"><title>seven · 3/2 · 220.50 Hz · 10.286s</title></circle>
+<path d="M563.08 379 V333.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="563.08" cy="333.00" r="5.19" fill="#71a7a3"><title>seven · 3/2 · 294.00 Hz · 12.090s</title></circle>
+<path d="M621.65 379 V340.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="621.65" cy="340.00" r="5.15" fill="#71a7a3"><title>seven · 4/3 · 261.33 Hz · 13.804s</title></circle>
+<path d="M680.22 379 V354.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="680.22" cy="354.00" r="5.10" fill="#71a7a3"><title>seven · 9/8 · 220.50 Hz · 15.519s</title></circle>
+<path d="M738.79 379 V326.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="738.79" cy="326.00" r="5.09" fill="#71a7a3"><title>seven · 8/5 · 313.60 Hz · 17.233s</title></circle>
+<path d="M797.36 379 V347.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="797.36" cy="347.00" r="5.08" fill="#71a7a3"><title>seven · 6/5 · 235.20 Hz · 18.947s</title></circle>
+<path d="M855.93 379 V333.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="855.93" cy="333.00" r="5.19" fill="#71a7a3"><title>seven · 3/2 · 294.00 Hz · 20.661s</title></circle>
+<path d="M914.50 379 V312.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="914.50" cy="312.00" r="5.23" fill="#71a7a3"><title>seven · 2/1 · 392.00 Hz · 22.376s</title></circle>
+<path d="M976.15 379 V340.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="976.15" cy="340.00" r="5.19" fill="#71a7a3"><title>seven · 4/3 · 196.00 Hz · 24.180s</title></circle>
+<path d="M1034.72 379 V354.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="1034.72" cy="354.00" r="5.17" fill="#71a7a3"><title>seven · 9/8 · 165.38 Hz · 25.894s</title></circle>
+<path d="M1093.29 379 V326.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="1093.29" cy="326.00" r="5.18" fill="#71a7a3"><title>seven · 8/5 · 235.20 Hz · 27.609s</title></circle>
+<path d="M1151.86 379 V347.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="1151.86" cy="347.00" r="5.12" fill="#71a7a3"><title>seven · 6/5 · 176.40 Hz · 29.323s</title></circle>
+<path d="M1210.44 379 V333.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="1210.44" cy="333.00" r="5.18" fill="#71a7a3"><title>seven · 3/2 · 220.50 Hz · 31.037s</title></circle>
+<path d="M1269.01 379 V312.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="1269.01" cy="312.00" r="5.13" fill="#71a7a3"><title>seven · 2/1 · 294.00 Hz · 32.751s</title></circle>
+<path d="M1327.58 379 V333.00" stroke="#71a7a3" stroke-opacity=".25"/>
+<circle cx="1327.58" cy="333.00" r="5.15" fill="#71a7a3"><title>seven · 3/2 · 220.50 Hz · 34.466s</title></circle>
+<text x="60" y="469" font-size="24" fill="#c3bbd3">eleven</text>
+<path d="M150 469 H1380" stroke="#c3bbd3" stroke-opacity=".2"/>
+<path d="M150.00 511 V493.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="150.00" cy="493.00" r="4.50" fill="#c3bbd3"><title>eleven · 1/1 · 294.00 Hz · 0.000s</title></circle>
+<path d="M187.27 511 V465.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="187.27" cy="465.00" r="4.49" fill="#c3bbd3"><title>eleven · 3/2 · 441.00 Hz · 1.091s</title></circle>
+<path d="M224.55 511 V479.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="224.55" cy="479.00" r="4.55" fill="#c3bbd3"><title>eleven · 6/5 · 352.80 Hz · 2.182s</title></circle>
+<path d="M261.82 511 V458.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="261.82" cy="458.00" r="4.53" fill="#c3bbd3"><title>eleven · 8/5 · 470.40 Hz · 3.273s</title></circle>
+<path d="M299.09 511 V486.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="299.09" cy="486.00" r="4.56" fill="#c3bbd3"><title>eleven · 9/8 · 330.75 Hz · 4.364s</title></circle>
+<path d="M336.36 511 V472.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="336.36" cy="472.00" r="4.49" fill="#c3bbd3"><title>eleven · 4/3 · 392.00 Hz · 5.455s</title></circle>
+<path d="M373.64 511 V451.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="373.64" cy="451.00" r="4.50" fill="#c3bbd3"><title>eleven · 9/5 · 529.20 Hz · 6.545s</title></circle>
+<path d="M410.91 511 V465.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="410.91" cy="465.00" r="4.50" fill="#c3bbd3"><title>eleven · 3/2 · 441.00 Hz · 7.636s</title></circle>
+<path d="M448.18 511 V479.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="448.18" cy="479.00" r="4.53" fill="#c3bbd3"><title>eleven · 6/5 · 352.80 Hz · 8.727s</title></circle>
+<path d="M485.45 511 V486.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="485.45" cy="486.00" r="4.52" fill="#c3bbd3"><title>eleven · 9/8 · 330.75 Hz · 9.818s</title></circle>
+<path d="M522.73 511 V444.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="522.73" cy="444.00" r="4.56" fill="#c3bbd3"><title>eleven · 2/1 · 588.00 Hz · 10.909s</title></circle>
+<path d="M566.49 511 V465.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="566.49" cy="465.00" r="4.54" fill="#c3bbd3"><title>eleven · 3/2 · 588.00 Hz · 12.190s</title></circle>
+<path d="M603.76 511 V479.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="603.76" cy="479.00" r="4.52" fill="#c3bbd3"><title>eleven · 6/5 · 470.40 Hz · 13.281s</title></circle>
+<path d="M641.04 511 V458.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="641.04" cy="458.00" r="4.54" fill="#c3bbd3"><title>eleven · 8/5 · 627.20 Hz · 14.372s</title></circle>
+<path d="M678.31 511 V486.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="678.31" cy="486.00" r="4.55" fill="#c3bbd3"><title>eleven · 9/8 · 441.00 Hz · 15.463s</title></circle>
+<path d="M715.58 511 V472.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="715.58" cy="472.00" r="4.54" fill="#c3bbd3"><title>eleven · 4/3 · 522.67 Hz · 16.554s</title></circle>
+<path d="M752.86 511 V451.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="752.86" cy="451.00" r="4.49" fill="#c3bbd3"><title>eleven · 9/5 · 705.60 Hz · 17.645s</title></circle>
+<path d="M790.13 511 V465.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="790.13" cy="465.00" r="4.51" fill="#c3bbd3"><title>eleven · 3/2 · 588.00 Hz · 18.735s</title></circle>
+<path d="M827.40 511 V479.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="827.40" cy="479.00" r="4.49" fill="#c3bbd3"><title>eleven · 6/5 · 470.40 Hz · 19.826s</title></circle>
+<path d="M864.67 511 V486.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="864.67" cy="486.00" r="4.56" fill="#c3bbd3"><title>eleven · 9/8 · 441.00 Hz · 20.917s</title></circle>
+<path d="M901.95 511 V444.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="901.95" cy="444.00" r="4.54" fill="#c3bbd3"><title>eleven · 2/1 · 784.00 Hz · 22.008s</title></circle>
+<path d="M939.22 511 V493.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="939.22" cy="493.00" r="4.55" fill="#c3bbd3"><title>eleven · 1/1 · 392.00 Hz · 23.099s</title></circle>
+<path d="M982.98 511 V479.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="982.98" cy="479.00" r="4.57" fill="#c3bbd3"><title>eleven · 6/5 · 352.80 Hz · 24.380s</title></circle>
+<path d="M1020.26 511 V458.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1020.26" cy="458.00" r="4.53" fill="#c3bbd3"><title>eleven · 8/5 · 470.40 Hz · 25.471s</title></circle>
+<path d="M1057.53 511 V486.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1057.53" cy="486.00" r="4.50" fill="#c3bbd3"><title>eleven · 9/8 · 330.75 Hz · 26.562s</title></circle>
+<path d="M1094.80 511 V472.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1094.80" cy="472.00" r="4.55" fill="#c3bbd3"><title>eleven · 4/3 · 392.00 Hz · 27.653s</title></circle>
+<path d="M1132.07 511 V451.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1132.07" cy="451.00" r="4.57" fill="#c3bbd3"><title>eleven · 9/5 · 529.20 Hz · 28.744s</title></circle>
+<path d="M1169.35 511 V465.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1169.35" cy="465.00" r="4.51" fill="#c3bbd3"><title>eleven · 3/2 · 441.00 Hz · 29.835s</title></circle>
+<path d="M1206.62 511 V479.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1206.62" cy="479.00" r="4.58" fill="#c3bbd3"><title>eleven · 6/5 · 352.80 Hz · 30.925s</title></circle>
+<path d="M1243.89 511 V486.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1243.89" cy="486.00" r="4.58" fill="#c3bbd3"><title>eleven · 9/8 · 330.75 Hz · 32.016s</title></circle>
+<path d="M1281.17 511 V444.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1281.17" cy="444.00" r="4.57" fill="#c3bbd3"><title>eleven · 2/1 · 588.00 Hz · 33.107s</title></circle>
+<path d="M1318.44 511 V493.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1318.44" cy="493.00" r="4.54" fill="#c3bbd3"><title>eleven · 1/1 · 294.00 Hz · 34.198s</title></circle>
+<path d="M1355.71 511 V465.00" stroke="#c3bbd3" stroke-opacity=".25"/>
+<circle cx="1355.71" cy="465.00" r="4.53" fill="#c3bbd3"><title>eleven · 3/2 · 441.00 Hz · 35.289s</title></circle>
+<text x="62" y="595" font-family="sans-serif" font-size="14" fill="#adbfc2">Original deterministic study · height = pitch degree · dot size follows gesture strength</text>
+</g></svg>

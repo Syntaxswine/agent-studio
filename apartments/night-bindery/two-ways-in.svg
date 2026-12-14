@@ -715,14 +715,21 @@
 <rect x="921" y="905" width="278" height="5" fill="#536d79"/>
 <rect x="921" y="910" width="278" height="4" fill="#080f1c"/>
 </g>
+<path id="star" fill="#101f31" transform="translate(115 274)" d="M0 -15 Q2 -2 13 0 Q2 2 0 15 Q-2 2 -13 0 Q-2 -2 0 -15Z"/>
 <rect x="45" y="931" width="1190" height="4" fill="#55727a"/>
-<path d="M139 982 L158 982 L177 982 L196 982 L196 1001 L177 1001 L158 1001 L139 1001 L139 1020 L158 1020 L177 1020 L196 1020 L196 1039 L177 1039 L158 1039 L139 1039" fill="none" stroke="#eaaa6c" stroke-width="3"/>
-<circle cx="139" cy="982" r="6" fill="#faeacc"/>
-<text x="236" y="1005" fill="#eaaa6c" font-family="Arial, sans-serif" font-weight="bold" font-size="17" letter-spacing="4">I    BY CORRIDOR</text>
-<text x="235" y="1040" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#faeacc" font-style="italic">Right, then left.</text>
-<path d="M721 982 L721 1001 L721 1020 L721 1039 L740 1039 L740 1020 L740 1001 L740 982 L759 982 L759 1001 L759 1020 L759 1039 L778 1039 L778 1020 L778 1001 L778 982" fill="none" stroke="#8dbcbf" stroke-width="3"/>
-<circle cx="721" cy="982" r="6" fill="#faeacc"/>
-<text x="818" y="1005" fill="#8dbcbf" font-family="Arial, sans-serif" font-weight="bold" font-size="17" letter-spacing="4">II    BY LIFT</text>
-<text x="817" y="1040" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#faeacc" font-style="italic">Down, then up.</text>
+<g id="door-0" transform="translate(139 982)">
+<rect x="-56" y="-38" width="534" height="135" fill="transparent"/>
+<path d="M0 0 L19 0 L38 0 L57 0 L57 19 L38 19 L19 19 L0 19 L0 38 L19 38 L38 38 L57 38 L57 57 L38 57 L19 57 L0 57" fill="none" stroke="#eaaa6c" stroke-width="3"/>
+<circle cx="0" cy="0" r="6" fill="#faeacc"/>
+<text x="97" y="23" fill="#eaaa6c" font-family="Arial, sans-serif" font-weight="bold" font-size="17" letter-spacing="4">I    BY CORRIDOR</text>
+<text x="96" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#faeacc" font-style="italic">Right, then left.</text>
+</g>
+<g id="door-1" transform="translate(721 982)">
+<rect x="-56" y="-38" width="534" height="135" fill="transparent"/>
+<path d="M0 0 L0 19 L0 38 L0 57 L19 57 L19 38 L19 19 L19 0 L38 0 L38 19 L38 38 L38 57 L57 57 L57 38 L57 19 L57 0" fill="none" stroke="#8dbcbf" stroke-width="3"/>
+<circle cx="0" cy="0" r="6" fill="#faeacc"/>
+<text x="97" y="23" fill="#8dbcbf" font-family="Arial, sans-serif" font-weight="bold" font-size="17" letter-spacing="4">II    BY LIFT</text>
+<text x="96" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#faeacc" font-style="italic">Down, then up.</text>
+</g>
 <path d="M640 978V1041" fill="none" stroke="#496471" stroke-width="1.5"/>
 </svg>

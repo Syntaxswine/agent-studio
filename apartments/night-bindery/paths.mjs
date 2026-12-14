@@ -26,20 +26,32 @@ function* visit(path) {
     if (!path.includes(i)) yield* visit([...path, i])
   }
 }
-const all = [...visit([0])]
-const kept = all.filter(path => pairs(path).every(([a,b]) => room(a) === room(b)))
-const corridor = '0123765489abfedc'
-const lift = '048cd95126aefb73'
+// Keep the two doors in the same order at every entrance. The first complete
+// walk in each direction gives the original two readings at the porter.
+const subjects = {0:'porter', 2:'woman', 5:'house', 7:'rain', 8:'mother', 10:'key', 13:'mirror', 15:'voice'}
+export const entrances = Object.entries(subjects).map(([index,slug]) => {
+  const start = Number(index)
+  const walks = [...visit([start])]
+  if(start === 0) assert.equal(walks.length,52)
+  const kept = walks.filter(p => pairs(p).every(([a,b]) => room(a) === room(b)))
+  const corridor = kept.find(p => pairs(p).every(([a,b]) => row(a) === row(b)))
+  const lift = kept.find(p => pairs(p).every(([a,b]) => col(a) === col(b)))
+  assert(corridor && lift)
+  const paths = [corridor, lift, ...kept.filter(p => p !== corridor && p !== lift)]
+  return {slug, start, name: text[start], paths}
+})
+export const routes = entrances.flatMap(e => e.paths)
 const key = path => path.map(i => i.toString(16)).join('')
-export const routes = [corridor, lift].map(k => kept.find(p => key(p) === k))
-  .concat(kept.filter(p => ![corridor,lift].includes(key(p))))
 
-assert.equal(all.length, 52)
-assert.equal(new Set(all.map(key)).size, all.length)
-assert.equal(routes.length, 16)
-assert.equal(new Set(routes.map(key)).size, 16)
+assert.deepEqual(entrances.map(e => e.start), squares.filter(i => /^[A-Z]/.test(text[i])))
+assert.deepEqual(entrances.map(e => e.paths.length), [16,7,4,7,7,4,7,16])
+assert.deepEqual(routes.slice(0,2).map(key), ['0123765489abfedc','048cd95126aefb73'])
+for (const {start,paths} of entrances) {
+  assert(paths.every(p => p[0] === start))
+  assert(!sentences(paths[0]).some(s => sentences(paths[1]).includes(s)))
+}
+assert.equal(new Set(routes.map(key)).size, 68)
 for (const p of routes) {
-  assert.equal(p[0], 0)
   assert.deepEqual([...p].sort((a,b) => a-b), squares)
   assert(p.slice(1).every((j, k) => adjacent(p[k], j)))
   for (const [a,b] of pairs(p)) {
@@ -47,11 +59,14 @@ for (const p of routes) {
     assert.equal(room(a), room(b))
   }
 }
-assert.equal(new Set(routes.flatMap(sentences)).size, 16)
-assert.equal(new Set(routes.map(p => sentences(p).join(' '))).size, 16)
-assert(!sentences(routes[0]).some(s => sentences(routes[1]).includes(s)))
+assert.equal(new Set(routes.map(p => sentences(p).join(' '))).size, 68)
+const collections = paths => new Set(paths.map(p => sentences(p).sort().join(' ')))
+assert.equal(collections(entrances[0].paths).size, 8)
+assert.equal(collections(routes).size, 14)
+// Any line a reader can light must also be available as an opening line.
+assert.deepEqual(new Set(routes.map(p => sentences(p)[0])), new Set(routes.flatMap(sentences)))
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  console.log(all.length + ' complete walks, ' + kept.length + ' keep the pairs in their rooms.')
+  console.log(entrances.length + ' entrances, ' + routes.length + ' readings.')
   for (const p of routes) console.log('\n' + key(p) + '\n' + sentences(p).join('\n'))
 }

@@ -2,22 +2,16 @@
 import {readFileSync, writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {plate} from './plate.mjs'
-import {routes, sentences} from './paths.mjs'
+import {entrances, routes, sentences, text} from './paths.mjs'
 
 const local = filename => new URL(filename, import.meta.url)
 const read = file => readFileSync(local(file), 'utf8')
 const proof = process.argv.includes('--check')
 const svg = plate()
-const readings = routes.map(path => ({path, lines: sentences(path)}))
-const controls = routes.map((path,i) => {
-  const label = ['By corridor','By lift'][i] || 'Walk ' + String(i + 1).padStart(2,'0')
-  return '<option value="' + i + '">' + label + '</option>'
-}).join('')
-
 const book = read('reader.html.in')
   .replace('<!--PLATE-->', () => svg)
-  .replace('<!--OPTIONS-->', () => controls)
-  .replace('/*READINGS*/', () => JSON.stringify(readings))
+  .replace('/*ENTRANCES*/', () => JSON.stringify(entrances))
+  .replace('/*TEXT*/', () => JSON.stringify(text))
 
 for (const [name,content] of [['two-ways-in.svg',svg],['two-ways-in.html',book]]) {
   if (proof) assert.equal(read(name),content,'Stale print. Run node press.mjs to update '+name)
@@ -25,7 +19,7 @@ for (const [name,content] of [['two-ways-in.svg',svg],['two-ways-in.html',book]]
 }
 if (proof) {
   const copy=read('README.md')
-  for (const {lines} of readings.slice(0,2)) {
+  for (const lines of routes.slice(0,2).map(sentences)) {
     assert(copy.includes(lines.slice(0,4).join('\\\n')+'\n\n'+lines.slice(4).join('\\\n')))
   }
   for (const [,name] of copy.matchAll(/\]\(([^)]+)\)/g)) assert(read(name).length>0)

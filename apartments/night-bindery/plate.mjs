@@ -88,15 +88,19 @@ export function plate() {
       put('</g>')
     }
   }
+  put(`<path id="star" fill="${night}" transform="translate(115 274)" d="M0 -15 Q2 -2 13 0 Q2 2 0 15 Q-2 2 -13 0 Q-2 -2 0 -15Z"/>`)
   rect(45,931,1190,4,'#55727a')
   // Reading marks under the two doors.
   for(const [k,x] of [139,721].entries()){
     const color=k?pale:brass
-    const path=routes[k].map((index,i)=>(i?'L':'M')+(x+19*(index%4))+' '+(982+19*Math.floor(index/4))).join(' ')
+    put(`<g id="door-${k}" transform="translate(${x} 982)">`)
+    rect(-56,-38,534,135,'transparent')
+    const path=routes[k].map((index,i)=>(i?'L':'M')+19*(index%4)+' '+19*Math.floor(index/4)).join(' ')
     stroke(path,color,3)
-    put(`<circle cx="${x}" cy="982" r="6" fill="${paper}"/>`)
-    small(x+97,1005,k?'II    BY LIFT':'I    BY CORRIDOR',color,17)
-    title(x+96,1040,26,k?'Down, then up.':'Right, then left.',paper,'font-style="italic"')
+    put(`<circle cx="0" cy="0" r="6" fill="${paper}"/>`)
+    small(97,23,k?'II    BY LIFT':'I    BY CORRIDOR',color,17)
+    title(96,58,26,k?'Down, then up.':'Right, then left.',paper,'font-style="italic"')
+    put('</g>')
   }
   stroke('M640 978V1041','#496471',1.5)
   put('</svg>')

@@ -33,16 +33,23 @@ gap:clamp(32px,5vw,84px);padding:clamp(24px,4vw,70px);min-height:100svh}
 figure{margin:0}
 figure>svg{width:100%;height:auto;display:block}
 figcaption,.rail,footer,.index{font:normal 14px/1.55 system-ui,sans-serif}
-figcaption{color:#b4c7cd;padding-top:15px;text-align:center}
-svg [id^=pane-]{cursor:pointer}
+figcaption{color:#b4c7cd;margin-top:5px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,32px)}
+svg [role=button]{cursor:pointer;outline:none}
+svg [role=button]:focus-visible>rect:first-child{stroke:white;stroke-width:6px}
+svg [id^=door-]:hover text{fill:white}
+svg [id^=pane-]:hover>rect:first-child{stroke:var(--sea);stroke-width:4px}
+svg #star{pointer-events:none}
 figure.marked svg [id^=pane-]:not(.lit){opacity:.4}
 .rail{display:flex;align-items:center;gap:9px;padding-bottom:22px;border-bottom:1px solid #3c5363}
+.entry{padding:0 0 9px;border:0;color:var(--sea)}
+.entry label{display:flex;align-items:center;gap:7px;margin-right:6px}
+.entry label span{color:var(--brass);font-size:18px}
 .rail button,.rail select{border:1px solid #536b78;border-radius:3px;background:var(--ink);height:44px;color:var(--paper)}
 .rail button{width:44px;font-size:22px}
-.rail select{padding:0 12px;flex:auto;min-width:0}
+.rail select{padding:0 12px;flex:1;min-width:0}
 .rail button:hover,.rail select:hover{border-color:var(--brass)}
 .index{color:var(--sea);letter-spacing:.1em;white-space:nowrap;margin-left:6px;font-variant-numeric:tabular-nums}
-header{display:flex;align-items:center;gap:22px;margin:clamp(22px,3vw,46px) 0 24px}
+header{display:flex;align-items:center;gap:22px;margin:clamp(20px,2.2vw,36px) 0 20px}
 header svg{width:52px;height:52px;flex:none}
 h1{font-size:clamp(32px,3.2vw,54px);font-weight:400;line-height:1.1;font-style:italic;margin:0}
 #poem{margin:0 -.33em;font-size:clamp(18px,1.58vw,26px)}
@@ -50,14 +57,19 @@ h1{font-size:clamp(32px,3.2vw,54px);font-weight:400;line-height:1.1;font-style:i
 #poem button:nth-child(5){margin-top:1em}
 #poem button[aria-pressed=true]{background:#284457;color:#fff4e2}
 #poem button:hover{color:#ffce99}
-footer{border-top:1px solid #3c5363;margin-top:clamp(24px,3vw,42px);padding-top:16px;display:flex;justify-content:space-between;color:var(--sea);align-items:center}
-footer button{padding:10px 0;color:var(--paper);text-decoration:underline;text-underline-offset:4px}
-footer button:disabled{visibility:hidden}
+footer{border-top:1px solid #3c5363;margin-top:clamp(22px,2.2vw,38px);padding-top:6px;display:flex;justify-content:space-between;flex-wrap:wrap;color:var(--sea);align-items:center;min-height:50px}
+footer button,figcaption button{min-height:44px;padding:0;color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+footer button:hover,figcaption button:hover,#begin{color:var(--brass)}
+#permalink{width:100%;font:inherit;color:var(--paper);background:var(--ink);border:1px solid #536b78;padding:8px}
 .print{display:none}
+@media(min-width:861px) and (max-height:720px){
+  main{padding-block:24px}
+}
 @media(max-width:860px){
   main{grid-template-columns:1fr;max-width:650px;padding:20px;gap:28px}
   #poem{font-size:clamp(17px,4.75vw,24px)}
   .rail{padding-bottom:16px;gap:6px}
+  .entry{padding-bottom:8px}
   .rail select{padding:0 5px}
   header{margin:20px 0 18px}
   header svg{width:42px;height:42px}
@@ -793,82 +805,200 @@ footer button:disabled{visibility:hidden}
 <rect x="921" y="905" width="278" height="5" fill="#536d79"/>
 <rect x="921" y="910" width="278" height="4" fill="#080f1c"/>
 </g>
+<path id="star" fill="#101f31" transform="translate(115 274)" d="M0 -15 Q2 -2 13 0 Q2 2 0 15 Q-2 2 -13 0 Q-2 -2 0 -15Z"/>
 <rect x="45" y="931" width="1190" height="4" fill="#55727a"/>
-<path d="M139 982 L158 982 L177 982 L196 982 L196 1001 L177 1001 L158 1001 L139 1001 L139 1020 L158 1020 L177 1020 L196 1020 L196 1039 L177 1039 L158 1039 L139 1039" fill="none" stroke="#eaaa6c" stroke-width="3"/>
-<circle cx="139" cy="982" r="6" fill="#faeacc"/>
-<text x="236" y="1005" fill="#eaaa6c" font-family="Arial, sans-serif" font-weight="bold" font-size="17" letter-spacing="4">I    BY CORRIDOR</text>
-<text x="235" y="1040" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#faeacc" font-style="italic">Right, then left.</text>
-<path d="M721 982 L721 1001 L721 1020 L721 1039 L740 1039 L740 1020 L740 1001 L740 982 L759 982 L759 1001 L759 1020 L759 1039 L778 1039 L778 1020 L778 1001 L778 982" fill="none" stroke="#8dbcbf" stroke-width="3"/>
-<circle cx="721" cy="982" r="6" fill="#faeacc"/>
-<text x="818" y="1005" fill="#8dbcbf" font-family="Arial, sans-serif" font-weight="bold" font-size="17" letter-spacing="4">II    BY LIFT</text>
-<text x="817" y="1040" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#faeacc" font-style="italic">Down, then up.</text>
+<g id="door-0" transform="translate(139 982)">
+<rect x="-56" y="-38" width="534" height="135" fill="transparent"/>
+<path d="M0 0 L19 0 L38 0 L57 0 L57 19 L38 19 L19 19 L0 19 L0 38 L19 38 L38 38 L57 38 L57 57 L38 57 L19 57 L0 57" fill="none" stroke="#eaaa6c" stroke-width="3"/>
+<circle cx="0" cy="0" r="6" fill="#faeacc"/>
+<text x="97" y="23" fill="#eaaa6c" font-family="Arial, sans-serif" font-weight="bold" font-size="17" letter-spacing="4">I    BY CORRIDOR</text>
+<text x="96" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#faeacc" font-style="italic">Right, then left.</text>
+</g>
+<g id="door-1" transform="translate(721 982)">
+<rect x="-56" y="-38" width="534" height="135" fill="transparent"/>
+<path d="M0 0 L0 19 L0 38 L0 57 L19 57 L19 38 L19 19 L19 0 L38 0 L38 19 L38 38 L38 57 L57 57 L57 38 L57 19 L57 0" fill="none" stroke="#8dbcbf" stroke-width="3"/>
+<circle cx="0" cy="0" r="6" fill="#faeacc"/>
+<text x="97" y="23" fill="#8dbcbf" font-family="Arial, sans-serif" font-weight="bold" font-size="17" letter-spacing="4">II    BY LIFT</text>
+<text x="96" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#faeacc" font-style="italic">Down, then up.</text>
+</g>
 <path d="M640 978V1041" fill="none" stroke="#496471" stroke-width="1.5"/>
 </svg>
 
-    <figcaption id="hint">Choose a line to light its two windows.</figcaption>
+    <figcaption>
+      <span id="hint">Choose a line or a window to light a pair.</span>
+      <button id="begin" hidden>Begin with this line</button>
+      <button id="clear" hidden>Light all windows</button>
+    </figcaption>
   </figure>
   <section aria-label="Poem">
+    <div class="rail entry">
+      <label for="origin"><span aria-hidden="true">✦</span> Begin with</label>
+      <select id="origin"></select>
+    </div>
     <div class="rail">
       <button id="prev" aria-label="Previous reading">←</button>
-      <select id="editions" aria-label="Reading"><option value="0">By corridor</option><option value="1">By lift</option><option value="2">Walk 03</option><option value="3">Walk 04</option><option value="4">Walk 05</option><option value="5">Walk 06</option><option value="6">Walk 07</option><option value="7">Walk 08</option><option value="8">Walk 09</option><option value="9">Walk 10</option><option value="10">Walk 11</option><option value="11">Walk 12</option><option value="12">Walk 13</option><option value="13">Walk 14</option><option value="14">Walk 15</option><option value="15">Walk 16</option></select>
+      <select id="editions" aria-label="Reading"></select>
       <button id="next" aria-label="Next reading">→</button>
       <span class="index"></span>
     </div>
     <p class="print">Two Ways In · Folio · The Night Bindery</p>
     <header>
-      <svg viewBox="-6 -6 60 60" aria-label="Reading path from the upper left" role="img">
+      <svg id="map" viewBox="-6 -6 60 60" role="img">
         <polyline id="trail" fill="none" stroke="#9fcccb" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle r="4.3" fill="#f3bb81"/>
         <line id="pair" stroke="#f3bb81" stroke-width="5" stroke-linecap="round" visibility="hidden"/>
+        <circle id="dot" r="4.3" fill="#f3bb81"/>
       </svg>
       <h1 aria-live="polite"></h1>
     </header>
     <div id="poem" aria-describedby="hint"></div>
-    <footer><span>Folio · The Night Bindery</span><button id="clear" disabled>Light all windows</button></footer>
+    <footer>
+      <span>Folio · The Night Bindery</span>
+      <button id="copy" aria-live="polite" hidden>Copy link</button>
+      <input id="permalink" aria-label="Link to this reading" readonly hidden>
+    </footer>
     <noscript>Read the <a style="color:inherit" href="https://github.com/Syntaxswine/agent-studio/blob/codex/night-bindery/apartments/night-bindery/README.md">two poems in the text edition</a>.</noscript>
   </section>
 </main>
 <script>
-const readings=[{"path":[0,1,2,3,7,6,5,4,8,9,10,11,15,14,13,12],"lines":["The night porter knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","The house is fast asleep.","My mother gives me her coat.","My key sticks a little.","My voice sounds like hers.","The mirror gives me her face."]},{"path":[0,4,8,12,13,9,5,1,2,6,10,14,15,11,7,3],"lines":["The night porter is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","The house knows my name.","A woman in blue takes the lift.","My key sounds like hers.","My voice sticks a little.","The smell of rain comes down the stairs."]},{"path":[0,1,2,3,7,6,5,4,8,12,13,9,10,11,15,14],"lines":["The night porter knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","The house is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","My key sticks a little.","My voice sounds like hers."]},{"path":[0,1,2,3,7,6,5,4,8,12,13,9,10,14,15,11],"lines":["The night porter knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","The house is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","My key sounds like hers.","My voice sticks a little."]},{"path":[0,1,2,3,7,6,10,11,15,14,13,9,5,4,8,12],"lines":["The night porter knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","My key sticks a little.","My voice sounds like hers.","The mirror gives me her coat.","The house is fast asleep.","My mother gives me her face."]},{"path":[0,1,2,3,7,6,10,11,15,14,13,12,8,9,5,4],"lines":["The night porter knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","My key sticks a little.","My voice sounds like hers.","The mirror gives me her face.","My mother gives me her coat.","The house is fast asleep."]},{"path":[0,1,2,6,5,4,8,12,13,9,10,14,15,11,7,3],"lines":["The night porter knows my name.","A woman in blue takes the lift.","The house is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","My key sounds like hers.","My voice sticks a little.","The smell of rain comes down the stairs."]},{"path":[0,1,5,4,8,12,13,9,10,14,15,11,7,3,2,6],"lines":["The night porter knows my name.","The house is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","My key sounds like hers.","My voice sticks a little.","The smell of rain comes down the stairs.","A woman in blue takes the lift."]},{"path":[0,1,5,4,8,12,13,9,10,14,15,11,7,6,2,3],"lines":["The night porter knows my name.","The house is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","My key sounds like hers.","My voice sticks a little.","The smell of rain takes the lift.","A woman in blue comes down the stairs."]},{"path":[0,4,5,1,2,3,7,6,10,11,15,14,13,9,8,12],"lines":["The night porter is fast asleep.","The house knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","My key sticks a little.","My voice sounds like hers.","The mirror gives me her coat.","My mother gives me her face."]},{"path":[0,4,5,1,2,3,7,6,10,11,15,14,13,12,8,9],"lines":["The night porter is fast asleep.","The house knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","My key sticks a little.","My voice sounds like hers.","The mirror gives me her face.","My mother gives me her coat."]},{"path":[0,4,8,9,5,1,2,3,7,6,10,11,15,14,13,12],"lines":["The night porter is fast asleep.","My mother gives me her coat.","The house knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","My key sticks a little.","My voice sounds like hers.","The mirror gives me her face."]},{"path":[0,4,8,12,13,9,5,1,2,3,7,6,10,11,15,14],"lines":["The night porter is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","The house knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","My key sticks a little.","My voice sounds like hers."]},{"path":[0,4,8,12,13,9,5,1,2,3,7,6,10,14,15,11],"lines":["The night porter is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","The house knows my name.","A woman in blue comes down the stairs.","The smell of rain takes the lift.","My key sounds like hers.","My voice sticks a little."]},{"path":[0,4,8,12,13,9,10,14,15,11,7,3,2,6,5,1],"lines":["The night porter is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","My key sounds like hers.","My voice sticks a little.","The smell of rain comes down the stairs.","A woman in blue takes the lift.","The house knows my name."]},{"path":[0,4,8,12,13,9,10,14,15,11,7,6,5,1,2,3],"lines":["The night porter is fast asleep.","My mother gives me her face.","The mirror gives me her coat.","My key sounds like hers.","My voice sticks a little.","The smell of rain takes the lift.","The house knows my name.","A woman in blue comes down the stairs."]}]
+const entrances=[{"slug":"porter","start":0,"name":"The night porter","paths":[[0,1,2,3,7,6,5,4,8,9,10,11,15,14,13,12],[0,4,8,12,13,9,5,1,2,6,10,14,15,11,7,3],[0,1,2,3,7,6,5,4,8,12,13,9,10,11,15,14],[0,1,2,3,7,6,5,4,8,12,13,9,10,14,15,11],[0,1,2,3,7,6,10,11,15,14,13,9,5,4,8,12],[0,1,2,3,7,6,10,11,15,14,13,12,8,9,5,4],[0,1,2,6,5,4,8,12,13,9,10,14,15,11,7,3],[0,1,5,4,8,12,13,9,10,14,15,11,7,3,2,6],[0,1,5,4,8,12,13,9,10,14,15,11,7,6,2,3],[0,4,5,1,2,3,7,6,10,11,15,14,13,9,8,12],[0,4,5,1,2,3,7,6,10,11,15,14,13,12,8,9],[0,4,8,9,5,1,2,3,7,6,10,11,15,14,13,12],[0,4,8,12,13,9,5,1,2,3,7,6,10,11,15,14],[0,4,8,12,13,9,5,1,2,3,7,6,10,14,15,11],[0,4,8,12,13,9,10,14,15,11,7,3,2,6,5,1],[0,4,8,12,13,9,10,14,15,11,7,6,5,1,2,3]]},{"slug":"woman","start":2,"name":"A woman in blue","paths":[[2,3,7,6,10,11,15,14,13,12,8,9,5,4,0,1],[2,6,5,1,0,4,8,12,13,9,10,14,15,11,7,3],[2,3,7,6,5,1,0,4,8,9,10,11,15,14,13,12],[2,3,7,6,5,1,0,4,8,12,13,9,10,11,15,14],[2,3,7,6,5,1,0,4,8,12,13,9,10,14,15,11],[2,3,7,6,10,11,15,14,13,9,5,1,0,4,8,12],[2,3,7,6,10,11,15,14,13,12,8,9,5,1,0,4]]},{"slug":"house","start":5,"name":"The house","paths":[[5,4,0,1,2,3,7,6,10,11,15,14,13,12,8,9],[5,1,0,4,8,12,13,9,10,14,15,11,7,3,2,6],[5,1,0,4,8,12,13,9,10,14,15,11,7,6,2,3],[5,4,0,1,2,3,7,6,10,11,15,14,13,9,8,12]]},{"slug":"rain","start":7,"name":"The smell of rain","paths":[[7,6,10,11,15,14,13,12,8,9,5,4,0,1,2,3],[7,3,2,6,5,1,0,4,8,12,13,9,10,14,15,11],[7,3,2,6,5,1,0,4,8,9,10,11,15,14,13,12],[7,3,2,6,5,1,0,4,8,12,13,9,10,11,15,14],[7,3,2,6,10,11,15,14,13,9,5,1,0,4,8,12],[7,3,2,6,10,11,15,14,13,12,8,9,5,1,0,4],[7,3,2,6,10,11,15,14,13,12,8,9,5,4,0,1]]},{"slug":"mother","start":8,"name":"My mother","paths":[[8,9,5,4,0,1,2,3,7,6,10,11,15,14,13,12],[8,12,13,9,10,14,15,11,7,3,2,6,5,1,0,4],[8,12,13,9,5,4,0,1,2,3,7,6,10,11,15,14],[8,12,13,9,5,4,0,1,2,3,7,6,10,14,15,11],[8,12,13,9,5,4,0,1,2,6,10,14,15,11,7,3],[8,12,13,9,10,14,15,11,7,3,2,6,5,4,0,1],[8,12,13,9,10,14,15,11,7,6,5,4,0,1,2,3]]},{"slug":"key","start":10,"name":"My key","paths":[[10,11,15,14,13,12,8,9,5,4,0,1,2,3,7,6],[10,14,15,11,7,3,2,6,5,1,0,4,8,12,13,9],[10,11,15,14,13,12,8,9,5,4,0,1,2,6,7,3],[10,14,15,11,7,3,2,6,5,1,0,4,8,9,13,12]]},{"slug":"mirror","start":13,"name":"The mirror","paths":[[13,12,8,9,5,4,0,1,2,3,7,6,10,11,15,14],[13,9,10,14,15,11,7,3,2,6,5,1,0,4,8,12],[13,12,8,9,5,4,0,1,2,3,7,6,10,14,15,11],[13,12,8,9,5,4,0,1,2,6,10,14,15,11,7,3],[13,12,8,9,10,14,15,11,7,3,2,6,5,1,0,4],[13,12,8,9,10,14,15,11,7,3,2,6,5,4,0,1],[13,12,8,9,10,14,15,11,7,6,5,4,0,1,2,3]]},{"slug":"voice","start":15,"name":"My voice","paths":[[15,14,13,12,8,9,5,4,0,1,2,3,7,6,10,11],[15,11,7,3,2,6,5,1,0,4,8,12,13,9,10,14],[15,11,7,3,2,6,5,1,0,4,8,9,10,14,13,12],[15,11,7,3,2,6,10,14,13,9,5,1,0,4,8,12],[15,11,7,3,2,6,10,14,13,12,8,9,5,1,0,4],[15,11,7,3,2,6,10,14,13,12,8,9,5,4,0,1],[15,11,7,6,10,14,13,12,8,9,5,4,0,1,2,3],[15,11,10,14,13,12,8,9,5,4,0,1,2,3,7,6],[15,11,10,14,13,12,8,9,5,4,0,1,2,6,7,3],[15,14,10,11,7,3,2,6,5,1,0,4,8,9,13,12],[15,14,10,11,7,3,2,6,5,1,0,4,8,12,13,9],[15,14,13,9,10,11,7,3,2,6,5,1,0,4,8,12],[15,14,13,12,8,9,5,4,0,1,2,6,10,11,7,3],[15,14,13,12,8,9,10,11,7,3,2,6,5,1,0,4],[15,14,13,12,8,9,10,11,7,3,2,6,5,4,0,1],[15,14,13,12,8,9,10,11,7,6,5,4,0,1,2,3]]}]
+const words=["The night porter","knows my name.","A woman in blue","comes down the stairs.","is fast asleep.","The house","takes the lift.","The smell of rain","My mother","gives me her coat.","My key","sticks a little.","gives me her face.","The mirror","sounds like hers.","My voice"]
 const el=id=>document.getElementById(id)
 const fig=document.querySelector('figure')
-const panes=[...document.querySelectorAll('figure [id^="pane-"]')]
-const choice=el('editions')
-const point=i=>[16*(i%4),16*Math.floor(i/4)]
-let current,selected=-1
+const panes=words.map((_,i)=>el('pane-'+i))
+const origin=el('origin'), choice=el('editions')
+const point=(i,step=16)=>[step*(i%4),step*Math.floor(i/4)]
+const labels=['By corridor','By lift']
+const number=i=>String(i+1).padStart(2,'0')
+const hashFor=(entry,i)=>entry===entrances[0]&&i===0?'':'#'+entry.slug+'-'+(['corridor','lift'][i]||number(i))
+let entrance, path, selected=-1
+
 function mark(line){
-  selected=(line===selected)?-1:line
-  const lit=current.path.slice(2*selected,2*selected+2)
+  selected=line===selected?-1:line
+  const lit=selected<0?[]:path.slice(2*selected,2*selected+2)
   fig.classList.toggle('marked',selected>=0)
-  el('clear').disabled=selected<0
-  panes.forEach((p,i)=>p.classList.toggle('lit',selected>=0&&lit.includes(i)))
-  Array.from(el('poem').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)))
+  el('hint').hidden=selected>=0
+  el('begin').hidden=selected<=0
+  el('clear').hidden=selected<0
+  panes.forEach((p,i)=>{
+    p.classList.toggle('lit',lit.includes(i))
+    p.setAttribute('aria-pressed',lit.includes(i))
+  })
+  Array.from(el('poem').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
   el('pair').setAttribute('visibility',selected<0?'hidden':'visible')
-  if(selected>=0){
-    lit.forEach((p,i)=>point(p).forEach((v,j)=>el('pair').setAttribute('xy'[j]+(i+1),v)))
-  }
+  lit.forEach((p,i)=>point(p).forEach((v,j)=>el('pair').setAttribute('xy'[j]+(i+1),v)))
 }
+
 function openPage(n){
-  const i=(n+readings.length)%readings.length
+  const paths=entrance.paths
+  const i=(n+paths.length)%paths.length
   choice.selectedIndex=i
-  current=readings[i]
+  path=paths[i]
   document.querySelector('h1').textContent=choice.options[i].text
-  document.querySelector('.index').textContent=String(i+1).padStart(2,'0')+' / '+readings.length
-  el('trail').setAttribute('points',current.path.map(p=>point(p).join(',')).join(' '))
-  el('poem').replaceChildren(...current.lines.map((text,k)=>{
+  document.querySelector('.index').textContent=number(i)+' / '+String(paths.length).padStart(2,'0')
+  el('trail').setAttribute('points',path.map(p=>point(p).join(',')).join(' '))
+  el('poem').replaceChildren(...Array.from({length:8},(_,k)=>{
     const b=document.createElement('button')
-    b.textContent=text
+    b.textContent=words[path[2*k]]+' '+words[path[2*k+1]]
     b.onclick=()=>mark(k)
     return b
   }))
   mark(-1)
+  const hash=hashFor(entrance,i)
+  if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash)
+  el('copy').textContent='Copy link'
+  el('permalink').hidden=true
 }
+
+function placeDot(dot,start,step){
+  const [x,y]=point(start,step)
+  dot.setAttribute('cx',x)
+  dot.setAttribute('cy',y)
+}
+
+function enter(entry,page){
+  entrance=entry
+  origin.value=entry.slug
+  choice.replaceChildren(...entry.paths.map((_,i)=>new Option(labels[i]||'Walk '+number(i),i)))
+  const [x,y]=point(entry.start,1)
+  el('star').setAttribute('transform','translate('+(115+280*x)+' '+(274+172*y)+')')
+  el('map').setAttribute('aria-label','Reading path starting at “'+entry.name+'”')
+  placeDot(el('dot'),entry.start,16)
+  labels.forEach((label,i)=>{
+    const door=el('door-'+i), route=entry.paths[i]
+    door.querySelector('path').setAttribute('d','M'+route.map(p=>point(p,19).join(' ')).join('L'))
+    placeDot(door.querySelector('circle'),entry.start,19)
+    const direction=route[1]-route[0]
+    const cue=i?(direction>0?'Down, then up.':'Up, then down.'):(direction>0?'Right, then left.':'Left, then right.')
+    door.querySelector('text:last-child').textContent=cue
+    door.setAttribute('aria-label',label+' from “'+entry.name+'”')
+  })
+  openPage(page)
+}
+
+// Each lit sentence has exactly one of the two main ways in.
+el('begin').onclick=()=>{
+  const [a,b]=path.slice(2*selected,2*selected+2)
+  const entry=entrances.find(e=>e.start===a)
+  enter(entry,entry.paths.findIndex(p=>p[1]===b))
+  origin.focus({preventScroll:true})
+}
+origin.replaceChildren(...entrances.map(e=>new Option(e.name,e.slug)))
+origin.onchange=()=>enter(entrances[origin.selectedIndex],choice.selectedIndex===1?1:0)
 choice.onchange=()=>openPage(choice.selectedIndex)
-panes.forEach((pane,i)=>pane.onclick=()=>mark(Math.floor(current.path.indexOf(i)/2)))
 el('prev').onclick=()=>openPage(choice.selectedIndex-1)
 el('next').onclick=()=>openPage(choice.selectedIndex+1)
 el('clear').onclick=()=>mark(-1)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mark(-1)})
-openPage(0)
+
+function asButton(node,action){
+  node.setAttribute('role','button')
+  node.setAttribute('tabindex','0')
+  node.onclick=action
+  node.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();action()}
+  }
+}
+fig.querySelector('svg').setAttribute('role','group')
+el('description').textContent='A star marks the first window. Use arrow keys to move between windows. Choose one to light its sentence, or use the two paths below.'
+panes.forEach((pane,i)=>{
+  pane.setAttribute('aria-label',words[i])
+  asButton(pane,()=>mark(Math.floor(path.indexOf(i)/2)))
+  // The whole facade takes one Tab stop. Keep the two doors within easy reach.
+  pane.tabIndex=i===0?0:-1
+  pane.onfocus=()=>panes.forEach(p=>p.tabIndex=p===pane?0:-1)
+  pane.addEventListener('keydown',e=>{
+    const delta={ArrowUp:-4,ArrowDown:4,ArrowLeft:-1,ArrowRight:1}[e.key]
+    if(!delta)return
+    e.preventDefault()
+    const j=i+delta
+    if(panes[j]&&Math.abs(i%4-j%4)<=1)panes[j].focus()
+  })
+})
+labels.forEach((_,i)=>asButton(el('door-'+i),()=>openPage(i)))
+
+function readAddress(){
+  for(const entry of entrances){
+    const i=entry.paths.findIndex((_,j)=>hashFor(entry,j)===location.hash)
+    if(i>=0)return enter(entry,i)
+  }
+  enter(entrances[0],0)
+}
+window.addEventListener('hashchange',readAddress)
+el('copy').hidden=location.protocol==='file:'
+el('copy').onclick=async()=>{
+  const url=location.href
+  try{
+    await navigator.clipboard.writeText(url)
+    if(url===location.href)el('copy').textContent='Link copied'
+  }catch{
+    if(url!==location.href)return
+    const field=el('permalink')
+    field.hidden=false
+    field.value=url
+    field.focus()
+    field.select()
+  }
+}
+readAddress()
 </script>
 </html>

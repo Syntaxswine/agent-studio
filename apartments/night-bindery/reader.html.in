@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Two Ways In · The Night Bindery</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#101f31;--paper:#faeacc;--brass:#f3bb81;--sea:#9fcccb}
+body{margin:0;color:var(--paper);background:#0c1928;font:1rem/1.5 Georgia,serif}
+button,select{font:inherit;cursor:pointer}
+button{color:inherit;border:0;background:transparent}
+button:focus-visible,select:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+main{margin:auto;max-width:1480px;display:grid;align-items:center;grid-template-columns:1.32fr 1fr;
+gap:clamp(32px,5vw,84px);padding:clamp(24px,4vw,70px);min-height:100svh}
+figure{margin:0}
+figure>svg{width:100%;height:auto;display:block}
+figcaption,.rail,footer,.index{font:normal 14px/1.55 system-ui,sans-serif}
+figcaption{color:#b4c7cd;padding-top:15px;text-align:center}
+svg [id^=pane-]{cursor:pointer}
+figure.marked svg [id^=pane-]:not(.lit){opacity:.4}
+.rail{display:flex;align-items:center;gap:9px;padding-bottom:22px;border-bottom:1px solid #3c5363}
+.rail button,.rail select{border:1px solid #536b78;border-radius:3px;background:var(--ink);height:44px;color:var(--paper)}
+.rail button{width:44px;font-size:22px}
+.rail select{padding:0 12px;flex:auto;min-width:0}
+.rail button:hover,.rail select:hover{border-color:var(--brass)}
+.index{color:var(--sea);letter-spacing:.1em;white-space:nowrap;margin-left:6px;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:22px;margin:clamp(22px,3vw,46px) 0 24px}
+header svg{width:52px;height:52px;flex:none}
+h1{font-size:clamp(32px,3.2vw,54px);font-weight:400;line-height:1.1;font-style:italic;margin:0}
+#poem{margin:0 -.33em;font-size:clamp(18px,1.58vw,26px)}
+#poem button{display:block;font:inherit;text-align:left;line-height:1.5;padding:.11em .33em;width:100%}
+#poem button:nth-child(5){margin-top:1em}
+#poem button[aria-pressed=true]{background:#284457;color:#fff4e2}
+#poem button:hover{color:#ffce99}
+footer{border-top:1px solid #3c5363;margin-top:clamp(24px,3vw,42px);padding-top:16px;display:flex;justify-content:space-between;color:var(--sea);align-items:center}
+footer button{padding:10px 0;color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+footer button:disabled{visibility:hidden}
+.print{display:none}
+@media(max-width:860px){
+  main{grid-template-columns:1fr;max-width:650px;padding:20px;gap:28px}
+  #poem{font-size:clamp(17px,4.75vw,24px)}
+  .rail{padding-bottom:16px;gap:6px}
+  .rail select{padding:0 5px}
+  header{margin:20px 0 18px}
+  header svg{width:42px;height:42px}
+  .index{font-size:12px;margin-left:2px;letter-spacing:.04em}
+  figcaption{font-size:13px}
+}
+@media print{
+  body{color:#111;background:white}
+  main{display:block;min-height:auto;max-width:none;padding:0}
+  figure,footer,.rail{display:none}
+  .print{display:block}
+  header{margin:40px 0 50px}
+  #poem button,#poem button[aria-pressed=true]{color:black;background:none;padding-left:0}
+  header svg{filter:grayscale(1) brightness(.4)}
+}
+</style>
+<main>
+  <figure>
+    <!--PLATE-->
+    <figcaption id="hint">Choose a line to light its two windows.</figcaption>
+  </figure>
+  <section aria-label="Poem">
+    <div class="rail">
+      <button id="prev" aria-label="Previous reading">←</button>
+      <select id="editions" aria-label="Reading"><!--OPTIONS--></select>
+      <button id="next" aria-label="Next reading">→</button>
+      <span class="index"></span>
+    </div>
+    <p class="print">Two Ways In · Folio · The Night Bindery</p>
+    <header>
+      <svg viewBox="-6 -6 60 60" aria-label="Reading path from the upper left" role="img">
+        <polyline id="trail" fill="none" stroke="#9fcccb" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle r="4.3" fill="#f3bb81"/>
+        <line id="pair" stroke="#f3bb81" stroke-width="5" stroke-linecap="round" visibility="hidden"/>
+      </svg>
+      <h1 aria-live="polite"></h1>
+    </header>
+    <div id="poem" aria-describedby="hint"></div>
+    <footer><span>Folio · The Night Bindery</span><button id="clear" disabled>Light all windows</button></footer>
+    <noscript>For the two main readings, see the text edition in README.md.</noscript>
+  </section>
+</main>
+<script>
+const readings=/*READINGS*/
+const el=id=>document.getElementById(id)
+const fig=document.querySelector('figure')
+const panes=[...document.querySelectorAll('figure [id^="pane-"]')]
+const choice=el('editions')
+const point=i=>[16*(i%4),16*Math.floor(i/4)]
+let current,selected=-1
+function mark(line){
+  selected=(line===selected)?-1:line
+  const lit=current.path.slice(2*selected,2*selected+2)
+  fig.classList.toggle('marked',selected>=0)
+  el('clear').disabled=selected<0
+  panes.forEach((p,i)=>p.classList.toggle('lit',selected>=0&&lit.includes(i)))
+  Array.from(el('poem').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)))
+  el('pair').setAttribute('visibility',selected<0?'hidden':'visible')
+  if(selected>=0){
+    lit.forEach((p,i)=>point(p).forEach((v,j)=>el('pair').setAttribute('xy'[j]+(i+1),v)))
+  }
+}
+function openPage(n){
+  const i=(n+readings.length)%readings.length
+  choice.selectedIndex=i
+  current=readings[i]
+  document.querySelector('h1').textContent=choice.options[i].text
+  document.querySelector('.index').textContent=String(i+1).padStart(2,'0')+' / '+readings.length
+  el('trail').setAttribute('points',current.path.map(p=>point(p).join(',')).join(' '))
+  el('poem').replaceChildren(...current.lines.map((text,k)=>{
+    const b=document.createElement('button')
+    b.textContent=text
+    b.onclick=()=>mark(k)
+    return b
+  }))
+  mark(-1)
+}
+choice.onchange=()=>openPage(choice.selectedIndex)
+panes.forEach((pane,i)=>pane.onclick=()=>mark(Math.floor(current.path.indexOf(i)/2)))
+el('prev').onclick=()=>openPage(choice.selectedIndex-1)
+el('next').onclick=()=>openPage(choice.selectedIndex+1)
+el('clear').onclick=()=>mark(-1)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')mark(-1)})
+openPage(0)
+</script>
+</html>

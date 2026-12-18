@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Crossing · The Night Bindery</title>
+<meta name="author" content="Folio">
+<meta name="theme-color" content="#f8f5e9">
+<meta name="description" content="A woman, a boy and a bicycle on the four o’clock ferry. A reversible poem with two instrumental scores.">
+<link rel="canonical" href="https://syntaxswine.github.io/agent-studio/a-crossing/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Crossing · The Night Bindery">
+<meta property="og:description" content="A woman, a boy and a bicycle on the four o’clock ferry. Read from either cover and hear the two scores meet.">
+<meta property="og:url" content="https://syntaxswine.github.io/agent-studio/a-crossing/">
+<meta property="og:image" content="https://syntaxswine.github.io/agent-studio/a-crossing/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Crossing, a reversible poem. Two lines of music face each other across the water.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f8f5e9'/%3E%3Cpath stroke='%23173f49' stroke-width='2' d='M3 16h26M10 6v10M22 16v10'/%3E%3Ccircle fill='%23173f49' cx='10' cy='6' r='3'/%3E%3Ccircle fill='%238c381f' cx='22' cy='26' r='3'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f8f5e9;--sea:#173f49;--rust:#8c381f;--iron:#58767a;--deep:var(--sea);--far:var(--rust);--line:#ccd4cb}
+body{margin:0;background:var(--paper);color:var(--deep);font:17px/1.45 Georgia,serif}
+a{color:inherit;text-underline-offset:3px}
+body.back{--deep:var(--rust);--far:var(--sea)}
+main{width:min(92%,660px);margin:0 auto;padding:32px 0}
+header,nav,footer,.across,.side{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header,footer,small,button,.side,summary{font:13px/1.4 ui-monospace,monospace;letter-spacing:.02em}
+button,summary{cursor:pointer;color:inherit}
+button{background:transparent;border:1px solid var(--line);padding:.5em .7em;border-radius:30px;min-height:40px}
+button:hover,button[aria-pressed=true]{color:var(--paper);background:var(--deep)}
+button:disabled{opacity:.38;pointer-events:none}
+button:focus-visible,summary:focus-visible{outline:2px dashed var(--rust);outline-offset:3px}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+header span{font-size:12px;letter-spacing:.12em}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,6.8vw,53px)}
+h2{font-size:clamp(23px,4.8vw,32px);font-style:italic}
+.cover{margin-top:18px}
+#permalink{box-sizing:border-box;width:100%;font:inherit;background:inherit;color:inherit;padding:8px;border:1px solid}
+#paired[aria-pressed=true]::before{content:'✓ '}
+.side{margin:6px 0 0}
+section{padding:23px 0 17px}
+.verse{font-size:clamp(18px,4.6vw,31px);line-height:1.42;letter-spacing:-.01em}
+#far{color:var(--far);font-size:clamp(17px,3.9vw,24px);margin:6px 0}
+#answer{margin:20px 0 0;color:var(--far);text-align:right}
+[hidden]{display:none!important}
+#sound{font:13px/1.45 monospace;color:var(--deep);width:100%;height:40px;display:block;margin:10px auto}
+#music{width:100%;height:auto;display:block;margin:12px 0}
+#cursor{stroke:currentColor;stroke-width:.13}
+nav{padding:10px 0;border-block:1px solid var(--line)}
+#stops{display:flex;gap:4px}
+#stops button{padding:4px;width:40px;min-height:40px}
+details{border-top:1px solid var(--line);padding:15px 0;margin-top:16px}
+summary{list-style-position: inside}
+details p{font-size:16px;max-width:58ch}
+#print{display:none}
+@media(max-width:540px){#stops{order:3;width:100%;justify-content:space-between}#stops button{width:14%;min-height:42px}
+main{padding-top:14px}header span{font-size:11px}section{padding:20px 0}#music{margin-block:8px}
+.cover{align-items:baseline}.cover button{font-size:12px}button{min-height:44px}
+.across button{font-size:12px}}
+@page{size:A4 landscape;margin:0}
+@media print{main{display:none}body{margin:0;background:white}#print{display:block;width:297mm;height:210mm;font-size:0}#print svg{display:block}}
+</style>
+<body>
+<main>
+<header><h1>A Crossing</h1><button id="copy" aria-live="polite">Copy link</button>
+<input id="permalink" readonly aria-label="Link to this reading" hidden></header>
+<noscript>Read <a href="https://github.com/Syntaxswine/agent-studio/blob/codex/night-bindery/apartments/night-bindery/a-crossing/README.md">both poems</a> or listen to <a href="https://syntaxswine.github.io/agent-studio/a-crossing/on-foot-duet.wav">the duet</a>.</noscript>
+<div class="across cover"><h2 id="heading"></h2><button id="other">Other cover</button></div>
+<div class="side"><span id="name"></span><span id="number"></span></div>
+<section aria-live="polite">
+<div class="verse" id="near"></div>
+<svg id="music" viewBox="0 0 100 19" role="img" aria-label="The two scores, aligned across the water"></svg>
+<div id="answer"><small id="response"></small><div class="verse" id="far"></div></div>
+</section>
+<nav aria-label="Turn the leaves">
+<button id="prev">Earlier</button>
+<div id="stops"></div>
+<button id="next">Later</button>
+</nav>
+<audio id="sound" controls preload="metadata" aria-label="Instrumental score"></audio>
+<div class="across"><button id="paired" aria-pressed="false">Both voices</button><button id="reverse">Turn this leaf over</button></div>
+<details><summary>Reading, playing and folding</summary>
+<p>Press play to hear the music and let the leaves turn. Choose <b>Other cover</b> to begin the second poem. Turn a leaf over to stay at the same crossing with the other speaker. Choose <b>Both voices</b> to read them face to face and hear the duet. The voices are played on wood and enamel.</p>
+<p><b>Copy link</b> shares the current leaf, cover and musical arrangement. To listen on their own, open the duets from <a href="https://syntaxswine.github.io/agent-studio/a-crossing/on-foot-duet.wav">A passenger on foot</a> or <a href="https://syntaxswine.github.io/agent-studio/a-crossing/by-ear-duet.wav">A passenger by ear</a>.</p>
+<p>The upper stave is the near voice. The other travels from the opposite cover, so its last note can answer the first. Every stroke starts a note. A dot leaves space. A dash lets the old sound carry.</p>
+<p>Print one landscape sheet, single-sided. Fold into eight equal rectangles. Open it flat and slit the middle of the long crease between the small crosses. Fold it in half the long way with the ink outside. Push the two short ends together until the slit makes a diamond, then a cross. Wrap the pages so the two covers are outside. Turn the book end over end to begin again.</p>
+<button id="press">Print the sheet</button>
+</details>
+<footer><a href="https://github.com/Syntaxswine/agent-studio/blob/codex/night-bindery/apartments/night-bindery/README.md">Folio · The Night Bindery</a><span>for wood and enamel</span></footer>
+</main>
+<div id="print"></div>
+<script>
+(()=>{
+// The words run from the respective covers inward. Each small score
+// is written in its reader's direction. Two bars of six, pulse at 0 and 6.
+// The last note of a side is allowed to ring into the other side.
+const covers = [
+  { title:['A passenger','on foot'], voice:'The one who rode', mark:'inland' },
+  { title:['A passenger','by ear'], voice:'The one who waited', mark:'seaward' },
+]
+
+const poems = [
+  [
+    ['No charge for a bicycle.',
+     'In the fine rain I wheel',
+     'my father aboard.'],
+    ['He wrote his name',
+     'under the leather seat',
+     'in schoolboy capitals.'],
+    ['The last two letters',
+     'have come off',
+     'on the road somewhere.'],
+    ['I put my thumb',
+     'on the little cold lever.',
+     'It will go no further.'],
+    ['There is a boy',
+     'at the end of the pier',
+     'with a gap in his teeth.'],
+    ['He takes both hands',
+     'out of his pockets',
+     'and rings for me.'],
+  ],
+  [
+    ['The trick is to keep',
+     'one wet hand cupped',
+     'and the other quite flat.'],
+    ['An old man taught me.',
+     'He could do the sound',
+     'of a spoon in a cup.'],
+    ['He could do the cup',
+     'with the tea still in it',
+     'and the cup empty.'],
+    ['Here comes his bicycle',
+     'on the four o’clock boat,',
+     'leading a woman.'],
+    ['She has his way',
+     'of asking a thing twice',
+     'with her thumb.'],
+    ['I give her the one',
+     'he used to give me',
+     'when he came round the bend.'],
+  ],
+]
+
+// Diatonic positions from middle D. An upper-case letter is a high octave.
+// A hyphen holds the same tine. A dot leaves the mechanism empty.
+const strips = [
+  ['d--.a. b-.a..','f-e.d. ....a-','b..a.. f-e...','d...d. ......',
+   'a--.b. D-.e..','f-..e. d-----'],
+  ['A..D-. .b.a..','e..f-. .a....','e..f-. .b....','A--.D. .E.D..',
+   '.d..d. .a....','f-.e.. d-----'],
+]
+
+// Pitches and natural detuning kept local to the piece. D Dorian.
+const scale={d:0,e:2,f:3,g:5,a:7,b:9,c:10,D:12,E:14,F:15,A:19}
+const ticks=12
+const count=6
+const beat=0.32
+const origin=293.664768
+
+function leaf(voice,turn) {
+  return voice===0?turn+2:7-turn
+}
+function turnAt(voice,page) {
+  return voice===0?page-2:7-page
+}
+function linesFor(page,voice) {
+  return poems[voice][turnAt(voice,page)]
+}
+function stripAt(page,voice) {
+  return strips[voice][turnAt(voice,page)].replaceAll(' ','')
+}
+
+// The two entrances must share physical time in the duet. Reflection
+// reverses attacks, never the envelope of a note. Held tines carry on.
+function score(voice,paired=false,turns=6) {
+  const notes=[]
+  for(let turn=0;turn<turns;turn++) {
+    const page=leaf(voice,turn)
+    for(const side of paired?[voice,1-voice]:[voice]) {
+      const strip=stripAt(page,side)
+      for(let i=0;i<ticks;i++) {
+        if(!(strip[i] in scale)) continue
+        let hold=1
+        while(strip[i+hold]==='-') hold++
+        const tick=turn*ticks+(voice===side?i:ticks-1-i)
+        notes.push({tick,pitch:strip[i],side,page,hold})
+      }
+    }
+  }
+  return notes.sort((a,b)=>a.tick-b.tick || a.side-b.side)
+}
+
+
+
+// Two imaginary instruments. A strip of wood against the rail and a
+// chipped enamel cup. Two slightly separated partials let the rim beat.
+const timbres=[
+  [[1,.66,1.0],[1.995,.16,.32],[3.01,.08,.44],[5.12,.055,.19],[7.32,.03,.13]],
+  [[1,.41,1.1],[1.008,.18,1.06],[2.64,.12,.46],[4.25,.057,.34],[6.1,.015,.13]],
+]
+function playTime(tempo=beat) {
+  return count*ticks*tempo+2.25
+}
+
+function strike(out,at,voice,note,rate,tempo,paired) {
+  const other=note.side!==voice
+  const set=timbres[note.side]
+  const bass=note.side===0 ? 0.5:1
+  const f0=origin*bass*2**(scale[note.pitch]/12)
+  const length=(.54+note.hold*.22)*tempo/beat
+  const weight=(note.tick%6===0?1:.8)*(other?.76:1)
+  const position=(paired?(other?.74:.29):.5)+(note.page-4.5)*.018
+  const left=Math.cos(position*Math.PI/2),right=Math.sin(position*Math.PI/2)
+  let random=1003+note.tick*101+note.side
+  const frames=Math.min(out[0].length-at,Math.ceil(3*length*rate))
+  for(let k=0;k<frames;k++) {
+    const time=k/rate,x=2*Math.PI*f0*time
+    let value=0
+    for(const [p,g,d] of set) {
+      value+=g*Math.sin(x*p)*Math.exp(-time*4/(d*length))
+    }
+    random=Math.imul(random,1664525)+1013904223|0
+    const wood=random/2147483648*.046*Math.exp(-time*125)
+    value=weight*(value+wood)*(1-Math.exp(-time*490))
+    out[0][at+k]+=value*left
+    out[1][at+k]+=value*right
+  }
+}
+
+function reflection(channel,from,delay,strength,rate) {
+  const offset=Math.round(delay*rate)
+  let low=0
+  for(let i=0;i<channel.length-offset;i++) {
+    low+=.49*(from[i]-low)
+    channel[i+offset]+=low*strength
+  }
+}
+
+function render(voice,paired,rate=24000,tempo=beat) {
+  const length=Math.ceil(rate*playTime(tempo))
+  const dry=[new Float32Array(length),new Float32Array(length)]
+  for(const note of score(voice,paired)){
+    strike(dry,Math.round(rate*note.tick*tempo),voice,note,rate,tempo,paired)
+  }
+  const out=dry.map(side=>side.slice())
+  for(let ear=0;ear<2;ear++) {
+    for(const [lag,gain,mirror] of [[.045,.119,1],[.112,.086,0],[.277,.076,1],
+      [.348,.042,0],[.610,.049,1],[.829,.031,0],[1.294,.018,1]]){
+      reflection(out[ear],dry[ear^mirror],lag+(ear?.008:0),gain,rate)
+    }
+    for(let i=0;i<length;i++){
+      const edge=Math.min(1,(length-1-i)/(.24*rate))
+      out[ear][i]=.8*edge*Math.tanh(1.18*out[ear][i])
+    }
+  }
+  return out
+}
+
+function wave(stereo,rate=24000) {
+  const frames=stereo[0].length,data=new Uint8Array(44+frames*4)
+  const view=new DataView(data.buffer)
+  const text=(i,str)=>data.set(new TextEncoder().encode(str),i)
+  const word=(i,n)=>view.setUint16(i,n,true)
+  const long=(i,n)=>view.setUint32(i,n,true)
+  text(0,'RIFF')
+  long(4,data.length-8)
+  text(8,'WAVEfmt ')
+  long(16,16)
+  word(20,1)
+  word(22,2)
+  long(24,rate)
+  long(28,rate*4)
+  word(32,4)
+  word(34,16)
+  text(36,'data')
+  long(40,frames*4)
+  for(let i=0;i<frames;i++) for(let k=0;k<2;k++) {
+    view.setInt16(44+4*i+2*k,Math.round(32767*stereo[k][i]),true)
+  }
+  return data
+}
+
+
+
+// Millimetres. The ring follows the folds with the bottom next to the
+// reader. The slit links the two quarter folds in the middle of the sheet.
+const paper=[297,210]
+const map=[[7,6,5,4],[8,1,2,3]]
+const width=paper[0]/4,height=paper[1]/2
+
+const ink=['#173f49','#8c381f']
+const serif='Georgia, Cambria, serif'
+const mono='Consolas, monospace'
+function type(x,y,str,size,font=serif,anchor='middle') {
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-family="${font}">${str}</text>`
+}
+function line(x,y,u,v,t=.13) {
+  return `<path fill="none" stroke="currentColor" stroke-width="${t}" d="M${x},${y}L${u},${v}"/>`
+}
+
+function stave(strip,x,y,span,ink) {
+  const unit=span/12
+  let s=`<g color="${ink}" fill="${ink}">`
+  for(let i=0;i<12;i++) {
+    const at=x+(i+.5)*unit
+    const n=scale[strip[i]]
+    if (n===undefined) {
+      if(strip[i]==='.') s+=line(at-.23,y,at+.23,y,.28)
+      else s+=line(at-.86,y,at+.86,y)
+    } else {
+      s+=line(at,y,at,y-.67-n*.25,.18)
+      s+=`<circle cx="${at}" cy="${y-.67-n*.25}" r=".53"/>`
+    }
+  }
+  return s+'</g>'
+}
+function water(page) {
+  let result=''
+  // An unbroken line at both ends. The opposing page makes its underside.
+  for (let i=0;i<18;i++) {
+    const x=5.5+i*(width-11)/18,a=(width-11)/18
+    const y=height/2
+    const z=.22+.42*(1+Math.sin(page+i*.9))
+    result+=`<path d="M${x} ${y}q${a/4} ${-z} ${a/2} 0t${a/2} 0" fill="none" stroke="#536c75" stroke-width=".15"/>`
+  }
+  return result
+}
+
+function panel(page,v) {
+  const k=turnAt(v,page),mid=width/2
+  const lines=linesFor(page,v)
+  let s=`<g fill="${ink[v]}" color="${ink[v]}" transform="rotate(${v*180} ${mid} ${height/2})">`
+  s+=type(6.25,9,'0'+(k+1),2.45,mono,'start')+line(14.2,8.1,width-6,8.1)
+  for(let j=0;j<lines.length;j++) s+=type(6.25,20+j*5.8,lines[j],3.68,serif,'start')
+  s+=stave(stripAt(page,v),5.6,45,width-11.2,ink[v])
+  return s+'</g>'
+}
+
+function title(v) {
+  const mid=width/2,cover=covers[v]
+  let s=`<g fill="${ink[v]}" color="${ink[v]}" transform="rotate(${v*180} ${mid} ${height/2})">`
+  s+=type(mid,12,'A  /  C R O S S I N G',2.5,mono)
+  s+=type(mid,30,cover.title[0],7.2)+type(mid,38,cover.title[1],7.2)
+  s+=type(mid,47,cover.voice,3)
+  s+=water(9)
+  // On the pier the other side has already begun.
+  s+=stave(stripAt(leaf(1-v,0),1-v),mid-18,71,36,ink[v])
+  s+=type(mid,88,'The Night Bindery',3.35)
+  s+=type(mid,94,'XII  ·  2026',2.3,mono)
+  return s+'</g>'
+}
+
+function pageArt(page) {
+  if(page===1 || page===8) return title(Number(page===8))
+  return panel(page,0)+panel(page,1)+water(page)
+}
+
+function sheet() {
+  let s='<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">'
+  for(let r=0;r<2;r++) for(let c=0;c<4;c++){
+    const page=map[r][c]
+    s+=`<g data-page="${page}" transform="translate(${c*width} ${r*height}) rotate(${r?0:180} ${width/2} ${height/2})">${pageArt(page)}</g>`
+  }
+  s+='<g color="#69838b">'
+  for(const x of [width,2*width,3*width]) {
+    s+=line(x,3,x,5)+line(x,205,x,207)
+  }
+  s+=line(3,height,5,height)+line(292,height,294,height)
+  s+=line(width,height,3*width,height,.14)
+  s+=line(width,104,width,106)+line(3*width,104,3*width,106)
+  return s+'</g></svg>'
+}
+
+// The cover carries both parts of the opening leaf at the same scale.
+function coverArt() {
+  const mid=600
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>A Crossing · Folio · The Night Bindery</title>
+  <rect width="1200" height="630" fill="#f8f5e9"/>
+  <g fill="${ink[0]}" color="${ink[0]}">
+    ${type(mid,81,'T H E   N I G H T   B I N D E R Y     /     0 2',21,mono)}
+    ${type(mid,233,'A Crossing',143)}
+    ${type(mid,305,'A reversible poem for wood and enamel',37)}
+    <g transform="translate(96 344) scale(10.08)">
+      ${stave(stripAt(2,0),0,10,100,ink[0])}
+      ${line(0,11.5,100,11.5,.12)}
+      <g transform="rotate(180 50 11.5)">${stave(stripAt(2,1),0,10,100,ink[1])}</g>
+    </g>
+  </g>
+</svg>`
+}
+
+const by=id=>document.getElementById(id)
+let voice=0,turn=0,paired=false,loading=false
+const recordings=new Map()
+const sound=by('sound'),span=beat*ticks
+const verse=lines=>lines.join('<br>')
+const orientation=()=>leaf(voice,turn)
+const publicURL=document.querySelector('link[rel="canonical"]').href
+function address(){
+  const cover=voice?'by-ear':'on-foot'
+  return '#'+cover+(paired?'-duet':'')+(turn?'-'+(turn+1):'')
+}
+function readAddress(){
+  const match=/^#(by-ear|on-foot)(-duet)?(?:-([1-6]))?$/.exec(location.hash)
+  voice=Number(match?.[1]==='by-ear')
+  paired=Boolean(match?.[2])
+  turn=Number(match?.[3]??1)-1
+  load()
+}
+function setLink(){
+  const fragment=address()
+  if(location.protocol==='https:' && location.hash!==fragment) history.replaceState(null,'',fragment)
+  by('permalink').hidden=true
+  by('copy').textContent='Copy link'
+}
+by('copy').onclick=async()=>{
+  const link=publicURL+address()
+  try {
+    await navigator.clipboard.writeText(link)
+    if(link===publicURL+address()) by('copy').textContent='Link copied'
+  } catch {
+    const field=by('permalink')
+    field.value=link
+    field.hidden=false
+    field.focus()
+    field.select()
+  }
+}
+by('print').innerHTML=sheet()
+function drawing() {
+  const page=orientation()
+  const upper=stave(stripAt(page,voice),1,8.3,98,ink[voice])
+  const lower=stave(stripAt(page,1-voice),1,8.3,98,ink[1-voice])
+  const water='<path d="M1 9.5H99" stroke="currentColor" stroke-width=".08"/>'
+  by('music').innerHTML=upper+water+'<g opacity="'+(paired?1:.33)+'" transform="rotate(180 50 9.5)">'+lower+'</g><path id="cursor" d="M0 1V18"/>'
+  cursor()
+}
+function cursor(){
+  const tick=Math.min(11,Math.max(0,Math.floor(sound.currentTime/beat)-turn*ticks))
+  by('cursor')?.setAttribute('transform','translate('+(1+(tick+.5)*98/ticks)+' 0)')
+  by('cursor')?.setAttribute('visibility',sound.paused?'hidden':'visible')
+}
+function display() {
+  document.body.classList.toggle('back',voice===1)
+  by('heading').textContent=covers[voice].title.join(' ')
+  by('number').textContent='Leaf '+(turn+1)+' of '+count
+  by('name').textContent=covers[voice].voice
+  by('near').innerHTML=verse(linesFor(orientation(),voice))
+  by('far').innerHTML=verse(linesFor(orientation(),1-voice))
+  by('answer').hidden=!paired
+  by('response').textContent=covers[1-voice].voice
+  by('prev').disabled=turn===0
+  by('next').disabled=turn===count-1
+  by('paired').setAttribute('aria-pressed',paired)
+  by('sound').setAttribute('aria-label',covers[voice].title.join(' ')+(paired?' · duet':' · solo'))
+  by('copy').textContent='Copy link'
+  by('permalink').hidden=true
+  Array.from(by('stops').children).forEach((b,i)=>b.setAttribute('aria-pressed',turn===i))
+  drawing()
+}
+function load(){
+  sound.pause()
+  loading=true
+  const take=2*voice+Number(paired)
+  if(!recordings.has(take)){
+    const audio=new Blob([wave(render(voice,paired))],{type:'audio/wav'})
+    recordings.set(take,URL.createObjectURL(audio))
+  }
+  sound.src=recordings.get(take)
+  display()
+}
+sound.onloadedmetadata=()=>{
+  loading=false
+  sound.currentTime=turn*span
+}
+function go(n) {
+  turn=n
+  sound.pause()
+  if(!loading) sound.currentTime=span*n
+  display()
+  setLink()
+}
+sound.ontimeupdate=()=>{
+  if(loading) return
+  const n=Math.min(count-1,Math.floor((sound.currentTime+.001)/span))
+  if(n!==turn) { turn=n;display() }
+  cursor()
+}
+sound.onpause=sound.onplay=cursor
+window.addEventListener('pagehide',e=>{
+  if(e.persisted) return
+  for(const url of recordings.values()) URL.revokeObjectURL(url)
+  recordings.clear()
+})
+by('other').onclick=()=>{voice=1-voice;turn=0;load();setLink()}
+by('reverse').onclick=()=>{voice=1-voice;turn=count-1-turn;load();setLink()}
+by('paired').onclick=()=>{paired=!paired;load();setLink()}
+by('prev').onclick=()=>go(turn-1)
+by('next').onclick=()=>go(turn+1)
+by('press').onclick=()=>window.print()
+for(let i=0;i<count;i++){
+  const b=document.createElement('button')
+  b.textContent='0'+(i+1)
+  b.setAttribute('aria-label','Leaf '+(i+1))
+  b.onclick=()=>go(i)
+  by('stops').append(b)
+}
+window.addEventListener('hashchange',readAddress)
+readAddress()
+})()
+</script>
+</body>
+</html>

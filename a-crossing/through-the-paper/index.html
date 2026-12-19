@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Through the Paper · A Crossing · The Night Bindery</title>
+<meta name="theme-color" content="#07090e">
+<meta name="author" content="Syntaxswine &amp; Folio">
+<meta name="description" content="Two films shine through a single leaf. The scores meet on the same wooden note twice. A projection study by Syntaxswine and Folio.">
+<link rel="canonical" href="https://syntaxswine.github.io/agent-studio/a-crossing/through-the-paper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Night Bindery">
+<meta property="og:title" content="Through the Paper · A Crossing">
+<meta property="og:description" content="Two films shine through a single leaf. The scores meet on the same wooden note twice. A projection study by Syntaxswine and Folio.">
+<meta property="og:url" content="https://syntaxswine.github.io/agent-studio/a-crossing/through-the-paper/">
+<meta property="og:image" content="https://syntaxswine.github.io/agent-studio/a-crossing/through-the-paper/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A folded leaf standing on water carries the light of both musical scores.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../film/leaf.svg">
+<style>
+*{box-sizing:border-box}
+:root{background:#050608;color:#ebe9e3;color-scheme:dark;font:15px 'Segoe UI',system-ui,sans-serif}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 50% 52%,#111724 0%,#06080c 75%);--height:calc(100svh - 158px)}
+main{position:relative;isolation:isolate;cursor:pointer;overflow:hidden;height:min(40vw,var(--height));container-type:size}
+video{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;pointer-events:none}
+main:not(.pair) video.back{z-index:1;mix-blend-mode:lighten;transform:scaleX(-1);opacity:.84;mask-image:radial-gradient(ellipse 8.85% 43% at 50% 44%,black 77%,transparent 100%);mask-size:100% 100%;mask-size:min(100cqw,250cqh) min(40cqw,100cqh);mask-position:center;mask-repeat:no-repeat}
+main.pair{height:min(80vw,var(--height))}
+main.pair video{height:50%}
+main.pair video+video{top:50%}
+footer{width:min(92%,1500px);margin:0 auto;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+nav,section,h1,button{display:flex;align-items:center;gap:clamp(15px,2.3vw,38px)}
+nav{justify-content:space-between}
+h1{margin:0;font:italic normal clamp(21px,2vw,30px)/1.3 Georgia,serif;letter-spacing:-.025em;gap:14px}
+button{color:#bdc3cb;cursor:pointer;min-height:44px;padding:0;background:none;border:none;font:inherit;letter-spacing:.01em}
+button:hover,button[aria-pressed=true],button:focus-visible{color:white}
+#play{min-width:42px;color:#c1edff}
+#side[disabled]{opacity:.25;cursor:default}
+#full{width:24px}
+:focus-visible{outline:1px solid #ffc99e;outline-offset:2px}
+p{color:#ffce9d;text-align:center;margin:0 0 12px}
+.line{height:26px;position:relative;margin-bottom:8px}
+.line::before{content:"";height:2px;background:linear-gradient(to right,#ade2fd var(--time,0%),#3c4047 var(--time,0%));position:absolute;left:0;right:0;top:50%}
+.line input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;opacity:0}
+.line:focus-within{outline:1px solid #adddf6;outline-offset:2px}
+i{border:1px solid #b3dff6;background:#0e141c;position:absolute;left:20.13889%;top:calc(50% - 3px);width:8px;height:8px;transform:translate(-50%) rotate(45deg);pointer-events:none}
+i+i{left:79.86111%}
+i.lit{background:#e9f9ff;box-shadow:0 0 12px 3px #abdefb}
+.imprint{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;font-size:14px;color:#a6afbd;border-top:1px solid #252b35;margin-top:8px;flex-wrap:wrap}
+.imprint a{color:inherit;text-decoration:none}
+.imprint a:hover,.imprint a:focus-visible{color:white;text-decoration:underline;text-underline-offset:4px}
+.imprint a:nth-child(2){color:#b8e7ff;margin:auto}
+.imprint button{min-width:80px;justify-content:flex-end}
+#address{background:#151921;width:100%;font:inherit;padding:6px;color:#f3efe9;border:1px solid #506779}
+body:fullscreen footer{display:none}
+body:fullscreen main{cursor:none;height:100svh}
+@media(max-width:740px){nav{flex-direction:column;gap:6px}h1{font-size:24px}section{gap:18px;font-size:14px}body{--height:calc(100svh - 205px)}}
+@media(max-width:560px){
+ .imprint{font-size:13px;gap:4px 12px}
+ .imprint a:first-child{order:3;width:100%;text-align:center;margin-top:4px}
+ .imprint a:nth-child(2){margin:0}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body{--height:calc(100svh - 86px)}footer{padding:0 0 8px;position:relative}nav{flex-direction:row}
+ .imprint{position:absolute;width:100%;top:100%;margin:0}
+}
+</style>
+<body>
+<main title="Play or pause (Space) · Walk around (T) · Separate the films (D) · Full screen (F)">
+<video muted preload="metadata" playsinline poster="../film/on-foot.jpg" aria-label="On foot">
+<source media="(max-width: 1440px)" src="../film/on-foot-small.mp4" type="video/mp4">
+<source src="../film/on-foot.mp4" type="video/mp4">
+</video>
+<video muted preload="metadata" playsinline poster="../film/by-ear.jpg" class="back" aria-label="By ear">
+<source media="(max-width: 1440px)" src="../film/by-ear-small.mp4" type="video/mp4">
+<source src="../film/by-ear.mp4" type="video/mp4">
+</video>
+</main>
+<audio loop preload="metadata" src="through-the-paper.m4a"></audio>
+<footer>
+<div class="line">
+<i></i><i></i>
+<input type="range" min="0" max="30.5" step=".001" value="0" aria-label="Position in the duet">
+</div>
+<nav>
+<h1>Through the Paper</h1>
+<section>
+<button id="play">Play</button>
+<button id="side" title="Walk around the leaf (T)">Other face</button>
+<button id="pair" title="Show the two projections (D)" aria-pressed="false">Separate</button>
+<button id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+</section>
+</nav>
+<div class="imprint">
+<a href="https://github.com/Syntaxswine/agent-studio/tree/codex/night-bindery/apartments/night-bindery/a-crossing/film">Syntaxswine &amp; Folio</a>
+<a href="../film/">← A Crossing</a>
+<button id="copy" aria-live="polite">Copy link</button>
+</div>
+<input id="address" aria-label="Link to this projection" readonly hidden>
+<noscript>Listen to <a href="through-the-paper.m4a">the room score</a> or read <a href="../film/poems.txt">both poems</a>.</noscript>
+</footer>
+<p hidden role="alert">The projections could not load. Please reconnect and reload.</p>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), films=[...document.querySelectorAll('video')], room=$('audio')
+const stage=$('main'), slide=$('input'), marks=[...document.querySelectorAll('i')]
+const span=30.5, first=47.5/24
+let raf,preview=true
+function error(){ $('p').hidden=false }
+function draw(){
+  cancelAnimationFrame(raf)
+  const t=room.currentTime
+  $('.line').style.setProperty('--time',100*t/span+'%')
+  slide.value=t
+  marks.forEach((m,i)=>{
+    const dt=t-span*(i?57.5:14.5)/72
+    m.classList.toggle('lit',dt>=0&&dt<1.3)
+  })
+  if(room.paused)return
+  for(const v of films){
+    if(v.seeking)continue
+    let gap=t-v.currentTime
+    if(Math.abs(gap)>span/2)gap-=Math.sign(gap)*span
+    // The sound keeps time. After a loop or a seek, a succession of
+    // small time jumps only forces the decoder to restart each time.
+    if(Math.abs(gap)>.40)v.currentTime=t
+    else {
+      const rate=Math.abs(gap)>.009?1+Math.min(.40,Math.max(-.40,gap*7)):1
+      if(Math.abs(v.playbackRate-rate)>.006)v.playbackRate=rate
+    }
+  }
+  raf=requestAnimationFrame(draw)
+}
+function seek(t){
+  preview=false
+  for(const v of [...films,room])v.currentTime=Math.min(span-.5/24,t)
+  draw()
+}
+function pause(){
+  room.pause()
+  for(const v of films){
+    v.pause()
+    v.currentTime=room.currentTime
+  }
+  $('#play').textContent='Play'
+  draw()
+}
+function toggle(){
+  if(!room.paused){pause();return}
+  if(preview)seek(0)
+  for(const v of films){
+    v.muted=true
+    v.loop=true
+    v.playbackRate=1
+  }
+  for(const v of [...films,room])v.play().catch(e=>{if(e.name!=='AbortError'){pause();error()}})
+  $('#play').textContent='Pause'
+  draw()
+}
+function other(){
+  if(stage.classList.contains('pair'))return
+  films.forEach(v=>v.classList.toggle('back'))
+  if(location.protocol==='https:')history.replaceState(null,'',location.pathname+(films[0].classList.contains('back')?'#by-ear':''))
+  $('#copy').textContent='Copy link'
+  $('#address').hidden=true
+}
+function separate(){
+  const dual=stage.classList.toggle('pair')
+  $('#side').disabled=dual
+  $('#pair').textContent=dual?'Superpose':'Separate'
+  $('#pair').setAttribute('aria-pressed',String(dual))
+}
+function full(){
+  if(document.fullscreenElement)document.exitFullscreen()
+  else document.body.requestFullscreen?.()
+}
+for(const v of films){
+  v.addEventListener('error',error)
+  if(v.readyState>0)v.currentTime=first
+  else v.addEventListener('loadedmetadata',()=>{if(preview)v.currentTime=first},{once:true})
+}
+function readFace(){
+  if((location.hash==='#by-ear')!==films[0].classList.contains('back'))other()
+}
+addEventListener('hashchange',readFace)
+readFace()
+room.addEventListener('error',error)
+stage.onclick=$('#play').onclick=toggle
+$('#side').onclick=other
+$('#pair').onclick=separate
+$('#full').onclick=full
+slide.oninput=()=>seek(Number(slide.value))
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return
+  const key=e.key.toLowerCase()
+  if(key===' '&&(e.target.tagName!=='BUTTON'||document.fullscreenElement)){e.preventDefault();toggle()}
+  if(key==='t')other()
+  if(key==='d')separate()
+  if(key==='f')full()
+})
+</script>
+<script src="../film/share.js"></script>
+</body>
+</html>

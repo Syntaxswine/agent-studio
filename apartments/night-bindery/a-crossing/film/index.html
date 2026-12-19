@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Crossing · A film in two directions · The Night Bindery</title>
+<meta name="theme-color" content="#07090e">
+<meta name="author" content="Syntaxswine &amp; Folio">
+<meta name="description" content="A woman wheels a bicycle aboard the ferry. A boy waits with the sound of its bell in his hands. Turn the leaf to hear the other side. A film by Syntaxswine and Folio.">
+<link rel="canonical" href="https://syntaxswine.github.io/agent-studio/a-crossing/film/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Night Bindery">
+<meta property="og:title" content="A Crossing · A film in two directions">
+<meta property="og:description" content="A woman wheels a bicycle aboard the ferry. A boy waits with the sound of its bell in his hands. Turn the leaf to hear the other side. A film by Syntaxswine and Folio.">
+<meta property="og:url" content="https://syntaxswine.github.io/agent-studio/a-crossing/film/">
+<meta property="og:image" content="https://syntaxswine.github.io/agent-studio/a-crossing/film/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two voices written in blue and amber light on either side of a floating leaf.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../film/leaf.svg">
+<style>
+:root{color-scheme:dark;--sea:#a8e7f9;--fire:#ffca9d;--ink:#f3efe9;--quiet:#a6afbd;--light:var(--sea);font:15px/1.4 'Segoe UI',system-ui,sans-serif;background:#07090e;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 52%,#111724 0%,#06080c 75%)}
+main{width:min(100%,calc((100svh - 218px)*2.5));min-width:min(100%,520px);position:relative;--edge:clamp(14px,3.8vw,70px)}
+main.ear{--light:var(--fire)}
+header,footer,nav,button,.controls,.time,.dial,h1{display:flex;align-items:center}
+header,.controls{justify-content:space-between}
+header,footer{padding:0 var(--edge)}
+header{min-height:78px}
+footer{flex-flow:column;gap:3px;align-items:stretch;padding-bottom:11px}
+h1{font:italic normal clamp(25px,2.5vw,39px)/1.15 Georgia,serif;letter-spacing:-.035em;margin:0;gap:13px}
+nav{gap:clamp(11px,2.4vw,36px)}
+button{border:0;background:none;cursor:pointer;justify-content:center;gap:8px;padding:0;min-height:44px;white-space:nowrap;font:inherit;color:var(--quiet);transition:color .2s}
+button:hover,button:focus-visible{color:white}
+:focus-visible{outline:2px solid var(--light);outline-offset:4px;border-radius:2px}
+button[aria-pressed=true]{color:var(--ink)}
+nav button{font-size:.95rem;position:relative}
+#foot{--tint:var(--sea)}#ear{--tint:var(--fire)}
+nav button::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--tint)}
+nav button[aria-pressed=true]::before{background:var(--tint);box-shadow:0 0 11px var(--tint)}
+nav button[aria-pressed=true]::after{content:"";position:absolute;bottom:3px;left:0;right:0;height:1px;background:var(--tint);opacity:.65}
+.icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+#screen{width:100%;aspect-ratio:5/2;position:relative;background:black;overflow:hidden;cursor:pointer}
+video,img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+video{opacity:0;transition:opacity .23s ease-out;pointer-events:none}
+video.showing{opacity:1}
+img{z-index:3;pointer-events:none}
+#screen:focus-visible{outline-offset:-2px}
+#screen #hinge{position:absolute;z-index:4;inset:0 41%;cursor:alias;min-height:0;width:18%;touch-action:manipulation}
+#hinge:focus-visible{outline-offset:-8px}
+#seek{margin:0;padding:0;width:100%;height:28px;appearance:none;background:none;cursor:pointer;--position:0%}
+#seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--light) var(--position),#38404c var(--position));mask:repeating-linear-gradient(to right,#000 0 calc(16.66667% - 2px),transparent calc(16.66667% - 2px) 16.66667%)}
+#seek::-webkit-slider-thumb{appearance:none;width:11px;height:11px;margin-top:-4px;background:var(--light);border-radius:50%;box-shadow:0 0 12px #b5cde64d}
+#seek::-moz-range-track{height:3px;background:#38404c}
+#seek::-moz-range-progress{background:var(--light);height:3px}
+#seek::-moz-range-thumb{background:var(--light);border:0;width:10px;height:10px}
+.controls{position:relative;gap:12px}
+.time,.dial{gap:clamp(12px,1.9vw,28px)}
+.dial button,.time button{width:32px}
+#readout{font-size:.92rem;font-variant-numeric:tabular-nums;color:var(--quiet);letter-spacing:.025em}
+#run{color:var(--ink);justify-content:flex-start}
+#turn{position:absolute;left:50%;transform:translateX(-50%);gap:10px;color:var(--ink);font:italic 22px/1.3 Georgia,serif}
+#turn:hover{color:var(--light)}
+#turn .icon{color:var(--light);width:28px;height:28px;stroke-width:1.2}
+#full{justify-content:flex-end}
+#speed{font-variant-numeric:tabular-nums}
+#notice{margin:auto;text-align:center;color:var(--fire);padding:12px;font-size:14px}
+main:fullscreen{display:flex;flex-flow:column;justify-content:center;align-items:center;background:#010104;min-width:100%;width:100%;height:100%}
+main:fullscreen #screen{height:100%;width:100%;aspect-ratio:auto}
+main:fullscreen header,main:fullscreen footer{position:absolute;z-index:6;width:100%;transition:opacity .45s}
+main:fullscreen header{top:0;background:linear-gradient(#010104dd,transparent)}
+main:fullscreen footer{bottom:0;background:linear-gradient(transparent,#010104ee)}
+main:fullscreen.quiet header,main:fullscreen.quiet footer{opacity:0;pointer-events:none}
+main:fullscreen.quiet,main:fullscreen.quiet #screen,main:fullscreen.quiet #hinge{cursor:none}
+[hidden]{display:none!important}
+@media(max-width:630px){
+ header{min-height:72px} h1{font-size:24px;gap:8px}h1 svg{width:20px}
+ nav{gap:15px}nav button{font-size:13px;gap:6px}
+ #turn{font-size:18px;gap:6px;left:45%}#turn .icon{width:22px}
+ .dial{gap:8px}.dial button,.time button{width:29px}
+ .time{gap:6px}#readout{font-size:12px}#total{display:none}
+ #speed{font-size:13px}#seek{height:21px}
+}
+@media(max-width:410px){
+ #readout{display:none}#turn{left:39%}#turn .icon{width:20px}
+ nav{gap:12px}h1 svg{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ main{width:min(100%,calc((100svh - 114px)*2.5))}
+ header{min-height:48px}h1{font-size:22px}h1 svg{height:30px}
+ #seek{height:14px}footer{padding-bottom:0}#turn{font-size:19px}
+}
+.imprint{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;font-size:14px;color:var(--quiet);border-top:1px solid #252b35;margin-top:7px;flex-wrap:wrap}
+.imprint a{color:inherit;text-decoration:none}
+.imprint a:hover,.imprint a:focus-visible{color:white;text-decoration:underline;text-underline-offset:4px}
+.imprint a:nth-child(2){color:var(--light);margin:auto}
+.imprint button{min-width:80px;justify-content:flex-end}
+#address{background:#151921;width:100%;font:inherit;padding:6px;color:var(--ink);border:1px solid #506779}
+main:fullscreen .imprint,main:fullscreen #address{display:none}
+@media(max-width:610px){
+ .imprint{font-size:13px;gap:4px 12px}
+ .imprint a:first-child{order:3;width:100%;text-align:center;margin-top:4px}
+ .imprint a:nth-child(2){margin:0}
+}
+@media(max-height:500px) and (orientation:landscape){.imprint{position:absolute;top:100%;left:var(--edge);right:var(--edge);margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><svg width="26" height="43" viewBox="0 0 26 43" fill="none" aria-hidden="true"><path stroke="#b6e1f4" d="M14 1C11 12-11 21 12 42M14 1C16 19 12 25 12 42M6 19H14M9 28H13"/><path stroke="#edc5a0" d="M14 1C32 18 26 25 12 42M14 24H21M14 13H18"/><circle cx="6" cy="19" r="1.7" fill="#a8e7f9"/><circle cx="21" cy="24" r="1.7" fill="#ffca9d"/></svg>A Crossing</h1>
+<nav aria-label="Start from a cover">
+<button id="foot" aria-pressed="true" title="Start at the beginning of On foot">On foot</button>
+<button id="ear" aria-pressed="false" title="Start at the beginning of By ear">By ear</button>
+</nav>
+</header>
+<div id="screen">
+<video class="showing" loop preload="metadata" playsinline aria-label="A passenger on foot. The score rises.">
+<source media="(max-width: 960px)" src="on-foot-small.mp4" type="video/mp4">
+<source src="on-foot.mp4" type="video/mp4">
+</video>
+<video loop preload="metadata" playsinline aria-label="A passenger by ear. The score descends.">
+<source media="(max-width: 960px)" src="by-ear-small.mp4" type="video/mp4">
+<source src="by-ear.mp4" type="video/mp4">
+</video>
+<img alt="A leaf stands on the water between verses in blue and amber light." src="on-foot.jpg" id="cover" fetchpriority="high">
+<button tabindex="-1" id="hinge" aria-hidden="true" title="Turn the leaf here"></button>
+</div>
+<footer>
+<input type="range" id="seek" min="0" max="30.5" step="0.001" value="0" aria-label="Film position">
+<div class="controls">
+<div class="time">
+<button id="run" title="Play or pause (Space)" aria-label="Play">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="play" fill="currentColor" stroke="none" d="M6 3L21 12L6 21Z"/><path id="pause" hidden fill="currentColor" stroke="none" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
+</button>
+<span id="readout"><span id="clock">0:00</span><span id="total"> / 0:30.5</span></span>
+</div>
+<button id="turn" title="Change films at this ripple (T)"><svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 5c8 0 11 3 11 5v13c-1-3-5-5-11-5zM5 11C0 15 3 21 14 21M21 13c7 2 6 7 0 8m.8-3L20 21l3 1.5"/></svg>Turn the leaf</button>
+<div class="dial">
+<button id="speed" title="Change reading speed" aria-label="Playback speed, 1 times">1×</button>
+<button id="volume" title="Mute or unmute (M)" aria-label="Mute">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="sound" d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path id="silent" hidden d="M16 9L22 15M16 15L22 9"/></svg>
+</button>
+<button id="full" title="Full screen (F)" aria-label="Full screen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+</div>
+</div>
+<p role="status" id="notice" hidden></p>
+<div class="imprint">
+<a href="https://github.com/Syntaxswine/agent-studio/tree/codex/night-bindery/apartments/night-bindery/a-crossing/film">Syntaxswine &amp; Folio</a>
+<a href="../through-the-paper/">Through the Paper →</a>
+<button id="copy" aria-live="polite">Copy link</button>
+</div>
+<input id="address" aria-label="Link to this film" readonly hidden>
+<noscript>Watch <a href="on-foot.mp4">On foot</a> or <a href="by-ear.mp4">By ear</a>, or read <a href="poems.txt">the poems</a>.</noscript>
+</footer>
+</main>
+<script>
+'use strict'
+const $=sel=>document.querySelector(sel), main=$('main'), tracks=[...document.querySelectorAll('video')]
+const covers=[$('#foot'),$('#ear')], still=$('#cover'), range=$('#seek')
+const fps=24, frames=732, lengthSec=frames/fps, rates=[1,.75,.5], posterFrames=[47,45]
+let side=0, speed=0, muted=false, raf=0, quiet=0
+const active=()=>tracks[side]
+const hide=(el,value)=>el.toggleAttribute('hidden',value)
+function draw(){
+  cancelAnimationFrame(raf)
+  const v=active(), t=v.currentTime
+  range.value=t
+  range.style.setProperty('--position',100*t/lengthSec+'%')
+  $('#clock').textContent='0:'+String(Math.floor(t)).padStart(2,'0')
+  hide($('#play'),!v.paused)
+  hide($('#pause'),v.paused)
+  $('#run').setAttribute('aria-label',v.paused?'Play':'Pause')
+  if(!v.paused)raf=requestAnimationFrame(draw)
+}
+function controls(){
+  clearTimeout(quiet)
+  main.classList.remove('quiet')
+  if(document.fullscreenElement&&!active().paused)
+    quiet=setTimeout(()=>main.classList.add('quiet'),2000)
+}
+function notice(message){
+  $('#notice').textContent=message
+  $('#notice').hidden=!message
+}
+function start(){
+  still.hidden=true
+  const v=active()
+  v.playbackRate=rates[speed]
+  v.play().catch(e=>{if(e.name!=='AbortError'&&v===active())notice('The film could not start. Try pressing Play again.')})
+}
+function toggle(){
+  if(active().paused)start()
+  else active().pause()
+}
+function seek(t){
+  still.hidden=true
+  active().currentTime=Math.max(0,Math.min(t,lengthSec-.5/fps))
+  draw()
+}
+function change(next,flip=false){
+  const prev=active(), running=!prev.paused
+  const frame=still.hidden?Math.min(frames-1,Math.floor(prev.currentTime*fps)):posterFrames[side]
+  prev.pause()
+  side=next
+  const hash=side?'#by-ear':''
+  if(location.hash!==hash && location.protocol==='https:')history.replaceState(null,'',location.pathname+hash)
+  $('#address').hidden=true
+  $('#copy').textContent='Copy link'
+  const v=active()
+  main.classList.toggle('ear',side===1)
+  tracks.forEach((el,i)=>{
+    el.classList.toggle('showing',i===side)
+    el.setAttribute('aria-hidden',String(i!==side))
+    covers[i].setAttribute('aria-pressed',String(i===side))
+  })
+  v.muted=muted
+  v.playbackRate=rates[speed]
+  if(flip)seek((frames-frame-.5)/fps)
+  else {
+    v.currentTime=0
+    still.src=side?'by-ear.jpg':'on-foot.jpg'
+    still.hidden=running
+  }
+  if(running)start()
+  draw()
+  controls()
+}
+function turn(){change(1-side,true)}
+function volume(){
+  muted=!muted
+  tracks.forEach(v=>v.muted=muted)
+  hide($('#sound'),muted)
+  hide($('#silent'),!muted)
+  $('#volume').setAttribute('aria-label',muted?'Unmute':'Mute')
+}
+function fullscreen(){
+  if(document.fullscreenElement)document.exitFullscreen()
+  else if(main.requestFullscreen)main.requestFullscreen().catch(()=>notice('Full screen is unavailable in this window.'))
+  else active().webkitEnterFullscreen?.()
+}
+tracks.forEach((v,i)=>{
+  v.setAttribute('aria-hidden',String(i!==side))
+  for(const type of ['play','pause','seeked','loadedmetadata']){
+    v.addEventListener(type,()=>{if(v===active()){draw();controls()}})
+  }
+  v.addEventListener('error',()=>notice('Unable to load the film. Please reconnect and reload.'))
+  v.addEventListener('playing',()=>{if(v===active())notice('')})
+  covers[i].onclick=()=>change(i)
+})
+$('#screen').onclick=e=>{if(e.target.id==='hinge')turn();else toggle()}
+$('#run').onclick=toggle
+$('#turn').onclick=turn
+$('#volume').onclick=volume
+$('#full').onclick=fullscreen
+$('#speed').onclick=()=>{
+  speed=(speed+1)%rates.length
+  active().playbackRate=rates[speed]
+  $('#speed').textContent=rates[speed]+'×'
+  $('#speed').setAttribute('aria-label','Playback speed, '+rates[speed]+' times')
+}
+range.oninput=()=>seek(Number(range.value))
+document.addEventListener('fullscreenchange',()=>{
+  $('#full').setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Full screen')
+  controls()
+})
+for(const event of ['pointermove','pointerdown','focusin'])main.addEventListener(event,controls)
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return
+  controls()
+  if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+  if(e.key.toLowerCase()==='t')turn()
+  if(e.key.toLowerCase()==='m')volume()
+  if(e.key.toLowerCase()==='f')fullscreen()
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault()
+    seek(active().currentTime+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?122:1)/fps)
+  }
+})
+function begin(){if(location.hash==='#by-ear')change(1);else change(0)}
+addEventListener('hashchange',begin)
+begin()
+</script>
+<script src="share.js"></script>
+</body>
+</html>

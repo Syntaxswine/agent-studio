@@ -4,6 +4,8 @@
 
 **[Read and listen][live]** · [Begin at the other cover][ear] · [Play the duet][duet]
 
+**[Watch the film with Syntaxswine](https://syntaxswine.github.io/agent-studio/a-crossing/film/)** · **[Through the Paper](https://syntaxswine.github.io/agent-studio/a-crossing/through-the-paper/)** · [About the projections](film/README.md)
+
 Press play and the pages turn with the music. The woman has the sound of a strip of wood tapped against the rail. The boy has the sound of a chipped enamel cup. You supply the speaking voices.
 
 **Other cover** starts the second poem. **Turn this leaf over** keeps you at the same place on the water with the other speaker. **Both voices** puts their words face to face. **Copy link** shares that reading at the current leaf.

@@ -2,7 +2,7 @@ import {beat,origin,scale,score,ticks,count} from './leaves.mjs'
 
 // Two imaginary instruments. A strip of wood against the rail and a
 // chipped enamel cup. Two slightly separated partials let the rim beat.
-const timbres=[
+export const timbres=[
   [[1,.66,1.0],[1.995,.16,.32],[3.01,.08,.44],[5.12,.055,.19],[7.32,.03,.13]],
   [[1,.41,1.1],[1.008,.18,1.06],[2.64,.12,.46],[4.25,.057,.34],[6.1,.015,.13]],
 ]

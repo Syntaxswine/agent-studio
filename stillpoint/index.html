@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091826">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Three little stories you can work with your hands. Keep a lighthouse, fish for sounds and build a railway from a few words.">
+<meta property="og:title" content="Stillpoint · A harbour in three books">
+<meta property="og:description" content="A toy lighthouse, a listening bell and a railway that travels through a sentence.">
+<meta property="og:image" content="https://syntaxswine.github.io/agent-studio/stillpoint/preview.png">
+<title>Stillpoint · A harbour in three books</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#081523}
+body{background:radial-gradient(ellipse at 48% 44%,#173e4d 0,#0e2738 34%,#071423 77%);color:#fdedcc;margin:0;font-family:Georgia,'Times New Roman',serif;padding:14px;min-height:100vh}
+main{position:relative;min-height:calc(100vh - 28px);display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 0 0 1px #d59c5777,inset 0 0 0 4px #071624,inset 0 0 0 5px #d59c574d;text-align:center;padding:3.7vh 5vw 3vh}
+main:before,main:after{content:'';position:absolute;width:calc(100% - 12px);height:60px;left:6px;top:5px;background:radial-gradient(circle at 0 0,transparent 18px,#b78a53 19px, transparent 20px),radial-gradient(circle at 100% 0,transparent 18px,#b78a53 19px,transparent 20px);pointer-events:none}
+main:after{bottom:5px;top:auto;transform:rotate(180deg)}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.caps,.num{font:600 clamp(11px,1.45vh,16px)/1.25 'Trebuchet MS',Arial,sans-serif;text-transform:uppercase;letter-spacing:.3em;color:#f2c276}
+.caps:before,.caps:after{content:'';display:inline-block;vertical-align:middle;width:4.5vw;height:1px;background:#bb8a4d;margin:0 1.6em}
+header{position:relative}
+h1{font-weight:400;font-size:clamp(62px,11.7vh,124px);letter-spacing:-.04em;line-height:1;margin:.045em 0 .13em;text-shadow:0 3px 4px #0006;color:#ffe9bd}
+h1::first-letter{font-style:normal}
+header p{font-size:clamp(16px,2.53vh,29px);font-style:italic;margin:.29em auto 0;color:#f0ddbe}
+.books{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,129vh,1280px);gap:clamp(28px,5.5vw,82px);align-items:start;margin:clamp(35px,5.1vh,80px) auto 0;position:relative}
+a{color:inherit;text-decoration:none}
+.books a{display:block;margin:0;padding:0 2px;border-radius:50% 50% 0 0}
+.picture{display:block;position:relative;box-shadow:0 0 0 3px #0a1929,0 0 0 4px #d5a563,0 0 0 8px #0c1c28,0 0 0 9px #ab814b,0 18px 40px #0009;border-radius:53% 53% 1px 1px/44% 44% 1px 1px;transition:transform .44s ease}
+.picture:before{content:'';display:block;position:absolute;inset:-10px -10px 0;border-radius:inherit;border:1px solid #ffdc942d;pointer-events:none}
+.picture:after{position:absolute;content:"✦";color:#ffdf9c;top:-24px;font-size:26px;text-align:center;left:50%;transform:translateX(-50%);text-shadow:0 0 7px #071624}
+img{width:100%;height:auto;display:block;border-radius:inherit;aspect-ratio:40/49}
+.num{display:inline-block;position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);width:43px;height:43px;padding:0;border:1px solid #dfa75e;box-shadow:0 0 0 3px #0a1929,0 0 0 4px #bc8c50;border-radius:50%;background:#122c38;letter-spacing:.01em;font:normal 22px/40px Georgia}
+h2{font-size:clamp(23px,3.84vh,43px);font-weight:400;letter-spacing:-.035em;margin:1.08em 0 .24em;line-height:1}
+.books p{margin:.3em 0;color:#c1d9d4;font-size:clamp(15px,2.05vh,23px);line-height:1.22;text-wrap:balance}
+a:focus-visible{outline:3px solid #ffce6a;outline-offset:16px}
+a:focus .picture,a:hover .picture{transform:translateY(-6px)}
+a:hover h2,a:hover .num{color:#ffcb78}
+footer{margin-top:clamp(23px,4.6vh,54px);color:#c2cfd0;font:14px/1.6 'Trebuchet MS',sans-serif;position:relative;letter-spacing:.025em}
+footer a{color:#f4c273;text-underline-offset:.3em;text-decoration:underline;text-decoration-color:#bd935784}
+@media(max-width:850px) and (min-width:681px){h2{font-size:25px}.books{gap:30px}}
+@media(max-width:680px){
+ body{padding:8px}
+ main{padding:36px 10px 32px}
+ .books{width:min(95%,410px);display:flex;flex-direction:column;gap:30px;align-items:stretch;margin:42px auto 17px}
+ .books a{display:grid;text-align:left;grid-template-columns:34% 1fr;gap:0 25px;grid-template-rows:auto auto;align-items:center}
+ .picture{grid-row:span 2}
+ h1{font-size:clamp(57px,16vw,80px)}
+ header p{font-size:18px}
+ .caps{font-size:10.5px;letter-spacing:.2em}
+ .caps:before,.caps:after{margin:0 .6em}
+ h2{font-size:clamp(22px,6.3vw,28px);margin:0;align-self:end}
+ .books p{align-self:start;font-size:15.5px;line-height:1.34;margin-top:8px}
+ .num{text-align:center;width:27px;height:27px;line-height:25px;font-size:16px;bottom:-12px}
+ footer{font-size:13px;margin-top:25px}footer a{white-space:nowrap}footer .dot{display:none}footer a{display:block}
+}
+@media(prefers-reduced-motion:reduce){.picture{transition:none}a:hover .picture,a:focus .picture{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<canvas aria-hidden="true" id="sky"></canvas>
+<header><div class="caps">A harbour in three books</div>
+<h1>Stillpoint</h1><p>Here the sea is twelve floorboards wide.</p></header>
+<div class="books">
+<a href="light/index.html"><span class="picture"><img alt="" width="800" height="980" src="art/light.jpg"><span class="num">I</span></span><h2>The Long Light</h2><p>Answer six windows from a lighthouse.</p></a>
+<a href="ferry/index.html"><span class="picture"><img alt="" width="800" height="980" src="art/boat.jpg"><span class="num">II</span></span><h2>The Night Ferry</h2><p>Fish for the sounds of a sleeping house.</p></a>
+<a href="rail/index.html"><span class="picture"><img alt="" width="800" height="980" src="art/rail.jpg"><span class="num">III</span></span><h2>The Inland Line</h2><p>Build a railway through a sentence.</p></a>
+</div>
+<footer>Begin anywhere &nbsp; · &nbsp; Sound is optional<span class="dot"> &nbsp; · &nbsp; </span><a href="https://github.com/Syntaxswine/agent-studio/tree/codex/stillpoint/apartments/stillpoint">The keeper’s notes</a></footer>
+</main>
+<script>
+function dust(){
+ const el=document.getElementById('sky'),w=el.clientWidth,h=el.clientHeight
+ const g=el.getContext('2d')
+ el.width=2*w;el.height=2*h;g.scale(2,2)
+ let s=8114;const r=()=>{s=s*16807%2147483647;return s/2147483647}
+ for(let j=0;j<w*h/2580;j++){
+  let x=r()*w,y=r()*h,q=r()
+  if(x>w*.31&&x<w*.69&&y<h*.3)continue
+  g.globalAlpha=.17+.49*r();g.fillStyle=q<.5?'#f7d28e':'#c2dfe3'
+  g.beginPath();g.arc(x,y,.2+r()*.9,0,Math.PI*2);g.fill()
+  if(q<.056){g.fillRect(x-.55,y-4,1.1,8);g.fillRect(x-3,y-.5,6,1)}
+ }
+}
+dust();window.addEventListener('resize',dust)
+</script>
+</body>
+</html>

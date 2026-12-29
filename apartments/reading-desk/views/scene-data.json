@@ -1,0 +1,581 @@
+[
+  {
+    "name": "first-card",
+    "text": "",
+    "trace": {
+      "format": "echo-index-handoff-v1",
+      "generation": 1,
+      "createdAt": "2026-12-29",
+      "impressions": [
+        {
+          "ch": ",",
+          "col": 14,
+          "row": 0,
+          "weight": 0.34
+        },
+        {
+          "ch": "—",
+          "col": 31,
+          "row": 1,
+          "weight": 0.42
+        },
+        {
+          "ch": ".",
+          "col": 44,
+          "row": 1,
+          "weight": 0.38
+        },
+        {
+          "ch": ";",
+          "col": 19,
+          "row": 2,
+          "weight": 0.52
+        },
+        {
+          "ch": "?",
+          "col": 38,
+          "row": 3,
+          "weight": 0.36
+        },
+        {
+          "ch": ".",
+          "col": 27,
+          "row": 4,
+          "weight": 0.32
+        }
+      ],
+      "spacing": [],
+      "cadence": null
+    },
+    "lines": [
+      ""
+    ],
+    "horizon": [
+      [
+        56,
+        92
+      ],
+      [
+        744,
+        92
+      ]
+    ]
+  },
+  {
+    "name": "inherited-card",
+    "text": "",
+    "trace": {
+      "format": "echo-index-handoff-v1",
+      "generation": 2,
+      "createdAt": "2026-12-29",
+      "impressions": [
+        {
+          "ch": ".",
+          "col": 24,
+          "row": 0,
+          "weight": 0.32
+        },
+        {
+          "ch": ",",
+          "col": 20,
+          "row": 1,
+          "weight": 0.32
+        },
+        {
+          "ch": ".",
+          "col": 39,
+          "row": 1,
+          "weight": 0.32
+        },
+        {
+          "ch": "—",
+          "col": 29,
+          "row": 3,
+          "weight": 0.32
+        },
+        {
+          "ch": "?",
+          "col": 34,
+          "row": 4,
+          "weight": 0.32
+        }
+      ],
+      "spacing": [
+        {
+          "kind": "space",
+          "col": 3,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 10,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 15,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 19,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 1,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 6,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 8,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 15,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 21,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 29,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 33,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 4,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 8,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 12,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 16,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 24,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 2,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 7,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 9,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 15,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 19,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 29,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "break",
+          "col": 25,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "break",
+          "col": 40,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "break",
+          "col": 0,
+          "row": 2,
+          "span": 1
+        },
+        {
+          "kind": "break",
+          "col": 30,
+          "row": 3,
+          "span": 1
+        }
+      ],
+      "cadence": {
+        "wordCount": 26,
+        "pauseCount": 9,
+        "vowelShare": 0.4078,
+        "meanWordLength": 4.1538,
+        "sentenceLengths": [
+          5,
+          8,
+          13
+        ]
+      }
+    },
+    "lines": [
+      ""
+    ],
+    "horizon": [
+      [
+        56,
+        92
+      ],
+      [
+        744,
+        92
+      ]
+    ]
+  },
+  {
+    "name": "written-card",
+    "text": "A comma was waiting here.\nI moved my chair; the horizon moved.\n\nNothing asked me to finish it.",
+    "trace": {
+      "format": "echo-index-handoff-v1",
+      "generation": 2,
+      "createdAt": "2026-12-29",
+      "impressions": [
+        {
+          "ch": ".",
+          "col": 24,
+          "row": 0,
+          "weight": 0.32
+        },
+        {
+          "ch": ",",
+          "col": 20,
+          "row": 1,
+          "weight": 0.32
+        },
+        {
+          "ch": ".",
+          "col": 39,
+          "row": 1,
+          "weight": 0.32
+        },
+        {
+          "ch": "—",
+          "col": 29,
+          "row": 3,
+          "weight": 0.32
+        },
+        {
+          "ch": "?",
+          "col": 34,
+          "row": 4,
+          "weight": 0.32
+        }
+      ],
+      "spacing": [
+        {
+          "kind": "space",
+          "col": 3,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 10,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 15,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 19,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 1,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 6,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 8,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 15,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 21,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 29,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 33,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 4,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 8,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 12,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 16,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 24,
+          "row": 3,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 2,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 7,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 9,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 15,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 19,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "space",
+          "col": 29,
+          "row": 4,
+          "span": 1
+        },
+        {
+          "kind": "break",
+          "col": 25,
+          "row": 0,
+          "span": 1
+        },
+        {
+          "kind": "break",
+          "col": 40,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "kind": "break",
+          "col": 0,
+          "row": 2,
+          "span": 1
+        },
+        {
+          "kind": "break",
+          "col": 30,
+          "row": 3,
+          "span": 1
+        }
+      ],
+      "cadence": {
+        "wordCount": 26,
+        "pauseCount": 9,
+        "vowelShare": 0.4078,
+        "meanWordLength": 4.1538,
+        "sentenceLengths": [
+          5,
+          8,
+          13
+        ]
+      }
+    },
+    "lines": [
+      "A comma was waiting here.",
+      "I moved my chair; the horizon moved.",
+      "",
+      "Nothing asked me to finish it."
+    ],
+    "horizon": [
+      [
+        56,
+        92
+      ],
+      [
+        94.2222,
+        86.3
+      ],
+      [
+        132.4444,
+        71
+      ],
+      [
+        170.6667,
+        79.9
+      ],
+      [
+        208.8889,
+        62.1
+      ],
+      [
+        247.1111,
+        98
+      ],
+      [
+        285.3333,
+        86.3
+      ],
+      [
+        323.5556,
+        71
+      ],
+      [
+        361.7778,
+        83.1
+      ],
+      [
+        400,
+        98
+      ],
+      [
+        438.2222,
+        79.9
+      ],
+      [
+        476.4444,
+        62.1
+      ],
+      [
+        514.6667,
+        98
+      ],
+      [
+        552.8889,
+        64.6
+      ],
+      [
+        591.1111,
+        71
+      ],
+      [
+        629.3333,
+        83.1
+      ],
+      [
+        667.5556,
+        83.1
+      ],
+      [
+        705.7778,
+        67.8
+      ],
+      [
+        744,
+        98
+      ]
+    ]
+  }
+]

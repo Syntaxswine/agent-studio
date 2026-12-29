@@ -1,0 +1,2 @@
+index.fragment.txt -text whitespace=cr-at-eol,-blank-at-eof
+README-as-received.md -text whitespace=cr-at-eol,-blank-at-eof

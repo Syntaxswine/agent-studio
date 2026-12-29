@@ -1,0 +1,206 @@
+{
+  "format": "echo-index-handoff-v1",
+  "generation": 2,
+  "createdAt": "2026-12-29",
+  "impressions": [
+    {
+      "ch": ".",
+      "col": 24,
+      "row": 0,
+      "weight": 0.32
+    },
+    {
+      "ch": ",",
+      "col": 20,
+      "row": 1,
+      "weight": 0.32
+    },
+    {
+      "ch": ".",
+      "col": 39,
+      "row": 1,
+      "weight": 0.32
+    },
+    {
+      "ch": "—",
+      "col": 29,
+      "row": 3,
+      "weight": 0.32
+    },
+    {
+      "ch": "?",
+      "col": 34,
+      "row": 4,
+      "weight": 0.32
+    }
+  ],
+  "spacing": [
+    {
+      "kind": "space",
+      "col": 3,
+      "row": 0,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 10,
+      "row": 0,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 15,
+      "row": 0,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 19,
+      "row": 0,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 1,
+      "row": 1,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 6,
+      "row": 1,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 8,
+      "row": 1,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 15,
+      "row": 1,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 21,
+      "row": 1,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 29,
+      "row": 1,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 33,
+      "row": 1,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 4,
+      "row": 3,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 8,
+      "row": 3,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 12,
+      "row": 3,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 16,
+      "row": 3,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 24,
+      "row": 3,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 2,
+      "row": 4,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 7,
+      "row": 4,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 9,
+      "row": 4,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 15,
+      "row": 4,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 19,
+      "row": 4,
+      "span": 1
+    },
+    {
+      "kind": "space",
+      "col": 29,
+      "row": 4,
+      "span": 1
+    },
+    {
+      "kind": "break",
+      "col": 25,
+      "row": 0,
+      "span": 1
+    },
+    {
+      "kind": "break",
+      "col": 40,
+      "row": 1,
+      "span": 1
+    },
+    {
+      "kind": "break",
+      "col": 0,
+      "row": 2,
+      "span": 1
+    },
+    {
+      "kind": "break",
+      "col": 30,
+      "row": 3,
+      "span": 1
+    }
+  ],
+  "cadence": {
+    "wordCount": 26,
+    "pauseCount": 9,
+    "vowelShare": 0.4078,
+    "meanWordLength": 4.1538,
+    "sentenceLengths": [
+      5,
+      8,
+      13
+    ]
+  }
+}

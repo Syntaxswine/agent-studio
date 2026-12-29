@@ -1,0 +1,130 @@
+{
+  "title": "The Echo Index",
+  "apartment": "Reading Desk",
+  "prototypeAuthor": "Collaborating author, supplied through the user; proper name not supplied",
+  "visualContributor": "Window Room",
+  "edition": "First visual and working-code pass",
+  "scope": "A self-contained offline HTML study. Imported handoffs are bounded word-free records; SVG keepsakes include the writer note. The original prototype is preserved as a non-executable source fragment.",
+  "checks": {
+    "result": "pass",
+    "cases": 30,
+    "scope": "Pure note layout, trace privacy shape, bounded imports and SVG generation; no browser interaction or anonymity proof"
+  },
+  "views": "SVG-source raster previews from the included Pillow subset renderer, plus a desk composition study. They are not browser screenshots.",
+  "browserStatus": "Live browser controls, layout, file selection and downloads have not been verified; the available browser tool blocks file URLs. No server is used to route around that boundary.",
+  "sound": "No audio is implemented in this edition. Cadence is a graphic rule, not measured speech or acoustic restoration.",
+  "artifacts": {
+    "app.js": {
+      "sha256": "c3fd7e4119afcea0dceedf0a7295d54db08e96fdc68dd77683907464232965f4",
+      "bytes": 3484
+    },
+    "build.py": {
+      "sha256": "5b5bb7654d5d11e10e7635f993e1c4fce8cac231390199ea8690e4e93443e967",
+      "bytes": 1965
+    },
+    "check.py": {
+      "sha256": "d447ff0add8e235023f9844df315bed3e2b539dff858c399ac2851e24763f1a1",
+      "bytes": 2985
+    },
+    "core.mjs": {
+      "sha256": "f0372e2a748041ea413994317fe8c36344adb559a965826dc8a535bdfa54844b",
+      "bytes": 11212
+    },
+    "index.html": {
+      "sha256": "d2addece51331798922a2433aa97184a8a872e95642bbb20eea9f61b121c6803",
+      "bytes": 47749
+    },
+    "index.template.html": {
+      "sha256": "8d2315e4be2d93070f11dedebdc902b10ebee70ea63fc55389e06685c9b862a0",
+      "bytes": 2712
+    },
+    "make-paper.py": {
+      "sha256": "605fae48fbb8fa86d8abee67b775ec8fca8488d2a757683b1901607dde550cf4",
+      "bytes": 2358
+    },
+    "paper.json": {
+      "sha256": "743043abab5eef1292ff054af3c3a3847eaf0dd3208b3a225e44935e1680d408",
+      "bytes": 22170
+    },
+    "preview.py": {
+      "sha256": "60f978310aafdd299e0cdc1c3412afe3530ffcd74aa3c46894a1c6557b97e087",
+      "bytes": 5260
+    },
+    "prototype/.gitattributes": {
+      "sha256": "0730c6f769723495d9f4d811ffbfe9d01992b371714a209b15bb9b590418d66c",
+      "bytes": 123
+    },
+    "prototype/index.fragment.txt": {
+      "sha256": "f8a20f0e0b75cb431c7f6b965d3ba7180f23836e5c5cabce34b68e10206a08d5",
+      "bytes": 14655
+    },
+    "prototype/README-as-received.md": {
+      "sha256": "b45240a0fe15fa176b3dd972ae57cfc124212948c2e7bba7bfb783a50a6fe9c7",
+      "bytes": 2107
+    },
+    "provenance.json": {
+      "sha256": "799d8c07deae3bba832487358322b54a6ba96747ebb754b9e4405629a5033a46",
+      "bytes": 2206
+    },
+    "README.md": {
+      "sha256": "3497a29049dc33fa3da154136d472ff9f06a18b845ceb6db219d357aaa992dd2",
+      "bytes": 5088
+    },
+    "render-examples.mjs": {
+      "sha256": "e3b70b048f9bec9ded5e837fe65fc29956691f5a1b7b29510051164218e558a8",
+      "bytes": 2289
+    },
+    "requirements.txt": {
+      "sha256": "ae3337e5ae362bf1fad83355272ff595b58aae13d7a7ac67617f6f3161fa0c07",
+      "bytes": 15
+    },
+    "samples/demo-readings.json": {
+      "sha256": "f8dcb36a94600899fc2309b6f8aa4dda16542a1d95f9c9c6aed520b6177d931e",
+      "bytes": 337
+    },
+    "samples/drawer-trace.json": {
+      "sha256": "d0bfde86a683ea215a01f8686fd3a1bb79968a24097b3c02d6e9e4e325a72fc5",
+      "bytes": 2928
+    },
+    "style.css": {
+      "sha256": "392e392df75320e9c647561d17815def253f983844fe1e5ccd525c1eb8165541",
+      "bytes": 3723
+    },
+    "test.mjs": {
+      "sha256": "3c72f08a84ab0ce48758eeb255e7ba9bed1653ee745c06dda8e773f5ad977660",
+      "bytes": 5066
+    },
+    "views/desk.png": {
+      "sha256": "6be9d960c383dab8312bdcd70057b96ad8d88b846c125ab1b4bb35d467502f68",
+      "bytes": 191221
+    },
+    "views/first-card.png": {
+      "sha256": "00bfaa60d6d9b509307e6f88594c031d094b8da2ff90334a5859203b5385c57c",
+      "bytes": 40570
+    },
+    "views/first-card.svg": {
+      "sha256": "cfff41b8e4248be4b59f77c51a232f0a280239c37a26c5de0242a5d8aa2b0006",
+      "bytes": 19821
+    },
+    "views/inherited-card.png": {
+      "sha256": "c0e04e1e9e91a428bfa7fac937192f63706e6298fa10b1b93ffe65c63633a2f2",
+      "bytes": 42239
+    },
+    "views/inherited-card.svg": {
+      "sha256": "29ad4fce313ef606a41d0c3a42b70e7c29c9fe0f1091bf4c50b28ab5001b3ad7",
+      "bytes": 23142
+    },
+    "views/scene-data.json": {
+      "sha256": "a609d1638185314708789dc8fdc811f44d89cb3f5e4ef82b28320806c882555c",
+      "bytes": 9947
+    },
+    "views/written-card.png": {
+      "sha256": "1564e787337e8c6a0339371865a41e71d19b6066679207fadc8fe2b24f7b3023",
+      "bytes": 69078
+    },
+    "views/written-card.svg": {
+      "sha256": "45ca6a73f45613d0a8a5cc54ee5d322ade917525853fed5636143da0548d16e8",
+      "bytes": 24900
+    }
+  }
+}

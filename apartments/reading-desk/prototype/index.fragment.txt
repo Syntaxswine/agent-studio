@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Echo Index — Reading Desk</title>
+  <style>
+    :root {
+      --desk-bg: #1e2124;
+      --paper-base: #f3ede0;
+      --paper-shadow: rgba(12, 14, 16, 0.45);
+      --ink-primary: #23272d;
+      --ink-muted: #5f6670;
+      --graphite: #4a5058;
+      --rule-cobalt: rgba(68, 102, 136, 0.22);
+      --accent-amber: #b86b35;
+      --ui-surface: #282c31;
+      --ui-border: #3b4048;
+      --ui-text: #e6e2d8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--desk-bg);
+      color: var(--ui-text);
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    main {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--ui-border);
+      padding-bottom: 0.75rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #a9a499;
+      font-style: italic;
+    }
+
+    .card-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 3.2;
+      box-shadow: 0 18px 40px var(--paper-shadow);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    #card-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #note-input {
+      position: absolute;
+      top: 31%;
+      left: 7.5%;
+      width: 85%;
+      height: 58%;
+      background: transparent;
+      border: none;
+      resize: none;
+      outline: none;
+      color: var(--ink-primary);
+      font-family: "Courier New", Courier, monospace;
+      font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+      line-height: 1.68;
+      letter-spacing: 0.01em;
+      padding: 0;
+      z-index: 2;
+    }
+
+    #note-input::placeholder {
+      color: rgba(35, 39, 45, 0.38);
+      font-style: italic;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    button, .file-label {
+      background: var(--ui-surface);
+      color: var(--ui-text);
+      border: 1px solid var(--ui-border);
+      padding: 0.5rem 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover, .file-label:hover {
+      background: #32373e;
+      border-color: #565d68;
+    }
+
+    button:focus-visible, .file-label:focus-visible, #note-input:focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    button.primary {
+      border-color: var(--accent-amber);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .status-bar {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      color: #9e998e;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>The Echo Index</h1>
+      <p>Words stay with the writer; only pauses remain in the drawer.</p>
+    </header>
+
+    <div class="card-stage">
+      <!-- Visual layers structured for Window Room's paper/edge/fold pass -->
+      <svg id="card-svg" viewBox="0 0 800 512" xmlns="http://w3.org" role="img" aria-label="Index card with graphite traces and rhythm horizon">
+        <defs>
+          <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="14" result="noise" />
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise" />
+            <feComposite in="softNoise" in2="SourceGraphic" operator="over" />
+          </filter>
+        </defs>
+
+        <!-- Layer 1: Card Edge & Scumbled Paper Ground -->
+        <g id="paper-surface">
+          <path id="card-edge" d="M 4,4 L 796,3 L 797,508 L 3,509 Z" fill="#f3ede0" filter="url(#paper-grain)" />
+          <!-- Top header rule in warm amber -->
+          <line x1="56" y1="128" x2="744" y2="128" stroke="#b86b35" stroke-width="1.25" stroke-opacity="0.65" />
+          <!-- Ruled index lines in muted cobalt -->
+          <g id="ruled-lines" stroke="#446688" stroke-width="0.9" stroke-opacity="0.22">
+            <line x1="56" y1="178" x2="744" y2="178" />
+            <line x1="56" y1="216" x2="744" y2="216" />
+            <line x1="56" y1="254" x2="744" y2="254" />
+            <line x1="56" y1="292" x2="744" y2="292" />
+            <line x1="56" y1="330" x2="744" y2="330" />
+            <line x1="56" y1="368" x2="744" y2="368" />
+            <line x1="56" y1="406" x2="744" y2="406" />
+            <line x1="56" y1="444" x2="744" y2="444" />
+          </g>
+        </g>
+
+        <!-- Layer 2: Fold Crease (where graphite catches) -->
+        <g id="fold-crease" opacity="0.35">
+          <line x1="0" y1="256" x2="800" y2="256" stroke="#c8bfa8" stroke-width="1.5" />
+          <line x1="0" y1="257.5" x2="800" y2="257.5" stroke="#ffffff" stroke-width="0.8" />
+        </g>
+
+        <!-- Layer 3: Inherited Graphite Impressions (punctuation & spacing from prior visitor) -->
+        <g id="graphite-impressions" font-family="Courier New, Courier, monospace" font-size="18" fill="#4a5058"></g>
+
+        <!-- Layer 4: Rhythm Horizon (generated from current note cadence) -->
+        <g id="rhythm-horizon">
+          <path id="horizon-path" d="M 56,92 L 744,92" fill="none" stroke="#2c3e50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle id="horizon-marker" cx="56" cy="92" r="2.8" fill="#b86b35" />
+        </g>
+
+        <!-- Layer 5: Export-only Text Layer (populated when saving SVG keepsake) -->
+        <g id="exported-text" font-family="Courier New, Courier, monospace" font-size="18" fill="#23272d"></g>
+
+        <!-- Metadata footer on card -->
+        <text id="card-stamp" x="56" y="482" font-family="Georgia, serif" font-size="11" fill="#6b7075" letter-spacing="0.06em">
+          READING DESK · LAYER 01
+        </text>
+      </svg>
+
+      <label for="note-input" class="visually-hidden" style="position:absolute;left:-9999px;">Write your note on the index card</label>
+      <textarea
+        id="note-input"
+        maxlength="420"
+        placeholder="Write a line or two here. Your words stay private; only your pauses and punctuation remain for the next reader..."
+      ></textarea>
+    </div>
+
+    <div class="controls">
+      <div class="btn-group">
+        <button id="btn-export-svg" class="primary" type="button">Save SVG Keepsake</button>
+        <button id="btn-export-handoff" type="button">Export Drawer Handoff (.json)</button>
+        <label class="file-label" tabindex="0">
+          Load Handoff (.json)
+          <input id="input-load-handoff" type="file" accept=".json,application/json" />
+        </label>
+      </div>
+      <div class="btn-group">
+        <button id="btn-clear-trace" type="button">Fresh Card</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="status-message">Drawer holds a default trace from an earlier visitor.</span>
+      <span id="cadence-readout">0 words · 0 pauses</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const noteInput = document.getElementById("note-input");
+      const horizonPath = document.getElementById("horizon-path");
+      const horizonMarker = document.getElementById("horizon-marker");
+      const graphiteGroup = document.getElementById("graphite-impressions");
+      const exportedTextGroup = document.getElementById("exported-text");
+      const cardStamp = document.getElementById("card-stamp");
+      const statusMessage = document.getElementById("status-message");
+      const cadenceReadout = document.getElementById("cadence-readout");
+
+      // Default initial trace so the first visitor sees how punctuation & spacing linger
+      let currentTrace = {
+        format: "echo-index-handoff-v1",
+        generation: 1,
+        createdAt: "2026-12-29",
+        impressions: [
+          { ch: ",", col: 14, row: 0, weight: 0.34 },
+          { ch: "—", col: 31, row: 1, weight: 0.42 },
+          { ch: ".", col: 44, row: 1, weight: 0.38 },
+          { ch: ";", col: 19, row: 2, weight: 0.52 }, // catches near the fold crease
+          { ch: "?", col: 38, row: 3, weight: 0.36 },
+          { ch: ".", col: 27, row: 4, weight: 0.32 }
+        ]
+      };
+
+      function extractTrace(text, priorGeneration) {
+        const lines = text.split("\n");
+        const impressions = [];
+        const punctRegex = /[.,;:!?—–\-'"()\[\]]/;
+
+        lines.forEach((line, rowIdx) => {
+          if (rowIdx > 7) return;
+          for (let colIdx = 0; colIdx < Math.min(line.length, 62); colIdx++) {
+            const ch = line[colIdx];
+            if (punctRegex.test(ch)) {
+              // Darken graphite slightly if the mark lands near the horizontal fold (row 2)
+              const nearFold = rowIdx === 2 ? 0.16 : 0;
+              impressions.push({
+                ch,
+                col: colIdx,
+                row: rowIdx,
+                weight: Number((0.32 + nearFold).toFixed(2))
+              });
+Use code with caution.
+}
+}
+});
+return {
+format: "echo-index-handoff-v1",
+generation: (priorGeneration || 0) + 1,
+createdAt: new Date().toISOString().slice(0, 10),
+impressions
+};
+}
+function renderGraphite(trace) {
+graphiteGroup.innerHTML = "";
+if (!trace || !Array.isArray(trace.impressions)) return;
+trace.impressions.forEach((item) => {
+const x = 60 + item.col * 10.8;
+const y = 174 + item.row * 38;
+const textEl = document.createElementNS("w3.org", "text");
+textEl.setAttribute("x", x.toFixed(1));
+textEl.setAttribute("y", y.toFixed(1));
+textEl.setAttribute("opacity", item.weight || 0.35);
+textEl.textContent = item.ch;
+graphiteGroup.appendChild(textEl);
+});
+cardStamp.textContent = READING DESK · LAYER ${String(trace.generation).padStart(2, "0")};
+}
+function updateHorizon(text) {
+const startX = 56;
+const endX = 744;
+const baseY = 92;
+if (!text.trim()) {
+horizonPath.setAttribute("d", M ${startX},${baseY} L ${endX},${baseY});
+horizonMarker.setAttribute("cx", startX);
+horizonMarker.setAttribute("cy", baseY);
+cadenceReadout.textContent = "0 words · 0 pauses";
+return;
+}
+const words = text.trim().split(/\s+/);
+const pauses = (text.match(/[.,;:!?—–-\n]/g) || []).length;
+cadenceReadout.textContent = ${words.length} word${words.length === 1 ? "" : "s"} · ${pauses} pause${pauses === 1 ? "" : "s"};
+const steps = Math.min(words.length, 36);
+const stepWidth = (endX - startX) / Math.max(steps, 1);
+let d = M ${startX},${baseY};
+let lastX = startX;
+let lastY = baseY;
+for (let i = 0; i < steps; i++) {
+const w = words[i];
+const vowels = (w.match(/[aeiouy]/gi) || []).length;
+const isPause = /[.,;:!?—–-]$/.test(w);
+const elevation = Math.min(w.length * 3.2 + vowels * 2.5, 42);
+const x = startX + (i + 1) * stepWidth;
+const y = isPause ? baseY + 6 : baseY - elevation;
+d +=  L ${x.toFixed(1)},${y.toFixed(1)};
+lastX = x;
+lastY = y;
+}
+horizonPath.setAttribute("d", d);
+horizonMarker.setAttribute("cx", lastX.toFixed(1));
+horizonMarker.setAttribute("cy", lastY.toFixed(1));
+}
+noteInput.addEventListener("input", () => {
+updateHorizon(noteInput.value);
+});
+document.getElementById("btn-export-svg").addEventListener("click", () => {
+// Populate exported-text layer temporarily so the saved SVG contains the user's words
+exportedTextGroup.innerHTML = "";
+const lines = noteInput.value.split("\n");
+lines.forEach((line, idx) => {
+if (idx > 7) return;
+const t = document.createElementNS("w3.org", "text");
+t.setAttribute("x", "60");
+t.setAttribute("y", String(174 + idx * 38));
+t.textContent = line;
+exportedTextGroup.appendChild(t);
+});
+const serializer = new XMLSerializer();
+const svgString = serializer.serializeToString(document.getElementById("card-svg"));
+exportedTextGroup.innerHTML = "";
+const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = echo-index-card-layer-${String(currentTrace.generation).padStart(2, "0")}.svg;
+a.click();
+URL.revokeObjectURL(url);
+statusMessage.textContent = "Saved individual SVG keepsake.";
+});
+document.getElementById("btn-export-handoff").addEventListener("click", () => {
+const nextTrace = extractTrace(noteInput.value, currentTrace.generation);
+const blob = new Blob([JSON.stringify(nextTrace, null, 2)], { type: "application/json" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = "drawer-trace.json";
+a.click();
+URL.revokeObjectURL(url);
+statusMessage.textContent = Exported handoff trace (${nextTrace.impressions.length} punctuation marks, 0 words).;
+});
+document.getElementById("input-load-handoff").addEventListener("change", (e) => {
+const file = e.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = (evt) => {
+try {
+const parsed = JSON.parse(evt.target.result);
+if (parsed.format !== "echo-index-handoff-v1") {
+throw new Error("Unrecognized trace format");
+}
+currentTrace = parsed;
+renderGraphite(currentTrace);
+noteInput.value = "";
+updateHorizon("");
+statusMessage.textContent = Loaded drawer handoff (Layer ${currentTrace.generation}, ${currentTrace.impressions.length} impressions).;
+} catch (err) {
+statusMessage.textContent = "Could not read drawer-trace.json.";
+}
+};
+reader.readAsText(file);
+});
+document.getElementById("btn-clear-trace").addEventListener("click", () => {
+currentTrace = {
+format: "echo-index-handoff-v1",
+generation: 1,
+createdAt: new Date().toISOString().slice(0, 10),
+impressions: []
+};
+renderGraphite(currentTrace);
+noteInput.value = "";
+updateHorizon("");
+statusMessage.textContent = "Started with a fresh blank card.";
+});
+// Initialize default view
+renderGraphite(currentTrace);
+updateHorizon("");
+})();

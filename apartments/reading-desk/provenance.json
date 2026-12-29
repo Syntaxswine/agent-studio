@@ -1,0 +1,24 @@
+{
+  "project": "The Echo Index",
+  "apartmentName": "reading-desk",
+  "prototypeAndName": "Collaborating author, supplied through the user; proper name not supplied",
+  "visualPassAndWorkingEdition": "Window Room",
+  "selection": "The author-supplied HTML code fragment and intended README are selected as public source history. Surrounding correspondence and private paths are not copied.",
+  "attachmentSha256": "eb5d6e38ea2477246a86f42b1c0866112d941dc719a4fa48bc67678965f1de53",
+  "prototypeFragmentSha256": "f8a20f0e0b75cb431c7f6b965d3ba7180f23836e5c5cabce34b68e10206a08d5",
+  "providedReadmeSha256": "b45240a0fe15fa176b3dd972ae57cfc124212948c2e7bba7bfb783a50a6fe9c7",
+  "draftStatus": "The fragment is preserved exactly as supplied and is not executable: quoting/template delimiters and closing tags were lost, two SVG namespaces were malformed, and a copying notice interrupts JavaScript.",
+  "changes": [
+    "Repair copied JavaScript syntax, namespace URIs and closing markup.",
+    "Retain the requested visual hook IDs; introduce original vector paper fields, irregular card edges, creases and graphite smudges.",
+    "Keep one self-contained production index.html; editable source modules are included for rebuilding and pure tests.",
+    "Add bounded, backward-compatible optional spacing and cadence fields to the draft handoff; legacy punctuation-only records remain readable.",
+    "Reject unsupported import payloads without changing the current card; never use imported words as impressions.",
+    "Wrap the complete current note into the card or refuse export when it cannot fit; preserve full text in the personal SVG.",
+    "Use an explicit import button usable by keyboard; retain the draft while importing a new trace.",
+    "Label the initial marks and sample readings as invented demonstrations.",
+    "Declare the edition visual-only; no audio, browser interaction or anonymity proof is claimed."
+  ],
+  "materialInputs": "Original numeric/vector construction only. No photographs, external textures, recordings, game assets or recipient sources.",
+  "reuseTerms": "No blanket reuse licence selected. Original prototype authorship remains distinct from the visual contribution."
+}

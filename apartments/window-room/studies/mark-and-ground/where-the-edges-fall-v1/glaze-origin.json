@@ -1,0 +1,432 @@
+{
+  "title": "A Colour You Find",
+  "createdAt": "2026-11-29T15:48:18.859587+00:00",
+  "private": true,
+  "publicSelected": false,
+  "copiedOwnInputs": [
+    {
+      "previous": "width_study.py",
+      "copied": "width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "previous": "prior_study.py",
+      "copied": "prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "previous": "native_form.py",
+      "copied": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "previous": "original_fold.py",
+      "copied": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "previous": "origin.json",
+      "copied": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "previous": "strokes.json",
+      "copied": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "previous": "chosen-vector-source.json",
+      "copied": "chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "previous": "paint-trace.json",
+      "copied": "undercolour-vector-source.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    }
+  ],
+  "earlierPrivateFiles": [
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "bundle.py",
+      "sha256": "e1e130955e8c8bfdebcd603a247a51734e19ceed6c375afdffb50d4ff908c7ac"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "check.py",
+      "sha256": "1af80cb09c8c37a89e45dba01421a0c167c9fe2fd5b7b25a01bab626708d802b"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "checks.json",
+      "sha256": "a9e83c5eb57f0919862bd2cc8ab9409db70ee00625ef782eb7fec6c17b3d6f2a"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "coat-comparison.png",
+      "sha256": "6553bf03f27279186eb33b83d0e5e3c78db2ea55c051b84c7b6c32891e8bbde3"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "coat-opened.png",
+      "sha256": "90fb3a87362435c9803178e5f1be22c82da2e4189a64bfbc05e6c53662df62f5"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "coat-opened.svg",
+      "sha256": "b1e13b26fbd2e0d9905f45ffda6f1b34cce8ece40be59e9942d3f7088b807dd0"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "coat-unbroken.png",
+      "sha256": "06ed1666090f779a3e3b59abe3b1dea77766e0932fd8b5395b81667ccd6e7d9d"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "front-opened.png",
+      "sha256": "731a59882538a6ada664c658bab4efcba60a83e11cdf26517c21bf7018cf36ff"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "front-unbroken.png",
+      "sha256": "2bb024b07a1d8c33ffd01120791b3bca99d93383ad42ef6847e31e457bb1a2f1"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "index.html",
+      "sha256": "ab7f84c9cae4b64b6a4198de57d9d795efab62386f99f3a54d435c84b0004209"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "paint-trace.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "provenance.json",
+      "sha256": "4e9bb3cdd4b343dc23942f679bdc97aad6e6dfc1463f50c1cf5edddc9aa7a913"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "reflection.md",
+      "sha256": "58a55652f6c765179b1add016ed95062461b0d718628a8440f67bb8533d7c3f4"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "room-for-undercolour.png",
+      "sha256": "4e26e72ea82196f2674b0dc74053ee91acc745957362a6d2a5b591a1f7f395cb"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "shoulder-opened.png",
+      "sha256": "08dc03ec9f94342871678d3145e5737f19737e49d6ed014950ca7bedbcbef45c"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "shoulder-unbroken.png",
+      "sha256": "baaac00705f45dc10cc21099e4e8132573066f7684605ee802dfcf5ae44dc3d5"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "study.py",
+      "sha256": "9e06e83f7daef41e4a8147748c4fae3e9c6c3346993bde17a19b0ae29deab0c9"
+    },
+    {
+      "folder": "room-for-undercolour-v1",
+      "path": "width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "a-width-i-choose.png",
+      "sha256": "dea8f6eea7ef29e81ecabf325e6580009e93f9832cd46fc7acba4494fcb4aaa0"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "bundle.py",
+      "sha256": "72adb73aa3ca56fb3efc87df6f62f98527b62eda81da180d71a95bdf183025e6"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "check.py",
+      "sha256": "0c0374ec9ba48979d0c31bbd0356bcbf77be6ed3073263dbb577df934acd11a6"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "checks.json",
+      "sha256": "7f4976e27a90728e683f611de18a5272a88df8f6cff249700b6d9b96f6b2a670"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "chosen-width.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "chosen_width.py",
+      "sha256": "2f6ed2710d10976ddb4f42ae1c2bc8af62b274ae362bb5424c0dd675b2f72772"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "coat-chart.png",
+      "sha256": "1b1874225fb974b5e9b3477b3b64c784ac2567903724a830246c188e5f5d6ea0"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "coat-chart.svg",
+      "sha256": "09c6e7ed109b98b5ff0bfffd60af3f65689b5166a4c68be28e4d4b441fcadb6b"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "coat-chosen.png",
+      "sha256": "06ed1666090f779a3e3b59abe3b1dea77766e0932fd8b5395b81667ccd6e7d9d"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "coat-chosen.svg",
+      "sha256": "25cd363017a0cedf7417b3801377249ba646a4362fe79e338345b30f9ad3dfa2"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "coat-metric.png",
+      "sha256": "0b174e6a84aae0288658b3d6dc0f4ffd0ee9b6334bbd0a2b0410d9984301d405"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "coat-metric.svg",
+      "sha256": "d8829b1fac47d9000e277d33710144086ee9f3b66f58e6f476e61aa6fbd66726"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "front-chart.png",
+      "sha256": "9acb59ace1044d53eec24a8988297cc192fbf5992b4530099fee92e38c5fdc4a"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "front-chosen.png",
+      "sha256": "2bb024b07a1d8c33ffd01120791b3bca99d93383ad42ef6847e31e457bb1a2f1"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "front-metric.png",
+      "sha256": "6617e10d73727c253afd81f0c80adc1798efe7fde6c5f7aee92c58d62ea8306e"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "index.html",
+      "sha256": "dd443038124a620806c9824744dd9f8eae06838d299841fb29af0782d41d0239"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "measurements.json",
+      "sha256": "bf8d670a1185ded4974dbaaacb5d53df936d88dd4d4d1baa70e335a239197bcc"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "paint-charts.png",
+      "sha256": "4aef3fbb023301b9204ac7699f93e89ebf21503161e8cc04f07ec295e14fbd5f"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "provenance.json",
+      "sha256": "94a658caf8d8ed81e997f00278c47dff40cd53e0ac96faaffcd00e5a8ee4d515"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "reflection.md",
+      "sha256": "ed1d5c0721ca3931900cb95b055b6680e4c44fc9e699be599cfb16438224c5c1"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/check.py",
+      "sha256": "ab95e021a92d037c309fa666854becfb88ecede2bb503384215daf05eb86566f"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/coat-chart.png",
+      "sha256": "0e11492159c3983bb42c98e31cedc9bbdc028c0986b0dfb0b9b071e8b0e1afec"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/coat-chart.svg",
+      "sha256": "06d13973401b2c7b6c543dd53101961a1881c4ef2a958f09d5ac03745df91764"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/coat-metric.png",
+      "sha256": "0835a2e702cfb3408cfc914f5a5b69db24cbe468d94ffd3f8b04f43ad0df323b"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/coat-metric.svg",
+      "sha256": "8d00b9abb7b534b30863232bc46d2f10dafa748457fb23e27328af57f3d2ae81"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/front-chart.png",
+      "sha256": "e2af1fe30a4060f69f1baf41981a1f6ae849026dc51bcc608cc51e4136d68996"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/front-metric.png",
+      "sha256": "091265c6bbc1d6676deb52c38f4d6828a247f92d99f77ba1ee672a4a9246950b"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/index.html",
+      "sha256": "a5ba41998d7f3867d1bb79f54b387d0c42e7c5afaa99aaf70eb4d77268fd61c5"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/measurements.json",
+      "sha256": "718759861b58a1dc93f4990fe13f68f8575efc46e48f2b62490b58241325b091"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/paint-charts.png",
+      "sha256": "6f12d49c5f853f84986a2e089835e9a697d4a919a7f6d3b96b6e0e6b812e17a6"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/README.md",
+      "sha256": "963f5c34a65f24616efdf5d01d38723b8ec1fd726b2a907e7732746afd38b2c3"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/reflection.md",
+      "sha256": "7ac3cb72a6d3839a1c10ce8bd78dd48c05ae3ba0e4fb42d7ae5206274c10ca5c"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/shoulder-chart.png",
+      "sha256": "db75f54e220e5bd7f027762ed3923862570d5717012b3f1e67127f47a381986e"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/shoulder-metric.png",
+      "sha256": "e627c9bbafc283a506a51f86096bc45ac795b7e8841d604bd47ec825d1cf2dc4"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/study.py",
+      "sha256": "2e252d95a7becbd59d8142287b06cb30e756572302e13b7daaadd08a1065923e"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "revisions/back-facing-path-v1/the-width-we-carry.png",
+      "sha256": "3cc046516d6f3fe0f483d562a7fb23f31fb19faa7f44a8d63ee148d867f37ce0"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "shoulder-chart.png",
+      "sha256": "994be8bd74bd6560a36ee95bc64e06bba5da9696f93c3d8d7374e61247b3536b"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "shoulder-chosen.png",
+      "sha256": "baaac00705f45dc10cc21099e4e8132573066f7684605ee802dfcf5ae44dc3d5"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "shoulder-metric.png",
+      "sha256": "0c272a7819dcb789a575b9ed2d1079485db336f6f9cfad10cac29ada0eefd6ea"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "folder": "the-width-we-carry-v1",
+      "path": "the-width-we-carry.png",
+      "sha256": "0eb00843c7129602c9ac0a5b28976149d92317ed90165a08d45d9a680f1bc446"
+    }
+  ],
+  "priorOpenedCoatSha256": "90fb3a87362435c9803178e5f1be22c82da2e4189a64bfbc05e6c53662df62f5",
+  "outsideInputs": {
+    "photographs": [],
+    "savedRasterInputs": [],
+    "gameAssets": [],
+    "externalArtwork": []
+  }
+}

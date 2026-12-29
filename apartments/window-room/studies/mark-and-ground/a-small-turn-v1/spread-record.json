@@ -1,0 +1,158 @@
+{
+  "title": "The Spread of a Fold",
+  "private": true,
+  "publicSelected": false,
+  "neutralRgbCode": [
+    150,
+    138,
+    142
+  ],
+  "neutralRecipe": "Round the arithmetic mean of the512x512 original vector-generated undercoat RGB chart. Pixel/chart weighted digital memory, not physical waste paint, pigment mixing or surface-area weighting.",
+  "samePeakAmount": 0.14,
+  "oneCommonBaselineScaleAndBottom": true,
+  "middlePaintedViewExactlyEarlierSmallTurn": true,
+  "sourceTriangleCount": 13824,
+  "productionTriangleCount": 4608,
+  "variants": [
+    {
+      "key": "narrow",
+      "spreadParameter": 0.035,
+      "rawPeakAmount": 0.14,
+      "actualSourceWidthM": 0.24000000000001065,
+      "actualProductionWidthM": 0.2399614811676158,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "periodicNormalErrors": [
+        2.886579864025407e-15,
+        2.886579864025407e-15
+      ],
+      "correspondingGridApproximation": {
+        "sampledDenseVertices": 7225,
+        "maxCorrespondingGridErrorM": 0.0002703322537982578,
+        "rmsCorrespondingGridErrorM": 7.225994530094965e-05,
+        "maxAtDenseRowAndSection": [
+          98,
+          6
+        ],
+        "definition": "Dense vertices compared with matching-v linear interpolation along production longitudinal edges. A sampled parameter-correspondence error, not Hausdorff or an all-surface/manufacturing bound."
+      },
+      "views": [
+        {
+          "mode": "neutral",
+          "eye": [
+            -0.75,
+            -0.65,
+            0.35
+          ],
+          "visiblePixels": 56000,
+          "imageSha256": "dfdc88f9c308d6908de55b7319d42533b9cca2e242a321a295bb973c0a83ddc7"
+        },
+        {
+          "mode": "painted",
+          "eye": [
+            -0.75,
+            -0.65,
+            0.35
+          ],
+          "visiblePixels": 56000,
+          "imageSha256": "6db055612c1331bc38b8fa668703c75f0c4750d7f6ebd51f1ac3ce10cdf826b9"
+        }
+      ]
+    },
+    {
+      "key": "middle",
+      "spreadParameter": 0.1,
+      "rawPeakAmount": 0.14,
+      "actualSourceWidthM": 0.24000005967641797,
+      "actualProductionWidthM": 0.23996154536272168,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "periodicNormalErrors": [
+        7.93809462606987e-15,
+        7.827072323607354e-15
+      ],
+      "correspondingGridApproximation": {
+        "sampledDenseVertices": 7225,
+        "maxCorrespondingGridErrorM": 0.00016408549078384766,
+        "rmsCorrespondingGridErrorM": 7.024305995268943e-05,
+        "maxAtDenseRowAndSection": [
+          97,
+          6
+        ],
+        "definition": "Dense vertices compared with matching-v linear interpolation along production longitudinal edges. A sampled parameter-correspondence error, not Hausdorff or an all-surface/manufacturing bound."
+      },
+      "views": [
+        {
+          "mode": "neutral",
+          "eye": [
+            -0.75,
+            -0.65,
+            0.35
+          ],
+          "visiblePixels": 56971,
+          "imageSha256": "169f82bddc572ca7b59eac082fc5801d0504ec7e1737d6d56ae9724668eab731"
+        },
+        {
+          "mode": "painted",
+          "eye": [
+            -0.75,
+            -0.65,
+            0.35
+          ],
+          "visiblePixels": 56971,
+          "imageSha256": "29b8f60ee8852fdd9db179190a06bb69af48de059cb04e4ca2080ac38fcb9166"
+        }
+      ]
+    },
+    {
+      "key": "broad",
+      "spreadParameter": 0.22,
+      "rawPeakAmount": 0.14,
+      "actualSourceWidthM": 0.24000830019548242,
+      "actualProductionWidthM": 0.23996934891329,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "periodicNormalErrors": [
+        7.66053886991358e-15,
+        7.605027718682322e-15
+      ],
+      "correspondingGridApproximation": {
+        "sampledDenseVertices": 7225,
+        "maxCorrespondingGridErrorM": 0.00015029165033940257,
+        "rmsCorrespondingGridErrorM": 6.982841256187524e-05,
+        "maxAtDenseRowAndSection": [
+          11,
+          0
+        ],
+        "definition": "Dense vertices compared with matching-v linear interpolation along production longitudinal edges. A sampled parameter-correspondence error, not Hausdorff or an all-surface/manufacturing bound."
+      },
+      "views": [
+        {
+          "mode": "neutral",
+          "eye": [
+            -0.75,
+            -0.65,
+            0.35
+          ],
+          "visiblePixels": 57807,
+          "imageSha256": "abb8f352334225dbb95bd62b1fa1bcd7d43babbef264f36f168891cbe05206d6"
+        },
+        {
+          "mode": "painted",
+          "eye": [
+            -0.75,
+            -0.65,
+            0.35
+          ],
+          "visiblePixels": 57807,
+          "imageSha256": "e70994b35d643f6f7fdad82f97388dcf39f60e180694d101ee91c761b458db9b"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Spread changes the original geometry; paint/light/camera are fixed in each row.",
+    "The chart mean is an authored digital neutral; it does not model turpentine, linseed oil, pigment or paint volume.",
+    "Simplification error is sampled at corresponding native grid vertices/edges only; no global physical tolerance or self-intersection proof."
+  ]
+}

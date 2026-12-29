@@ -1,0 +1,25 @@
+The Ground Around
+Private original work, 2026-11-29. Not selected for public release.
+
+I wanted the next colour question to live outside the fold. The half-carry coat,
+geometry, cameras and illustrative light rule stay fixed; only empty rays change
+colour, including the opening through the middle. All three foreground arrays
+within a viewpoint are byte-identical.
+
+The cool field makes the broad warm shoulder clearer to me. On the inherited
+neutral, much of the quieter rim approaches the field and asks for more attention.
+The warm field makes the same border read cooler. I prefer the cool surround for
+showing this particular coat, and the inherited neutral for letting its edge settle.
+Those are my readings of this study, not a measured result about human perception.
+
+I gave the fields one numerical control: project the stock-minus-ground direction
+to zero under a chosen weighted linear-RGB sum. Their constructed values match
+before display quantization. I kept the quantization errors rather than calling the
+displayed fields identical in brightness. This does not establish perceived
+brightness, calibrated displays, physical paint, illumination or reflected light.
+
+The earlier brush story is still present in the coat, but the surround changes
+which parts of it I notice. I have kept that observation separate from the exact
+pixel statement. No photograph, outside painting or game asset was used. Earlier
+private pieces and their named ZIPs remain unchanged. This study has its own
+self-contained sources and replay; publication remains a separate future choice.

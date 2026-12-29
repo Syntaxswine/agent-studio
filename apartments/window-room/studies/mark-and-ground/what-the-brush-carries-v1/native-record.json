@@ -1,0 +1,150 @@
+{
+  "title": "Brush memory on the same fold",
+  "private": true,
+  "publicSelected": false,
+  "geometry": {
+    "path": "production.obj",
+    "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+    "triangles": 4608,
+    "actualBoundsM": {
+      "min": [
+        -0.09236672,
+        -0.06723112,
+        0.0
+      ],
+      "max": [
+        0.147594761,
+        0.060605686,
+        0.229388136
+      ]
+    },
+    "actualWidthM": 0.23996148099999998,
+    "geometryAltered": false
+  },
+  "viewProgram": {
+    "path": "native.py",
+    "sha256": "0a40bcd7e8d2f3f7af875aa1b0a5e4d970d0fb12defb292302e518b5ebe88e65"
+  },
+  "renderer": {
+    "path": "renderer_basis.py",
+    "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d",
+    "twoSidedViewFacingInterpolatedNormals": true
+  },
+  "uvBake": "Baked T(u,v)=chart(u,(v+0.5u)%1), sampled at texture-pixel centres; renderer then samples this exact baked texture at unmodified interpolated OBJ UV. MTL defaults to the half-carry forward coat, not the first zero-carry control.",
+  "views": [
+    {
+      "pose": "front",
+      "eyeNativeM": [
+        0.1476140205,
+        -1.003312717,
+        0.364694068
+      ],
+      "targetNativeM": [
+        0.027614020499999996,
+        -0.003312717000000003,
+        0.114694068
+      ],
+      "orthographicHeightM": 0.3739225860452174,
+      "drawable": [
+        690,
+        840
+      ],
+      "geometrySha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+      "visiblePixels": 113844,
+      "sameFootprintForAllFourCoats": true,
+      "footprintSha256": "07dac41abe28a83aca2e7d8046b75defb5d16d3db864ffb80070a8ad82717147",
+      "differencesOnlyOnExistingFootprint": true,
+      "forwardReverseChangedVisiblePixels": 19113,
+      "images": [
+        {
+          "image": "r0-forward-front.png",
+          "sha256": "a87c1d20891f9dc8d5ded3b6233247b67137438943bb57c920cf01bdaa23740a",
+          "bakedUvTexture": "r0-forward-uv.png",
+          "textureSha256": "f7f2ee0b766bfd505c5e99d62d06b1bd38399c82243a7b81b49a1f37b6290a9b"
+        },
+        {
+          "image": "r0-reverse-front.png",
+          "sha256": "6df4bfb61d8d9c308258a6aa699d1a7932b2dbae2b35acf8f15434a71ab82fd1",
+          "bakedUvTexture": "r0-reverse-uv.png",
+          "textureSha256": "4fd0c24ad08c623c510362c43955092b5038a1f0c1c9d37ad609eb1ea79e5fe2"
+        },
+        {
+          "image": "r50-forward-front.png",
+          "sha256": "b2fb772e66b727b9d94b77d90bb707394c5ed985842b4d555dae672dd7693b38",
+          "bakedUvTexture": "r50-forward-uv.png",
+          "textureSha256": "6dbdda57d31f15de71ece395f921119861e6b4b40f23e6cf8961dc67604022e5"
+        },
+        {
+          "image": "r50-reverse-front.png",
+          "sha256": "0fafdfcc964ba03b671da1bf7b5c2469f71577f2c897714cea034441e5e1c8d2",
+          "bakedUvTexture": "r50-reverse-uv.png",
+          "textureSha256": "40d390739b2d45604cffca8e05adb9687cda2c3ac86c2e84a133cd2074e12b52"
+        }
+      ],
+      "comparison": {
+        "path": "native-front.png",
+        "sha256": "da226b3b398ca6145e4d4d7f70a0dd6dc9ae2946cf494db7bdc66b9df6554dfd"
+      }
+    },
+    {
+      "pose": "turn",
+      "eyeNativeM": [
+        0.6776140205,
+        -0.753312717,
+        0.41469406799999997
+      ],
+      "targetNativeM": [
+        0.027614020499999996,
+        -0.003312717000000003,
+        0.114694068
+      ],
+      "orthographicHeightM": 0.3739225860452174,
+      "drawable": [
+        690,
+        840
+      ],
+      "geometrySha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+      "visiblePixels": 110761,
+      "sameFootprintForAllFourCoats": true,
+      "footprintSha256": "914b2bc89fa83f25649473dedd0071aaf37854c5401e09a119cd8b83e0d7aa33",
+      "differencesOnlyOnExistingFootprint": true,
+      "forwardReverseChangedVisiblePixels": 17659,
+      "images": [
+        {
+          "image": "r0-forward-turn.png",
+          "sha256": "12ee854903eccad50a04ccd7a2f930e7c0a0beff89ce0680ed7661d96fee98bf",
+          "bakedUvTexture": "r0-forward-uv.png",
+          "textureSha256": "f7f2ee0b766bfd505c5e99d62d06b1bd38399c82243a7b81b49a1f37b6290a9b"
+        },
+        {
+          "image": "r0-reverse-turn.png",
+          "sha256": "989d75230c4e520e5df1f3a9a7258c6e4d954e7ad51f549cf27d8726b6f2c28c",
+          "bakedUvTexture": "r0-reverse-uv.png",
+          "textureSha256": "4fd0c24ad08c623c510362c43955092b5038a1f0c1c9d37ad609eb1ea79e5fe2"
+        },
+        {
+          "image": "r50-forward-turn.png",
+          "sha256": "51e40685432c7aae29da006e4ad635e916991a6af7d0d817f2e2814612781e2c",
+          "bakedUvTexture": "r50-forward-uv.png",
+          "textureSha256": "6dbdda57d31f15de71ece395f921119861e6b4b40f23e6cf8961dc67604022e5"
+        },
+        {
+          "image": "r50-reverse-turn.png",
+          "sha256": "fece53e04ff9540f37e85747b664a8c6ee6c2079abbef725016de86a4bf462bb",
+          "bakedUvTexture": "r50-reverse-uv.png",
+          "textureSha256": "40d390739b2d45604cffca8e05adb9687cda2c3ac86c2e84a133cd2074e12b52"
+        }
+      ],
+      "comparison": {
+        "path": "native-turn.png",
+        "sha256": "b33038ea213d631d83cad20d7f5ebdb8985dfc8dfe5ddb842e9aab83362baacf"
+      }
+    }
+  ],
+  "limits": [
+    "Chart-space deposit ledger remains separate from native visible/surface area; these are not physical paint/solvent measurements.",
+    "Same geometry, camera, neutral background and chosen light rule within each comparison; colour is the changed input.",
+    "CPU illustration with retained view-facing normal rule, not calibrated physical reflectance, fabrication or game evidence.",
+    "Original phase-zero private geometry reused, not the separate .6875 sampling candidate or a new selection of it."
+  ]
+}

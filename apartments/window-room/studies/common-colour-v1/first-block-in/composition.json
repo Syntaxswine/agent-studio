@@ -1,0 +1,189 @@
+{
+  "title": "Common Colour",
+  "originalImages": [
+    "a house of openings",
+    "water without a shore",
+    "a folded stem",
+    "the light between boards"
+  ],
+  "palette": [
+    [
+      177,
+      107,
+      86
+    ],
+    [
+      91,
+      123,
+      123
+    ],
+    [
+      127,
+      104,
+      145
+    ],
+    [
+      190,
+      174,
+      124
+    ]
+  ],
+  "moves": [
+    [
+      3,
+      -3.05,
+      -0.65,
+      1.06,
+      0.37
+    ],
+    [
+      1,
+      -2.9,
+      -1.1,
+      1,
+      0.61
+    ],
+    [
+      0,
+      -1.7,
+      0.33,
+      1.05,
+      0.58
+    ],
+    [
+      2,
+      -0.38,
+      1.15,
+      1,
+      0.51
+    ],
+    [
+      3,
+      0.42,
+      1.62,
+      0.94,
+      0.47
+    ],
+    [
+      1,
+      1.12,
+      2.73,
+      1.02,
+      0.59
+    ],
+    [
+      2,
+      2.0,
+      3.35,
+      0.93,
+      0.43
+    ],
+    [
+      0,
+      2.6,
+      3.62,
+      0.98,
+      0.62
+    ],
+    [
+      3,
+      -2.15,
+      -1.1,
+      0.89,
+      0.56
+    ],
+    [
+      2,
+      -1.1,
+      -0.45,
+      0.92,
+      0.67
+    ],
+    [
+      1,
+      0.03,
+      0.65,
+      0.86,
+      0.64
+    ],
+    [
+      0,
+      1.25,
+      1.76,
+      0.94,
+      0.55
+    ]
+  ],
+  "accumulatedColour": [
+    151,
+    137,
+    123
+  ],
+  "coveredPixelSamples": 592767,
+  "marks": [
+    {
+      "mark": 0,
+      "image": "the light between boards",
+      "hiddenPixelCount": 175396
+    },
+    {
+      "mark": 1,
+      "image": "water without a shore",
+      "hiddenPixelCount": 78023
+    },
+    {
+      "mark": 2,
+      "image": "a house of openings",
+      "hiddenPixelCount": 109605
+    },
+    {
+      "mark": 3,
+      "image": "a folded stem",
+      "hiddenPixelCount": 65163
+    },
+    {
+      "mark": 4,
+      "image": "the light between boards",
+      "hiddenPixelCount": 39815
+    },
+    {
+      "mark": 5,
+      "image": "water without a shore",
+      "hiddenPixelCount": 88104
+    },
+    {
+      "mark": 6,
+      "image": "a folded stem",
+      "hiddenPixelCount": 36543
+    },
+    {
+      "mark": 7,
+      "image": "a house of openings",
+      "hiddenPixelCount": 0
+    },
+    {
+      "mark": 8,
+      "image": "the light between boards",
+      "hiddenPixelCount": 118
+    },
+    {
+      "mark": 9,
+      "image": "a folded stem",
+      "hiddenPixelCount": 0
+    },
+    {
+      "mark": 10,
+      "image": "water without a shore",
+      "hiddenPixelCount": 0
+    },
+    {
+      "mark": 11,
+      "image": "a house of openings",
+      "hiddenPixelCount": 0
+    }
+  ],
+  "mixing": "Unweighted arithmetic mean of original RGB pixel values hidden by later marks; digital bookkeeping, not physical pigment mixing",
+  "noGameInputs": true,
+  "noPhotographs": true,
+  "publiclySelected": false
+}

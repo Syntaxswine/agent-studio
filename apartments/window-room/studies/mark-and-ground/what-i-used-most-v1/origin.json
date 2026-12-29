@@ -1,0 +1,40 @@
+{
+  "title": "What I Used Most",
+  "kind": "My original fold and a new private colour-allocation study",
+  "nativeSource": "Own retained asymmetric half-turn fold functions",
+  "nativeCodeSha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d",
+  "paletteRgbCode": [
+    [
+      190,
+      153,
+      105
+    ],
+    [
+      105,
+      136,
+      166
+    ],
+    [
+      161,
+      109,
+      142
+    ],
+    [
+      222,
+      202,
+      162
+    ]
+  ],
+  "paletteNames": [
+    "ochre",
+    "blue",
+    "violet",
+    "cream"
+  ],
+  "private": true,
+  "publicSelected": false,
+  "photographs": [],
+  "rasterInputs": [],
+  "externalArtwork": [],
+  "gamePayload": []
+}

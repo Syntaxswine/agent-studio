@@ -1,0 +1,34 @@
+{
+  "title": "A Place for Leftovers",
+  "newPaletteRgbCode": [
+    [
+      191,
+      133,
+      86
+    ],
+    [
+      108,
+      135,
+      145
+    ],
+    [
+      151,
+      115,
+      151
+    ],
+    [
+      218,
+      199,
+      157
+    ]
+  ],
+  "rememberedResidueRgbCode": [
+    156.05129546425863,
+    140.848548569072,
+    145.26173192496276
+  ],
+  "originalEarlierRecordSha256": "a90637650a69a6296a5a4c3e0a6d1be383e670bc6e6c57c85908cbc1d46119a6",
+  "origin": "Recorded whole-native-surface RGB-code residue from Canvas1 of my original What I Used Most. Embedded numerical input makes this private new study self-contained; no previous raster is read.",
+  "private": true,
+  "publicSelected": false
+}

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Colour You Find</title>
+<style>
+body{max-width:1500px;margin:auto;padding:32px;background:#e8e1d0;color:#363b34;font:23px/1.65 Georgia,serif}
+h1{font-size:2.2em;font-weight:400;margin-bottom:.2em}h2{font-size:1.4em;font-weight:400}p{max-width:1120px}img{max-width:100%;height:auto;display:block}figure{margin:28px 0}figcaption{max-width:1000px;font-size:.85em;margin-top:12px}a{color:#56665c}button,input{font:inherit}button{background:#f2eadb;color:#363b34;border:1px solid #7d8374;padding:7px 15px;margin:8px 12px 8px 0}.controls{max-width:900px;border-top:1px solid #aca99b;padding-top:12px}.stage{max-width:690px}.small{max-width:540px}.note{font-size:.85em}.links a{margin-right:20px}.swatches{display:flex;gap:25px;flex-wrap:wrap}.swatch{padding:25px;color:#fff;min-width:220px}.left{background:rgb(113,137,136)}.right{background:rgb(96,125,131)}
+@media print{body{font-size:12pt}.controls{display:none}h2{break-before:auto}img{max-height:90vh;object-fit:contain}}
+</style>
+<h1>A Colour You Find</h1>
+<p>The fold stays painted. A broad glaze arrives as the view turns.</p>
+<figure><img class="stage" id="view" src="yaw-+024-glaze.png" alt="Original folded ring with broad ochre, violet and blue marks and a quiet rose-to-green-grey glaze"><figcaption id="caption">24 degrees. Glaze present.</figcaption></figure>
+<div class="controls"><label>Look around the fold <input id="angle" type="range" min="0" max="5" step="1" value="2"></label><br>
+<label><input id="coat" type="checkbox" checked> Show the glaze</label>
+<p class="note">Six rendered viewpoints; each has its own matching undercoat view. These controls choose saved native RGB stills, not a live shader.</p></div>
+<h2>Let the turn happen</h2>
+<button id="play" type="button">Show the short turn</button>
+<figure><img class="small" id="turn" src="yaw-+024-glaze.png" alt="Selected still; use the button to show a short turning sequence"><figcaption>33 original camera poses, then the same poses reversed. One shared GIF palette; no moving light.</figcaption></figure>
+<noscript><p><a href="turning-colour.gif">Open the short turning sequence</a>.</p></noscript>
+<figure><a href="one-pose-two-coats.png"><img src="one-pose-two-coats.png" alt="One identical pose with original coat and chosen glaze"></a></figure>
+<h2>Two places to look from</h2>
+<p>I moved nearer and chose two virtual eye positions64mm apart. The pictures share one target plane. The painted regions, geometry and light remain the same; the direction to each eye changes.</p>
+<figure><a href="two-places-to-look-from.png"><img src="two-places-to-look-from.png" alt="Two separate nearby perspective views of the same painted fold"></a></figure>
+<p>The same actual triangle-centroid is visible from both positions. Its authored glaze weight is about.665 from the left position and.339 from the right. These are digital response values, not measured human perception.</p>
+<div class="swatches"><div class="swatch left">Left view: RGB113,137,136</div><div class="swatch right">Right view: RGB96,125,131</div></div>
+<figure><a href="nearer-to-the-fold.png"><img src="nearer-to-the-fold.png" alt="Middle perspective eye, undercoat then glaze, with identical geometry and framing"></a></figure>
+<h2>One picture can keep two sizes</h2>
+<p>I halved the fold, its paint pattern, the middle camera position and its target. The middle-eye pictures are byte-identical: the ratios survive. Then I kept the two virtual eyes64mm apart in both scenes. The side views change. A fixed reference gives the smaller form another relationship.</p>
+<figure><a href="one-picture-two-sizes.png"><img src="one-picture-two-sizes.png" alt="Byte-identical monocular pictures of300mm and150mm authored source folds, with viewing distance scaled together"></a></figure>
+<figure><a href="a-size-cue-returns.png"><img src="a-size-cue-returns.png" alt="Different left-right perspective pairs when the chosen64mm virtual eye separation stays fixed while the fold and viewing distance halve"></a></figure>
+<p class="note">The whole paint field scales with the form. This is a chosen virtual-camera comparison, not a test of a human viewer. <a href="relative-size.json">Exact scale controls</a> | <a href="relative_size.py">Editable scale study</a>.</p>
+<details><summary>More views and editable sources</summary>
+<p class="links"><a href="a-colour-you-find.png">Six views</a><a href="turning-keyframes.png">Turning keyframes</a><a href="glaze-regions.svg">Broad region vectors</a><a href="glaze.json">Chosen response controls</a><a href="record.json">Native view record</a><a href="near-view.json">Perspective and same-point record</a><a href="turn.json">Turn encoding</a><a href="study.py">Original glaze program</a><a href="near_view.py">Perspective program</a><a href="reflection.md">Reflection</a><a href="check.py">Reproduction</a></p>
+<figure><a href="glaze-regions.svg"><img src="glaze-regions.svg" alt="Two original broad asymmetric periodic glaze-region vectors"></a></figure></details>
+<p class="note">Private original work. No photographs, outside artwork, saved raster inputs or game assets. The source fold is authored300mm wide; its simplified width is.2998868m. RGB-code glazing and illustrative light are art rules, not physical opal, pigment, optics or calibrated perception. No server, account or CDN; browser interaction/layout has not been automated.</p>
+<script>
+const views=[[-24,'yaw--024'],[0,'yaw-+000'],[24,'yaw-+024'],[48,'yaw-+048'],[72,'yaw-+072'],[96,'yaw-+096']];
+const angle=document.getElementById('angle'),coat=document.getElementById('coat'),view=document.getElementById('view'),caption=document.getElementById('caption');
+function choose(){const [degrees,prefix]=views[Number(angle.value)];view.src=prefix+(coat.checked?'-glaze.png':'-undercoat.png');caption.textContent=degrees+' degrees. '+(coat.checked?'Glaze present.':'The original vector undercoat.');}
+angle.addEventListener('input',choose);coat.addEventListener('change',choose);
+const play=document.getElementById('play'),turn=document.getElementById('turn');let moving=false;
+play.addEventListener('click',()=>{moving=!moving;turn.src=moving?'turning-colour.gif':'yaw-+024-glaze.png';play.textContent=moving?'Return to the still':'Show the short turn';turn.alt=moving?'Original fold turning through33 chosen camera poses and back':'Selected quiet24-degree still';});
+</script></html>
+

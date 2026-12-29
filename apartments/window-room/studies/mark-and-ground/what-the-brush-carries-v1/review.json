@@ -1,0 +1,20 @@
+{
+  "title": "What the Brush Carries",
+  "private": true,
+  "publicSelected": false,
+  "reviewed": [
+    "half-carry.png",
+    "carry-sweep.png",
+    "native-front.png",
+    "native-turn.png"
+  ],
+  "findings": [
+    "Broad unequal earlier marks remain fixed; mid-carry makes edges quieter without changing their shapes.",
+    "Half-carry collection differs by order; small visible swatch change is retained without amplification.",
+    "Native form and both view rules stay fixed. No outside image input or physical-paint claim.",
+    "Front and turned native comparisons keep the opening, shoulder and unequal silhouette fixed. Half-carry retains broad distinct areas with reduced colour contrast.",
+    "Zero-carry controls match earlier decoded pixels; full-carry controls remain inherited ground. Five invalid-input/process-substitution cases refuse."
+  ],
+  "status": "private study; all four figures visually inspected",
+  "browserLayout": "unclaimed"
+}

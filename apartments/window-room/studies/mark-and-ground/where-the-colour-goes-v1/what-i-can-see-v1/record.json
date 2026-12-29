@@ -1,0 +1,249 @@
+{
+  "title": "What I Can See",
+  "paletteRgbCode": [
+    [
+      190,
+      153,
+      105
+    ],
+    [
+      105,
+      136,
+      166
+    ],
+    [
+      161,
+      109,
+      142
+    ],
+    [
+      222,
+      202,
+      162
+    ]
+  ],
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "wholeResidueRgbCode": [
+    156.05129546425863,
+    140.848548569072,
+    145.26173192496276
+  ],
+  "visibleResidueViewSpreadRgbCode": [
+    24.51544373538829,
+    22.311818187526228,
+    4.222102877798733
+  ],
+  "views": [
+    {
+      "view": 1,
+      "name": "The first face",
+      "eyeM": [
+        0.16,
+        -1,
+        0.35
+      ],
+      "targetM": [
+        0,
+        0,
+        0.15
+      ],
+      "orthographicHeightM": 0.43,
+      "visibleFaceCentres": 2281,
+      "totalFaces": 4608,
+      "visibleNativeAreaEstimateM2": 0.048176035679410464,
+      "wholeSurfaceAreaM2": 0.09711696989620966,
+      "wholeSurfaceResidueRgbCode": [
+        156.05129546425863,
+        140.848548569072,
+        145.26173192496276
+      ],
+      "visibleSurfaceResidueRgbCode": [
+        168.5853695051587,
+        151.81973002218623,
+        145.28845462232573
+      ],
+      "visiblePixelUnlitResidueRgbCode": [
+        175.06811373059685,
+        154.25228284054867,
+        144.56763838847036
+      ],
+      "visibleFaceCentreMaskSha256": "f0b80338a42c24a50653afe1576d59bec9c6a80a3fcf58055f72434c25779ad7",
+      "foregroundPixelSha256": "353fc33ee6a02d248e2a06ba2e6a150a68f25c0f9adf85f927f215b6ac72ed9a",
+      "wholeImageSha256": "9b0d8affa5702ee5c482a18654aa8e4f892ba3e7350d61ab8024b7036af1287b",
+      "seenImageSha256": "7e7528eaa4c433a8492ed85c0ba179d38451c490542729a136b90ba09864a53c",
+      "foregroundPairByteIdentical": true,
+      "onlyBackgroundChanges": true
+    },
+    {
+      "view": 2,
+      "name": "A quarter turn",
+      "eyeM": [
+        1,
+        -0.16,
+        0.35
+      ],
+      "targetM": [
+        0,
+        0,
+        0.15
+      ],
+      "orthographicHeightM": 0.43,
+      "visibleFaceCentres": 1785,
+      "totalFaces": 4608,
+      "visibleNativeAreaEstimateM2": 0.03993496992240121,
+      "wholeSurfaceAreaM2": 0.09711696989620966,
+      "wholeSurfaceResidueRgbCode": [
+        156.05129546425863,
+        140.848548569072,
+        145.26173192496276
+      ],
+      "visibleSurfaceResidueRgbCode": [
+        153.2169282164958,
+        132.43842407970854,
+        144.27604578868576
+      ],
+      "visiblePixelUnlitResidueRgbCode": [
+        152.54796663190822,
+        130.42286788637153,
+        144.30255632445414
+      ],
+      "visibleFaceCentreMaskSha256": "a201071398fc96095cb6d1e4f8eb1e9e7f51070b573215d14e41ca91087ea8b7",
+      "foregroundPixelSha256": "2b8a91eed7f37467fe0ec553aa4a5d3ae410afe5a3156bd0d67e94b535372064",
+      "wholeImageSha256": "df65eafad9270db34fb700624c62db0c083a8f7f2f60f7e5507a5f2cfe392549",
+      "seenImageSha256": "fc6c2b91ccf33521c26e34ecd847f5fd5cccf8d5addda89c2f4675fe1180df32",
+      "foregroundPairByteIdentical": true,
+      "onlyBackgroundChanges": true
+    },
+    {
+      "view": 3,
+      "name": "The face behind",
+      "eyeM": [
+        -0.16,
+        1,
+        0.35
+      ],
+      "targetM": [
+        0,
+        0,
+        0.15
+      ],
+      "orthographicHeightM": 0.43,
+      "visibleFaceCentres": 2314,
+      "totalFaces": 4608,
+      "visibleNativeAreaEstimateM2": 0.04896933742252167,
+      "wholeSurfaceAreaM2": 0.09711696989620966,
+      "wholeSurfaceResidueRgbCode": [
+        156.05129546425863,
+        140.848548569072,
+        145.26173192496276
+      ],
+      "visibleSurfaceResidueRgbCode": [
+        144.0699257697704,
+        129.50791183466,
+        145.0616264737352
+      ],
+      "visiblePixelUnlitResidueRgbCode": [
+        139.00207819197297,
+        128.4561804563363,
+        148.11180672814652
+      ],
+      "visibleFaceCentreMaskSha256": "2ed5ac453f3fcb926bc1887a22bb126302c99c8633d9d14128febba7ae52ed37",
+      "foregroundPixelSha256": "d7f695dd8d59149221ce2f9cf1dc7492f4bfce697bec0eb46d80eed150875ed4",
+      "wholeImageSha256": "99274844712fb87aafa35453bc103477c0fff8c14ecdd6e6e71e82ef1edcee0e",
+      "seenImageSha256": "60f930d9aacb35ca6230f320f747bc85739c8858e335bc6065c08d785c1777aa",
+      "foregroundPairByteIdentical": true,
+      "onlyBackgroundChanges": true
+    },
+    {
+      "view": 4,
+      "name": "The other edge",
+      "eyeM": [
+        -1,
+        0.16,
+        0.35
+      ],
+      "targetM": [
+        0,
+        0,
+        0.15
+      ],
+      "orthographicHeightM": 0.43,
+      "visibleFaceCentres": 2254,
+      "totalFaces": 4608,
+      "visibleNativeAreaEstimateM2": 0.04450886702813861,
+      "wholeSurfaceAreaM2": 0.09711696989620966,
+      "wholeSurfaceResidueRgbCode": [
+        156.05129546425863,
+        140.848548569072,
+        145.26173192496276
+      ],
+      "visibleSurfaceResidueRgbCode": [
+        148.66188841888544,
+        141.56407536771803,
+        148.4981486664845
+      ],
+      "visiblePixelUnlitResidueRgbCode": [
+        138.47452193961212,
+        139.94429718033757,
+        153.18027592498981
+      ],
+      "visibleFaceCentreMaskSha256": "00d624b518bca29d918eee0376be81890084425264650cf15fe5d77e5dd4cfb3",
+      "foregroundPixelSha256": "6ba4042073d9cb7ea75c60d9bd7177adb8b6d9d6936ce9660c0da2351e5c50e2",
+      "wholeImageSha256": "99da7e1088cb5c90fcf8001af6a7cd4ed2fb298be9669d56ee0617db51c10f05",
+      "seenImageSha256": "b1dd58bbeb1c4b622c368a8f7e52ab956801f9874317345145700dd7d0cd2a9b",
+      "foregroundPairByteIdentical": true,
+      "onlyBackgroundChanges": true
+    }
+  ],
+  "method": {
+    "whole": "Triangle-centre base paint, weighted by the complete production native surface area.",
+    "seen": "The same triangle-centre base paint, weighted by native area only where exact orthographic centre depth is frontmost.",
+    "screen": "Unlit base paint at each visible raster pixel, weighted equally by pixel. Foreshortening changes these shares.",
+    "foreground": "Original native renderer with one fixed world light. Each whole/seen ground pair retains byte-identical foreground."
+  },
+  "limits": [
+    "Chosen RGB-code arithmetic, not physical pigment, solvent, linear-light mixing or calibrated perception.",
+    "The visible-native area is face-centre quadrature: a partially occluded triangle is classified by its centre, not clipped to exact visible area.",
+    "Screen estimate is finite-resolution raster sampling. No physical residue is produced by moving the camera.",
+    "One source/production form is regenerated without raster input. No public publication, game adoption or browser-layout claim."
+  ],
+  "inputs": {
+    "nativeCode": {
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    "program": {
+      "path": "study.py",
+      "sha256": "21a330b307f7a24de9faab076cd77a6303758bb7af4402a41d9f755ac6b30466"
+    },
+    "origin": {
+      "path": "origin.json",
+      "sha256": "4d503f313929bbaca8b1058ee63358eaa4fea1a422d6ad294f4d37d38b1307f1"
+    },
+    "rasterInputs": [],
+    "photographs": [],
+    "externalArtwork": [],
+    "gamePayload": []
+  },
+  "runtimeObserved": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "private": true,
+  "publicSelected": false,
+  "outputs": {
+    "source.obj": "a023461acff52fd2b5070c917cc399ad8c2c336afda70c9f681835e37a1aec35",
+    "production.obj": "4fb6f106935f51cf74a9c856b82edded20ed7c953dd5b167d1b8cebc0a2706fa",
+    "what-i-can-see.png": "24ed59c2aa14418109251064fc51c407e813a1933accf17a02f9c359531b7c21",
+    "view-1-whole.png": "9b0d8affa5702ee5c482a18654aa8e4f892ba3e7350d61ab8024b7036af1287b",
+    "view-1-seen.png": "7e7528eaa4c433a8492ed85c0ba179d38451c490542729a136b90ba09864a53c",
+    "view-2-whole.png": "df65eafad9270db34fb700624c62db0c083a8f7f2f60f7e5507a5f2cfe392549",
+    "view-2-seen.png": "fc6c2b91ccf33521c26e34ecd847f5fd5cccf8d5addda89c2f4675fe1180df32",
+    "view-3-whole.png": "99274844712fb87aafa35453bc103477c0fff8c14ecdd6e6e71e82ef1edcee0e",
+    "view-3-seen.png": "60f930d9aacb35ca6230f320f747bc85739c8858e335bc6065c08d785c1777aa",
+    "view-4-whole.png": "99da7e1088cb5c90fcf8001af6a7cd4ed2fb298be9669d56ee0617db51c10f05",
+    "view-4-seen.png": "b1dd58bbeb1c4b622c368a8f7e52ab956801f9874317345145700dd7d0cd2a9b"
+  }
+}

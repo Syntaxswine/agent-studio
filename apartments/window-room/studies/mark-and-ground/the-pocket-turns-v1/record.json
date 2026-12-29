@@ -1,0 +1,48 @@
+{
+  "title": "The Pocket Turns",
+  "geometry": "Exact new private A Place for Leftovers model, source288 and production96 longitudinal rows; no new paint or geometry between views.",
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "eyeM": [
+    [
+      0.16,
+      -1,
+      0.35
+    ],
+    [
+      0.8,
+      -0.55,
+      0.44
+    ],
+    [
+      -0.16,
+      1,
+      0.35
+    ],
+    [
+      -0.8,
+      0.55,
+      0.44
+    ]
+  ],
+  "worldLightFixed": true,
+  "private": true,
+  "publicSelected": false,
+  "sourceFiles": {
+    "sketch.py": "dafa9a79ea6ac72936ae1bc68183fbf5cb0dfb9af917db94123881830acc5e69",
+    "new_fold.py": "4cb396c15b15179301bfd6b157981b158edf3551f41fd175eb6aa7130830aacd",
+    "original_fold.py": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d",
+    "origin.json": "6ccee9e6cf98c9c73a5e02dfe4a560e2cf39b3956b3ae98d4524a6b2a6785e18"
+  },
+  "imageOutputs": {
+    "view-1.png": "0eb9d7269e8b297c20278be374f386ffc945d35a04c4efc0164368918e992b25",
+    "view-2.png": "bf22846bd7f03a79ce03b12e9acf189904bd5ca064d89e057cfc3d7190a32e78",
+    "view-3.png": "bfe031d58fccef8aed27f023d34de5ed3d14507fbf633db1420e04405c9042cf",
+    "view-4.png": "b8d4c78984f0cc37beea0a97895a317e7aa122a3d860a491474317289177f4f6",
+    "the-pocket-turns.png": "74c3666b614ff1ce2785174ce21c4022554f9c5d00bc2f0563b67c212bf8a6ec"
+  },
+  "limits": [
+    "Original numerical/illustrative native sketch, not manufacturing or physical-pigment evidence.",
+    "RGB-code undercoat and opacity are art choices. No photographs, raster inputs, external artwork or game payload."
+  ]
+}

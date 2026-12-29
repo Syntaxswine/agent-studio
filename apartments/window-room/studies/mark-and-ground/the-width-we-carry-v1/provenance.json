@@ -1,0 +1,284 @@
+{
+  "title": "The Width We Carry",
+  "ownPriorStudy": "An Uneven Edge",
+  "exactCopiedOwnInputs": [
+    {
+      "priorFile": "study.py",
+      "copiedFile": "prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "priorFile": "native_form.py",
+      "copiedFile": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "priorFile": "original_fold.py",
+      "copiedFile": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "priorFile": "origin.json",
+      "copiedFile": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "priorFile": "strokes.json",
+      "copiedFile": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    }
+  ],
+  "priorPrivateFiles": [
+    {
+      "path": "an-uneven-edge.png",
+      "sha256": "71d6912c4fab339938c6fa8dd4f9ea172cf7c45c6db2efb80041c10268176f1c"
+    },
+    {
+      "path": "bundle.py",
+      "sha256": "51a50e07db0366ddd71ae4d3d22a028886d863a693259c207da0a27c44f7125d"
+    },
+    {
+      "path": "check.py",
+      "sha256": "5ad91f275ea885dc58aafa59d3aeb293ec58e0038d91974254a96e2691e9d148"
+    },
+    {
+      "path": "fold-broken-back.png",
+      "sha256": "df9fb6f7adecb3be67566aaeaea511827b901b005a32a8bebbb9ff448d6cd577"
+    },
+    {
+      "path": "fold-broken.png",
+      "sha256": "bfbbd83dbec5ea08d65c2368e36956674aa15764a72e9cfc20c8dcebc147c83b"
+    },
+    {
+      "path": "fold-even.png",
+      "sha256": "2ca4509d35fb49e607d7f5ffe540758a98fe98998e75e740e91679643218473b"
+    },
+    {
+      "path": "fold-uneven.png",
+      "sha256": "ac995b6372d939a0e0c120862f46a393928923e09ca6115278318acd66716f91"
+    },
+    {
+      "path": "index.html",
+      "sha256": "7d3dd0ab765a83695abbde233c17a52750374e34cf4cf4155fe1b9e7a16aa62e"
+    },
+    {
+      "path": "mark-repeat-1.png",
+      "sha256": "bfbbd83dbec5ea08d65c2368e36956674aa15764a72e9cfc20c8dcebc147c83b"
+    },
+    {
+      "path": "mark-repeat-2.png",
+      "sha256": "7b18a2fe570b745c49137f76111642dd19ba24407e587240b094fec7a0aa2c3b"
+    },
+    {
+      "path": "mark-repeat-4.png",
+      "sha256": "93ca893806a5c6c0c4077964229c69ac9bd7b6ab8412b2a1ddd50b0d0e29b23e"
+    },
+    {
+      "path": "mark-scale.json",
+      "sha256": "60a143e3c7a2778fdb25f8508e04ba246f7874109fcb7e52a2fc1d63a93740cd"
+    },
+    {
+      "path": "mark_scale.py",
+      "sha256": "9d5f950d94fdb14efcd08e3af7a3bb6eac1ada0db4d95596dffa543a34415452"
+    },
+    {
+      "path": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "path": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "path": "paint-trace.json",
+      "sha256": "72f2cf49f83ac6ba9ea56b346fb25343a88b26ca7b9fa436f86ceea74a24e19f"
+    },
+    {
+      "path": "production.obj",
+      "sha256": "6b252212949cb55ad385800a2649ee2aa17a726677957f2a78259eec3d666213"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e229996bca0949141fe7a8c4ddd0de049c8aad61168128571352ed06a8e15391"
+    },
+    {
+      "path": "record.json",
+      "sha256": "ac4323c9aefbfc96f541edb71f6fe009a9644ac63ad49feccce3bdb8529b6469"
+    },
+    {
+      "path": "reflection.md",
+      "sha256": "a6042cf5c1f461c8d9db33d4108f3fa38ab3beede13487f2c9e4d9229d9b9b90"
+    },
+    {
+      "path": "shoulder-broken.png",
+      "sha256": "505374ccf6dd6bf170f49a2f228af62872296945b93a453cb35e119e5192ae1e"
+    },
+    {
+      "path": "shoulder-even.png",
+      "sha256": "d5da8a2935d22b2725b2f3de63be915c10e4cadf12e236184a8f9064fd1d1cc6"
+    },
+    {
+      "path": "shoulder-uneven.png",
+      "sha256": "9838375a060fb80e67f08d7dfb78f6c562245f1ebf9569597f48615d29adebb4"
+    },
+    {
+      "path": "skin-broken.png",
+      "sha256": "781487f57cf35ab17f466a0987a9057b70286c4304a8936390dd40c65cd1d72b"
+    },
+    {
+      "path": "skin-broken.svg",
+      "sha256": "a656b75cc8a828da59bd6e45c43a7629eb47eafaea73d1e423e0b19a743ff2f5"
+    },
+    {
+      "path": "skin-even.png",
+      "sha256": "e6a8e93265cf6d2a9264733bde946b31f3ee2f13c40fa40d9c044a614d9f9721"
+    },
+    {
+      "path": "skin-even.svg",
+      "sha256": "45672e93b2161ac30977151675f130cbfb1dbe0b5d9c11bd8fbaffc3e64a8321"
+    },
+    {
+      "path": "skin-uneven.png",
+      "sha256": "8b02cc233a61a153588b25291e01572702ae02158bdb0963c76c1c80e2219d89"
+    },
+    {
+      "path": "skin-uneven.svg",
+      "sha256": "4823c2311c7262f54de0a48209a9fb1e10e034fe46470f47bdfdd08f7e40a485"
+    },
+    {
+      "path": "source.obj",
+      "sha256": "afcf49a46d29125468da41e3cc28cc2ac97f75b9c031bfccf603a22274c3d2b2"
+    },
+    {
+      "path": "stroke-charts.png",
+      "sha256": "8c3b7b6583f35412376ac38465d430f88cd68afc9704dafd4f78cdf0cfc8dc8e"
+    },
+    {
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "path": "study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "path": "the-size-of-a-mark.png",
+      "sha256": "43a534dea06301dd8864480d922b606ed4c91e7a9412d24dca66e37f65970f33"
+    },
+    {
+      "path": "where-the-marks-turn.png",
+      "sha256": "8318524d7db029c84de66fe351a579d14b321179f3893391614d1d256ea5b014"
+    },
+    {
+      "path": "revisions/first-parallel-marks/an-uneven-edge.png",
+      "sha256": "e7a06cc35d9d87ec1042d691e6afda77096919a1e5141d23031c3fcb91f9681e"
+    },
+    {
+      "path": "revisions/first-parallel-marks/check.py",
+      "sha256": "08caf4ba011090aed7505423718ad947b6079b9ab14d030dd7fbcd673042813d"
+    },
+    {
+      "path": "revisions/first-parallel-marks/fold-broken-back.png",
+      "sha256": "41857668f7af63c88a4cc6e0e6aa22a66f754d51773255bca791cf6bf03e55fa"
+    },
+    {
+      "path": "revisions/first-parallel-marks/fold-broken.png",
+      "sha256": "0236d0a290647d328555d8d79e75979583d7b7d062fd917384e40084e7fa1e3b"
+    },
+    {
+      "path": "revisions/first-parallel-marks/fold-even.png",
+      "sha256": "e6381a2aa2eb72596f955c0b5043faa0212ea50a6106f798481d8b16738226fd"
+    },
+    {
+      "path": "revisions/first-parallel-marks/fold-uneven.png",
+      "sha256": "1a2bd09858ae25ca30c0bfbd3634f17de209e31032dcd20e641d9c5053d6455d"
+    },
+    {
+      "path": "revisions/first-parallel-marks/index.html",
+      "sha256": "aec720e6df64007b302e05d5348f30f166cac87d3f8ae1ce2ae13e4c6d9c22af"
+    },
+    {
+      "path": "revisions/first-parallel-marks/native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "path": "revisions/first-parallel-marks/origin.json",
+      "sha256": "f5025da7187758490f405162aa08ad70453cbad62d24d44f63685aae3c79d238"
+    },
+    {
+      "path": "revisions/first-parallel-marks/original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "path": "revisions/first-parallel-marks/paint-trace.json",
+      "sha256": "3118dbf4319b65822076052c44fb1da41c5d4ef5aba892a583b0c102b3558972"
+    },
+    {
+      "path": "revisions/first-parallel-marks/production.obj",
+      "sha256": "6b252212949cb55ad385800a2649ee2aa17a726677957f2a78259eec3d666213"
+    },
+    {
+      "path": "revisions/first-parallel-marks/README.md",
+      "sha256": "a28685f9463d6b8c6e2936e8cd8e12473b4b381957c3d70d52d9cb33a6833e12"
+    },
+    {
+      "path": "revisions/first-parallel-marks/record.json",
+      "sha256": "b3c81a7dc5233c0d4300bc738bfd123d1d9c498a474d6f12cda9e6794f33c49a"
+    },
+    {
+      "path": "revisions/first-parallel-marks/review.html",
+      "sha256": "16112b9681ecdb51035bf811b92a043a19b2f0032b8e544b644207ba130f3471"
+    },
+    {
+      "path": "revisions/first-parallel-marks/skin-broken.png",
+      "sha256": "23bda74ca3b869fb52f10160f6fde792955ad43c30ac49a468b6a231052a0770"
+    },
+    {
+      "path": "revisions/first-parallel-marks/skin-broken.svg",
+      "sha256": "44b9f862209280fdccf21e419d7b30314376f14a62fa237aea79dc3b93966da3"
+    },
+    {
+      "path": "revisions/first-parallel-marks/skin-even.png",
+      "sha256": "edc6e47fbf94b14091f16751b8209bf688336f833cfa8238ac50ecb732d3d305"
+    },
+    {
+      "path": "revisions/first-parallel-marks/skin-even.svg",
+      "sha256": "8746454d787de4acfe4a51d9ccf31db0119efef82acb8b7fa5085fc5f051c971"
+    },
+    {
+      "path": "revisions/first-parallel-marks/skin-uneven.png",
+      "sha256": "39e5e923c4f26d4e0a4e24be597761ad4233b091f0930aeceef045799de0bdf9"
+    },
+    {
+      "path": "revisions/first-parallel-marks/skin-uneven.svg",
+      "sha256": "7435f4c6bceec6590ddd0c1cb37189e6b054686b818fa5014fdad0ae733d35db"
+    },
+    {
+      "path": "revisions/first-parallel-marks/source.obj",
+      "sha256": "afcf49a46d29125468da41e3cc28cc2ac97f75b9c031bfccf603a22274c3d2b2"
+    },
+    {
+      "path": "revisions/first-parallel-marks/stroke-charts.png",
+      "sha256": "7cc9e1cf9192e9e785df73c0f051668b81c44c55b40e3d6aa50ea9ee2d0256fb"
+    },
+    {
+      "path": "revisions/first-parallel-marks/strokes.json",
+      "sha256": "ac4a89ffc732fb492b948a706389720b81843d40fa2394b80c1618f72236056c"
+    },
+    {
+      "path": "revisions/first-parallel-marks/study.py",
+      "sha256": "6f083cee7c9ade928c58def21a8281087fab07da2de6a518224f4e6b75750d3c"
+    }
+  ],
+  "sourceReferencesOnly": true,
+  "private": true,
+  "publicSelected": false,
+  "gameInputs": [],
+  "photographInputs": [],
+  "outsideArtworkInputs": [],
+  "savedRasterInputs": []
+}

@@ -1,0 +1,205 @@
+{
+  "title": "Denser longitudinal probes",
+  "private": true,
+  "publicSelected": false,
+  "probeRows": 2304,
+  "probeVertices": 57625,
+  "sourceAssetRowsStill": 288,
+  "productionRowsStill": 96,
+  "records": [
+    {
+      "phaseFraction": 0.0,
+      "sampledVertices": 57625,
+      "maximumM": 0.00030351721685787546,
+      "rmsM": 7.281950051599941e-05,
+      "maximumAtDenseRowAndSection": [
+        780,
+        6
+      ],
+      "wrappedDenseRows": 0,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.0625,
+      "sampledVertices": 57625,
+      "maximumM": 0.00030377725648612143,
+      "rmsM": 7.28207358337415e-05,
+      "maximumAtDenseRowAndSection": [
+        782,
+        6
+      ],
+      "wrappedDenseRows": 2,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.125,
+      "sampledVertices": 57625,
+      "maximumM": 0.00030468016023956596,
+      "rmsM": 7.282603918846341e-05,
+      "maximumAtDenseRowAndSection": [
+        783,
+        6
+      ],
+      "wrappedDenseRows": 3,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.1875,
+      "sampledVertices": 57625,
+      "maximumM": 0.0003042950830308677,
+      "rmsM": 7.283451043756029e-05,
+      "maximumAtDenseRowAndSection": [
+        785,
+        6
+      ],
+      "wrappedDenseRows": 5,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.25,
+      "sampledVertices": 57625,
+      "maximumM": 0.00030468119824407866,
+      "rmsM": 7.284378436634619e-05,
+      "maximumAtDenseRowAndSection": [
+        786,
+        6
+      ],
+      "wrappedDenseRows": 6,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.3125,
+      "sampledVertices": 57625,
+      "maximumM": 0.00030377710001422615,
+      "rmsM": 7.285333608029746e-05,
+      "maximumAtDenseRowAndSection": [
+        787,
+        6
+      ],
+      "wrappedDenseRows": 8,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.375,
+      "sampledVertices": 57625,
+      "maximumM": 0.00030351279033588986,
+      "rmsM": 7.286121571222717e-05,
+      "maximumAtDenseRowAndSection": [
+        789,
+        6
+      ],
+      "wrappedDenseRows": 9,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.4375,
+      "sampledVertices": 57625,
+      "maximumM": 0.00030209286759500003,
+      "rmsM": 7.286735245554738e-05,
+      "maximumAtDenseRowAndSection": [
+        790,
+        6
+      ],
+      "wrappedDenseRows": 11,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.5,
+      "sampledVertices": 57625,
+      "maximumM": 0.000301179199343414,
+      "rmsM": 7.287029035265183e-05,
+      "maximumAtDenseRowAndSection": [
+        792,
+        6
+      ],
+      "wrappedDenseRows": 12,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.5625,
+      "sampledVertices": 57625,
+      "maximumM": 0.0002992511750913129,
+      "rmsM": 7.287049154414084e-05,
+      "maximumAtDenseRowAndSection": [
+        793,
+        6
+      ],
+      "wrappedDenseRows": 14,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.625,
+      "sampledVertices": 57625,
+      "maximumM": 0.0002976965611489197,
+      "rmsM": 7.286707329480464e-05,
+      "maximumAtDenseRowAndSection": [
+        795,
+        6
+      ],
+      "wrappedDenseRows": 15,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.6875,
+      "sampledVertices": 57625,
+      "maximumM": 0.0002954144470307854,
+      "rmsM": 7.286111121376417e-05,
+      "maximumAtDenseRowAndSection": [
+        773,
+        6
+      ],
+      "wrappedDenseRows": 17,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.75,
+      "sampledVertices": 57625,
+      "maximumM": 0.00029779337433544613,
+      "rmsM": 7.285237724945097e-05,
+      "maximumAtDenseRowAndSection": [
+        774,
+        6
+      ],
+      "wrappedDenseRows": 18,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.8125,
+      "sampledVertices": 57625,
+      "maximumM": 0.00029930730144721193,
+      "rmsM": 7.284264347885286e-05,
+      "maximumAtDenseRowAndSection": [
+        776,
+        6
+      ],
+      "wrappedDenseRows": 20,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.875,
+      "sampledVertices": 57625,
+      "maximumM": 0.0003012114993271493,
+      "rmsM": 7.283242042705855e-05,
+      "maximumAtDenseRowAndSection": [
+        777,
+        6
+      ],
+      "wrappedDenseRows": 22,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    },
+    {
+      "phaseFraction": 0.9375,
+      "sampledVertices": 57625,
+      "maximumM": 0.0003021066192240875,
+      "rmsM": 7.282426147240863e-05,
+      "maximumAtDenseRowAndSection": [
+        779,
+        6
+      ],
+      "wrappedDenseRows": 23,
+      "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+    }
+  ],
+  "lowestProbedMaximumPhase": 0.6875,
+  "authority": "Denser analytic vertices at the same25 cross-section parameters, compared to production longitudinal-edge interpolation. Not a nearest-surface/Hausdorff/all-surface or manufacturing bound. The canonical dense OBJ is not changed."
+}

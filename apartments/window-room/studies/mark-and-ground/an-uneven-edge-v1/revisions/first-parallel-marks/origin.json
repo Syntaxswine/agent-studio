@@ -1,0 +1,35 @@
+{
+  "title": "An Uneven Edge",
+  "paletteRgbCode": [
+    [
+      191,
+      133,
+      86
+    ],
+    [
+      108,
+      135,
+      145
+    ],
+    [
+      151,
+      115,
+      151
+    ],
+    [
+      218,
+      199,
+      157
+    ]
+  ],
+  "rememberedResidueRgbCode": [
+    156.05129546425863,
+    140.848548569072,
+    145.26173192496276
+  ],
+  "originalModelProgramSha256": "4cb396c15b15179301bfd6b157981b158edf3551f41fd175eb6aa7130830aacd",
+  "originalModelFunctionSha256": "5d14ca844e53d3f54f9c7906350c6497abd058baa0cfa707402e0f603c15a177",
+  "origin": "Original earlier shoulder/pocket form and recorded numerical residue; new authored variable-width vector marks. No old raster is an input.",
+  "private": true,
+  "publicSelected": false
+}

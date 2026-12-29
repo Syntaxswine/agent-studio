@@ -1,0 +1,144 @@
+{
+  "title": "Common Colour",
+  "private": true,
+  "publiclySelected": false,
+  "gameWork": false,
+  "originalSources": 4,
+  "cuts": 9,
+  "sharedColour": [
+    139,
+    130,
+    127
+  ],
+  "coveredPixelSamples": 227508,
+  "instrumentSyntaxCheck": "pass",
+  "actualBrowserInteractionChecked": false,
+  "previousBlockInPreserved": "first-block-in",
+  "files": [
+    {
+      "path": "common-colour.png",
+      "sha256": "23f6016b56e95c0f4aa08607d2a95718c061a47b76d40d6b28a5a74476a1b9ee",
+      "bytes": 28479
+    },
+    {
+      "path": "composition.json",
+      "sha256": "703b424b1753df71c9380b29f2cb0f7df2e4245cc1b5740dab124d158fd49945",
+      "bytes": 2368
+    },
+    {
+      "path": "index.html",
+      "sha256": "fe101ef5e7944b641e6628cac877ff88c7173521d0fccd488be1028f433128cf",
+      "bytes": 184024
+    },
+    {
+      "path": "instrument-check.mjs",
+      "sha256": "67f417d0c6d1640b09ddcb368c8a472b4e3efa4d97a7a479931b4e058c0bd9b3",
+      "bytes": 182770
+    },
+    {
+      "path": "mask-0.png",
+      "sha256": "89fe33deed772057897578a2498dc578a606afef91483096a93da5d72847027f",
+      "bytes": 4092
+    },
+    {
+      "path": "mask-1.png",
+      "sha256": "7aaa28b7e9e688a6a876f47b4a926610ef30d626ba3b1e4ff8d158179af4d76f",
+      "bytes": 4073
+    },
+    {
+      "path": "mask-10.png",
+      "sha256": "553833928c9d9fceea14a2385ec1b6e7719fd7a69627df96a8cc66e2e126fb60",
+      "bytes": 2976
+    },
+    {
+      "path": "mask-11.png",
+      "sha256": "0e451dc009b75e933e2e0130c5357a064663390861f870f410e9b3fba9285f8d",
+      "bytes": 3117
+    },
+    {
+      "path": "mask-2.png",
+      "sha256": "e3d0d45f9a6e0e75919ea5d9372d407e610b1e8b8781234952503fb9002196ab",
+      "bytes": 5610
+    },
+    {
+      "path": "mask-3.png",
+      "sha256": "54d58e4c12bf12d6090663d7850e801d640845f5ae2d8ca6d0bef140ffa91cb9",
+      "bytes": 3740
+    },
+    {
+      "path": "mask-4.png",
+      "sha256": "2ba1cf479cc1dfd37505d6ebcf8c2128314a6878920a1dfd01acc787f0cef8e5",
+      "bytes": 4065
+    },
+    {
+      "path": "mask-5.png",
+      "sha256": "d5d32266dbf344bd8366d7917630d8f697b6acb2fb0f3c75f44d15e9b64133f7",
+      "bytes": 4355
+    },
+    {
+      "path": "mask-6.png",
+      "sha256": "fb37f6ea9695673bd15f13a43dce950253218f7a8dc2c87636dfa6be44667da4",
+      "bytes": 3809
+    },
+    {
+      "path": "mask-7.png",
+      "sha256": "f26ecfa243cf66300e2495f3aaca4363d1af80f48c5f1ec631e36d5e54f9de49",
+      "bytes": 2831
+    },
+    {
+      "path": "mask-8.png",
+      "sha256": "36f6ad4b36deab3f8076df1cf10eb698fdbfc2825cf37128e35662b741d065c4",
+      "bytes": 2653
+    },
+    {
+      "path": "mask-9.png",
+      "sha256": "411863d818277ef3e540bef6eeac23beb97424aa688b2f7cdf335ceea0ba77b6",
+      "bytes": 3168
+    },
+    {
+      "path": "notes.txt",
+      "sha256": "14edee1099795bccc6d56379f53d302efd4b82e1c69e20972572d6310a3ddb1e",
+      "bytes": 926
+    },
+    {
+      "path": "process.png",
+      "sha256": "cae9058c8af64c39b0ced0e41aa5797045a51b3e77544fad8f0a4e34a78688c9",
+      "bytes": 156256
+    },
+    {
+      "path": "shifted-images.png",
+      "sha256": "c1d70671fbdd97557751cc0a37f3a758e141408063f61c2e07b4be81ff9d883a",
+      "bytes": 28407
+    },
+    {
+      "path": "source-0.png",
+      "sha256": "4be95ebe547070ef72b46b50ee8facef7557926b7b4dacdce08261d01e57a468",
+      "bytes": 19762
+    },
+    {
+      "path": "source-1.png",
+      "sha256": "110dd6cc6fc10b14e90a766c97fbc1be2c877f9b2ff9c06ccce0a34c1f893c72",
+      "bytes": 25492
+    },
+    {
+      "path": "source-2.png",
+      "sha256": "ac908cdf51ede84ee336b8fbbc20162d8a10efeba765fec72e71b9da5a6e71c4",
+      "bytes": 22137
+    },
+    {
+      "path": "source-3.png",
+      "sha256": "a027f4f5ae0c98b3693d8b56b48ee6070f73e77da6b63356b41ed5da961959e8",
+      "bytes": 18049
+    },
+    {
+      "path": "study.py",
+      "sha256": "a62ec0e132f5834f37e3a00fd6bbf702a43374631d2986ed1c01a1064cb7e4f4",
+      "bytes": 9884
+    },
+    {
+      "path": "underpainting.png",
+      "sha256": "134c4d12bd4d27a7a0d7a3e69110b9d01d7e3b0b2fd71ceb38d263e5c2fad663",
+      "bytes": 14174
+    }
+  ]
+}

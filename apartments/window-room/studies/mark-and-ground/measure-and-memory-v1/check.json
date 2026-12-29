@@ -1,0 +1,37 @@
+{
+  "result": "pass",
+  "studies": [
+    {
+      "study": "room-for-a-fold-v1",
+      "allFilesRebuiltIdentically": 15,
+      "relativeLinks": 15
+    },
+    {
+      "study": "a-colour-kept-v1",
+      "allFilesRebuiltIdentically": 27,
+      "relativeLinks": 26
+    }
+  ],
+  "studyFilesReproduced": 42,
+  "bookRelativeLinks": 11,
+  "uniformNativeScaleProved": true,
+  "actualGraphicMarkerHeightM": 1.75,
+  "scaleInvariantAreaResidue": true,
+  "upstreamSnapshotPreserved": true,
+  "upstreamReplayReproduced": true,
+  "exactColourHistory": true,
+  "quantizationBoundCode": 0.5,
+  "negativeCases": [
+    {
+      "case": "changed-scaled-vertex",
+      "result": "refused"
+    },
+    {
+      "case": "changed-inherited-ground",
+      "result": "refused"
+    }
+  ],
+  "private": true,
+  "publicSelected": false,
+  "retainedHelpers": []
+}

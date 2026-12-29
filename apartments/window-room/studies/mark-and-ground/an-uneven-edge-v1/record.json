@@ -1,0 +1,149 @@
+{
+  "title": "An Uneven Edge",
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "sourceBounds": {
+    "min": [
+      -0.1394584688135366,
+      -0.0999341710216275,
+      0.0
+    ],
+    "max": [
+      0.16054153118646336,
+      0.05275710877011911,
+      0.270583062216484
+    ]
+  },
+  "productionBounds": {
+    "min": [
+      -0.1393452697863258,
+      -0.0999341710216275,
+      4.0632937058710615e-05
+    ],
+    "max": [
+      0.16054153118646336,
+      0.05275710877011911,
+      0.270583062216484
+    ]
+  },
+  "paletteRgbCode": [
+    [
+      191,
+      133,
+      86
+    ],
+    [
+      108,
+      135,
+      145
+    ],
+    [
+      151,
+      115,
+      151
+    ],
+    [
+      218,
+      199,
+      157
+    ]
+  ],
+  "undercoatRgbCode": [
+    156.05129546425863,
+    140.848548569072,
+    145.26173192496276
+  ],
+  "strokeCount": 7,
+  "stages": [
+    {
+      "stage": "even",
+      "visibleMaskSha256": "431e4f67e617799f03534204690dc16e9cac09096d09a033604da99ddd73100b",
+      "foregroundSha256": "5e24a9e045e011a5bc73c0b17f7df29792096eb843b4f8989e6adbc4ac99d9f6"
+    },
+    {
+      "stage": "uneven",
+      "visibleMaskSha256": "431e4f67e617799f03534204690dc16e9cac09096d09a033604da99ddd73100b",
+      "foregroundSha256": "832eb6e1d68a42bfcf2d0d8390cfa2ddbf9d9adf41f5f229998f1578364e15f3"
+    },
+    {
+      "stage": "broken",
+      "visibleMaskSha256": "431e4f67e617799f03534204690dc16e9cac09096d09a033604da99ddd73100b",
+      "foregroundSha256": "29cdf4e01517e97a7c6bda9f9623b5405727bd474fc20aa45542e6686b8887af"
+    }
+  ],
+  "shoulderComparisonEyeM": [
+    0.8,
+    -0.55,
+    0.44
+  ],
+  "controls": {
+    "geometryCameraLightAndBackgroundFixed": true,
+    "paletteFixed": true,
+    "strokeDirectionPathsFixed": true,
+    "widthAndCoverageIntentionallyChange": true,
+    "brokenChangesConfinedToAuthoredGaps": true,
+    "noPixelNoise": true
+  },
+  "method": "Original authored periodic vector outlines with separate left/right widths. Broad gap masks remove a new coat so its prior layers remain. Native UV u,q wraps around the half-turn fold. All textures are generated in memory from these vectors; no saved raster is an input.",
+  "limits": [
+    "Chosen RGB-code alpha and illustrative shading, not physical pigment, solvent, optical or calibrated-perception evidence.",
+    "Width and covered paint area intentionally change; these are not equal-area or equal-paint-quantity controls.",
+    "The geometry is an original earlier fold held fixed, not a new manufacturing or source-silhouette guarantee."
+  ],
+  "inputs": {
+    "program": {
+      "path": "study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    "nativeForm": {
+      "path": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    "nativeFunctions": {
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    "origin": {
+      "path": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    "strokes": {
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    }
+  },
+  "outsideInputs": {
+    "rasterInputs": [],
+    "photographs": [],
+    "externalArtwork": [],
+    "gamePayload": []
+  },
+  "runtimeObserved": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "private": true,
+  "publicSelected": false,
+  "outputs": {
+    "source.obj": "afcf49a46d29125468da41e3cc28cc2ac97f75b9c031bfccf603a22274c3d2b2",
+    "production.obj": "6b252212949cb55ad385800a2649ee2aa17a726677957f2a78259eec3d666213",
+    "an-uneven-edge.png": "71d6912c4fab339938c6fa8dd4f9ea172cf7c45c6db2efb80041c10268176f1c",
+    "stroke-charts.png": "8c3b7b6583f35412376ac38465d430f88cd68afc9704dafd4f78cdf0cfc8dc8e",
+    "fold-broken-back.png": "df9fb6f7adecb3be67566aaeaea511827b901b005a32a8bebbb9ff448d6cd577",
+    "paint-trace.json": "72f2cf49f83ac6ba9ea56b346fb25343a88b26ca7b9fa436f86ceea74a24e19f",
+    "where-the-marks-turn.png": "8318524d7db029c84de66fe351a579d14b321179f3893391614d1d256ea5b014",
+    "shoulder-even.png": "d5da8a2935d22b2725b2f3de63be915c10e4cadf12e236184a8f9064fd1d1cc6",
+    "shoulder-uneven.png": "9838375a060fb80e67f08d7dfb78f6c562245f1ebf9569597f48615d29adebb4",
+    "shoulder-broken.png": "505374ccf6dd6bf170f49a2f228af62872296945b93a453cb35e119e5192ae1e",
+    "skin-even.png": "e6a8e93265cf6d2a9264733bde946b31f3ee2f13c40fa40d9c044a614d9f9721",
+    "skin-even.svg": "45672e93b2161ac30977151675f130cbfb1dbe0b5d9c11bd8fbaffc3e64a8321",
+    "fold-even.png": "2ca4509d35fb49e607d7f5ffe540758a98fe98998e75e740e91679643218473b",
+    "skin-uneven.png": "8b02cc233a61a153588b25291e01572702ae02158bdb0963c76c1c80e2219d89",
+    "skin-uneven.svg": "4823c2311c7262f54de0a48209a9fb1e10e034fe46470f47bdfdd08f7e40a485",
+    "fold-uneven.png": "ac995b6372d939a0e0c120862f46a393928923e09ca6115278318acd66716f91",
+    "skin-broken.png": "781487f57cf35ab17f466a0987a9057b70286c4304a8936390dd40c65cd1d72b",
+    "skin-broken.svg": "a656b75cc8a828da59bd6e45c43a7629eb47eafaea73d1e423e0b19a743ff2f5",
+    "fold-broken.png": "bfbbd83dbec5ea08d65c2368e36956674aa15764a72e9cfc20c8dcebc147c83b"
+  }
+}

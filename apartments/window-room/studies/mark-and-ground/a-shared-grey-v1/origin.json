@@ -1,0 +1,7 @@
+{
+  "source": "../lost-at-turn-v1/study.py",
+  "sourceSha256": "a7be979a2c984e34453451f1cfe588a17d9f8529e668c76954c02f139be62a4a",
+  "selection": "My own original native geometry/render functions only; output-producing main excluded",
+  "private": true,
+  "publicSelected": false
+}

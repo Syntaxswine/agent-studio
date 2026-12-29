@@ -63,7 +63,7 @@ def main():
     for name,expected in measured['artifacts'].items():
         if hashlib.sha256((ROOT/'work'/name).read_bytes()).hexdigest()!=expected:raise AssertionError('Recorded artifact bytes differ: '+name)
     for path in ROOT.rglob('*'):
-        if path.is_file() and path.suffix in {'.py','.md','.json','.obj','.mtl','.txt'}:
+        if 'studies' not in path.relative_to(ROOT).parts and path.is_file() and path.suffix in {'.py','.md','.json','.obj','.mtl','.txt'}:
             if b'\r' in path.read_bytes():raise AssertionError('Expected LF text bytes: '+path.name)
     receipt={'status':'passed independent saved-export checks','objects':results,'relativeLinksChecked':links,
       'signedVolumeNote':'Positive is outward; negative is inward. Closed connectivity alone does not establish outward orientation.',

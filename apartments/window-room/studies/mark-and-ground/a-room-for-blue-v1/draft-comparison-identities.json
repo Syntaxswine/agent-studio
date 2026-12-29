@@ -1,0 +1,41 @@
+{
+  "ownUniformDrafts": [
+    {
+      "path": "corner-cool.png",
+      "sha256": "0ef6ce8dfde76fe3bbefa46a110e80a369f49c5bab6b5e9e206a9b11ccbc2572"
+    },
+    {
+      "path": "corner-remembered.png",
+      "sha256": "60847e43317854fa28e8da8e97afb163caf368d766efbe1950487f9a035381d3"
+    },
+    {
+      "path": "corner-warm.png",
+      "sha256": "a06d3e89fb5b6c201aa10051d384f8345982da42f8d3da9a1197e5f3bbc37a3b"
+    },
+    {
+      "path": "front-cool.png",
+      "sha256": "7e6bd01d885c22a64860fa5507668757d22dc16364b74b08bb61b8be15cdd233"
+    },
+    {
+      "path": "front-remembered.png",
+      "sha256": "62bebda24677b604711e2b8f4f8955ca9d682eb83774d6e67662d16745542cd4"
+    },
+    {
+      "path": "front-warm.png",
+      "sha256": "f639958a8fae6f739e75a8aa8a4b152f2ac01ed862a11b3c1273c4eb6492284b"
+    },
+    {
+      "path": "high-cool.png",
+      "sha256": "7712b794f52497cb482501e676eca4bfaaf9fa4b4cd8646b466138c9fa03e750"
+    },
+    {
+      "path": "high-remembered.png",
+      "sha256": "1259f6be124aa9ae54ce3097e622d31250fcb9291f79368adb7538b571e83940"
+    },
+    {
+      "path": "high-warm.png",
+      "sha256": "ccf71bcf2cc6d9972e6c34506d1693e25ff452cd7760c258b64a01b7dc190693"
+    }
+  ],
+  "policy": "All nine uniform-ground native views remain exact after the original composed field is added."
+}

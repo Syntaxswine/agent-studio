@@ -1,0 +1,196 @@
+{
+  "title": "What the Palette Left",
+  "private": true,
+  "publicSelected": false,
+  "rows": [
+    {
+      "label": "More warm paint",
+      "sequence": [
+        0,
+        0,
+        3,
+        2,
+        1,
+        4
+      ],
+      "paletteRgb8": [
+        [
+          177,
+          130,
+          86
+        ],
+        [
+          107,
+          124,
+          125
+        ],
+        [
+          135,
+          109,
+          139
+        ],
+        [
+          192,
+          181,
+          137
+        ],
+        [
+          112,
+          112,
+          106
+        ]
+      ],
+      "measuredPaintPixelDeposits": [
+        92264,
+        43767,
+        44487,
+        37040,
+        54490
+      ],
+      "derivedGroundRgb8": [
+        153,
+        131,
+        114
+      ],
+      "prequantizedLinearMixture": [
+        0.316602794690284,
+        0.22850730489959317,
+        0.16970121825949042
+      ],
+      "image": {
+        "path": "field-0.png",
+        "sha256": "8c4151bafa46016fab321846fc484623ca0296b9b1ffd7d0a9e3bf3e04806ee3"
+      }
+    },
+    {
+      "label": "More blue paint",
+      "sequence": [
+        1,
+        1,
+        2,
+        3,
+        1,
+        4
+      ],
+      "paletteRgb8": [
+        [
+          177,
+          130,
+          86
+        ],
+        [
+          107,
+          124,
+          125
+        ],
+        [
+          135,
+          109,
+          139
+        ],
+        [
+          192,
+          181,
+          137
+        ],
+        [
+          112,
+          112,
+          106
+        ]
+      ],
+      "measuredPaintPixelDeposits": [
+        0,
+        136031,
+        37040,
+        44487,
+        54490
+      ],
+      "derivedGroundRgb8": [
+        131,
+        132,
+        126
+      ],
+      "prequantizedLinearMixture": [
+        0.22515552454312532,
+        0.22962008025070502,
+        0.20747261678808196
+      ],
+      "image": {
+        "path": "field-1.png",
+        "sha256": "0869321cc7c731b20b64a13b819a3319ad9208e3490abc096d5875f1e42a86d3"
+      }
+    },
+    {
+      "label": "Another hue family",
+      "sequence": [
+        0,
+        0,
+        3,
+        2,
+        1,
+        4
+      ],
+      "paletteRgb8": [
+        [
+          86,
+          177,
+          117
+        ],
+        [
+          123,
+          107,
+          125
+        ],
+        [
+          139,
+          131,
+          109
+        ],
+        [
+          137,
+          192,
+          173
+        ],
+        [
+          106,
+          112,
+          111
+        ]
+      ],
+      "measuredPaintPixelDeposits": [
+        92264,
+        43767,
+        44487,
+        37040,
+        54490
+      ],
+      "derivedGroundRgb8": [
+        114,
+        152,
+        126
+      ],
+      "prequantizedLinearMixture": [
+        0.16857354539876465,
+        0.3140983488561614,
+        0.20706582117289477
+      ],
+      "image": {
+        "path": "field-2.png",
+        "sha256": "c32ad0404017389d3bae4fbfeb991263f5323e8ef56337ae490f22abbeb224fc"
+      }
+    }
+  ],
+  "method": "Actual masked deposit areas from each original vector mark, counted before later occlusion. Area-weighted linear RGB produces the ground.",
+  "controls": [
+    "One fixed original ring silhouette",
+    "Broad asymmetric marks",
+    "Same deposit sequence across the hue-family control"
+  ],
+  "limits": [
+    "A virtual colour accounting study, not pigment/solvent chemistry or measured optical mixing.",
+    "Covered paint deposits still count as consumed; this is not a final visible-pixel histogram.",
+    "PNG and SVG use different compositing spaces; their colours are not claimed identical.",
+    "No game image, photograph, outside artwork or public release."
+  ]
+}

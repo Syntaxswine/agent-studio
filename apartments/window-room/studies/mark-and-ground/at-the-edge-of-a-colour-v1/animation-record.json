@@ -1,0 +1,127 @@
+{
+  "result": "pass",
+  "phases": 8,
+  "frameDurationMs": 230,
+  "fixedPerFamilyAddedLinearRgbRms": [
+    0.02538,
+    0.02538,
+    0.02392168009186953,
+    0.02538,
+    0.008629672310951
+  ],
+  "geometryCameraLightMasksAndSignalStrengthUnchanged": true,
+  "allPrequantizedChartFamilyRgbMeansFixed": true,
+  "frames": [
+    {
+      "mode": "edge",
+      "phaseIndex": 0,
+      "path": "frames/edge-00.png",
+      "sha256": "53ebdbc2e6b9bdfe45570eb3af6566a5e23fb5359e52129af28edfaf1c59c83c"
+    },
+    {
+      "mode": "interior",
+      "phaseIndex": 0,
+      "path": "frames/interior-00.png",
+      "sha256": "6c977fc518fe0fb089e1c61bf2be9c417680ec533f99fb33cf08683cb295acbf"
+    },
+    {
+      "mode": "edge",
+      "phaseIndex": 1,
+      "path": "frames/edge-01.png",
+      "sha256": "5b32edf0bfa9307fb096032893a8a4639f5c99dbe76a3dfcebad13b8761a6de1"
+    },
+    {
+      "mode": "interior",
+      "phaseIndex": 1,
+      "path": "frames/interior-01.png",
+      "sha256": "92b31cce3988ad8ea74d1422c4c782e69fe619cf74d0980f0183433b8f3069d3"
+    },
+    {
+      "mode": "edge",
+      "phaseIndex": 2,
+      "path": "frames/edge-02.png",
+      "sha256": "2191253a377c9fed6e81fa03245071c787ab636d7a19688ba378d232af4ddbdd"
+    },
+    {
+      "mode": "interior",
+      "phaseIndex": 2,
+      "path": "frames/interior-02.png",
+      "sha256": "6116df7f99937a950a540c14c7a23ae03163ef1296eccb0558f37616f04d46df"
+    },
+    {
+      "mode": "edge",
+      "phaseIndex": 3,
+      "path": "frames/edge-03.png",
+      "sha256": "d041a1a8683ed75c7e0588a70b9c7f2950a3758bfd35e61bc275df5edc866c7c"
+    },
+    {
+      "mode": "interior",
+      "phaseIndex": 3,
+      "path": "frames/interior-03.png",
+      "sha256": "2fb9a6dac74797cd7f620c131a0dbe618a12ed3dd671d10f7f115d961e3effd0"
+    },
+    {
+      "mode": "edge",
+      "phaseIndex": 4,
+      "path": "frames/edge-04.png",
+      "sha256": "c7185857063338c720da7267aa8fdd201aa42b85f9c2db832779d64174ea0ed8"
+    },
+    {
+      "mode": "interior",
+      "phaseIndex": 4,
+      "path": "frames/interior-04.png",
+      "sha256": "483e647573ae0ac5011a2bf4e9c3be9171240ac3721b791fa0b1a8542ea1d933"
+    },
+    {
+      "mode": "edge",
+      "phaseIndex": 5,
+      "path": "frames/edge-05.png",
+      "sha256": "51b3bbbb0c1926281a4067006b8226a62395c599122883442324b7791e7666d8"
+    },
+    {
+      "mode": "interior",
+      "phaseIndex": 5,
+      "path": "frames/interior-05.png",
+      "sha256": "6453f2824c7168d368b005a5e718a2cb59253731725d2cfdc02239dda03b0df5"
+    },
+    {
+      "mode": "edge",
+      "phaseIndex": 6,
+      "path": "frames/edge-06.png",
+      "sha256": "424300e2d125e5f6025a32149fdb0a74c824bebd5306af185458b64aa7c0ad3e"
+    },
+    {
+      "mode": "interior",
+      "phaseIndex": 6,
+      "path": "frames/interior-06.png",
+      "sha256": "b1b3c3ac3dec37c29ad4c2c1c592b4fe1496edd8b01e4233447667df8794289b"
+    },
+    {
+      "mode": "edge",
+      "phaseIndex": 7,
+      "path": "frames/edge-07.png",
+      "sha256": "a377ae85fa091d0423d91c1ba16283069bd7625adb7e40274e867f4c59f09dcd"
+    },
+    {
+      "mode": "interior",
+      "phaseIndex": 7,
+      "path": "frames/interior-07.png",
+      "sha256": "1f47ca77942359a851a5b4feca8add3faa87fb831f64ce05b9cb9958e71a9de6"
+    }
+  ],
+  "gifs": [
+    {
+      "path": "edge-drift.gif",
+      "sha256": "a95918cf2350ed26ea6b01212ac5c1c0e0afdc0bb2da6b27212c76e306a4f05d"
+    },
+    {
+      "path": "interior-drift.gif",
+      "sha256": "f59c06a882d9401b134ee22121e22174d72dfc4ad6842067c39fa64f1f53d3ed"
+    }
+  ],
+  "limits": [
+    "Exact PNG frames retained. GIF previews share one256-colour palette and introduce additional quantization.",
+    "The static comparison uses its own per-family safe amplitudes; animation uses the common safe amplitude across all phases.",
+    "View-weighted and perceived brightness are not controlled. No electric apparatus/frequency or optical calibration claim."
+  ]
+}

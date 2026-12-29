@@ -1,0 +1,112 @@
+{
+  "title": "Two Places to Look From",
+  "camera": {
+    "chosenSeparationM": 0.064,
+    "chosenMiddleEyeM": [
+      0.1,
+      -0.55,
+      0.33
+    ],
+    "targetM": [
+      0,
+      0,
+      0.15
+    ],
+    "verticalFovDeg": 50,
+    "parallelAxes": true,
+    "offAxisShift": "f*eyeSide/distance(midEye,target); target is the shared zero-parallax plane",
+    "interpolation": "Perspective-correct positions/normals/UV, with per-pixel view directions; all source vertices beyond near.02m"
+  },
+  "views": [
+    {
+      "label": "left",
+      "eye": [
+        0.06851616287680296,
+        -0.5557243340223995,
+        0.33
+      ],
+      "visiblePixels": 86139,
+      "glazeStats": {
+        "glazeRegionPixels": 33861,
+        "responseAboveHalfPixels": 22846,
+        "meanMaskedResponse": 0.5570974328693813
+      },
+      "sourceShade": "Same study.shade function; each perspective pixel uses its own surface-to-eye direction"
+    },
+    {
+      "label": "middle",
+      "eye": [
+        0.1,
+        -0.55,
+        0.33
+      ],
+      "visiblePixels": 85220,
+      "glazeStats": {
+        "glazeRegionPixels": 33458,
+        "responseAboveHalfPixels": 22174,
+        "meanMaskedResponse": 0.5532309115010896
+      },
+      "sourceShade": "Same study.shade function; each perspective pixel uses its own surface-to-eye direction"
+    },
+    {
+      "label": "right",
+      "eye": [
+        0.13148383712319706,
+        -0.5442756659776006,
+        0.33
+      ],
+      "visiblePixels": 84325,
+      "glazeStats": {
+        "glazeRegionPixels": 33075,
+        "responseAboveHalfPixels": 21486,
+        "meanMaskedResponse": 0.5461943043829702
+      },
+      "sourceShade": "Same study.shade function; each perspective pixel uses its own surface-to-eye direction"
+    }
+  ],
+  "sameSurfaceProbe": {
+    "faceIndex": 1561,
+    "positionM": [
+      -0.05488725958970017,
+      -0.07524332821986765,
+      0.20217769604921818
+    ],
+    "normal": [
+      -0.7444818345104677,
+      -0.6666186250575595,
+      -0.03696494028532208
+    ],
+    "uv": [
+      0.34027777777777773,
+      0.5277777777777778
+    ],
+    "sameActualTriangleCentroidVisibleToBothEyes": true,
+    "firstHitDistanceErrorsM": [
+      4.440892098500626e-16,
+      2.220446049250313e-16
+    ],
+    "leftResponse": 0.6645702086424138,
+    "rightResponse": 0.3391527510925272,
+    "leftRgbCode": [
+      113,
+      137,
+      136
+    ],
+    "rightRgbCode": [
+      96,
+      125,
+      131
+    ],
+    "responseDifference": 0.3254174575498866
+  },
+  "geometrySourceTriangles": 13824,
+  "geometryProductionTriangles": 4608,
+  "private": true,
+  "publicSelected": false,
+  "limits": [
+    "64mm and camera distance are authored virtual choices, not measurements of a viewer, a human average or binocular perception certification.",
+    "Two perspective pictures are not a stereoscopic device or calibrated viewing setup.",
+    "Colour response is the same nonphysical digital glaze rule; no mineral/pigment optics claim.",
+    "Original source and simplified fold stay fixed."
+  ]
+}

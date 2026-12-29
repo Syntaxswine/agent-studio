@@ -1,0 +1,147 @@
+{
+  "title": "The Ground Takes Part",
+  "pairs": [
+    {
+      "allocation": 1,
+      "permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ownResidueRgbCode": [
+        156.05129546425863,
+        140.848548569072,
+        145.26173192496276
+      ],
+      "commonGroundRgbCode": [
+        170,
+        150,
+        144
+      ],
+      "foregroundPixelSha256": "353fc33ee6a02d248e2a06ba2e6a150a68f25c0f9adf85f927f215b6ac72ed9a",
+      "foregroundPixelsIdentical": true,
+      "allAndOnlyBackgroundPixelsDiffer": true,
+      "freshNativeMatchesOriginalCanvas": true
+    },
+    {
+      "allocation": 2,
+      "permutation": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "ownResidueRgbCode": [
+        167.72850198839805,
+        152.37863603098856,
+        140.39686186219296
+      ],
+      "commonGroundRgbCode": [
+        170,
+        150,
+        144
+      ],
+      "foregroundPixelSha256": "386ba3b1f3d67a75a8b7d95b943d28bda6290530fe75035c89b88cca79d2ee35",
+      "foregroundPixelsIdentical": true,
+      "allAndOnlyBackgroundPixelsDiffer": true,
+      "freshNativeMatchesOriginalCanvas": true
+    },
+    {
+      "allocation": 3,
+      "permutation": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "ownResidueRgbCode": [
+        183.18936281057842,
+        158.38936689394495,
+        141.42604639746403
+      ],
+      "commonGroundRgbCode": [
+        170,
+        150,
+        144
+      ],
+      "foregroundPixelSha256": "7abb6e9a80d983352c79a86e08b3f3eccd0769bfac5fd25cbfd14a69e97edcea",
+      "foregroundPixelsIdentical": true,
+      "allAndOnlyBackgroundPixelsDiffer": true,
+      "freshNativeMatchesOriginalCanvas": true
+    },
+    {
+      "allocation": 4,
+      "permutation": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "ownResidueRgbCode": [
+        171.0308397367657,
+        148.38344850599393,
+        147.91535981538036
+      ],
+      "commonGroundRgbCode": [
+        170,
+        150,
+        144
+      ],
+      "foregroundPixelSha256": "30d0d52ebec954596114ca8cb661faeb15fb8fcfbd82dc334c289587b75b71c7",
+      "foregroundPixelsIdentical": true,
+      "allAndOnlyBackgroundPixelsDiffer": true,
+      "freshNativeMatchesOriginalCanvas": true
+    }
+  ],
+  "commonGroundRgbCode": [
+    170,
+    150,
+    144
+  ],
+  "nativeProductionVertexSha256": "a107ba2056731673fd207e3546f8575be1e443799d7b398d3f5d16473cc75bc5",
+  "maskSha256": "93fe2b2f8ce9fd0cee8f17922fc92736cb6a1489f27ac932f045f91ee595b29f",
+  "foregroundPixelsPerCanvas": 125173,
+  "backgroundPixelsPerCanvas": 454427,
+  "method": "Four freshly rendered native paint allocations, each shown on its own surface-area-weighted RGB-code residue and a common equal-share ground. No earlier raster is an input.",
+  "limits": [
+    "Pixel identity is a digital control, not a calibrated human-perception or physical-pigment claim.",
+    "The raw palette/camera/form/illustrative light remain fixed; only backgrounds differ within each column."
+  ],
+  "inputs": {
+    "nativeCode": {
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    "program": {
+      "path": "study.py",
+      "sha256": "72fc610615578ea3704ad9d2a30682ad9dbf93c807f7b47254a3a7ed2fe1e75d"
+    },
+    "origin": {
+      "path": "origin.json",
+      "sha256": "d222bc7becc7dff82419cc0429c33059def227ea189cd14fecd072886fc80c36"
+    },
+    "rasterInputs": [],
+    "photographs": [],
+    "externalArtwork": [],
+    "gamePayload": []
+  },
+  "runtimeObserved": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "private": true,
+  "publicSelected": false,
+  "outputs": {
+    "own-ground-1.png": "9b0d8affa5702ee5c482a18654aa8e4f892ba3e7350d61ab8024b7036af1287b",
+    "common-ground-1.png": "1742cc781a14d92f0e1f4b39c64f34f2bee4d9cba2409d6543d0456f5a001269",
+    "own-ground-2.png": "9ea95e871ee50936ad32b7784bdad6e9cb2635f7b1b7731a85d45f7b40668baf",
+    "common-ground-2.png": "5f08ff96055e85907245dbee608ec58d3dadc4ebafa5adfccc39302042a6706d",
+    "own-ground-3.png": "f0fb43b992ab85e63afa9f98a85df74410116172b4ffc2a35faba31df5f8e189",
+    "common-ground-3.png": "d6fef15ba273755aa928f97777264fb9f66e5dc86b6722277867c919ad1aff82",
+    "own-ground-4.png": "6737f1f2a1fe7c46cba3c2581270c6f533a93ac056a1f48fe7335e58c6a424e0",
+    "common-ground-4.png": "d6ab4371b45fb757e9e2422302481fbe90a167884288f79add4d8454580dad91",
+    "the-ground-takes-part.png": "cc9eeba81994964bf8d0aa7ef8568d896d95fc0ba3cc6a8ac91c9e1bda0c9ba3"
+  }
+}

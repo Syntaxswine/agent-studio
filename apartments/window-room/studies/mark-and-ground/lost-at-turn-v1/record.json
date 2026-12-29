@@ -1,0 +1,110 @@
+{
+  "title": "Lost at the Turn",
+  "kind": "private original native geometry / colour-context study",
+  "geometry": {
+    "sourceTriangles": 13824,
+    "productionTriangles": 4608,
+    "retainedProductionVerticesSha256": "7cf4a9dfd752a739fa51da71b71ddb9bb973a74f30cfdf49535844b0df0c0acd",
+    "outsideWidthM": 0.3,
+    "sourceProductionBoundsMaxDifferenceM": 0.00012591975206380088,
+    "normalJoinMaximumDifference": 7.724723638524722e-15
+  },
+  "changingParameter": "Background RGB only; foreground pixels, camera, native mesh, palette, projection and illustrative light remain exact",
+  "controls": {
+    "paletteRgb8": [
+      [
+        181.0,
+        166.0,
+        140.0
+      ],
+      [
+        145.0,
+        155.0,
+        151.0
+      ],
+      [
+        163.0,
+        145.0,
+        164.0
+      ],
+      [
+        213.0,
+        203.0,
+        176.0
+      ]
+    ],
+    "imageSize": [
+      690,
+      840
+    ],
+    "orthographicHeightM": 0.43,
+    "eye": [
+      0.16,
+      -1,
+      0.35
+    ],
+    "target": [
+      0,
+      0,
+      0.15
+    ]
+  },
+  "checks": {
+    "identicalForegroundPixels": true,
+    "sameSilhouette": true,
+    "encodedLumaEdgeCounts": [
+      {
+        "ground": "dark",
+        "rgb8": [
+          64,
+          72,
+          69
+        ],
+        "silhouetteSamples": 2979,
+        "withinEightEncodedLumaUnits": 0,
+        "medianEncodedLumaDifference": 46.956400000000016
+      },
+      {
+        "ground": "near",
+        "rgb8": [
+          142,
+          145,
+          132
+        ],
+        "silhouetteSamples": 2979,
+        "withinEightEncodedLumaUnits": 394,
+        "medianEncodedLumaDifference": 26.38460000000002
+      },
+      {
+        "ground": "pale",
+        "rgb8": [
+          220,
+          214,
+          195
+        ],
+        "silhouetteSamples": 2979,
+        "withinEightEncodedLumaUnits": 0,
+        "medianEncodedLumaDifference": 96.86479999999999
+      }
+    ]
+  },
+  "inputs": [
+    "My original retained half-turn geometry and native raster method, copied self-contained; no raster image inputs"
+  ],
+  "limits": [
+    "Eight encoded-luma units is a descriptive code-space threshold, not calibrated perception or a promise that an edge disappears.",
+    "Illustrative flat RGB background and shading; no physical optics, colour adaptation, pigment or solvent simulation.",
+    "No cast shadows, antialiasing or self-reflections. The 30cm scale is fictional authored scale."
+  ],
+  "private": true,
+  "publicSelected": false,
+  "gameInput": false,
+  "outputs": {
+    "dark.png": "535a634188d32268050c8d281f00d2ff2cf075e9ff4696eab852ac2441f2e54b",
+    "lost-at-the-turn.png": "b703a759afc4cf3990d8f05d801a52328fc6eb5d54f9c3788f88b599c5e94152",
+    "near.png": "476d6fe9f589867eac47ecbd6ad8f12cab341a05521adc69df3f717fc6c8bdbe",
+    "pale.png": "9b6fce808a2674706b608b0fb4e16c589269c50dfbf218ce64b97f760ea889c6",
+    "production.obj": "fa4ea3147c604c0903ede9443cc3bb33512b0d3ac6ce0e42cebb3260a29dac3b",
+    "source.obj": "8372ac0792f31194d8a098d1e4608c2a556776657e45e24cd7eaf9871938b8a4"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "result": "pass",
+  "regeneratedArtifactHashesUnchanged": 18,
+  "sourceProductionTriangles": [
+    13824,
+    4608
+  ],
+  "sampledWidth1024ChordMaxErrorM": 8.36263392405695e-08,
+  "fixedChartWidthVariesByM": 0.04464673006854468,
+  "zeroSpanArcIsZero": true,
+  "copiedOwnSourceInputsVerified": 5,
+  "priorWholeStudyComparison": "When available locally, all61 parent files are checked; portable rebuild uses the five exact copied original sources and does not claim a missing parent comparison.",
+  "private": true,
+  "publicSelected": false
+}

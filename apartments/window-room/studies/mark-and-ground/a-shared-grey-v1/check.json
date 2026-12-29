@@ -1,0 +1,26 @@
+{
+  "result": "pass",
+  "savedForegroundIdentical": true,
+  "fourSavedImagesShareOneGrey": true,
+  "realPixelMutationRefused": true,
+  "parsedVectorBackground": true,
+  "relativeLinks": 14,
+  "reproducedFiles": {
+    "study.py": "dfa5eb4b75f5a4b1c7286fbc43ccea377b03c47ab0c84146b195e00021bbee51",
+    "original_fold.py": "3525e23db48875b533591e359275511ba3a41bd910101dd385f58fe47ec026f2",
+    "warm.png": "1829de7c44be6c60b1fdb1f0b3a6acec07a0ef98bdc181da0dd37dde47ba667a",
+    "cool.png": "30df75befff4bb178f4f6e7d65c525f4dd08663f9ee13c896fe3227a06124a5b",
+    "violet.png": "3db1140988044250a1301d9f0f7b691790fbca02bd59716e6a8ba4468e52da0c",
+    "field.png": "45ecbf061389d1aed7f77d746c5dd1bdf0c1fa7087af7be90a9f69c20deacc17",
+    "one-grey.png": "f2f95982533c9b16e7313f85a3ef77be51789b4132c0a29ebf6595672317d524",
+    "a-shared-grey.png": "c75f0ea768d762a27db508a8f3751c9710fc69fed60f6aa5205c140d96d84610",
+    "field-background.svg": "01b703f928ece84344293924f76d88800c0d4d62e52cca9843f038caee31243e",
+    "README.md": "e3f42adfde276546d10e2df6d21a89a51fc85c9f3f3182b99825f82f6fc90cce",
+    "index.html": "3f17f9739fd0c4271b6f1cc4804ec841088e8d355efa778c731d7334b706c51d",
+    "record.json": "b24ef35c35026102c7c92982811917eb39e323793b7d0950fd43581dac7cbece"
+  },
+  "private": true,
+  "publicSelected": false,
+  "gameInput": false,
+  "retainedHelpers": []
+}

@@ -1,0 +1,345 @@
+{
+  "title": "What the Brush Leaves",
+  "private": true,
+  "publicSelected": false,
+  "scope": "Quantized actual alpha-mask coverage per palette colour; accumulate integer deposit units, then mix in a fixed palette order in linear-light RGB. This is a chosen digital model, not physical paint or solvent behaviour.",
+  "counts": {
+    "newBrushPasses": 7,
+    "chartPixels": 262144,
+    "forwardReverseChangedPixels": 33466,
+    "maximumCodeValueDifference": 90,
+    "meanCodeValueDifference": 5.252937316894531
+  },
+  "integerDepositUnitsByPalette": [
+    12472824,
+    13955526,
+    13546820,
+    6339432
+  ],
+  "depositOpacityEquivalentChartAreas": [
+    48913.035294117646,
+    54727.55294117647,
+    53124.78431372549,
+    24860.517647058823
+  ],
+  "collectionColourLinearRgb": [
+    0.37197688532434375,
+    0.26449017928303836,
+    0.2470482911117972
+  ],
+  "collectionColourRgbCode": [
+    164,
+    141,
+    136
+  ],
+  "forwardAndReverseCollectionExactlyEqual": true,
+  "visibleFinalWeightsIncludingInheritedGround": {
+    "forward": [
+      37834.85883167108,
+      41318.079018175515,
+      52679.839630911185,
+      21720.58020761246,
+      108590.64231162977
+    ],
+    "reverse": [
+      45773.09785467129,
+      42153.47520202638,
+      42038.25099076524,
+      23588.533640907346,
+      108590.64231162977
+    ]
+  },
+  "visibleFinalMeanDisplayRgbCode": [
+    [
+      161,
+      140,
+      141
+    ],
+    [
+      163,
+      142,
+      139
+    ]
+  ],
+  "visibleMeanIsNotTheCollectedRecord": true,
+  "colourCountDoesNotIncludeInheritedGround": true,
+  "finalCoefficientSumConserved": true,
+  "forwardTrace": [
+    {
+      "stroke": "cool-long-shoulder",
+      "paletteIndex": 1,
+      "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+      "quantizedAlphaDepositUnits": 8470670,
+      "chartCoveredPixels": 36829,
+      "collectionUnitsByPalette": [
+        0,
+        8470670,
+        0,
+        0
+      ]
+    },
+    {
+      "stroke": "ochre-lower-turn",
+      "paletteIndex": 0,
+      "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+      "quantizedAlphaDepositUnits": 9376416,
+      "chartCoveredPixels": 41859,
+      "collectionUnitsByPalette": [
+        9376416,
+        8470670,
+        0,
+        0
+      ]
+    },
+    {
+      "stroke": "violet-open-pocket",
+      "paletteIndex": 2,
+      "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+      "quantizedAlphaDepositUnits": 11208420,
+      "chartCoveredPixels": 51180,
+      "collectionUnitsByPalette": [
+        9376416,
+        8470670,
+        11208420,
+        0
+      ]
+    },
+    {
+      "stroke": "cream-edge",
+      "paletteIndex": 3,
+      "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+      "quantizedAlphaDepositUnits": 6339432,
+      "chartCoveredPixels": 26196,
+      "collectionUnitsByPalette": [
+        9376416,
+        8470670,
+        11208420,
+        6339432
+      ]
+    },
+    {
+      "stroke": "warm-short-return",
+      "paletteIndex": 0,
+      "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+      "quantizedAlphaDepositUnits": 3096408,
+      "chartCoveredPixels": 18431,
+      "collectionUnitsByPalette": [
+        12472824,
+        8470670,
+        11208420,
+        6339432
+      ]
+    },
+    {
+      "stroke": "blue-overlap",
+      "paletteIndex": 1,
+      "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+      "quantizedAlphaDepositUnits": 5484856,
+      "chartCoveredPixels": 29809,
+      "collectionUnitsByPalette": [
+        12472824,
+        13955526,
+        11208420,
+        6339432
+      ]
+    },
+    {
+      "stroke": "violet-broken-shadow",
+      "paletteIndex": 2,
+      "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+      "quantizedAlphaDepositUnits": 2338400,
+      "chartCoveredPixels": 14800,
+      "collectionUnitsByPalette": [
+        12472824,
+        13955526,
+        13546820,
+        6339432
+      ]
+    }
+  ],
+  "reverseTrace": [
+    {
+      "stroke": "violet-broken-shadow",
+      "paletteIndex": 2,
+      "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+      "quantizedAlphaDepositUnits": 2338400,
+      "chartCoveredPixels": 14800,
+      "collectionUnitsByPalette": [
+        0,
+        0,
+        2338400,
+        0
+      ]
+    },
+    {
+      "stroke": "blue-overlap",
+      "paletteIndex": 1,
+      "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+      "quantizedAlphaDepositUnits": 5484856,
+      "chartCoveredPixels": 29809,
+      "collectionUnitsByPalette": [
+        0,
+        5484856,
+        2338400,
+        0
+      ]
+    },
+    {
+      "stroke": "warm-short-return",
+      "paletteIndex": 0,
+      "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+      "quantizedAlphaDepositUnits": 3096408,
+      "chartCoveredPixels": 18431,
+      "collectionUnitsByPalette": [
+        3096408,
+        5484856,
+        2338400,
+        0
+      ]
+    },
+    {
+      "stroke": "cream-edge",
+      "paletteIndex": 3,
+      "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+      "quantizedAlphaDepositUnits": 6339432,
+      "chartCoveredPixels": 26196,
+      "collectionUnitsByPalette": [
+        3096408,
+        5484856,
+        2338400,
+        6339432
+      ]
+    },
+    {
+      "stroke": "violet-open-pocket",
+      "paletteIndex": 2,
+      "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+      "quantizedAlphaDepositUnits": 11208420,
+      "chartCoveredPixels": 51180,
+      "collectionUnitsByPalette": [
+        3096408,
+        5484856,
+        13546820,
+        6339432
+      ]
+    },
+    {
+      "stroke": "ochre-lower-turn",
+      "paletteIndex": 0,
+      "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+      "quantizedAlphaDepositUnits": 9376416,
+      "chartCoveredPixels": 41859,
+      "collectionUnitsByPalette": [
+        12472824,
+        5484856,
+        13546820,
+        6339432
+      ]
+    },
+    {
+      "stroke": "cool-long-shoulder",
+      "paletteIndex": 1,
+      "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+      "quantizedAlphaDepositUnits": 8470670,
+      "chartCoveredPixels": 36829,
+      "collectionUnitsByPalette": [
+        12472824,
+        13955526,
+        13546820,
+        6339432
+      ]
+    }
+  ],
+  "nextGround": {
+    "linearRgb": [
+      0.37197688532434375,
+      0.26449017928303836,
+      0.2470482911117972
+    ],
+    "priorCollectionUsedWithoutQuantization": true,
+    "newPasses": [
+      {
+        "stroke": "cool-long-shoulder",
+        "paletteIndex": 1,
+        "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+        "quantizedAlphaDepositUnits": 8470670,
+        "chartCoveredPixels": 36829,
+        "collectionUnitsByPalette": [
+          0,
+          8470670,
+          0,
+          0
+        ]
+      },
+      {
+        "stroke": "violet-open-pocket",
+        "paletteIndex": 2,
+        "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+        "quantizedAlphaDepositUnits": 11208420,
+        "chartCoveredPixels": 51180,
+        "collectionUnitsByPalette": [
+          0,
+          8470670,
+          11208420,
+          0
+        ]
+      },
+      {
+        "stroke": "warm-short-return",
+        "paletteIndex": 0,
+        "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+        "quantizedAlphaDepositUnits": 3096408,
+        "chartCoveredPixels": 18431,
+        "collectionUnitsByPalette": [
+          3096408,
+          8470670,
+          11208420,
+          0
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "origin.json",
+      "sha256": "3eac13c32df782b8207085d8cced6e4d004403e683988e9a6af9cb6e78c81f26"
+    },
+    {
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "path": "study.py",
+      "sha256": "f49b9fa5b0d999fb8d8c1f1b9eb4c43709ab316109af54d1f858a44f04a78ff9"
+    }
+  ],
+  "images": [
+    {
+      "path": "forward.png",
+      "sha256": "6a368fa820f68142fb7f753508fc60fbcbe0599d22bc4811d560e46bf6a2b282"
+    },
+    {
+      "path": "reverse.png",
+      "sha256": "bd70d9380c46cafc48893a38f5f878f2402e7d43ca65717fd2269b570c27e2bd"
+    },
+    {
+      "path": "carry-forward.png",
+      "sha256": "7548b59caeaaad51392cf42ac26aeca9f5caa0fba1f0bb7d9c9fd9054b588dce"
+    },
+    {
+      "path": "where-order-shows.png",
+      "sha256": "00e1fefaf35b5ffb0f56aa2d62450750088cb2f7177a441b2106fa51944fee60"
+    },
+    {
+      "path": "what-the-brush-leaves.png",
+      "sha256": "d2a0741a6fb71fabdfe6cccce5859bf046119a80d30195f1f8cc5d672b908d1a"
+    }
+  ],
+  "limits": [
+    "These are my earlier chart-space vector marks and a new chosen deposit ledger; no new physical specimen, pigment or brush-fluid measurement.",
+    "Collection weights are deliberately independent of order. All newly laid paint counts, including layers later hidden. The inherited ground is starting state, not a new deposit.",
+    "Linear-light RGB compositing/mixing is one numerical rule. It is not a physical pigment or calibrated appearance model. Chart alpha-area is neither 3D surface area nor material mass.",
+    "Earlier ring/fold meshes, coats and private studies remain fixed. No supplied images, outside artwork or game files are inputs.",
+    "Private original study, not selected for public Studio release."
+  ]
+}

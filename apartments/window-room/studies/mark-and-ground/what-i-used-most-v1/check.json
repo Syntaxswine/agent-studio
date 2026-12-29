@@ -1,0 +1,21 @@
+{
+  "result": "pass",
+  "allFilesRebuiltIdentically": 15,
+  "relativeLinks": 14,
+  "samePaletteSet": true,
+  "equalShareControlInvariant": true,
+  "areaWeightedResiduesVerified": true,
+  "negativeCases": [
+    {
+      "case": "different-colour-set",
+      "result": "refused"
+    },
+    {
+      "case": "equal-share-mean-substituted-for-surface-use",
+      "result": "refused"
+    }
+  ],
+  "private": true,
+  "publicSelected": false,
+  "retainedHelpers": []
+}

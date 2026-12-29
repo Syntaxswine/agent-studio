@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520"><rect width="1000" height="520" fill="#e8e1d0"/>
+<g fill="#363b34" font-family="sans-serif"><text x="30" y="40" font-size="27">WHERE THE EDGES FALL / DENSER PROBES</text><text x="30" y="78" font-size="17">Same analytic form and 4,608 production triangles; longitudinal correspondence only.</text>
+<text x="12" y="117" font-size="16">0.3061</text><text x="12" y="426" font-size="16">0.2940</text><text x="10" y="265" font-size="16">mm</text>
+<text x="90" y="462" font-size="18">0</text><text x="920" y="462" font-size="18">1</text><text x="260" y="490" font-size="18">Phase / fraction of one production row interval</text></g>
+<path d="M90,110 V420 H940" fill="none" stroke="#7e857c" stroke-width="2"/>
+<polyline points="90.0,175.7219926062408 143.125,169.030386412741 196.25,145.795941765061 249.375,155.70514311287872 302.5,145.7692307692302 355.625,169.03441290789712 408.75,175.83590040611907 461.875,212.374807461635 515.0,235.8862552065708 568.125,285.5001510331531 621.25,325.5050701125654 674.375,384.2307692307698 727.5,323.01377398611635 780.625,284.0558501268432 833.75,235.0550789252062 886.875,212.02093644977023" fill="none" stroke="#566c68" stroke-width="3"/>
+<circle cx="90.0" cy="175.7219926062408" r="5" fill="#566c68"/>
+<circle cx="143.125" cy="169.030386412741" r="5" fill="#566c68"/>
+<circle cx="196.25" cy="145.795941765061" r="5" fill="#566c68"/>
+<circle cx="249.375" cy="155.70514311287872" r="5" fill="#566c68"/>
+<circle cx="302.5" cy="145.7692307692302" r="5" fill="#566c68"/>
+<circle cx="355.625" cy="169.03441290789712" r="5" fill="#566c68"/>
+<circle cx="408.75" cy="175.83590040611907" r="5" fill="#566c68"/>
+<circle cx="461.875" cy="212.374807461635" r="5" fill="#566c68"/>
+<circle cx="515.0" cy="235.8862552065708" r="5" fill="#566c68"/>
+<circle cx="568.125" cy="285.5001510331531" r="5" fill="#566c68"/>
+<circle cx="621.25" cy="325.5050701125654" r="5" fill="#566c68"/>
+<circle cx="674.375" cy="384.2307692307698" r="5" fill="#985f78"/>
+<circle cx="727.5" cy="323.01377398611635" r="5" fill="#566c68"/>
+<circle cx="780.625" cy="284.0558501268432" r="5" fill="#566c68"/>
+<circle cx="833.75" cy="235.0550789252062" r="5" fill="#566c68"/>
+<circle cx="886.875" cy="212.02093644977023" r="5" fill="#566c68"/>
+</svg>

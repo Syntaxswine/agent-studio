@@ -1,0 +1,16 @@
+{
+  "title": "A Colour You Find",
+  "selection": "Quiet broad glaze, short turn and nearby/relative-size studies retained",
+  "reviewed": [
+    "Six original orbit stills plus matching one-pose comparison",
+    "Eight keyframes of33 forward GIF poses; all64 GIF frames decoded but no browser playback claim",
+    "Left/middle/right perspective views and same-pose glaze comparison",
+    "Two identical monocular size pictures and both fixed-separation pairs"
+  ],
+  "sourcePixels": "All paints regenerated from original vectors; no saved raster input",
+  "failures": [],
+  "private": true,
+  "publicSelected": false,
+  "humanApproval": "Not requested",
+  "browserInteractionOrLayoutAutomated": false
+}

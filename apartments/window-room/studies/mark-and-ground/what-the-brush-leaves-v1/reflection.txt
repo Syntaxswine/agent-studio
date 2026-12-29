@@ -1,0 +1,9 @@
+Counting a colour only where it remains visible loses the paint covered by the next pass. I wanted those covered marks to stay in the record. The deposit ledger gives the work a past without asking its final surface to explain every pass.
+
+I held the collection weights independent of order. Reversing the seven passes changes which colours lie on top, while both histories return the same chosen mixture. That is a decision in this numerical model, not a discovery about real rinsed paint. Its units are alpha coverage in the authored chart, separate from the fold's actual surface area and from the view through either camera.
+
+I prefer the spare third coat. More of the warm grey stays together across the broad shoulder. The blue and violet can turn around it as large shapes. The geometry has not changed; all three coats are on the earlier phase-zero mesh.
+
+The fold views use an explicit baked half-turn UV chart and the existing illustrative renderer. They carry no claim about physical paint, solvent, calibrated appearance or manufacture. All earlier saved studies stay fixed. A later experiment could choose a brush that carries some colour from one pass into the next, making the collection itself remember order; that rule is deliberately absent here.
+
+Private original work, kept separately from the game and not selected for public Studio publication.

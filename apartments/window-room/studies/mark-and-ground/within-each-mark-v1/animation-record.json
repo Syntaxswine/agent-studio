@@ -1,0 +1,454 @@
+{
+  "result": "pass",
+  "private": true,
+  "publicSelected": false,
+  "rows": [
+    {
+      "pose": "front",
+      "path": "front-collage-drift.gif",
+      "sha256": "384cb7664303a047118cf8d87df2045d86c2b634490374346223b47ca6322a63",
+      "frames": [
+        {
+          "phase": 0.0,
+          "offsetsPixels": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "changedPixelsFromFirst": 0
+        },
+        {
+          "phase": 0.7853981633974483,
+          "offsetsPixels": [
+            [
+              20,
+              -6
+            ],
+            [
+              -2,
+              -15
+            ],
+            [
+              -21,
+              -4
+            ],
+            [
+              -11,
+              13
+            ],
+            [
+              14,
+              12
+            ]
+          ],
+          "changedPixelsFromFirst": 166365
+        },
+        {
+          "phase": 1.5707963267948966,
+          "offsetsPixels": [
+            [
+              28,
+              -20
+            ],
+            [
+              -18,
+              -25
+            ],
+            [
+              -39,
+              4
+            ],
+            [
+              -6,
+              28
+            ],
+            [
+              35,
+              13
+            ]
+          ],
+          "changedPixelsFromFirst": 223775
+        },
+        {
+          "phase": 2.356194490192345,
+          "offsetsPixels": [
+            [
+              20,
+              -34
+            ],
+            [
+              -39,
+              -24
+            ],
+            [
+              -44,
+              19
+            ],
+            [
+              12,
+              36
+            ],
+            [
+              52,
+              3
+            ]
+          ],
+          "changedPixelsFromFirst": 249177
+        },
+        {
+          "phase": 3.141592653589793,
+          "offsetsPixels": [
+            [
+              0,
+              -40
+            ],
+            [
+              -53,
+              -12
+            ],
+            [
+              -33,
+              32
+            ],
+            [
+              33,
+              32
+            ],
+            [
+              53,
+              -12
+            ]
+          ],
+          "changedPixelsFromFirst": 248983
+        },
+        {
+          "phase": 3.9269908169872414,
+          "offsetsPixels": [
+            [
+              -20,
+              -34
+            ],
+            [
+              -52,
+              3
+            ],
+            [
+              -12,
+              36
+            ],
+            [
+              44,
+              19
+            ],
+            [
+              39,
+              -24
+            ]
+          ],
+          "changedPixelsFromFirst": 253399
+        },
+        {
+          "phase": 4.71238898038469,
+          "offsetsPixels": [
+            [
+              -28,
+              -20
+            ],
+            [
+              -35,
+              13
+            ],
+            [
+              6,
+              28
+            ],
+            [
+              39,
+              4
+            ],
+            [
+              18,
+              -25
+            ]
+          ],
+          "changedPixelsFromFirst": 240330
+        },
+        {
+          "phase": 5.497787143782138,
+          "offsetsPixels": [
+            [
+              -20,
+              -6
+            ],
+            [
+              -14,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              21,
+              -4
+            ],
+            [
+              2,
+              -15
+            ]
+          ],
+          "changedPixelsFromFirst": 193968
+        }
+      ],
+      "decodedGifFrames": 8,
+      "unlitPixelsExactAcrossGifFrames": true,
+      "staticFirstFrameFullPngPixelsExact": true
+    },
+    {
+      "pose": "turn",
+      "path": "turn-collage-drift.gif",
+      "sha256": "0722fb54bad84e631573f11f68944d7dc1109f86d87794200e079b6ec295588f",
+      "frames": [
+        {
+          "phase": 0.0,
+          "offsetsPixels": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "changedPixelsFromFirst": 0
+        },
+        {
+          "phase": 0.7853981633974483,
+          "offsetsPixels": [
+            [
+              20,
+              -6
+            ],
+            [
+              -2,
+              -15
+            ],
+            [
+              -21,
+              -4
+            ],
+            [
+              -11,
+              13
+            ],
+            [
+              14,
+              12
+            ]
+          ],
+          "changedPixelsFromFirst": 90912
+        },
+        {
+          "phase": 1.5707963267948966,
+          "offsetsPixels": [
+            [
+              28,
+              -20
+            ],
+            [
+              -18,
+              -25
+            ],
+            [
+              -39,
+              4
+            ],
+            [
+              -6,
+              28
+            ],
+            [
+              35,
+              13
+            ]
+          ],
+          "changedPixelsFromFirst": 119987
+        },
+        {
+          "phase": 2.356194490192345,
+          "offsetsPixels": [
+            [
+              20,
+              -34
+            ],
+            [
+              -39,
+              -24
+            ],
+            [
+              -44,
+              19
+            ],
+            [
+              12,
+              36
+            ],
+            [
+              52,
+              3
+            ]
+          ],
+          "changedPixelsFromFirst": 128937
+        },
+        {
+          "phase": 3.141592653589793,
+          "offsetsPixels": [
+            [
+              0,
+              -40
+            ],
+            [
+              -53,
+              -12
+            ],
+            [
+              -33,
+              32
+            ],
+            [
+              33,
+              32
+            ],
+            [
+              53,
+              -12
+            ]
+          ],
+          "changedPixelsFromFirst": 133976
+        },
+        {
+          "phase": 3.9269908169872414,
+          "offsetsPixels": [
+            [
+              -20,
+              -34
+            ],
+            [
+              -52,
+              3
+            ],
+            [
+              -12,
+              36
+            ],
+            [
+              44,
+              19
+            ],
+            [
+              39,
+              -24
+            ]
+          ],
+          "changedPixelsFromFirst": 136880
+        },
+        {
+          "phase": 4.71238898038469,
+          "offsetsPixels": [
+            [
+              -28,
+              -20
+            ],
+            [
+              -35,
+              13
+            ],
+            [
+              6,
+              28
+            ],
+            [
+              39,
+              4
+            ],
+            [
+              18,
+              -25
+            ]
+          ],
+          "changedPixelsFromFirst": 132138
+        },
+        {
+          "phase": 5.497787143782138,
+          "offsetsPixels": [
+            [
+              -20,
+              -6
+            ],
+            [
+              -14,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              21,
+              -4
+            ],
+            [
+              2,
+              -15
+            ]
+          ],
+          "changedPixelsFromFirst": 108548
+        }
+      ],
+      "decodedGifFrames": 8,
+      "unlitPixelsExactAcrossGifFrames": true,
+      "staticFirstFrameFullPngPixelsExact": true
+    }
+  ],
+  "frameDurationMs": 320,
+  "cycleFrames": 8,
+  "signalStrength": 1,
+  "geometryCameraProjectorMaskFieldsFixed": true,
+  "closedMathematicalCycleVerified": true,
+  "negativeNonfinitePhaseRefused": true,
+  "limits": [
+    "Only the positions of original image fragments change inside their fixed colour masks.",
+    "GIF shares one fixed256-colour palette with no dithering; encoded colours differ from the full PNG controls.",
+    "Not biological motion, an electrical apparatus, optical conformance or a native/physical geometry tolerance."
+  ]
+}

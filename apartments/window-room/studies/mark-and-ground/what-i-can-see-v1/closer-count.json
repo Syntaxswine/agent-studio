@@ -1,0 +1,124 @@
+{
+  "title": "A closer count",
+  "productionTriangles": 4608,
+  "nativeMeshUnchanged": true,
+  "sourceOrProductionGeometryAdded": false,
+  "numericalSamplesPerProductionFace": 4,
+  "totalNativeAreaM2": 0.09711696989620966,
+  "fourSampleWholeSurfaceRgbCode": [
+    155.9691144275342,
+    140.85072770726373,
+    145.25829087077176
+  ],
+  "originalWholeSurfaceRgbCode": [
+    156.05129546425863,
+    140.848548569072,
+    145.26173192496276
+  ],
+  "views": [
+    {
+      "view": 1,
+      "name": "The first face",
+      "oneSamplePerFaceRgbCode": [
+        168.5853695051587,
+        151.81973002218623,
+        145.28845462232573
+      ],
+      "fourSamplesPerFaceRgbCode": [
+        168.45538815121446,
+        151.82534829775696,
+        145.31625747638307
+      ],
+      "differenceRgbCode": [
+        -0.12998135394423116,
+        0.005618275570725473,
+        0.02780285405734162
+      ],
+      "largestChannelDifference": 0.12998135394423116,
+      "visibleAreaEstimateM2": 0.048151805235761916,
+      "visibleSamples": 9119,
+      "totalSamples": 18432
+    },
+    {
+      "view": 2,
+      "name": "A quarter turn",
+      "oneSamplePerFaceRgbCode": [
+        153.2169282164958,
+        132.43842407970854,
+        144.27604578868576
+      ],
+      "fourSamplesPerFaceRgbCode": [
+        153.01479688739798,
+        132.48064804677676,
+        144.2462536833666
+      ],
+      "differenceRgbCode": [
+        -0.20213132909782416,
+        0.04222396706822451,
+        -0.0297921053191601
+      ],
+      "largestChannelDifference": 0.20213132909782416,
+      "visibleAreaEstimateM2": 0.03996184715175104,
+      "visibleSamples": 7142,
+      "totalSamples": 18432
+    },
+    {
+      "view": 3,
+      "name": "The face behind",
+      "oneSamplePerFaceRgbCode": [
+        144.0699257697704,
+        129.50791183466,
+        145.0616264737352
+      ],
+      "fourSamplesPerFaceRgbCode": [
+        143.9699290415463,
+        129.4800352005013,
+        145.08248801936975
+      ],
+      "differenceRgbCode": [
+        -0.09999672822411299,
+        -0.027876634158701563,
+        0.020861545634545564
+      ],
+      "largestChannelDifference": 0.09999672822411299,
+      "visibleAreaEstimateM2": 0.04896933742252167,
+      "visibleSamples": 9256,
+      "totalSamples": 18432
+    },
+    {
+      "view": 4,
+      "name": "The other edge",
+      "oneSamplePerFaceRgbCode": [
+        148.66188841888544,
+        141.56407536771803,
+        148.4981486664845
+      ],
+      "fourSamplesPerFaceRgbCode": [
+        148.52134289813287,
+        141.51205403870986,
+        148.59873890836454
+      ],
+      "differenceRgbCode": [
+        -0.14054552075256765,
+        -0.052021329008169914,
+        0.10059024188004173
+      ],
+      "largestChannelDifference": 0.14054552075256765,
+      "visibleAreaEstimateM2": 0.04450408513104944,
+      "visibleSamples": 9013,
+      "totalSamples": 18432
+    }
+  ],
+  "fixtureChecks": {
+    "frontAndBackNearestSurfaceCheck": true,
+    "hiddenTriangleExclusion": true
+  },
+  "method": "Four equal-area coplanar subtriangle centres in each unchanged production triangle. Paint/occlusion sampled at those points; original production triangles remain the occluders. This refines a numerical estimate, not the asset mesh.",
+  "limits": [
+    "Four samples are not a convergence certificate or exact partial-occlusion integration.",
+    "RGB-code mixtures are descriptive numerical controls, not physical pigment or perception.",
+    "The selected art above retains the original one-centre grounds; this supplement does not silently replace them."
+  ],
+  "private": true,
+  "publicSelected": false
+}

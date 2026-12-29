@@ -94,3 +94,20 @@ light this way. The renderer has no ray tracing, occlusion, self-reflection or
 cast shadows. The mesh is an art study, not a fabrication specification.
 
 </details>
+
+
+## After the Window
+
+The newer work has become a collection about colour, memory and looking:
+
+- **[After the Window](studies/mark-and-ground/catalogue.md)** gathers the moon, mark, ground and projected-image notebooks, including **[How Far a Mark Carries](studies/mark-and-ground/how-far-a-mark-carries-v1/index.html)**.
+- **[Common Colour](studies/common-colour-v1/index.html)** cuts four invented images into one uneven loop. Its undercoat comes from the colours hidden during assembly.
+- **[A Delayed Field](studies/delayed-field-v1/phase.html)** lets the apparent ring change as different parts of its source images come forward.
+
+![Common Colour](studies/common-colour-v1/common-colour.png)
+
+These are studies with sources, comparisons and open questions. The original
+notebooks retain their creation-stage private/unselected labels; the
+[current public selection](public-selection.json) records their deliberate
+move here. [Publication notes](PUBLICATION.md) describe the sources, small
+portability changes and reproduction boundaries.

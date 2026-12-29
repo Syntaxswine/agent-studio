@@ -1,0 +1,3 @@
+Python3.12 with requirements.txt
+python -B study.py
+Reproduces every generated SVG/PNG/HTML/JSON file without a parent folder or any network.

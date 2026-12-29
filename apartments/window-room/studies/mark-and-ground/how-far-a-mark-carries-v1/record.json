@@ -1,0 +1,250 @@
+{
+  "title": "How Far a Mark Carries",
+  "private": true,
+  "publicSelected": false,
+  "chartPermutation": {
+    "factor": 5,
+    "size": 512,
+    "positiveCoprimeBijection": true,
+    "originalPixelCountsIdentical": true,
+    "bothBakedUvPixelCountsAlsoIdentical": true,
+    "uniqueRgbCodes": 20,
+    "broadChartSha256": "763846e3868907deca1983ce3b1c4b01640f6cef8eb3c0b26e269a22eed7df97",
+    "fineChartSha256": "047df125628680880804f1716a0eaaf16ebf320526a44c51ef8d53b371ada019"
+  },
+  "geometry": {
+    "path": "production.obj",
+    "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+    "triangles": 4608,
+    "widthM": 0.23996148099999998,
+    "scaleChanged": false
+  },
+  "controls": [
+    {
+      "pose": "front",
+      "previousBroadNativePixelsReproduced": true
+    },
+    {
+      "pose": "turn",
+      "previousBroadNativePixelsReproduced": true
+    }
+  ],
+  "views": [
+    {
+      "pose": "front",
+      "framing": "near",
+      "orthographicFramingMultiplier": 1.0,
+      "orthographicHeightM": 0.3739225860452174,
+      "eyeNativeM": [
+        0.1476140205,
+        -1.003312717,
+        0.364694068
+      ],
+      "targetNativeM": [
+        0.027614020499999996,
+        -0.003312717000000003,
+        0.114694068
+      ],
+      "geometryScale": 1,
+      "visiblePixels": 113844,
+      "mask": {
+        "path": "mask-front-near.png",
+        "sha256": "93055d66b7781b0ea0f5f2decffe14bbf1351ab91e262fddc398b2698fd5419b"
+      },
+      "changedVisiblePixels": 95819,
+      "images": [
+        {
+          "coat": "broad",
+          "path": "broad-front-near.png",
+          "sha256": "b2fb772e66b727b9d94b77d90bb707394c5ed985842b4d555dae672dd7693b38",
+          "decodedPixelSha256": "71a6cb08ed87a5b9b2adf3e50e8a193a23ba2e1156bcd672d1c87b52d992c29e",
+          "unshadedSampleControl": {
+            "visibleUnshadedTextureRgbCodeMean": [
+              167.30027932960894,
+              146.91651733951724,
+              140.98058747057377
+            ],
+            "visibleUnshadedTextureSampleSha256": "1b4b28f203433c63958084b358d9c977c383a987e6569f908b13fdba9ddcd93b",
+            "scope": "Unweighted screen-pixel texture samples before lighting; not physical surface or perceived brightness."
+          }
+        },
+        {
+          "coat": "fine",
+          "path": "fine-front-near.png",
+          "sha256": "2dd440922ced18533bde1fdb3f5ccd3f5b0abd4e345d2fd4900004fa55ba1638",
+          "decodedPixelSha256": "70ec14c940a3b53555010d00c3868baed30f5aef9cddb61d44aef676344c349f",
+          "unshadedSampleControl": {
+            "visibleUnshadedTextureRgbCodeMean": [
+              160.182100066758,
+              140.16984645655458,
+              139.63929587857066
+            ],
+            "visibleUnshadedTextureSampleSha256": "bd869453c1ecf50f1e381046023b9a96a6d4e6f6e88dbb815a29a8e83338ada8",
+            "scope": "Unweighted screen-pixel texture samples before lighting; not physical surface or perceived brightness."
+          }
+        }
+      ]
+    },
+    {
+      "pose": "front",
+      "framing": "far",
+      "orthographicFramingMultiplier": 2.25,
+      "orthographicHeightM": 0.8413258186017392,
+      "eyeNativeM": [
+        0.1476140205,
+        -1.003312717,
+        0.364694068
+      ],
+      "targetNativeM": [
+        0.027614020499999996,
+        -0.003312717000000003,
+        0.114694068
+      ],
+      "geometryScale": 1,
+      "visiblePixels": 22481,
+      "mask": {
+        "path": "mask-front-far.png",
+        "sha256": "b7e93f0e803600d7a88dd75e754ef2fc529690059b5175604cf8bbe32c8aa68c"
+      },
+      "changedVisiblePixels": 18887,
+      "images": [
+        {
+          "coat": "broad",
+          "path": "broad-front-far.png",
+          "sha256": "5db631de4d3b57660f1760c884933d87eaa173ef61b632435f615d0fcaa2bf2d",
+          "decodedPixelSha256": "5cc6a58a0e3fbf3a2e7d97fa44ab47f623e829cfa6cbba37ba2512bf39e59a21",
+          "unshadedSampleControl": {
+            "visibleUnshadedTextureRgbCodeMean": [
+              167.30572483430453,
+              146.91068012988745,
+              140.98122859303413
+            ],
+            "visibleUnshadedTextureSampleSha256": "c868b2604f7bde46279989faa830f9ce7f4fb05717976b5ec6c43b6adcca6f85",
+            "scope": "Unweighted screen-pixel texture samples before lighting; not physical surface or perceived brightness."
+          }
+        },
+        {
+          "coat": "fine",
+          "path": "fine-front-far.png",
+          "sha256": "982362997ae814d069a95de81b86663caf0c65a027952124ff7cb647a9217f0c",
+          "decodedPixelSha256": "4fd4192ae293f66666d6d7a8ad0b32386ecbb48d935d64deebf45d965ae93f86",
+          "unshadedSampleControl": {
+            "visibleUnshadedTextureRgbCodeMean": [
+              160.17588185578933,
+              140.15537565054936,
+              139.62172501223256
+            ],
+            "visibleUnshadedTextureSampleSha256": "a7ab5de8aac9de20df0f8560c1f04f6e018202e35ed4eeac63ab2a1b2cae4346",
+            "scope": "Unweighted screen-pixel texture samples before lighting; not physical surface or perceived brightness."
+          }
+        }
+      ]
+    },
+    {
+      "pose": "turn",
+      "framing": "near",
+      "orthographicFramingMultiplier": 1.0,
+      "orthographicHeightM": 0.3739225860452174,
+      "eyeNativeM": [
+        0.6776140205,
+        -0.753312717,
+        0.41469406799999997
+      ],
+      "targetNativeM": [
+        0.027614020499999996,
+        -0.003312717000000003,
+        0.114694068
+      ],
+      "geometryScale": 1,
+      "visiblePixels": 110761,
+      "mask": {
+        "path": "mask-turn-near.png",
+        "sha256": "9a74592955322f477434bae30b91d31b156d535cbd6e4a6bcf91c84e3a2cb7ae"
+      },
+      "changedVisiblePixels": 93888,
+      "images": [
+        {
+          "coat": "broad",
+          "path": "broad-turn-near.png",
+          "sha256": "51e40685432c7aae29da006e4ad635e916991a6af7d0d817f2e2814612781e2c",
+          "decodedPixelSha256": "dc6fbd439b6a35693f1a05ef90c1eff55b5ff65eeec6c4d18f3c18d72131d557",
+          "unshadedSampleControl": {
+            "visibleUnshadedTextureRgbCodeMean": [
+              168.4071830337393,
+              147.58106192612922,
+              140.7494063795018
+            ],
+            "visibleUnshadedTextureSampleSha256": "f2eb34184678a433a8b2059ad862fa995f6a8834e17178f5004a4e7dff0bb9d4",
+            "scope": "Unweighted screen-pixel texture samples before lighting; not physical surface or perceived brightness."
+          }
+        },
+        {
+          "coat": "fine",
+          "path": "fine-turn-near.png",
+          "sha256": "360af8eb6ed39b98425df20936af56d6bb09bd6ee4f1ca930027e3abec993bb5",
+          "decodedPixelSha256": "111f087f4cfe00617e48beda67b1f2f4f9071f66d0507943a21c300facfd361e",
+          "unshadedSampleControl": {
+            "visibleUnshadedTextureRgbCodeMean": [
+              160.27513294390624,
+              140.50101570047218,
+              139.7630122516048
+            ],
+            "visibleUnshadedTextureSampleSha256": "ecfd54978aa7ffe5572228ff2f5b8b2fedb4346dc0268e0584ad1d3989b1b43e",
+            "scope": "Unweighted screen-pixel texture samples before lighting; not physical surface or perceived brightness."
+          }
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "path": "front-comparison.png",
+      "sha256": "c0948c35dca592b596e553346774f59b60626fbdbfb5b68e96eb479b4b8364b9"
+    },
+    {
+      "path": "turn-comparison.png",
+      "sha256": "dfa0d2662592d84d193df6807e4c379941c72baaa785d5cb002365b484b19ae8"
+    },
+    {
+      "path": "flat-chart-control.png",
+      "sha256": "f6845bdcf8b280fa646efeebb389d1ec1a6ebbbbb1c4c248efa55cb65017885c"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "origin.json",
+      "sha256": "c502ffec1e4108142d3c39b8c0934d1e4e3b365321830de820c42d062b8fb472"
+    },
+    {
+      "path": "study.py",
+      "sha256": "2efb8ff5d9b8bd655699f578c6f940c482c2ff7c02b2924757c8e8e7ff11a603"
+    },
+    {
+      "path": "renderer_basis.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "path": "colour_basis.py",
+      "sha256": "5318efd40d6845c4cd23f89886d97b71a662f94659f4a9369f94f350e47787e6"
+    },
+    {
+      "path": "production.obj",
+      "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5"
+    },
+    {
+      "path": "broad-chart.png",
+      "sha256": "763846e3868907deca1983ce3b1c4b01640f6cef8eb3c0b26e269a22eed7df97"
+    },
+    {
+      "path": "control-broad-uv.png",
+      "sha256": "6dbdda57d31f15de71ece395f921119861e6b4b40f23e6cf8961dc67604022e5"
+    }
+  ],
+  "limits": [
+    "The equal counts are exact in the periodic charts and both half-turn UV bakes. This is not equal visible paint area, physical pigment amount, surface area, value or perceived brightness.",
+    "The5x chart permutation makes a repeated fine control, not a claim about hand-painted small marks. Sampling and occlusion can change the visible distributions.",
+    "Far is2.25x orthographic framing at the same geometry/camera direction, not a physical observer distance or a change to the actual0.24m object.",
+    "The retained simple normal/light rule is illustrative. No optical vibration, human perception or calibrated reflectance measurement.",
+    "Private original study; no supplied photographs, outside paintings or game assets are inputs. Earlier private pieces remain fixed."
+  ]
+}

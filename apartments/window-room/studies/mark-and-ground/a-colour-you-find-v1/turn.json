@@ -1,0 +1,456 @@
+{
+  "title": "A Colour You Find / short turn",
+  "yawSamplesDeg": [
+    -32.0,
+    -28.0,
+    -24.0,
+    -20.0,
+    -16.0,
+    -12.0,
+    -8.0,
+    -4.0,
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0,
+    36.0,
+    40.0,
+    44.0,
+    48.0,
+    52.0,
+    56.0,
+    60.0,
+    64.0,
+    68.0,
+    72.0,
+    76.0,
+    80.0,
+    84.0,
+    88.0,
+    92.0,
+    96.0
+  ],
+  "framesForward": 33,
+  "encodedFrames": 64,
+  "encodedSize": [
+    540,
+    730
+  ],
+  "durationsMs": [
+    750,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    750,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+  ],
+  "commonPaletteColours": 224,
+  "allFramesUseOnePalette": true,
+  "dither": false,
+  "cameraMotionOnly": true,
+  "lightFixed": true,
+  "geometryFixed": true,
+  "glazeRuleFixed": true,
+  "recordedViews": [
+    {
+      "yawDeg": -32.0,
+      "eye": [
+        -0.5299192642332049,
+        -0.848048096156426,
+        0.35
+      ],
+      "visiblePixels": 66989,
+      "meanMaskedResponse": 0.40290585313127036
+    },
+    {
+      "yawDeg": -28.0,
+      "eye": [
+        -0.4694715627858908,
+        -0.882947592858927,
+        0.35
+      ],
+      "visiblePixels": 68424,
+      "meanMaskedResponse": 0.42101157159320063
+    },
+    {
+      "yawDeg": -24.0,
+      "eye": [
+        -0.4067366430758002,
+        -0.9135454576426009,
+        0.35
+      ],
+      "visiblePixels": 69518,
+      "meanMaskedResponse": 0.44140270484562605
+    },
+    {
+      "yawDeg": -20.0,
+      "eye": [
+        -0.3420201433256687,
+        -0.9396926207859084,
+        0.35
+      ],
+      "visiblePixels": 70313,
+      "meanMaskedResponse": 0.4615263794345746
+    },
+    {
+      "yawDeg": -16.0,
+      "eye": [
+        -0.27563735581699916,
+        -0.9612616959383189,
+        0.35
+      ],
+      "visiblePixels": 70881,
+      "meanMaskedResponse": 0.4795157062490136
+    },
+    {
+      "yawDeg": -12.0,
+      "eye": [
+        -0.20791169081775934,
+        -0.9781476007338057,
+        0.35
+      ],
+      "visiblePixels": 71225,
+      "meanMaskedResponse": 0.4938853482151586
+    },
+    {
+      "yawDeg": -8.0,
+      "eye": [
+        -0.13917310096006544,
+        -0.9902680687415704,
+        0.35
+      ],
+      "visiblePixels": 71370,
+      "meanMaskedResponse": 0.5026579968789776
+    },
+    {
+      "yawDeg": -4.0,
+      "eye": [
+        -0.0697564737441253,
+        -0.9975640502598242,
+        0.35
+      ],
+      "visiblePixels": 71221,
+      "meanMaskedResponse": 0.5053545682607544
+    },
+    {
+      "yawDeg": 0.0,
+      "eye": [
+        0.0,
+        -1.0,
+        0.35
+      ],
+      "visiblePixels": 70846,
+      "meanMaskedResponse": 0.501641887240802
+    },
+    {
+      "yawDeg": 4.0,
+      "eye": [
+        0.0697564737441253,
+        -0.9975640502598242,
+        0.35
+      ],
+      "visiblePixels": 70236,
+      "meanMaskedResponse": 0.49141884863984187
+    },
+    {
+      "yawDeg": 8.0,
+      "eye": [
+        0.13917310096006544,
+        -0.9902680687415704,
+        0.35
+      ],
+      "visiblePixels": 69391,
+      "meanMaskedResponse": 0.4763016039562246
+    },
+    {
+      "yawDeg": 12.0,
+      "eye": [
+        0.20791169081775934,
+        -0.9781476007338057,
+        0.35
+      ],
+      "visiblePixels": 68293,
+      "meanMaskedResponse": 0.4583755227603796
+    },
+    {
+      "yawDeg": 16.0,
+      "eye": [
+        0.27563735581699916,
+        -0.9612616959383189,
+        0.35
+      ],
+      "visiblePixels": 67001,
+      "meanMaskedResponse": 0.44029505514797657
+    },
+    {
+      "yawDeg": 20.0,
+      "eye": [
+        0.3420201433256687,
+        -0.9396926207859084,
+        0.35
+      ],
+      "visiblePixels": 65452,
+      "meanMaskedResponse": 0.4261747074055595
+    },
+    {
+      "yawDeg": 24.0,
+      "eye": [
+        0.4067366430758002,
+        -0.9135454576426009,
+        0.35
+      ],
+      "visiblePixels": 63731,
+      "meanMaskedResponse": 0.41724270842901345
+    },
+    {
+      "yawDeg": 28.0,
+      "eye": [
+        0.4694715627858908,
+        -0.882947592858927,
+        0.35
+      ],
+      "visiblePixels": 61807,
+      "meanMaskedResponse": 0.41455942769575144
+    },
+    {
+      "yawDeg": 32.0,
+      "eye": [
+        0.5299192642332049,
+        -0.848048096156426,
+        0.35
+      ],
+      "visiblePixels": 59847,
+      "meanMaskedResponse": 0.41608654903296893
+    },
+    {
+      "yawDeg": 36.0,
+      "eye": [
+        0.5877852522924731,
+        -0.8090169943749475,
+        0.35
+      ],
+      "visiblePixels": 57949,
+      "meanMaskedResponse": 0.41930781856685867
+    },
+    {
+      "yawDeg": 40.0,
+      "eye": [
+        0.6427876096865393,
+        -0.766044443118978,
+        0.35
+      ],
+      "visiblePixels": 56164,
+      "meanMaskedResponse": 0.41897662314783707
+    },
+    {
+      "yawDeg": 44.0,
+      "eye": [
+        0.6946583704589973,
+        -0.7193398003386512,
+        0.35
+      ],
+      "visiblePixels": 54394,
+      "meanMaskedResponse": 0.41129998000303986
+    },
+    {
+      "yawDeg": 48.0,
+      "eye": [
+        0.7431448254773942,
+        -0.6691306063588582,
+        0.35
+      ],
+      "visiblePixels": 52570,
+      "meanMaskedResponse": 0.3953595782647304
+    },
+    {
+      "yawDeg": 52.0,
+      "eye": [
+        0.788010753606722,
+        -0.6156614753256583,
+        0.35
+      ],
+      "visiblePixels": 50763,
+      "meanMaskedResponse": 0.3707655186568985
+    },
+    {
+      "yawDeg": 56.0,
+      "eye": [
+        0.8290375725550417,
+        -0.5591929034707468,
+        0.35
+      ],
+      "visiblePixels": 49141,
+      "meanMaskedResponse": 0.33907371156490146
+    },
+    {
+      "yawDeg": 60.0,
+      "eye": [
+        0.8660254037844386,
+        -0.5000000000000001,
+        0.35
+      ],
+      "visiblePixels": 47484,
+      "meanMaskedResponse": 0.30524169236411813
+    },
+    {
+      "yawDeg": 64.0,
+      "eye": [
+        0.898794046299167,
+        -0.43837114678907746,
+        0.35
+      ],
+      "visiblePixels": 45721,
+      "meanMaskedResponse": 0.2725886576524678
+    },
+    {
+      "yawDeg": 68.0,
+      "eye": [
+        0.9271838545667874,
+        -0.37460659341591196,
+        0.35
+      ],
+      "visiblePixels": 43806,
+      "meanMaskedResponse": 0.24708643027073543
+    },
+    {
+      "yawDeg": 72.0,
+      "eye": [
+        0.9510565162951535,
+        -0.30901699437494745,
+        0.35
+      ],
+      "visiblePixels": 41669,
+      "meanMaskedResponse": 0.22882766659654544
+    },
+    {
+      "yawDeg": 76.0,
+      "eye": [
+        0.9702957262759965,
+        -0.24192189559966767,
+        0.35
+      ],
+      "visiblePixels": 39320,
+      "meanMaskedResponse": 0.22185838069878103
+    },
+    {
+      "yawDeg": 80.0,
+      "eye": [
+        0.984807753012208,
+        -0.17364817766693041,
+        0.35
+      ],
+      "visiblePixels": 36705,
+      "meanMaskedResponse": 0.23620979883223814
+    },
+    {
+      "yawDeg": 84.0,
+      "eye": [
+        0.9945218953682733,
+        -0.10452846326765346,
+        0.35
+      ],
+      "visiblePixels": 33629,
+      "meanMaskedResponse": 0.29218775851059015
+    },
+    {
+      "yawDeg": 88.0,
+      "eye": [
+        0.9993908270190958,
+        -0.03489949670250108,
+        0.35
+      ],
+      "visiblePixels": 29520,
+      "meanMaskedResponse": 0.4285490416855258
+    },
+    {
+      "yawDeg": 92.0,
+      "eye": [
+        0.9993908270190958,
+        0.034899496702500955,
+        0.35
+      ],
+      "visiblePixels": 32873,
+      "meanMaskedResponse": 0.4654263045419569
+    },
+    {
+      "yawDeg": 96.0,
+      "eye": [
+        0.9945218953682733,
+        0.10452846326765355,
+        0.35
+      ],
+      "visiblePixels": 36640,
+      "meanMaskedResponse": 0.48045293045028503
+    }
+  ],
+  "private": true,
+  "publicSelected": false,
+  "limits": [
+    "A finite33-pose illustrated orbit, reversed on return; not realtime rendering or an exact continuous optics demonstration.",
+    "GIF palette quantization is an output encoding choice; native RGB stills remain available.",
+    "No image has been used as an input to the underlying form, source paint or material response."
+  ]
+}

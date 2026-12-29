@@ -1,0 +1,18 @@
+{
+  "title": "A Colour Kept",
+  "initialGroundRgbCode": [
+    164.86689448126504,
+    153.49492100595475,
+    149.1706585661366
+  ],
+  "initialGroundFrom": "My previous Room for a Fold native painted-area study",
+  "upstreamRecordSha256": "b1d6f4fc238106638589310afb18fd3e0ccc28ae4aab24d46673c379a22990cc",
+  "nativeCodeSha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d",
+  "private": true,
+  "publicSelected": false,
+  "photographInputs": [],
+  "rasterInputs": [],
+  "gameInputs": [],
+  "upstreamSnapshotPath": "inputs/room-for-a-fold-origin-record.json",
+  "upstreamReplayDirectory": "inputs/upstream-room-for-a-fold-v1"
+}

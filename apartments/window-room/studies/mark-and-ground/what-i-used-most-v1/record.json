@@ -1,0 +1,316 @@
+{
+  "title": "What I Used Most",
+  "geometry": {
+    "sourceTriangles": 13824,
+    "productionTriangles": 4608,
+    "sourceBounds": {
+      "min": [
+        -0.1441972725114845,
+        -0.10855621282058728,
+        0.0
+      ],
+      "max": [
+        0.15580272748851545,
+        0.055301659382505,
+        0.30447356731434466
+      ]
+    },
+    "productionBounds": {
+      "min": [
+        -0.1441972725114845,
+        -0.1084720406435984,
+        8.534388124983196e-05
+      ],
+      "max": [
+        0.15576237013619387,
+        0.055301659382505,
+        0.30445189874599143
+      ]
+    },
+    "productionVerticesSha256": "a107ba2056731673fd207e3546f8575be1e443799d7b398d3f5d16473cc75bc5",
+    "widthSourceM": 0.3
+  },
+  "originalPaletteRgbCode": [
+    [
+      190,
+      153,
+      105
+    ],
+    [
+      105,
+      136,
+      166
+    ],
+    [
+      161,
+      109,
+      142
+    ],
+    [
+      222,
+      202,
+      162
+    ]
+  ],
+  "paletteNames": [
+    "ochre",
+    "blue",
+    "violet",
+    "cream"
+  ],
+  "canvases": [
+    {
+      "canvas": 1,
+      "permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "paintedPaletteRgbCode": [
+        [
+          190,
+          153,
+          105
+        ],
+        [
+          105,
+          136,
+          166
+        ],
+        [
+          161,
+          109,
+          142
+        ],
+        [
+          222,
+          202,
+          162
+        ]
+      ],
+      "paletteRoleAreaFractions": [
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933
+      ],
+      "originalColourAreaFractions": [
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933
+      ],
+      "residueRgbCode": [
+        156.05129546425863,
+        140.848548569072,
+        145.26173192496276
+      ],
+      "imageSha256": "9b0d8affa5702ee5c482a18654aa8e4f892ba3e7350d61ab8024b7036af1287b"
+    },
+    {
+      "canvas": 2,
+      "permutation": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "paintedPaletteRgbCode": [
+        [
+          222,
+          202,
+          162
+        ],
+        [
+          190,
+          153,
+          105
+        ],
+        [
+          105,
+          136,
+          166
+        ],
+        [
+          161,
+          109,
+          142
+        ]
+      ],
+      "paletteRoleAreaFractions": [
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933
+      ],
+      "originalColourAreaFractions": [
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933,
+        0.21463596218014677
+      ],
+      "residueRgbCode": [
+        167.72850198839805,
+        152.37863603098856,
+        140.39686186219296
+      ],
+      "imageSha256": "9ea95e871ee50936ad32b7784bdad6e9cb2635f7b1b7731a85d45f7b40668baf"
+    },
+    {
+      "canvas": 3,
+      "permutation": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "paintedPaletteRgbCode": [
+        [
+          161,
+          109,
+          142
+        ],
+        [
+          222,
+          202,
+          162
+        ],
+        [
+          190,
+          153,
+          105
+        ],
+        [
+          105,
+          136,
+          166
+        ]
+      ],
+      "paletteRoleAreaFractions": [
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933
+      ],
+      "originalColourAreaFractions": [
+        0.29539146593804755,
+        0.1390197998838933,
+        0.21463596218014677,
+        0.3509527719979124
+      ],
+      "residueRgbCode": [
+        183.18936281057842,
+        158.38936689394495,
+        141.42604639746403
+      ],
+      "imageSha256": "f0fb43b992ab85e63afa9f98a85df74410116172b4ffc2a35faba31df5f8e189"
+    },
+    {
+      "canvas": 4,
+      "permutation": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "paintedPaletteRgbCode": [
+        [
+          105,
+          136,
+          166
+        ],
+        [
+          161,
+          109,
+          142
+        ],
+        [
+          222,
+          202,
+          162
+        ],
+        [
+          190,
+          153,
+          105
+        ]
+      ],
+      "paletteRoleAreaFractions": [
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933
+      ],
+      "originalColourAreaFractions": [
+        0.1390197998838933,
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755
+      ],
+      "residueRgbCode": [
+        171.0308397367657,
+        148.38344850599393,
+        147.91535981538036
+      ],
+      "imageSha256": "6737f1f2a1fe7c46cba3c2581270c6f533a93ac056a1f48fe7335e58c6a424e0"
+    }
+  ],
+  "equalShareControlRgbCode": [
+    169.5,
+    150.0,
+    143.75
+  ],
+  "weightedResidueSpreadRgbCode": [
+    27.138067346319787,
+    17.54081832487296,
+    7.518497953187392
+  ],
+  "controls": {
+    "sameFourColours": true,
+    "geometryCameraLightFixed": true,
+    "allocationChanges": true,
+    "equalShareMeanInvariant": true,
+    "groundFromActualAreaWeightedPaint": true
+  },
+  "method": "Paint at production face centres weighted by actual native triangle area. Same four RGB-code colours, permuted across unchanged broad fields; the resulting mean is each canvas ground.",
+  "limits": [
+    "Chosen RGB-code arithmetic, not physical pigment, solvent, linear-light mixing or calibrated perception.",
+    "Face-centre sampling approximates painted areas where field boundaries cross triangles. The residue is independent of camera and illustrative lighting.",
+    "The same form/UV/camera/light stays fixed. Foreground pixels intentionally change with colour allocation."
+  ],
+  "inputs": {
+    "nativeCode": {
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    "program": {
+      "path": "study.py",
+      "sha256": "8455cff0b2e0b4f02909b9e92c71faa31bf17d18f57f94b72a39d09978bd0f0c"
+    },
+    "origin": {
+      "path": "origin.json",
+      "sha256": "d99231dc141855ef4ac6ab925cd69301ebf3a6cce184c75f09b1a0da2f7f5682"
+    },
+    "rasterInputs": [],
+    "photographs": [],
+    "externalArtwork": [],
+    "gamePayload": []
+  },
+  "runtimeObserved": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "private": true,
+  "publicSelected": false,
+  "outputs": {
+    "canvas-1.png": "9b0d8affa5702ee5c482a18654aa8e4f892ba3e7350d61ab8024b7036af1287b",
+    "canvas-2.png": "9ea95e871ee50936ad32b7784bdad6e9cb2635f7b1b7731a85d45f7b40668baf",
+    "canvas-3.png": "f0fb43b992ab85e63afa9f98a85df74410116172b4ffc2a35faba31df5f8e189",
+    "canvas-4.png": "6737f1f2a1fe7c46cba3c2581270c6f533a93ac056a1f48fe7335e58c6a424e0",
+    "what-i-used-most.png": "3338aa23c7932edecfd12b392ce72f8b90f6a073db87e8b3e3f59d17ef08f080",
+    "source.obj": "a023461acff52fd2b5070c917cc399ad8c2c336afda70c9f681835e37a1aec35",
+    "production.obj": "4fb6f106935f51cf74a9c856b82edded20ed7c953dd5b167d1b8cebc0a2706fa"
+  }
+}

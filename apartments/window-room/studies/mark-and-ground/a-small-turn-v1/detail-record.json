@@ -1,0 +1,66 @@
+{
+  "result": "pass",
+  "private": true,
+  "publicSelected": false,
+  "targetFromOriginalDenseGrid": [
+    99,
+    12
+  ],
+  "targetM": [
+    -0.05931147411659582,
+    -0.05732447499099996,
+    0.189151501449452
+  ],
+  "eyeM": [
+    -0.8093114741165959,
+    -0.7073244749909999,
+    0.389151501449452
+  ],
+  "orthographicHeightM": 0.12,
+  "fullFormRetainedInDepthRender": true,
+  "inspectionIsNotWholeObjectFraming": true,
+  "noNewMeshOrSavedRasterInput": true,
+  "neutralRgbCode": [
+    150,
+    138,
+    142
+  ],
+  "views": [
+    {
+      "spread": 0.035,
+      "mode": "neutral",
+      "image": "detail-narrow-neutral.png",
+      "imageSha256": "59ffe718e99f4553e647f644d58eca2a3545bd8697ecff455d21d2663ecfb800"
+    },
+    {
+      "spread": 0.035,
+      "mode": "painted",
+      "image": "detail-narrow-painted.png",
+      "imageSha256": "e4e11acf5aa867722afc7911cc69d6040720ab91be50d819071a03cdcb9fa524"
+    },
+    {
+      "spread": 0.1,
+      "mode": "neutral",
+      "image": "detail-middle-neutral.png",
+      "imageSha256": "83172acd4a7a78098658695cc6a6efbc5706b1a284e7fcf782c1f018e9227308"
+    },
+    {
+      "spread": 0.1,
+      "mode": "painted",
+      "image": "detail-middle-painted.png",
+      "imageSha256": "be880777974a0e8aae36c525a64d64c33a0ad39d1f40b33d0ba0c59138029c0d"
+    },
+    {
+      "spread": 0.22,
+      "mode": "neutral",
+      "image": "detail-broad-neutral.png",
+      "imageSha256": "470eebae8be3e40c0d0105629547e0a539cf37463e2b779b16b4cfbe7ca2a3c8"
+    },
+    {
+      "spread": 0.22,
+      "mode": "painted",
+      "image": "detail-broad-painted.png",
+      "imageSha256": "a5e84deda01d404fa1b21f0dbdd40c63ede576be5329b65074c3ed81a102f4c5"
+    }
+  ]
+}

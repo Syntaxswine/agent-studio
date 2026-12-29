@@ -1,0 +1,169 @@
+{
+  "title": "Room for Undercolour",
+  "source": "The Width We Carry / chosen asymmetric blue vector coat",
+  "authoredGapsInStationAndSideFraction": [
+    [
+      [
+        0.18,
+        1.04
+      ],
+      [
+        0.24,
+        1.04
+      ],
+      [
+        0.31,
+        1.04
+      ],
+      [
+        0.29,
+        0.4
+      ],
+      [
+        0.235,
+        0.1
+      ],
+      [
+        0.205,
+        0.5
+      ]
+    ],
+    [
+      [
+        0.47,
+        -1.04
+      ],
+      [
+        0.53,
+        -1.04
+      ],
+      [
+        0.62,
+        -1.04
+      ],
+      [
+        0.59,
+        -0.35
+      ],
+      [
+        0.55,
+        -0.2
+      ],
+      [
+        0.515,
+        -0.65
+      ]
+    ],
+    [
+      [
+        0.73,
+        0.5
+      ],
+      [
+        0.79,
+        0.65
+      ],
+      [
+        0.82,
+        0.1
+      ],
+      [
+        0.765,
+        -0.05
+      ]
+    ]
+  ],
+  "actualChartGapPolygons": [
+    [
+      [
+        0.1996598368376338,
+        0.7982919574642275
+      ],
+      [
+        0.25063482805508397,
+        0.8416171661440025
+      ],
+      [
+        0.30043704905836344,
+        0.8476278634825446
+      ],
+      [
+        0.2860026514452075,
+        0.7804840982119069
+      ],
+      [
+        0.24068631517991018,
+        0.7406411093484844
+      ],
+      [
+        0.21832020973494304,
+        0.7710833556689773
+      ]
+    ],
+    [
+      [
+        0.4394019660557319,
+        0.5129273795200381
+      ],
+      [
+        0.486351920674082,
+        0.5168666011033414
+      ],
+      [
+        0.5594618053694923,
+        0.5335660474381139
+      ],
+      [
+        0.5348570630697262,
+        0.6439939259663198
+      ],
+      [
+        0.501730857468584,
+        0.6792915535699741
+      ],
+      [
+        0.4735623161204597,
+        0.5946341024884474
+      ]
+    ],
+    [
+      [
+        0.6511396256734989,
+        0.6845699757924173
+      ],
+      [
+        0.7014805493329734,
+        0.6569645597587394
+      ],
+      [
+        0.7257298290004692,
+        0.6357138245904077
+      ],
+      [
+        0.6799153219527054,
+        0.6475232240837275
+      ]
+    ]
+  ],
+  "changedPixels": 4564,
+  "everyChangedPixelInsideAuthoredGapAndOriginalBlueMask": true,
+  "allRevealedPixelsExactlyPriorUndercoat": true,
+  "unbrokenNativeViewsByteIdenticalToPriorSelection": true,
+  "geometryAndViewMasksFixed": true,
+  "geometrySourceTriangles": 13824,
+  "geometryProductionTriangles": 4608,
+  "authoredSourceWidthM": 0.3,
+  "measuredSourceWidthM": 0.29999999999999993,
+  "measuredProductionWidthM": 0.2998868009727892,
+  "paintQuantityIntentionallyChanges": true,
+  "private": true,
+  "publicSelected": false,
+  "photographInputs": [],
+  "savedRasterInputs": [],
+  "gameInputs": [],
+  "limits": [
+    "Broad masks are editable vector art, not a physical bristle/solvent/pigment simulation.",
+    "Opening the coat intentionally removes parts of the earlier full-width ribbon; no constant surviving paint width is claimed.",
+    "Original undercoat is regenerated from own vector sources, not sampled from a saved image."
+  ]
+}

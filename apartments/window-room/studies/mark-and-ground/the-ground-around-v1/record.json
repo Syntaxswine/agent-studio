@@ -1,0 +1,220 @@
+{
+  "title": "The Ground Around",
+  "private": true,
+  "publicSelected": false,
+  "rule": "Project each stock-minus-ground colour direction to zero chosen weighted linear brightness, then add .85 of it to the inherited ground. Quantize for display and record resulting error separately. Only the empty ray field changes; object texture/geometry/cameras/light and foreground pixels stay fixed.",
+  "fields": [
+    {
+      "name": "warm",
+      "linearRgb": [
+        0.48941183923143944,
+        0.23588947842582306,
+        0.11840214700486246
+      ],
+      "rgbCode": [
+        186,
+        133,
+        97
+      ],
+      "chosenWeightedLinearValue": 0.2813057470045037,
+      "decodedQuantizedWeightedValue": 0.2807722835399593,
+      "quantizationError": -0.0005334634645444078
+    },
+    {
+      "name": "inherited",
+      "linearRgb": [
+        0.33269230363258984,
+        0.2657315141741254,
+        0.2842684808155219
+      ],
+      "rgbCode": [
+        156,
+        141,
+        145
+      ],
+      "chosenWeightedLinearValue": 0.2813057470045037,
+      "decodedQuantizedWeightedValue": 0.2816200642412504,
+      "quantizationError": 0.00031431723674664176
+    },
+    {
+      "name": "cool",
+      "linearRgb": [
+        0.22471594005161014,
+        0.29314495438954485,
+        0.33066297465552597
+      ],
+      "rgbCode": [
+        130,
+        147,
+        156
+      ],
+      "chosenWeightedLinearValue": 0.2813057470045038,
+      "decodedQuantizedWeightedValue": 0.2801356333992493,
+      "quantizationError": -0.0011701136052544815
+    }
+  ],
+  "fieldControl": "Same chosen weighted linear value BEFORE display quantization; resulting decoded quantization error recorded. Not a perceived-brightness or display-calibration claim.",
+  "geometry": {
+    "path": "production.obj",
+    "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+    "triangles": 4608,
+    "actualBoundsM": {
+      "min": [
+        -0.09236672,
+        -0.06723112,
+        0.0
+      ],
+      "max": [
+        0.147594761,
+        0.060605686,
+        0.229388136
+      ]
+    },
+    "actualWidthM": 0.23996148099999998,
+    "geometryAltered": false
+  },
+  "inputs": [
+    {
+      "path": "origin.json",
+      "sha256": "dfe440d2317f9a6adf1ca674600a591dcc0d7b023fd78a8244149105d29b18db"
+    },
+    {
+      "path": "study.py",
+      "sha256": "0a3d944c445d2fc7463ee52630e6204936c1e6da69633c3103e04c6cddbe1439"
+    },
+    {
+      "path": "production.obj",
+      "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5"
+    },
+    {
+      "path": "renderer_basis.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "path": "colour_basis.py",
+      "sha256": "5318efd40d6845c4cd23f89886d97b71a662f94659f4a9369f94f350e47787e6"
+    },
+    {
+      "path": "r50-forward-uv.png",
+      "sha256": "6dbdda57d31f15de71ece395f921119861e6b4b40f23e6cf8961dc67604022e5"
+    }
+  ],
+  "views": [
+    {
+      "pose": "front",
+      "eyeNativeM": [
+        0.1476140205,
+        -1.003312717,
+        0.364694068
+      ],
+      "targetNativeM": [
+        0.027614020499999996,
+        -0.003312717000000003,
+        0.114694068
+      ],
+      "orthographicHeightM": 0.3739225860452174,
+      "drawable": [
+        690,
+        840
+      ],
+      "visibleObjectPixels": 113844,
+      "emptyRayPixels": 465756,
+      "mask": {
+        "path": "object-mask-front.png",
+        "sha256": "93055d66b7781b0ea0f5f2decffe14bbf1351ab91e262fddc398b2698fd5419b"
+      },
+      "originalFullControl": {
+        "path": "control-before-change-front.png",
+        "sha256": "b2fb772e66b727b9d94b77d90bb707394c5ed985842b4d555dae672dd7693b38",
+        "previousDecodedPixelsReproduced": true
+      },
+      "foregroundPixelSha256": "1bee934fe5f492c8b137353b2dd2ff51578a3569630f6c7e4d17d018aae71cab",
+      "allThreeForegroundsByteIdentical": true,
+      "images": [
+        {
+          "image": "warm-front.png",
+          "sha256": "573ecbbcc31942f024d216c627520eb2dc5882707c3c627292f7c7df3856074d",
+          "fieldName": "warm",
+          "objectPixelSha256": "1bee934fe5f492c8b137353b2dd2ff51578a3569630f6c7e4d17d018aae71cab"
+        },
+        {
+          "image": "inherited-front.png",
+          "sha256": "ea7d50e5b3bf2dcc23f50b8a19048c5ac0cf66c05296a15d03523682f2ca88ef",
+          "fieldName": "inherited",
+          "objectPixelSha256": "1bee934fe5f492c8b137353b2dd2ff51578a3569630f6c7e4d17d018aae71cab"
+        },
+        {
+          "image": "cool-front.png",
+          "sha256": "beacc3aee738daa00ba56b23ecbf05725a3112089874f82854175e77c3dfbec0",
+          "fieldName": "cool",
+          "objectPixelSha256": "1bee934fe5f492c8b137353b2dd2ff51578a3569630f6c7e4d17d018aae71cab"
+        }
+      ],
+      "comparison": {
+        "path": "three-grounds-front.png",
+        "sha256": "26626f68c06b55a3e101f51d8b1684d85ac8cea6126f00d77c8a91ce96fb792e"
+      }
+    },
+    {
+      "pose": "turn",
+      "eyeNativeM": [
+        0.6776140205,
+        -0.753312717,
+        0.41469406799999997
+      ],
+      "targetNativeM": [
+        0.027614020499999996,
+        -0.003312717000000003,
+        0.114694068
+      ],
+      "orthographicHeightM": 0.3739225860452174,
+      "drawable": [
+        690,
+        840
+      ],
+      "visibleObjectPixels": 110761,
+      "emptyRayPixels": 468839,
+      "mask": {
+        "path": "object-mask-turn.png",
+        "sha256": "9a74592955322f477434bae30b91d31b156d535cbd6e4a6bcf91c84e3a2cb7ae"
+      },
+      "originalFullControl": {
+        "path": "control-before-change-turn.png",
+        "sha256": "51e40685432c7aae29da006e4ad635e916991a6af7d0d817f2e2814612781e2c",
+        "previousDecodedPixelsReproduced": true
+      },
+      "foregroundPixelSha256": "97f6394c5b6a896a87934bb7c843e3b0286a87afea1959b150c32c4a4a3b7eb4",
+      "allThreeForegroundsByteIdentical": true,
+      "images": [
+        {
+          "image": "warm-turn.png",
+          "sha256": "c0330fc0792fdb0c44e3ec3c9e59a25dcddc27080f258eb1254440be46155609",
+          "fieldName": "warm",
+          "objectPixelSha256": "97f6394c5b6a896a87934bb7c843e3b0286a87afea1959b150c32c4a4a3b7eb4"
+        },
+        {
+          "image": "inherited-turn.png",
+          "sha256": "9a79397f63fefa8351f7d4eb88ed538abad46fdd39f9b75a6ef8fa9a2444d897",
+          "fieldName": "inherited",
+          "objectPixelSha256": "97f6394c5b6a896a87934bb7c843e3b0286a87afea1959b150c32c4a4a3b7eb4"
+        },
+        {
+          "image": "cool-turn.png",
+          "sha256": "d2800297c6bca6e9f05f5845e4e72a36e0452df5341f4a42186c9d858ba6f704",
+          "fieldName": "cool",
+          "objectPixelSha256": "97f6394c5b6a896a87934bb7c843e3b0286a87afea1959b150c32c4a4a3b7eb4"
+        }
+      ],
+      "comparison": {
+        "path": "three-grounds-turn.png",
+        "sha256": "f3e04667043d61eee2b6e5318a53850f3dc20827eacad85539d1b875df64ff03"
+      }
+    }
+  ],
+  "limits": [
+    "The object pixels, geometry, coat, camera and illustrative light rule are unchanged within each pose. Only empty ray colour changes, including the open centre of the fold.",
+    "Chosen arithmetic control does not certify equal perceived brightness. No background light-bounce or physical reflectance has been measured.",
+    "Private original work, not a game asset or selected public Studio release.",
+    "Prior parent file references are preservation/control evidence only, never runtime dependencies."
+  ]
+}

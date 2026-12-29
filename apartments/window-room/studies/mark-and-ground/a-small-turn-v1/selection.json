@@ -1,0 +1,69 @@
+{
+  "title": "The Fold I Kept",
+  "private": true,
+  "publicSelected": false,
+  "chosenAmount": 0.14,
+  "chosenSpread": 0.035,
+  "decision": "The tighter turn holds a small crease beside the broad shoulder. The deeper amount competes with the main form; the broader spread softens this particular corner too much for my choice.",
+  "sourceObj": "source-spread-narrow.obj",
+  "productionObj": "production-spread-narrow.obj",
+  "material": "materials.mtl",
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "actualSourceBounds": {
+    "min": [
+      -0.09239660611589941,
+      -0.06723112037335853,
+      0.0
+    ],
+    "max": [
+      0.14760339388411126,
+      0.06060701120738562,
+      0.2294047203123076
+    ]
+  },
+  "actualProductionBounds": {
+    "min": [
+      -0.09236671985208149,
+      -0.06723112037335853,
+      0.0
+    ],
+    "max": [
+      0.14759476131553428,
+      0.060605686128133454,
+      0.22938813584379697
+    ]
+  },
+  "sameOriginalPaintVectors": true,
+  "views": [
+    {
+      "name": "front",
+      "eye": [
+        0.16,
+        -1,
+        0.35
+      ],
+      "sha256": "4d4339db9f82a7c9acd95df90c2b33f12ceaa14b715a262cd64e9a366ea7e603"
+    },
+    {
+      "name": "corner",
+      "eye": [
+        -0.75,
+        -0.65,
+        0.35
+      ],
+      "sha256": "6db055612c1331bc38b8fa668703c75f0c4750d7f6ebd51f1ac3ce10cdf826b9"
+    },
+    {
+      "name": "high",
+      "eye": [
+        0.4,
+        -0.55,
+        0.85
+      ],
+      "sha256": "235b6ffb290dad9079ce91c9f290d0a1c06fa5d84609a1cbca21a1af7abd50c9"
+    }
+  ],
+  "humanApprovalRequested": false,
+  "limitations": "Original digital sculpt and chosen nonphysical glaze. No game/physical manufacturing/body-fit adoption."
+}

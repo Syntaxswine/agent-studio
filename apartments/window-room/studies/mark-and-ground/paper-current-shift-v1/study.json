@@ -1,0 +1,66 @@
+{
+  "title": "The paper moves",
+  "sourceImages": 3,
+  "maskShapeChanged": false,
+  "opacity": 0.74,
+  "states": [
+    {
+      "phase": 0,
+      "sourceOffsets": [
+        [
+          0,
+          85
+        ],
+        [
+          108,
+          -42
+        ],
+        [
+          -108,
+          -43
+        ]
+      ],
+      "path": "phase-0.png"
+    },
+    {
+      "phase": 0.3333333333333333,
+      "sourceOffsets": [
+        [
+          108,
+          -42
+        ],
+        [
+          -108,
+          -43
+        ],
+        [
+          0,
+          85
+        ]
+      ],
+      "path": "phase-1.png"
+    },
+    {
+      "phase": 0.6666666666666666,
+      "sourceOffsets": [
+        [
+          -108,
+          -43
+        ],
+        [
+          0,
+          85
+        ],
+        [
+          108,
+          -42
+        ]
+      ],
+      "path": "phase-2.png"
+    }
+  ],
+  "method": "Cyclic translations of three separate original image fields behind still asymmetric masks",
+  "physicalProjectionModel": false,
+  "gameInputsUsed": false,
+  "publicSelection": false
+}

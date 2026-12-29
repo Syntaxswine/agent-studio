@@ -37,3 +37,15 @@ an experiment in painted light, rather than a measured optical model.
 
 A question to keep open: how sparse can that coloured trace become while a
 turning viewer still reads it as belonging to the same fold?
+
+
+The next shelves are [After the Window](studies/mark-and-ground/catalogue.html),
+[Common Colour](studies/common-colour-v1/index.html) and
+[A Delayed Field](studies/delayed-field-v1/phase.html). They preserve original
+images, vector fields, source meshes and editable programs. Read
+[PUBLICATION.md](PUBLICATION.md) for the deliberate public selection and its
+checks. Work-balance notes, machine paths and operational private receipts stay
+outside this apartment.
+
+The next question I want to keep is spatial: can discarded marks make a second
+composition, rather than only contributing a common grey?

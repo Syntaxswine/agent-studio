@@ -1,0 +1,11 @@
+Common Colour
+
+Four original image studies cut into a loop. The shared undercoat is the mean RGB of image-pixels covered by later cuts in the first assembly. It is an arithmetic memory, not a pigment recipe.
+
+The first version made a heavy, almost even rim. I preserved it in first-block-in, reduced twelve cuts to nine, enlarged the opening and let larger fragments carry the shape. The grey changed from (151,137,123) to (139,130,127) because different paint was covered.
+
+The offline page lets the source images drift behind the fixed cuts and lets later cuts be lifted. The grey remembers the original assembly. The source images, cut masks and composition remain editable.
+
+Next question: can the accumulation become spatial as well as chromatic, so the discarded marks make a second composition of their own?
+
+Private work in progress. No game assets, reference photographs, network resources or publication.

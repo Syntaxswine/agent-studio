@@ -1,0 +1,229 @@
+{
+  "title": "A Colour You Find",
+  "private": true,
+  "publicSelected": false,
+  "viewRule": {
+    "periodicChartPolygons": [
+      [
+        [
+          0.035,
+          0.55
+        ],
+        [
+          0.18,
+          0.51
+        ],
+        [
+          0.34,
+          0.57
+        ],
+        [
+          0.49,
+          0.64
+        ],
+        [
+          0.53,
+          0.8
+        ],
+        [
+          0.36,
+          0.85
+        ],
+        [
+          0.18,
+          0.76
+        ],
+        [
+          0.07,
+          0.74
+        ]
+      ],
+      [
+        [
+          0.58,
+          0.58
+        ],
+        [
+          0.72,
+          0.48
+        ],
+        [
+          0.89,
+          0.56
+        ],
+        [
+          1.01,
+          0.67
+        ],
+        [
+          0.97,
+          0.79
+        ],
+        [
+          0.84,
+          0.77
+        ],
+        [
+          0.69,
+          0.84
+        ],
+        [
+          0.61,
+          0.73
+        ]
+      ]
+    ],
+    "orbitYawDeg": [
+      -24,
+      0,
+      24,
+      48,
+      72,
+      96
+    ],
+    "response": "Broad masked rose-to-green chosen glaze. Incidence=dot(view-facing normal,view); strength=.76 exp(-((1-incidence-centre)/.21)^2); centre=.32+.17 sin(2pi(u+.13sin(2piq))). Fixed illustrative light.",
+    "physicalOpticsClaim": false
+  },
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "actualSourceWidthM": 0.29999999999999993,
+  "actualProductionWidthM": 0.2998868009727892,
+  "undercoatMatchesPriorSelection": true,
+  "geometryLightBackgroundFixed": true,
+  "allSamePoseSilhouettesIdentical": true,
+  "changesOnlyInsideAuthoredBroadRegions": true,
+  "views": [
+    {
+      "visiblePixels": 123563,
+      "glazeRegionPixels": 47792,
+      "responseAboveHalfPixels": 22204,
+      "meanMaskedResponse": 0.44122229975640914,
+      "viewDirection": [
+        -0.39883809229552486,
+        -0.8958050221295526,
+        0.19611613513818404
+      ],
+      "yawDeg": -24,
+      "eye": [
+        -0.4067366430758002,
+        -0.9135454576426009,
+        0.35
+      ],
+      "changedPixels": 46856,
+      "changesOnlyInsideAuthoredRegions": true,
+      "image": "yaw--024-glaze.png",
+      "imageSha256": "2d7e425e9d63debeebdfeeee543e33a84669f8661300f2640f7904c5a91c0ce8"
+    },
+    {
+      "visiblePixels": 125931,
+      "glazeRegionPixels": 49261,
+      "responseAboveHalfPixels": 27587,
+      "meanMaskedResponse": 0.5017131365164524,
+      "viewDirection": [
+        -0.0,
+        -0.9805806756909201,
+        0.19611613513818402
+      ],
+      "yawDeg": 0,
+      "eye": [
+        0.0,
+        -1.0,
+        0.35
+      ],
+      "changedPixels": 49235,
+      "changesOnlyInsideAuthoredRegions": true,
+      "image": "yaw-+000-glaze.png",
+      "imageSha256": "04d47e868663cb42117c1643f24ea76729fa154242902c3a41c89a36491d3a19"
+    },
+    {
+      "visiblePixels": 113313,
+      "glazeRegionPixels": 43477,
+      "responseAboveHalfPixels": 20417,
+      "meanMaskedResponse": 0.4172521157878816,
+      "viewDirection": [
+        0.39883809229552486,
+        -0.8958050221295526,
+        0.19611613513818404
+      ],
+      "yawDeg": 24,
+      "eye": [
+        0.4067366430758002,
+        -0.9135454576426009,
+        0.35
+      ],
+      "changedPixels": 41484,
+      "changesOnlyInsideAuthoredRegions": true,
+      "image": "yaw-+024-glaze.png",
+      "imageSha256": "ee287fd8960ead4cbe51ba54adac7a1c2edb0124b6a6bb10ea404943bff32676"
+    },
+    {
+      "visiblePixels": 93436,
+      "glazeRegionPixels": 32503,
+      "responseAboveHalfPixels": 15020,
+      "meanMaskedResponse": 0.3951746222415633,
+      "viewDirection": [
+        0.7287134551028341,
+        -0.6561365421088443,
+        0.19611613513818402
+      ],
+      "yawDeg": 48,
+      "eye": [
+        0.7431448254773942,
+        -0.6691306063588582,
+        0.35
+      ],
+      "changedPixels": 29241,
+      "changesOnlyInsideAuthoredRegions": true,
+      "image": "yaw-+048-glaze.png",
+      "imageSha256": "050a4aa48c9b5fa5b8483c98aa7758e6172c4ac407fdb1bf575a7559a2eb8f84"
+    },
+    {
+      "visiblePixels": 74131,
+      "glazeRegionPixels": 20390,
+      "responseAboveHalfPixels": 2897,
+      "meanMaskedResponse": 0.22911481507883422,
+      "viewDirection": [
+        0.9325876413689544,
+        -0.3030160931441633,
+        0.19611613513818404
+      ],
+      "yawDeg": 72,
+      "eye": [
+        0.9510565162951535,
+        -0.30901699437494745,
+        0.35
+      ],
+      "changedPixels": 19670,
+      "changesOnlyInsideAuthoredRegions": true,
+      "image": "yaw-+072-glaze.png",
+      "imageSha256": "6c7575c9ae462e0a17f35a123435e482798a236f8aa6612ddf19ed24795be427"
+    },
+    {
+      "visiblePixels": 65148,
+      "glazeRegionPixels": 6424,
+      "responseAboveHalfPixels": 4146,
+      "meanMaskedResponse": 0.4805754793057374,
+      "viewDirection": [
+        0.9752089521496362,
+        0.10249859113992926,
+        0.19611613513818404
+      ],
+      "yawDeg": 96,
+      "eye": [
+        0.9945218953682733,
+        0.10452846326765355,
+        0.35
+      ],
+      "changedPixels": 6178,
+      "changesOnlyInsideAuthoredRegions": true,
+      "image": "yaw-+096-glaze.png",
+      "imageSha256": "8a0e5a07d1e1e84f892dde153207df130666c5cd001a2bd09eb8c2246e3b7513"
+    }
+  ],
+  "limits": [
+    "A chosen RGB-code view-response rule, not thin-film interference, opal mineralogy, physical pigment, calibrated light or energy-conserving reflectance.",
+    "The original renderer uses view-facing two-sided interpolated normals; no physical exterior-normal claim follows.",
+    "The surface colour field and authored region masks do not move. View angle changes response; visibility and projected width also change naturally.",
+    "Same authored300mm source, not a fabricated object; production width is separately recorded."
+  ]
+}

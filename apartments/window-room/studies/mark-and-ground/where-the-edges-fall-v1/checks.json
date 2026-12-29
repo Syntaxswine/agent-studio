@@ -1,0 +1,17 @@
+{
+  "result": "pass",
+  "allSourceAndDerivedFilesByteIdentical": 49,
+  "copiedOwnSourceInputs": 14,
+  "unchangedDenseAndPhaseZeroObj": true,
+  "sourceProductionTriangles": [
+    13824,
+    4608
+  ],
+  "fourNativePhaseComparisons": true,
+  "denserProbeVertices": 57625,
+  "selectedPhase": 0.6875,
+  "halfTurnSeamAndOneIntervalCycleChecked": true,
+  "earlierPrivatePolicy": "Verify all209 earlier saved files when locally present; portable proof certifies its copied own sources and derived artifacts.",
+  "private": true,
+  "publicSelected": false
+}

@@ -1,0 +1,82 @@
+{
+  "title": "A Shared Grey",
+  "kind": "private original native geometry / colour-context study",
+  "geometry": {
+    "sourceTriangles": 13824,
+    "productionTriangles": 4608,
+    "retainedProductionVerticesSha256": "7cf4a9dfd752a739fa51da71b71ddb9bb973a74f30cfdf49535844b0df0c0acd",
+    "fictionalAuthoredWidthM": 0.3
+  },
+  "inputs": {
+    "originalSelfContainedCodeSnapshot": {
+      "path": "original_fold.py",
+      "sha256": "3525e23db48875b533591e359275511ba3a41bd910101dd385f58fe47ec026f2"
+    },
+    "rasterImages": [],
+    "externalArt": [],
+    "privatePhotographs": [],
+    "gamePayloads": []
+  },
+  "controls": {
+    "operator": "floor((R+2G+B)/4) on unsigned 8-bit code values",
+    "grounds": [
+      {
+        "name": "warm",
+        "groundRgb8": [
+          160,
+          140,
+          124
+        ],
+        "greyNumerator": 564,
+        "greyCode": 141,
+        "foregroundSha256": "a595c1d02f7d080d13c5969efe02e9c70c58eaa82781cf27093d0fef1ee16eb5"
+      },
+      {
+        "name": "cool",
+        "groundRgb8": [
+          124,
+          140,
+          160
+        ],
+        "greyNumerator": 564,
+        "greyCode": 141,
+        "foregroundSha256": "a595c1d02f7d080d13c5969efe02e9c70c58eaa82781cf27093d0fef1ee16eb5"
+      },
+      {
+        "name": "violet",
+        "groundRgb8": [
+          150,
+          132,
+          150
+        ],
+        "greyNumerator": 564,
+        "greyCode": 141,
+        "foregroundSha256": "a595c1d02f7d080d13c5969efe02e9c70c58eaa82781cf27093d0fef1ee16eb5"
+      }
+    ],
+    "wholeGreyImagesByteIdentical": true,
+    "savedForegroundPixelsIdentical": true,
+    "colourImagesDiffer": true,
+    "onePixelMutationRefused": true
+  },
+  "limits": [
+    "The chosen grey operator is an art control, not calibrated luminance, perception, pigment mixing or a claim of isoluminance.",
+    "Hue and context still matter to the colour picture; the arithmetic intentionally discards them.",
+    "Same retained native fold, palette, orthographic camera and illustrative light; no geometry or paint changed."
+  ],
+  "runtimeObserved": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "outputs": {
+    "a-shared-grey.png": "c75f0ea768d762a27db508a8f3751c9710fc69fed60f6aa5205c140d96d84610",
+    "cool.png": "30df75befff4bb178f4f6e7d65c525f4dd08663f9ee13c896fe3227a06124a5b",
+    "one-grey.png": "f2f95982533c9b16e7313f85a3ef77be51789b4132c0a29ebf6595672317d524",
+    "violet.png": "3db1140988044250a1301d9f0f7b691790fbca02bd59716e6a8ba4468e52da0c",
+    "warm.png": "1829de7c44be6c60b1fdb1f0b3a6acec07a0ef98bdc181da0dd37dde47ba667a"
+  },
+  "private": true,
+  "publicSelected": false,
+  "gameInput": false
+}

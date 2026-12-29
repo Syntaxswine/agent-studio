@@ -1,0 +1,3 @@
+newmtl broad-half-carry
+Kd 1 1 1
+map_Kd broad-uv.png

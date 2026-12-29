@@ -1,0 +1,800 @@
+{
+  "title": "Opening Held Low",
+  "kind": "private original native fold / broad vector field study",
+  "selectedComposition": "passing",
+  "geometry": {
+    "sourceTriangles": 13824,
+    "productionTriangles": 4608,
+    "productionFraction": 0.3333333333333333,
+    "productionVerticesSha256": "a107ba2056731673fd207e3546f8575be1e443799d7b398d3f5d16473cc75bc5",
+    "fictionalWidthM": 0.3,
+    "periodicNormalJoinError": 4.440892098500626e-15
+  },
+  "sourceCode": {
+    "path": "original_fold.py",
+    "sha256": "cba5405eb041af6e4e4bcdcba25dfb8cfe895512c9f2804c03f6b0e52c7e93d5"
+  },
+  "program": {
+    "path": "study.py",
+    "sha256": "0a030fc7e460a1b90bfaf8e6cd2b5cae69c79bd3fa8b21d8c68eb9c4fe49d816"
+  },
+  "paletteRgb8": [
+    [
+      181,
+      165,
+      136
+    ],
+    [
+      138,
+      144,
+      151
+    ],
+    [
+      161,
+      135,
+      151
+    ],
+    [
+      216,
+      199,
+      161
+    ]
+  ],
+  "grounds": [
+    {
+      "name": "passing",
+      "coolFieldShiftPixels": 0,
+      "vectorFields": [
+        {
+          "name": "long cool turn",
+          "colour": [
+            121,
+            124,
+            139
+          ],
+          "points": [
+            [
+              -80,
+              920
+            ],
+            [
+              -55,
+              480
+            ],
+            [
+              19,
+              315
+            ],
+            [
+              56,
+              147
+            ],
+            [
+              140,
+              67
+            ],
+            [
+              230,
+              120
+            ],
+            [
+              263,
+              251
+            ],
+            [
+              395,
+              349
+            ],
+            [
+              373,
+              460
+            ],
+            [
+              503,
+              710
+            ],
+            [
+              433,
+              901
+            ]
+          ]
+        },
+        {
+          "name": "broken ochre rise",
+          "colour": [
+            174,
+            148,
+            112
+          ],
+          "points": [
+            [
+              765,
+              -55
+            ],
+            [
+              459,
+              -30
+            ],
+            [
+              429,
+              90
+            ],
+            [
+              473,
+              231
+            ],
+            [
+              586,
+              333
+            ],
+            [
+              603,
+              436
+            ],
+            [
+              739,
+              554
+            ],
+            [
+              775,
+              926
+            ],
+            [
+              678,
+              890
+            ],
+            [
+              602,
+              726
+            ],
+            [
+              484,
+              631
+            ],
+            [
+              442,
+              528
+            ],
+            [
+              362,
+              505
+            ],
+            [
+              316,
+              390
+            ],
+            [
+              369,
+              287
+            ],
+            [
+              341,
+              140
+            ],
+            [
+              370,
+              -35
+            ]
+          ]
+        },
+        {
+          "name": "lilac foot",
+          "colour": [
+            153,
+            137,
+            154
+          ],
+          "points": [
+            [
+              -70,
+              883
+            ],
+            [
+              100,
+              714
+            ],
+            [
+              203,
+              698
+            ],
+            [
+              324,
+              731
+            ],
+            [
+              486,
+              663
+            ],
+            [
+              557,
+              725
+            ],
+            [
+              608,
+              898
+            ]
+          ]
+        },
+        {
+          "name": "cool dry turn",
+          "colour": [
+            166,
+            163,
+            166
+          ],
+          "alpha": 58,
+          "points": [
+            [
+              12,
+              711
+            ],
+            [
+              65,
+              555
+            ],
+            [
+              92,
+              372
+            ],
+            [
+              118,
+              245
+            ],
+            [
+              146,
+              172
+            ],
+            [
+              168,
+              164
+            ],
+            [
+              156,
+              240
+            ],
+            [
+              128,
+              374
+            ],
+            [
+              110,
+              544
+            ],
+            [
+              66,
+              673
+            ],
+            [
+              34,
+              719
+            ]
+          ]
+        },
+        {
+          "name": "ochre broken lift",
+          "colour": [
+            206,
+            183,
+            147
+          ],
+          "alpha": 78,
+          "points": [
+            [
+              398,
+              -40
+            ],
+            [
+              427,
+              8
+            ],
+            [
+              429,
+              103
+            ],
+            [
+              478,
+              216
+            ],
+            [
+              492,
+              301
+            ],
+            [
+              552,
+              382
+            ],
+            [
+              570,
+              423
+            ],
+            [
+              551,
+              412
+            ],
+            [
+              518,
+              387
+            ],
+            [
+              478,
+              327
+            ],
+            [
+              459,
+              244
+            ],
+            [
+              403,
+              127
+            ],
+            [
+              399,
+              54
+            ],
+            [
+              382,
+              3
+            ]
+          ]
+        },
+        {
+          "name": "violet foot skim",
+          "colour": [
+            183,
+            167,
+            177
+          ],
+          "alpha": 69,
+          "points": [
+            [
+              84,
+              803
+            ],
+            [
+              158,
+              768
+            ],
+            [
+              203,
+              757
+            ],
+            [
+              275,
+              779
+            ],
+            [
+              331,
+              767
+            ],
+            [
+              443,
+              708
+            ],
+            [
+              481,
+              712
+            ],
+            [
+              437,
+              740
+            ],
+            [
+              372,
+              779
+            ],
+            [
+              304,
+              802
+            ],
+            [
+              237,
+              789
+            ],
+            [
+              180,
+              785
+            ],
+            [
+              111,
+              820
+            ]
+          ]
+        }
+      ],
+      "foregroundSha256": "7a1b7ae2b2635babf7f521305714ca2bffa4f28da8a434037cd4ee298496b64d",
+      "imageSha256": "5418c880d91944f2e7d08af5f300b5f1078da38699bc1c23fa16a70bf2e13bb1",
+      "backgroundSvgSha256": "93662afbd9b3bec09b958fefa955270975b690aeb0e8fa9f3e4209fd4164b23f"
+    },
+    {
+      "name": "held-aside",
+      "coolFieldShiftPixels": 160,
+      "vectorFields": [
+        {
+          "name": "long cool turn",
+          "colour": [
+            121,
+            124,
+            139
+          ],
+          "points": [
+            [
+              80,
+              920
+            ],
+            [
+              105,
+              480
+            ],
+            [
+              179,
+              315
+            ],
+            [
+              216,
+              147
+            ],
+            [
+              300,
+              67
+            ],
+            [
+              390,
+              120
+            ],
+            [
+              423,
+              251
+            ],
+            [
+              555,
+              349
+            ],
+            [
+              533,
+              460
+            ],
+            [
+              663,
+              710
+            ],
+            [
+              593,
+              901
+            ]
+          ]
+        },
+        {
+          "name": "broken ochre rise",
+          "colour": [
+            174,
+            148,
+            112
+          ],
+          "points": [
+            [
+              765,
+              -55
+            ],
+            [
+              459,
+              -30
+            ],
+            [
+              429,
+              90
+            ],
+            [
+              473,
+              231
+            ],
+            [
+              586,
+              333
+            ],
+            [
+              603,
+              436
+            ],
+            [
+              739,
+              554
+            ],
+            [
+              775,
+              926
+            ],
+            [
+              678,
+              890
+            ],
+            [
+              602,
+              726
+            ],
+            [
+              484,
+              631
+            ],
+            [
+              442,
+              528
+            ],
+            [
+              362,
+              505
+            ],
+            [
+              316,
+              390
+            ],
+            [
+              369,
+              287
+            ],
+            [
+              341,
+              140
+            ],
+            [
+              370,
+              -35
+            ]
+          ]
+        },
+        {
+          "name": "lilac foot",
+          "colour": [
+            153,
+            137,
+            154
+          ],
+          "points": [
+            [
+              -70,
+              883
+            ],
+            [
+              100,
+              714
+            ],
+            [
+              203,
+              698
+            ],
+            [
+              324,
+              731
+            ],
+            [
+              486,
+              663
+            ],
+            [
+              557,
+              725
+            ],
+            [
+              608,
+              898
+            ]
+          ]
+        },
+        {
+          "name": "cool dry turn",
+          "colour": [
+            166,
+            163,
+            166
+          ],
+          "alpha": 58,
+          "points": [
+            [
+              172,
+              711
+            ],
+            [
+              225,
+              555
+            ],
+            [
+              252,
+              372
+            ],
+            [
+              278,
+              245
+            ],
+            [
+              306,
+              172
+            ],
+            [
+              328,
+              164
+            ],
+            [
+              316,
+              240
+            ],
+            [
+              288,
+              374
+            ],
+            [
+              270,
+              544
+            ],
+            [
+              226,
+              673
+            ],
+            [
+              194,
+              719
+            ]
+          ]
+        },
+        {
+          "name": "ochre broken lift",
+          "colour": [
+            206,
+            183,
+            147
+          ],
+          "alpha": 78,
+          "points": [
+            [
+              398,
+              -40
+            ],
+            [
+              427,
+              8
+            ],
+            [
+              429,
+              103
+            ],
+            [
+              478,
+              216
+            ],
+            [
+              492,
+              301
+            ],
+            [
+              552,
+              382
+            ],
+            [
+              570,
+              423
+            ],
+            [
+              551,
+              412
+            ],
+            [
+              518,
+              387
+            ],
+            [
+              478,
+              327
+            ],
+            [
+              459,
+              244
+            ],
+            [
+              403,
+              127
+            ],
+            [
+              399,
+              54
+            ],
+            [
+              382,
+              3
+            ]
+          ]
+        },
+        {
+          "name": "violet foot skim",
+          "colour": [
+            183,
+            167,
+            177
+          ],
+          "alpha": 69,
+          "points": [
+            [
+              84,
+              803
+            ],
+            [
+              158,
+              768
+            ],
+            [
+              203,
+              757
+            ],
+            [
+              275,
+              779
+            ],
+            [
+              331,
+              767
+            ],
+            [
+              443,
+              708
+            ],
+            [
+              481,
+              712
+            ],
+            [
+              437,
+              740
+            ],
+            [
+              372,
+              779
+            ],
+            [
+              304,
+              802
+            ],
+            [
+              237,
+              789
+            ],
+            [
+              180,
+              785
+            ],
+            [
+              111,
+              820
+            ]
+          ]
+        }
+      ],
+      "foregroundSha256": "7a1b7ae2b2635babf7f521305714ca2bffa4f28da8a434037cd4ee298496b64d",
+      "imageSha256": "4002fa9fc7a7e83a6aed99da44021014e3b26290cf7167ceafccd8149d47ced3",
+      "backgroundSvgSha256": "ab9f8d7fedc265210146ce0271dcbddd2488f4d18a62cc0664aad920dc95bbfd"
+    }
+  ],
+  "controls": {
+    "foregroundPixelsIdentical": true,
+    "colourImagesDiffer": true,
+    "changedForegroundPixelRefused": true,
+    "geometryCameraLightFixed": true
+  },
+  "limits": [
+    "Original digital geometry and vector paint; not physical pigment mixing, calibrated colour or simulated opal.",
+    "The matching edge is an artistic reading, not a measured equivalence of perceived colour.",
+    "New palette for this personal study only; no game material is changed."
+  ],
+  "runtimeObserved": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "photographInputs": [],
+  "rasterInputs": [],
+  "externalArtInputs": [],
+  "gameInputs": [],
+  "private": true,
+  "publicSelected": false,
+  "outputs": {
+    "passing.png": "5418c880d91944f2e7d08af5f300b5f1078da38699bc1c23fa16a70bf2e13bb1",
+    "held-aside.png": "4002fa9fc7a7e83a6aed99da44021014e3b26290cf7167ceafccd8149d47ced3",
+    "borrowed-edge.png": "fbb108637d9a6c7e3aecb28da1fdbe1e657102033f63d8f5a7cb69182bdfc1eb"
+  }
+}

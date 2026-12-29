@@ -1,0 +1,48 @@
+{
+  "title": "The Ground Takes Part",
+  "kind": "My original fold and a new private colour-allocation study",
+  "nativeSource": "Own retained asymmetric half-turn fold functions",
+  "nativeCodeSha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d",
+  "paletteRgbCode": [
+    [
+      190,
+      153,
+      105
+    ],
+    [
+      105,
+      136,
+      166
+    ],
+    [
+      161,
+      109,
+      142
+    ],
+    [
+      222,
+      202,
+      162
+    ]
+  ],
+  "paletteNames": [
+    "ochre",
+    "blue",
+    "violet",
+    "cream"
+  ],
+  "private": true,
+  "publicSelected": false,
+  "photographs": [],
+  "rasterInputs": [],
+  "externalArtwork": [],
+  "gamePayload": [],
+  "sourceStudy": "What I Used Most",
+  "sourceRecordSha256": "a90637650a69a6296a5a4c3e0a6d1be383e670bc6e6c57c85908cbc1d46119a6",
+  "expectedNativeCanvasHashes": [
+    "9b0d8affa5702ee5c482a18654aa8e4f892ba3e7350d61ab8024b7036af1287b",
+    "9ea95e871ee50936ad32b7784bdad6e9cb2635f7b1b7731a85d45f7b40668baf",
+    "f0fb43b992ab85e63afa9f98a85df74410116172b4ffc2a35faba31df5f8e189",
+    "6737f1f2a1fe7c46cba3c2581270c6f533a93ac056a1f48fe7335e58c6a424e0"
+  ]
+}

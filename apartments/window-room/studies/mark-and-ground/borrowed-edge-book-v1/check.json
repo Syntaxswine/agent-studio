@@ -1,0 +1,28 @@
+{
+  "result": "pass",
+  "private": true,
+  "studies": [
+    {
+      "study": "borrowed-edge-v1",
+      "allFilesRebuiltIdentically": 12,
+      "relativeLinks": 12
+    },
+    {
+      "study": "borrowed-edge-raked-v1",
+      "allFilesRebuiltIdentically": 12,
+      "relativeLinks": 12
+    },
+    {
+      "study": "opening-held-low-v1",
+      "allFilesRebuiltIdentically": 19,
+      "relativeLinks": 12
+    }
+  ],
+  "studyFilesRebuiltIdentically": 43,
+  "bookRelativeLinks": 24,
+  "oldTwoStudiesShareExactForeground": true,
+  "newFormHasDifferentForeground": true,
+  "newNativeClosedWeldedEdges": true,
+  "retainedHelpers": [],
+  "publicSelected": false
+}

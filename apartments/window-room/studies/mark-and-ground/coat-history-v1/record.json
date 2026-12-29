@@ -1,0 +1,215 @@
+{
+  "title": "The Coat That Hides the Order",
+  "version": 1,
+  "kind": "private-self-directed-model-limit-study",
+  "sourceInput": {
+    "path": "../study.py",
+    "sha256": "07e24f99f047b08f86b28256e1394c4575db626d60c6bd08961a6dc0f70ec267"
+  },
+  "cases": [
+    {
+      "orderedStrokeIds": [
+        "pull.1",
+        "pull.2",
+        "pull.3",
+        "pull.4",
+        "pull.5",
+        "pull.6"
+      ],
+      "initialCoveredColourEncodedRGB": [
+        138.18468873509295,
+        140.4282517680925,
+        116.12537607624219
+      ],
+      "afterCompleteCoatEncodedRGB": [
+        139.861078042561,
+        133.18581864033078,
+        117.43338663435732
+      ],
+      "depositedWeightByStroke": [
+        31461.019607843147,
+        60404.4549019608,
+        27483.482352941188,
+        47672.47058823531,
+        60800.62745098041,
+        21583.937254901968
+      ],
+      "coveredWeightBeforeCoat": [
+        2730.068250672818,
+        6564.358766145751,
+        0.0,
+        13608.672602845061,
+        4571.205290272972,
+        0.0
+      ],
+      "remainingWeightBeforeCoat": [
+        28730.95135717033,
+        53840.096135815045,
+        27483.482352941188,
+        34063.79798539024,
+        56229.42216070744,
+        21583.937254901968
+      ],
+      "coveredWeightAfterCoat": [
+        31461.019607843147,
+        60404.454901960795,
+        27483.482352941188,
+        47672.4705882353,
+        60800.62745098041,
+        21583.937254901968
+      ],
+      "phaseScope": "Only earlier authored field contributions. Starting ground, common complete coat and later fixed pulls are excluded from this residue ledger.",
+      "case": "forward"
+    },
+    {
+      "orderedStrokeIds": [
+        "pull.6",
+        "pull.5",
+        "pull.4",
+        "pull.3",
+        "pull.2",
+        "pull.1"
+      ],
+      "initialCoveredColourEncodedRGB": [
+        151.89344546855938,
+        139.3364154807057,
+        118.82943386675323
+      ],
+      "afterCompleteCoatEncodedRGB": [
+        139.861078042561,
+        133.1858186403308,
+        117.4333866343573
+      ],
+      "depositedWeightByStroke": [
+        31461.019607843147,
+        60404.4549019608,
+        27483.482352941188,
+        47672.47058823531,
+        60800.62745098041,
+        21583.937254901968
+      ],
+      "coveredWeightBeforeCoat": [
+        0.0,
+        2730.068250672818,
+        2348.1056209150324,
+        4127.511326412919,
+        13697.414421662861,
+        4571.205290272972
+      ],
+      "remainingWeightBeforeCoat": [
+        31461.019607843147,
+        57674.38665128798,
+        25135.37673202615,
+        43544.95926182239,
+        47103.21302931755,
+        17012.73196462899
+      ],
+      "coveredWeightAfterCoat": [
+        31461.019607843147,
+        60404.4549019608,
+        27483.482352941184,
+        47672.47058823531,
+        60800.62745098041,
+        21583.93725490196
+      ],
+      "phaseScope": "Only earlier authored field contributions. Starting ground, common complete coat and later fixed pulls are excluded from this residue ledger.",
+      "case": "reverse"
+    },
+    {
+      "orderedStrokeIds": [
+        "pull.1",
+        "pull.2",
+        "pull.3",
+        "pull.4",
+        "pull.5",
+        "pull.6",
+        "extra.warm-pull"
+      ],
+      "initialCoveredColourEncodedRGB": [
+        147.95740522795305,
+        135.38872027656268,
+        107.15483403658565
+      ],
+      "afterCompleteCoatEncodedRGB": [
+        142.5649737127702,
+        133.0529904265068,
+        115.03254862590191
+      ],
+      "depositedWeightByStroke": [
+        31461.019607843147,
+        60404.4549019608,
+        27483.482352941188,
+        47672.47058823531,
+        60800.62745098041,
+        21583.937254901968,
+        31461.019607843147
+      ],
+      "coveredWeightBeforeCoat": [
+        27968.23728599106,
+        9294.427016818569,
+        0.0,
+        13608.672602845061,
+        4571.205290272972,
+        0.0,
+        0.0
+      ],
+      "remainingWeightBeforeCoat": [
+        3492.7823218520793,
+        51110.027885142226,
+        27483.482352941188,
+        34063.79798539024,
+        56229.42216070744,
+        21583.937254901968,
+        31461.019607843147
+      ],
+      "coveredWeightAfterCoat": [
+        31461.01960784314,
+        60404.454901960795,
+        27483.482352941188,
+        47672.4705882353,
+        60800.62745098041,
+        21583.937254901968,
+        31461.019607843147
+      ],
+      "phaseScope": "Only earlier authored field contributions. Starting ground, common complete coat and later fixed pulls are excluded from this residue ledger.",
+      "case": "one-more-warm"
+    }
+  ],
+  "results": {
+    "orderDifferenceAfterCompleteCoatMaxChannel": 2.842170943040401e-14,
+    "oneExtraWarmPullDifferenceEncodedRGBEuclidean": 3.618386141998664,
+    "heldFinalPngsByteIdentical": true,
+    "heldFinalSha256": "f3ee787c2a1465f9183e9081d8c01851a73c03c27cc58a33db831c5c7db1a6de"
+  },
+  "outputHashes": {
+    "coat-history-plate.png": "b804d6a060724aca7c8853f80c65332e5a916ce1f380e8b9f2fa30fe9f7cb495",
+    "forward-before.png": "555b86ec28b6f4b8a03c172fac486e11d0fcb681b6ad0f671a32ae281bb3e536",
+    "forward-complete-mix.png": "e2ffc427941f25185029f217e52ac2d2f235478d732a8a6bb4471bd40575ff7f",
+    "forward-final.png": "f3ee787c2a1465f9183e9081d8c01851a73c03c27cc58a33db831c5c7db1a6de",
+    "forward-initial-mix.png": "f37b3ba4d7ab3b6bccd0a5eb26648c3edefad63f312b4daed054944ed395f762",
+    "one-more-warm-before.png": "e455af0c58c0566c8847953c6364acf06823159ea7284593e8f201d73fea9f59",
+    "one-more-warm-complete-mix.png": "1b467642923f11b23a46d84e7d223a64713cfd38352886949bcad416ab8019f9",
+    "one-more-warm-final.png": "f3ee787c2a1465f9183e9081d8c01851a73c03c27cc58a33db831c5c7db1a6de",
+    "one-more-warm-initial-mix.png": "562cc21707622620d214bec5db8757c8e162f5a30c4bfd83b6de9627d2f902c2",
+    "reverse-before.png": "d649c27d04552c2a76dfd0ef06cc215b5d86b27322d3e32d23ee2e605c45b456",
+    "reverse-complete-mix.png": "e2ffc427941f25185029f217e52ac2d2f235478d732a8a6bb4471bd40575ff7f",
+    "reverse-final.png": "f3ee787c2a1465f9183e9081d8c01851a73c03c27cc58a33db831c5c7db1a6de",
+    "reverse-initial-mix.png": "70eb20a00d7792d1622785771e17b21510e5c790f7d04b7fc3ba27dcac2d1c6b",
+    "forward-before.svg": "0a302b975cee72b61f0b146732af7c6463454bbb37177e4cbe20e6cc69f2b092",
+    "one-more-warm-before.svg": "e1fc9dc5fc51445824b0d8e959d4f07e161497f2914199e1f9705a6a16dc7041",
+    "reverse-before.svg": "585fc996cb07053b91ae281f4081bbaa18b9fd92bbb2dfbe01ef639f00804591"
+  },
+  "interpretation": "The mixture loses order once all earlier contributions are covered. It still records deposited colours and their covered quantities. An additional hidden warm pull changes that record without changing the held final picture.",
+  "limits": [
+    "Exact equality is a property of this explicitly scoped additive contribution model, not a physical paint or human-perception result.",
+    "No recovery of actual discarded paint, solvent separation, pigment chemistry or ImageGen internals.",
+    "The complete coat and later fixed pulls are held outside the residue ledger; changing that scope changes the bookkeeping.",
+    "The extra warm pull repeats an authored mark; it is not an extra image sampled from a photograph."
+  ],
+  "private": true,
+  "publicSelected": false,
+  "gameInput": false,
+  "photographInputs": [],
+  "externalArtworkInputs": [],
+  "imageGenUsed": false
+}

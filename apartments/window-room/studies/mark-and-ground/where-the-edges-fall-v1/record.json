@@ -1,0 +1,171 @@
+{
+  "title": "Where the Edges Fall",
+  "private": true,
+  "publicSelected": false,
+  "analyticSculptChanged": false,
+  "denseSourceObjByteIdentical": true,
+  "phaseZeroProductionObjByteIdentical": true,
+  "commonScale": 0.10788030746606757,
+  "commonRawBottom": -1.046897392512186,
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "phaseMeaning": "Fraction of a single production longitudinal row interval. Position and paint are resampled from the same analytic u/v surface; no world rotation, per-variant resize or floor correction.",
+  "fixedWholeCamera": {
+    "eye": [
+      -0.75,
+      -0.65,
+      0.35
+    ],
+    "target": [
+      0,
+      0,
+      0.15
+    ],
+    "orthographicHeightM": 0.43
+  },
+  "fixedDetailCamera": {
+    "eye": [
+      -0.48718811948995444,
+      -0.42868890340264915,
+      0.3852176855085018
+    ],
+    "target": [
+      -0.05958521515893257,
+      -0.058099719649096875,
+      0.18566966348735825
+    ],
+    "orthographicHeightM": 0.12
+  },
+  "variants": [
+    {
+      "phaseFraction": 0,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "productionObj": "production-0.obj",
+      "productionObjSha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+      "productionBounds": {
+        "min": [
+          -0.09236671985208149,
+          -0.06723112037335853,
+          0.0
+        ],
+        "max": [
+          0.14759476131553428,
+          0.060605686128133454,
+          0.22938813584379697
+        ]
+      },
+      "seamNormalError": 2.886579864025407e-15,
+      "correspondence": {
+        "sampledVertices": 7225,
+        "maximumM": 0.00027033225379826287,
+        "rmsM": 7.225994530095043e-05,
+        "maximumAtDenseRowAndSection": [
+          98,
+          6
+        ],
+        "wrappedDenseRows": 0,
+        "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+      }
+    },
+    {
+      "phaseFraction": 0.25,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "productionObj": "production-0p25.obj",
+      "productionObjSha256": "0ccde5b1156662b85d94592e43c5a07c2743cf9df10d6ef35b413010b0bce019",
+      "productionBounds": {
+        "min": [
+          -0.09239322551288749,
+          -0.0672133211562813,
+          -2.2279139013733876e-06
+        ],
+        "max": [
+          0.1476150338867024,
+          0.060544686250045325,
+          0.22938009336947493
+        ]
+      },
+      "seamNormalError": 2.067790383364354e-15,
+      "correspondence": {
+        "sampledVertices": 7225,
+        "maximumM": 0.0002963007468012414,
+        "rmsM": 7.295951073152943e-05,
+        "maximumAtDenseRowAndSection": [
+          98,
+          6
+        ],
+        "wrappedDenseRows": 1,
+        "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+      }
+    },
+    {
+      "phaseFraction": 0.5,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "productionObj": "production-0p5.obj",
+      "productionObjSha256": "6b8acca1a985f29346853134e2628d8a11b7e69178462aef2f8c8e81750abdc1",
+      "productionBounds": {
+        "min": [
+          -0.09239469952420823,
+          -0.06714943175207647,
+          2.9066624330385394e-05
+        ],
+        "max": [
+          0.14755254173345636,
+          0.060573556941562516,
+          0.22940061808203546
+        ]
+      },
+      "seamNormalError": 1.887379141862766e-15,
+      "correspondence": {
+        "sampledVertices": 7225,
+        "maximumM": 0.000301179199343414,
+        "rmsM": 7.350326945674989e-05,
+        "maximumAtDenseRowAndSection": [
+          99,
+          6
+        ],
+        "wrappedDenseRows": 2,
+        "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+      }
+    },
+    {
+      "phaseFraction": 0.75,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "productionObj": "production-0p75.obj",
+      "productionObjSha256": "763030fe3732e80f3696b7fcadd75bec09c398984ffb339cb36dafe2ca2712ff",
+      "productionBounds": {
+        "min": [
+          -0.09236896323341852,
+          -0.06720308106852893,
+          3.7234519589042774e-05
+        ],
+        "max": [
+          0.14749171355179777,
+          0.06061522667150312,
+          0.22940374806817637
+        ]
+      },
+      "seamNormalError": 5.717648576819556e-15,
+      "correspondence": {
+        "sampledVertices": 7225,
+        "maximumM": 0.00029034336440927487,
+        "rmsM": 7.296430874921802e-05,
+        "maximumAtDenseRowAndSection": [
+          97,
+          6
+        ],
+        "wrappedDenseRows": 3,
+        "definition": "Fixed dense vertices versus matching-v production longitudinal-edge interpolation. For u below the shifted seam use u+1,v+1/2; no spatial nearest-surface, Hausdorff, all-surface or manufacturing bound."
+      }
+    }
+  ],
+  "lowestSampledMaximumPhase": 0,
+  "limits": [
+    "The finite comparison samples corresponding grid edges; it is not global nearest surface/Hausdorff/manufacturing evidence.",
+    "Repositioning samples changes finite production bounds, normals, silhouette and texture interpolation slightly; only the underlying analytic form/paint and count are held.",
+    "No physical handling, self-intersection, game reuse, renderer/provider, performance or publication claim."
+  ]
+}

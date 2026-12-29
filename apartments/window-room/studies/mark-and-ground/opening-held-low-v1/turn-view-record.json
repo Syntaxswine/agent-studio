@@ -1,0 +1,63 @@
+{
+  "title": "Opening Held Low / a little turn",
+  "productionVerticesSha256": "a107ba2056731673fd207e3546f8575be1e443799d7b398d3f5d16473cc75bc5",
+  "views": [
+    {
+      "name": "left",
+      "eyeNativeM": [
+        -0.2420485832681889,
+        -0.9833679287722692,
+        0.35
+      ],
+      "targetNativeM": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "cameraOrbitRadians": -0.4,
+      "orthographicHeightM": 0.43,
+      "imageSha256": "1e81833e79cc0588e90d049836b4903693ae8abc05d930f696c00b0864e291b2"
+    },
+    {
+      "name": "front",
+      "eyeNativeM": [
+        0.16,
+        -1.0,
+        0.35
+      ],
+      "targetNativeM": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "cameraOrbitRadians": 0.0,
+      "orthographicHeightM": 0.43,
+      "imageSha256": "701a6e906f80a1746d295122a4166e8fb73c4e4aab806f8b44e4c91d85d1c5da"
+    },
+    {
+      "name": "right",
+      "eyeNativeM": [
+        0.5367881013491121,
+        -0.858754059233501,
+        0.35
+      ],
+      "targetNativeM": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "cameraOrbitRadians": 0.4,
+      "orthographicHeightM": 0.43,
+      "imageSha256": "d5dec0cfca28dd934d6273cea8a4f3e0ea453fa7be9f5c4d67dfce61dd65be66"
+    }
+  ],
+  "originalNativeCodeSha256": "cba5405eb041af6e4e4bcdcba25dfb8cfe895512c9f2804c03f6b0e52c7e93d5",
+  "programSha256": "4c2631e334089abbc72f3751e9feebf355c1bd332b8e9ed5516f46fe0434df78",
+  "cameraChangesIntentional": true,
+  "sameForegroundPixelsAcrossAnglesClaimed": false,
+  "physicalMaterialOrPerceptionModel": false,
+  "photographInputs": [],
+  "rasterInputs": [],
+  "private": true,
+  "publicSelected": false
+}

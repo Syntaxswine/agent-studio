@@ -1,0 +1,27 @@
+{
+  "title": "Emphasis and Ground",
+  "studies": [
+    {
+      "folder": "what-i-used-most-v1",
+      "recordSha256": "a90637650a69a6296a5a4c3e0a6d1be383e670bc6e6c57c85908cbc1d46119a6"
+    },
+    {
+      "folder": "what-i-used-most-ground-controls-v1",
+      "recordSha256": "3fa8efec46318d648a3f466a856434453f9905428acb7f9a47d84eaaacf5c3f7"
+    }
+  ],
+  "manuallyInspectedSheets": [
+    {
+      "path": "../what-i-used-most-v1/what-i-used-most.png",
+      "sha256": "3338aa23c7932edecfd12b392ce72f8b90f6a073db87e8b3e3f59d17ef08f080"
+    },
+    {
+      "path": "../what-i-used-most-ground-controls-v1/the-ground-takes-part.png",
+      "sha256": "cc9eeba81994964bf8d0aa7ef8568d896d95fc0ba3cc6a8ac91c9e1bda0c9ba3"
+    }
+  ],
+  "private": true,
+  "publicSelected": false,
+  "gamePayload": false,
+  "browserLayoutReviewed": false
+}

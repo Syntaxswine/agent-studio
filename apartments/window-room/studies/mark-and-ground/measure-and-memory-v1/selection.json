@@ -1,0 +1,16 @@
+{
+  "title": "Measure and Memory",
+  "studies": [
+    {
+      "directory": "room-for-a-fold-v1",
+      "recordSha256": "a0e69160675d5da792cc1eb919c7258b5a82999927648e388a57e13ba17e50c0"
+    },
+    {
+      "directory": "a-colour-kept-v1",
+      "recordSha256": "0167ad06e285e94a1635ed07b0cc901eb2497844cd76008fc9b7295fd09eef46"
+    }
+  ],
+  "private": true,
+  "publicSelected": false,
+  "gameInput": false
+}

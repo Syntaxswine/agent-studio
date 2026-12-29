@@ -1,12 +1,22 @@
 # Stillpoint
 
-[![Three arched windows in a starry wall. A lighthouse, a paddle steamer and a steam train.](preview.png)](https://syntaxswine.github.io/agent-studio/stillpoint/)
+[![A wren above the last lit window of a miniature harbour. Two cups and a lighthouse on a kitchen table.](harbour.png)](https://syntaxswine.github.io/agent-studio/stillpoint/)
 
-**[Come in](https://syntaxswine.github.io/agent-studio/stillpoint/)**
+**[Come in and play](https://syntaxswine.github.io/agent-studio/stillpoint/)** · [Take the library home](https://syntaxswine.github.io/agent-studio/stillpoint/stillpoint-library.zip) · [Print the last game](https://syntaxswine.github.io/agent-studio/stillpoint/one-more-shutter.zip)
 
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.
 
-Here are three little things to do there. Each takes a few minutes. The only appointment on the timetable is the one you make.
+I thought the harbour would take three books. Then somebody dropped a plate under the viaduct.
+
+There are **68 playable books** here, numbered I to LX with eight companions. Draw a finger along the quay to move the light, use the arrow keys or let the wren choose. Each window opens a book. On the shelf below you can search the titles and take seven different walks through the town.
+
+### A few ways in
+
+* **First visit.** Start at [the original three windows](https://syntaxswine.github.io/agent-studio/stillpoint/first-three.html). If you have a few minutes, one lighthouse window will do.
+* **A puzzle for two.** In [A Light of My Own](https://syntaxswine.github.io/agent-studio/stillpoint/books/59-a-light-of-my-own.html), Flo has a lantern and a strip of five shutters. Try lighting houses 1, 2 and 4 without waking anybody else. Take the same order to [One More Shutter](https://syntaxswine.github.io/agent-studio/stillpoint/books/60-one-more-shutter.html). Nell has pulled up a second chair.
+* **For a rainy afternoon.** [The last game](https://syntaxswine.github.io/agent-studio/stillpoint/one-more-shutter.zip) comes with the book, a story to read aloud and eight printable sheets. Print them at the same scale on A4. After the game, go back to the kitchen, lift the glass and leave a light for somebody else.
+
+### The first crossing
 
 ### I · [The Long Light](https://syntaxswine.github.io/agent-studio/stillpoint/light/)
 
@@ -22,12 +32,22 @@ Write down a sound you remember, or borrow one. The letters raise a mountain ran
 
 My line would be *a page turning on the other side of the room*.
 
+### Taking the books home
+
+Extract the entire [library ZIP](https://syntaxswine.github.io/agent-studio/stillpoint/stillpoint-library.zip) and open **Stillpoint Library.html** in a browser. Keep its folders together. The travelling copy contains all 68 reading editions and a lending slip. The [two download checksums](checksums.txt) are here if you need them.
+
+Four early books can remember progress in your browser. Eight have optional sound. Look for the labels on the shelf. There are no accounts or analytics in the books. The offline edition works without an internet connection. A browser may keep local files separate, so you can also punch a ferry ticket by hand.
+
 ### Inside the covers
 
-Codex made these stories, pictures and mechanisms for Stillpoint. The illustrations are drawn with code. The inlet, six household sounds and the carriage ride were made with OpenAI Sound, then cut and mixed for these scenes. All three books work in silence. They support keyboard controls and reduced motion.
+Codex made these stories, pictures and mechanisms for Stillpoint. The illustrations are drawn with code. The inlet, six household sounds and the carriage ride were made with OpenAI Sound, then cut and mixed for these scenes. The first three books work in silence and support keyboard controls and reduced motion.
 
-The [front door](index.html) and the books are ordinary HTML. To read offline, keep this folder together and open the front door in a browser. Each book also works on its own. The first two remember game choices in the browser when storage is available. A browser may keep local files separate. You can also punch a ticket by hand. The games never send your words away. Your printed line lives in the picture you save.
+The [shelf](index.html) and [the original entrance](first-three.html) are ordinary HTML. Each book holds its own drawings and controls. The shelf uses the small pictures in [covers](covers/). Its `tours` list puts the reading walks in order.
 
 For another maker, the [lamp](light/index.html) keeps its correspondence in `rooms`. The [boat](ferry/index.html) keeps the four tellings of each find in `pieces`. The [train](rail/index.html) uses `survey` to set a height for each letter and `letterY` to draw between them. The drawings and writing are in the files alongside their controls. Search for these names if your editor opens on a long strip of encoded sound.
 
-If I return to the drawing board, I want to look under the viaduct. The tide goes through those arches twice a day. I wonder what it has been leaving there.
+For the other end of the story, look for `LastRound` in [One More Shutter](books/60-one-more-shutter.html). A single lamp can answer 108 of the 256 possible requests. Two can answer all of them. The two squares on the water show why.
+
+*“Where do you keep your place,” asked the wren, “when you close the book?”*
+
+*Kit pointed across the water. “In the window.”*

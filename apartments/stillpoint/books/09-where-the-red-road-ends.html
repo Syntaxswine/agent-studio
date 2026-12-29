@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>Where the Red Road Ends · Stillpoint IX</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:Georgia,serif;--ink:#192b43;--sea:#145451;--rust:#a23028;--brass:#996139;--edge:#bc9366;--ivory:#fff3d2;color:var(--ink);background:#f3e2c1}
+body{margin:0;min-height:100vh;background:repeating-linear-gradient(72deg,#603c1705 0 1px,transparent 1px 4px),repeating-linear-gradient(167deg,#603c1604 0 1px,transparent 1px 4px),radial-gradient(ellipse at 39% 42%,#fffae2,#f1dab3)}
+main{width:min(95%,1340px);margin:auto;padding:clamp(12px,2.5vh,35px) 0}
+h1,h2,p,h3{margin:0}
+header,footer,nav,.controls,.measure{display:flex;align-items:center;gap:8px}
+header,footer{border-block:1px dashed var(--brass);padding:14px 0;justify-content:space-between}
+header{border-top:4px double var(--rust)}
+h1{font-size:clamp(31px,3.97vw,59px);font-weight:normal;letter-spacing:-.039em}
+h1 i,footer b{color:var(--rust)}
+.imprint,h3,.measure{font:bold .81rem/1.34 Georgia,serif;text-transform:uppercase;letter-spacing:.11em;color:var(--rust)}
+header .imprint{font-size:clamp(14px,1.43vw,21px)}
+.imprint b{margin-left:.52em;padding:0 .56em;border-inline:3px double var(--brass);font-weight:normal}
+.open{display:grid;grid-template-columns:minmax(0,2.27fr) minmax(332px,1fr);gap:clamp(20px,2.75vw,46px);margin:clamp(16px,3vh,39px) 0 21px}
+#plate{display:block;width:100%;height:auto;box-shadow:2px 4px 14px #4c231e5c;touch-action:none;cursor:pointer;border-radius:8px}
+#plate.motor{cursor:default;touch-action:auto}
+#plate.sweep{cursor:grabbing}
+.measure{margin:15px 0 9px;justify-content:space-between;letter-spacing:.085em;color:#78382a}
+.measure div{flex:auto;height:14px;border-top:1px solid var(--brass);background:repeating-linear-gradient(90deg,var(--brass) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,var(--brass) 0 1px,transparent 1px 8px) top/100% 7px no-repeat}
+#line{font-size:clamp(1rem,1.41vw,1.35rem);font-style:italic;text-align:center;line-height:1.4;color:var(--sea);text-wrap:balance}
+#page{align-self:start;position:relative;background:#fff6dc;box-shadow:0 3px 11px #58330d38;outline:1px dashed var(--edge);outline-offset:-8px;padding:clamp(21px,2.12vw,34px);border:1px solid #ac7742}
+#folio{display:flex;align-items:center;gap:11px}
+#folio:after{content:'';flex:1;border-top:3px double var(--edge)}
+h2{font-size:clamp(30px,2.74vw,45px);line-height:1.1;font-weight:normal;margin:12px 0;color:var(--ink);letter-spacing:-.035em;text-wrap:balance}
+p{font-size:clamp(18px,1.57vw,23px);line-height:1.47;text-wrap:pretty}
+button{background:#fffae9;border:1px solid var(--brass);font:600 1rem/1.12 Georgia,serif;min-height:43px;padding:8px 12px;border-radius:6px;color:var(--sea);box-shadow:0 2px #b0976645;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+button[disabled]{opacity:.58;cursor:default}
+header button,footer button{box-shadow:none;border:0;background:none;text-decoration:underline;text-decoration-color:#b08758;text-underline-offset:.35em;padding-inline:7px}
+@media(hover:hover){button:hover:not([disabled]){box-shadow:0 0 0 2px #e49844}}
+button:focus-visible,input:focus-visible{outline:3px solid #2489a6;outline-offset:3px}
+#lamps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:19px;padding-top:18px;border-top:1px dashed var(--edge)}
+#lamps button{padding:7px;font-size:clamp(.93rem,1.2vw,1.08rem)}
+#lamps button[aria-pressed=true],#map[aria-pressed=true],#coat[aria-pressed=true]{color:#fff7da;background:var(--sea);border-color:#0c353a}
+#lamps b{font-weight:normal;color:#8f3525;margin-right:6px}
+#lamps [aria-pressed=true] b{color:#ffc763;font-weight:bold}
+.controls{margin:11px 0 0}
+.controls button{flex:auto;padding:7px}
+button.go{display:block;width:100%;margin-top:15px;min-height:49px;background:var(--rust);color:#fff3d4;border-color:#77251c;font-size:1.13rem}
+#both{margin:12px 0}
+#both button{flex:0 0 auto;min-width:5.6em}
+#travel{min-width:0;flex:1;accent-color:var(--rust);height:36px;cursor:pointer}
+#night .controls button{font-size:.96rem;padding-inline:4px}
+#scraps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:17px}
+#scraps button{min-width:74px;flex:auto;padding-inline:8px;font-size:.98rem}
+#scraps [aria-current=step]{color:var(--ivory);background:var(--ink)}
+footer{padding:8px 0;border-bottom:4px double var(--rust);font-size:1.08rem}
+footer b{padding:0 7px}
+dialog{padding:clamp(18px,3vw,37px);border:4px double var(--brass);background:var(--ivory);color:var(--ink);width:min(95vw,620px);max-height:92dvh}
+dialog::backdrop{background:#01192acf}
+dialog form{float:right;margin:0 0 9px 14px}
+dialog p{font-size:1.1rem;margin-top:10px}
+dialog h3{margin-top:21px}
+@media(max-width:1030px){
+ .open{grid-template-columns:minmax(0,1fr) 308px;gap:18px}
+ header .imprint{font-size:14px}
+ .imprint b{margin-left:0}
+ h1{font-size:3.8vw}
+ nav{gap:3px}
+ header button,footer button{font-size:.92rem;padding-inline:4px}
+ #page{padding:19px}
+ #lamps button,.controls button{padding:7px 4px;font-size:.9rem}
+}
+@media(max-width:793px){
+ main{width:min(94%,630px);padding:9px 0 17px}
+ header{flex-wrap:wrap;gap:1px;padding:0 0 10px}
+ h1{order:3;width:100%;text-align:center;font-size:clamp(25px,7.6vw,44px)}
+ header .imprint{font-size:12px;letter-spacing:.09em}
+ .open{display:block;margin:14px 0 16px}
+ .measure{font-size:.73rem;margin:10px 0 7px}
+ #line{font-size:1rem;line-height:1.28;margin:8px 0 12px}
+ h2{margin:7px 0}
+ p{line-height:1.38}
+ #lamps{margin-top:12px;padding-top:12px}
+ #lamps button{font-size:1rem}
+ .controls{gap:6px}
+ .controls button{font-size:.99rem}
+ footer{font-size:1rem;text-align:center;flex-direction:column-reverse;padding-bottom:14px}
+}
+@media(max-width:365px){
+ h1{font-size:7.1vw}
+ header button{font-size:.8rem;padding-inline:2px}
+ header .imprint{font-size:11px}
+ #lamps button,.controls button{font-size:.88rem}
+ #both button{min-width:auto;padding-inline:8px}
+}
+</style>
+<main>
+<header>
+ <div class="imprint">Stillpoint <b>IX</b></div>
+ <h1>Where the <i>Red Road</i> Ends</h1>
+ <nav aria-label="The book">
+  <button id="learn" aria-haspopup="dialog">How to play</button>
+  <button id="motion" aria-pressed="true">Motion on</button>
+ </nav>
+</header>
+<div class="open">
+ <section id="scene" aria-label="The pattern">
+  <canvas id="plate" width="2100" height="1456" role="img" aria-describedby="line"></canvas>
+  <div class="measure"><span id="length"></span><div></div><span id="total"></span></div>
+  <div class="controls" id="both" hidden>
+   <button id="previous">Back</button>
+   <input type="range" aria-label="Distance down the red road" min="0" max="1000" step="1" value="0" id="travel">
+   <button id="skip">Next stop</button>
+  </div>
+  <p id="line"></p>
+ </section>
+ <section id="page" aria-label="The story">
+  <div class="writing">
+   <div id="folio" class="imprint"></div>
+   <div id="passage" aria-live="polite" aria-atomic="true"><h2 id="title"></h2><p id="tale"></p></div>
+  </div>
+  <section id="make" aria-label="Choose the lamps">
+   <div id="lamps"></div>
+   <div class="controls">
+    <button id="undo">Undo</button>
+    <button id="none">Clear</button>
+    <button id="long">Try a road</button>
+   </div>
+   <button id="walk" class="go">Step outside</button>
+  </section>
+  <section id="night" aria-label="Walk the road" hidden>
+   <button class="go" id="play">Walk to the next light</button>
+   <div class="controls">
+    <button id="map">See the map</button>
+    <button id="coat">The coat</button>
+    <button id="return">Edit road</button>
+   </div>
+   <div id="scraps" aria-label="Turn to a button"></div>
+  </section>
+ </section>
+</div>
+<footer>
+ <span>A coat for the crossing <b>✦</b> One length of thread</span>
+ <nav aria-label="Take home">
+  <button id="keep">Keep picture</button>
+  <button id="book">Keep journey</button>
+ </nav>
+</footer>
+</main>
+<dialog id="manual" aria-labelledby="manualTitle">
+ <form method="dialog"><button>Close</button></form>
+ <h2 id="manualTitle">A piece of red thread</h2>
+ <p>Where the thread goes, the child will walk. Each brass pin is a house with a light on. Visit as many as you like, in any order. A road with no stops has its own ending.</p>
+ <h3>Tap or sew</h3>
+ <p>Tap a pin, its house or its name to visit it. Tap again to let it go. Or draw a new road by dragging from the red spool. Sweep the loose end <i>round</i> a pin until the thread catches on its edge. Sweep back to slip free. Each pin holds one turn.</p>
+ <p>On release the thread runs to the pier and settles round the pins in the order you caught them. Undo returns to your last pattern. Try a road lays out an example.</p>
+ <h3>Down the street</h3>
+ <p>Step outside. Walk one stretch at a time or use Next stop to go straight there. Pause where you like. The slider moves forward or back along the thread. See the map follows every turn from above. The coat lets you count the buttons as they go on. The yards belong to the story.</p>
+ <h3>On a keyboard</h3>
+ <p>Tab to the controls. Keys 1 to 6 select pins in reading order in the list or take you to their places on your walk if chosen. Use the slider arrows for small steps. Motion off lets you turn the pages without any travelling motion.</p>
+ <p>Keep picture saves the view. Keep journey gives you the whole road and its ending, even if you haven’t walked it yet. Both offer PNGs. There is no saved place or outside connection.</p>
+</dialog>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+// All lengths are measured on the same piece of cloth. y increases towards the hem.
+const U=2*Math.PI,W=1500,H=1040,R=39
+const bobbin=[180,822],jetty=[1323,186]
+const pins=[[210,310],[547,183],[904,319],[1255,719],[926,837],[582,697]]
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+const gap=(a,b)=>[b[0]-a[0],b[1]-a[1]]
+const theta=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])
+const rad=(a,r,q)=>[a[0]+r*Math.cos(q),a[1]+r*Math.sin(q)]
+const atLine=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]
+const turn=a=>Math.atan2(Math.sin(a),Math.cos(a))
+const restrict=(n,a,b)=>Math.max(a,Math.min(b,n))
+function hit(a,b,x){
+ const [dx,dy]=gap(a,b),[px,py]=gap(a,x)
+ const length=Math.hypot(dx,dy)||1,t=(dx*px+dy*py)/length**2
+ return {t,side:(dx*py-dy*px)/length,d:dist(x,atLine(a,b,restrict(t,0,1)))}
+}
+// s and t are the signs of the turns at the two ends. The offset is zero at a free end.
+function span(a,s,b,t){
+ const d=dist(a,b),z=theta(a,b)-Math.asin(restrict((t-s)*R/(d||1),-1,1))
+ const l=rad(a,-s*R,z+U/4),r=rad(b,-t*R,z+U/4)
+ return {a:l,b:r,z,len:dist(l,r)}
+}
+function course(ids,tip=jetty,signs=null){
+ const centres=[bobbin,...ids.map(i=>pins[i]),tip]
+ const sides=[0,...ids.map((i,j)=>signs?signs[j]:Math.sign(turn(theta(pins[i],centres[j+2])-theta(centres[j],pins[i])))||1),0]
+ const runs=centres.slice(1).map((p,j)=>span(centres[j],sides[j],p,sides[j+1]))
+ let length=0
+ const pieces=[],visits=[]
+ const add=p=>{p.start=length;length+=p.len;pieces.push(p)}
+ runs.forEach((run,j)=>{
+  add(run)
+  if(j>=ids.length)return
+  const id=ids[j],pivot=pins[id],side=sides[j+1]
+  const sweep=side*((side*(runs[j+1].z-run.z)%U+U)%U)
+  const startAngle=run.z-side*U/4
+  const arc={id,pivot,side,a:run.b,b:runs[j+1].a,startAngle,sweep,len:R*Math.abs(sweep)}
+  visits.push({id,mid:length+arc.len*.5,start:length,end:length+arc.len})
+  add(arc)
+ })
+ return {ids:ids.slice(),pieces,visits,length,sides:sides.slice(1,-1)}
+}
+function pointOn(p,u){
+ return p.pivot?rad(p.pivot,R,p.startAngle+u*p.sweep):atLine(p.a,p.b,u)
+}
+function walkAt(road,m){
+ m=restrict(m,0,road.length)
+ const p=road.pieces.find(p=>p.start+p.len>=m)||road.pieces.at(-1)
+ const u=p.len?restrict((m-p.start)/p.len,0,1):0
+ return {p:pointOn(p,u),z:p.pivot?p.startAngle+u*p.sweep+p.side*U/4:p.z}
+}
+function plot(r,d=10){
+ const out=[{p:bobbin,m:0}]
+ for(let part of r.pieces){
+  const k=Math.max(1,Math.ceil(part.len/d))
+  for(let j=1;j<=k;j++)out.push({p:pointOn(part,j/k),m:part.start+part.len*j/k})
+ }
+ return out
+}
+// A moving free end. Keep a stack of the tangencies, unrolling the last first.
+// On the board the player can lift the cord over an already used head.
+function bob(){return {ids:[],turns:[],tip:bobbin}}
+function loose(q){return course(q.ids,q.tip,q.turns)}
+function drawTo(q,end){
+ const from=q.tip,k=Math.max(1,Math.ceil(dist(from,end)/3))
+ for(let j=1;j<=k;j++)pull(q,atLine(from,end,j/k))
+}
+function pull(q,tip){
+ if(pins.some(p=>dist(p,tip)<R+.05))return
+ const ids=q.ids,signs=q.turns
+ for(let retry=0;retry<8;retry++){
+  const i=ids.at(-1),last=pins[i]||bobbin,s=signs.at(-1)||0
+  const end=span(last,s,tip,0)
+  if(ids.length){
+   const previous=pins[ids.at(-2)]||bobbin
+   const entry=span(previous,signs.at(-2)||0,last,s)
+   const old=span(last,s,q.tip,0)
+   const left=s*turn(old.z-entry.z),now=s*turn(end.z-entry.z)
+   if(left>=-1e-7&&now<0&&left-now<Math.PI){
+    ids.pop();signs.pop();continue
+   }
+  }
+  let first=null
+  pins.forEach((p,j)=>{
+   if(ids.includes(j))return
+   const a=hit(end.a,end.b,p)
+   if(a.d<R&&a.t>0&&a.t<1&&(!first||a.t<first.t))first={j,...a}
+  })
+  if(!first)break
+  ids.push(first.j);signs.push(first.side>=0?1:-1)
+ }
+ q.tip=tip
+}
+
+const lamps=[
+ {name:'The baker',gift:'Loaf',hue:'#c96537',trim:'#f5a742',mark:'bread',shop:'HOT  BREAD',
+  near:'The baker has made a very small loaf with five slashes across its back. “I wish I could put it in your pocket hot.” She puts the colour there instead.',
+  after:'The first thing Father asks is what smells of toast.'},
+ {name:'Bell tower',gift:'Bell',hue:'#296e80',trim:'#81cccf',mark:'bell',shop:'THE  HOURS',
+  near:'The bell is upside down for cleaning. Its keeper tips half a minute out of the cup. There is just time to sew it on.',
+  after:'The bell rings once, very quietly, against the buckle of his bag.'},
+ {name:'The nursery',gift:'Pear',hue:'#337565',trim:'#bfd070',mark:'pear',shop:'PEAR  TREES',
+  near:'A man has a pear tree in a teacup. He gives you a little green button. “Don’t be alarmed if it starts to put out leaves.”',
+  after:'He has brought you a pear. You hold the button up beside it.'},
+ {name:'Fish market',gift:'Fish',hue:'#26597c',trim:'#79c8e0',mark:'fish',shop:'SILVER  FISH',
+  near:'The fishwife opens an empty tin. One last fish is swimming round the inside of the lid. It goes on the coat shiny side out.',
+  after:'The silver fish nearly gets away. He fastens it for you.'},
+ {name:'Lighthouse',gift:'Flame',hue:'#b83c37',trim:'#f58953',mark:'fire',shop:'LAMP  ROOM',
+  near:'In the little house where they keep the spare light, somebody is reading in bed. A spark slips out from between the pages.',
+  after:'A tiny flame goes dancing up the rail. “I saw that one from the other shore.”'},
+ {name:'The attic',gift:'Star',hue:'#655185',trim:'#f1a5b3',mark:'star',shop:'NIGHT  SKY',
+  near:'The woman who takes in the sky at dawn finds a star under the ironing board. It is still a little warm.',
+  after:'For a moment there is one star both in the sky and on his sleeve.'}
+]
+const firstWords='Mother cuts a coat for the child who waits for the late boat. “How will Father know me in the dark?” “Let’s put the lights of the street where the buttons go.”'
+const longWords='The red thread is the road down to the water. Take it past any of the six pins. Each lamp will give you a button. You can always take the long way.'
+function book(ids=[]){
+ return {ids:ids.slice(),mode:'table',m:0,stack:[],notice:'',road:course(ids)}
+}
+function tie(s,ids,remember=true){
+ if(ids.length>6||new Set(ids).size!==ids.length||ids.some(i=>!Number.isInteger(i)||!pins[i]))return
+ if(remember&&s.ids.join()!==ids.join()){
+  s.stack.push(s.ids.slice())
+  if(s.stack.length>64)s.stack.shift()
+ }
+ s.ids=ids.slice();s.road=course(s.ids);s.m=0;s.notice=''
+}
+function toggle(s,i){
+ tie(s,s.ids.includes(i)?s.ids.filter(x=>x!==i):[...s.ids,i])
+}
+function unpick(s){
+ if(s.stack.length)tie(s,s.stack.pop(),false)
+ else if(s.ids.length)tie(s,s.ids.slice(0,-1),false)
+}
+function landmarks(s){return [0,...s.road.visits.map(a=>a.mid),s.road.length]}
+const reached=s=>s.m>=s.road.length-1e-6
+const received=s=>s.road.visits.filter(v=>v.mid<=s.m+1e-6).map(v=>v.id)
+function moveAlong(s,m){s.m=restrict(m,0,s.road.length)}
+function nextDoor(s,sign=1){
+ const list=landmarks(s)
+ return sign>0?list.find(z=>z>s.m+1e-6)??s.road.length:list.reverse().find(z=>z<s.m-1e-6)??0
+}
+function lastPage(ids){
+ if(!ids.length)return ['The empty buttonholes','There is no signal from the boat. Then someone calls her name in exactly the voice he uses at breakfast. He knows her by the way she stands, leaning into the wind.']
+ const a=lamps[ids[0]],b=lamps[ids.at(-1)]
+ const head=ids.length===6?'Every window alight':ids.length===1?'A single light':'On the other side'
+ const phrase=ids.length===1?'One light comes on across the water, just the colour of the '+a.gift.toLowerCase()+' button.':ids.length===6?'The whole street is coming in to land. Six lights in the same order as the buttons on her coat.':'From the '+a.gift.toLowerCase()+' to the '+b.gift.toLowerCase()+', the cabin windows light up in the order of her buttons.'
+ return [head,phrase+' A familiar hand waves from the rail. '+b.after]
+}
+function story(s){
+ if(s.mode==='table')return s.ids.length?['On the cutting table',longWords]:['The late boat',firstWords]
+ if(reached(s))return lastPage(s.ids)
+ if(!s.m)return ['At the step','Through the door, down one step and into the blue. The coat is very light. The red thread unrolls in front of you.']
+ const k=s.road.visits.find(v=>Math.abs(s.m-v.mid)<1)
+ if(k)return [lamps[k.id].name,lamps[k.id].near]
+ const next=s.road.visits.find(v=>v.mid>s.m)
+ if(!next)return ['Salt in the air','Coal smoke. Ropes knocking against a mast. The last of the thread runs out between the boards of the jetty.']
+ return ['Down the street','On the way to '+lamps[next.id].name.toLowerCase()+'. There is a light at the end of the thread. You can walk the whole way or go straight to the door.']
+}
+const yards=m=>Math.round(m/3)+' yd'
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+function grist(w,h,n){
+ for(let j=0;j<n;j++)box(rnd(0,w),rnd(0,h),rnd(.5,3.4),rnd(.6,2.3),j%2?'#ffdf9827':'#190b241f')
+}
+function motif(i,x,y,k=1,a=0){
+ group(x,y,()=>{
+  switch(i){
+   case 0:
+    oval(0,4,34,21,'#d17331',coal,3)
+    path('M-31 3Q-28 -30 19 -15Q37 -10 31 8Q4 15 -31 3Z',gold,coal,2.3)
+    for(let j=-2;j<=2;j++)path('M'+[10*j,-14+1.6*j*j]+'q-6 7 -4 13',null,white,3.3)
+    break
+   case 1:
+    dot(0,19,7,gold,coal,3);dot(0,-25,6,gold,coal,3)
+    path('M-28 18Q-15 8 -17 -7C-16 -31 16 -31 17 -7Q16 9 28 18Z',gold,coal,3)
+    path('M-11 4Q-11 -9 -7 -13',null,white,3.2)
+    rule(-22,12,22,12,rust,3)
+    break
+   case 2:
+    path('M2 -16Q1 -29 13 -33',null,coal,3)
+    path('M2 -24Q-1 -36 -22 -30Q-15 -19 2 -24','#5a9c5a',coal,2)
+    path('M-2 -20Q9 -22 12 -5C46 31 -34 43 -17 3Q-10 -3 -10 -11Q-9 -18 -2 -20Z','#d4cd49',coal,3)
+    path('M-5 -9Q-13 5 -11 11',null,white,4)
+    dot(3,17,2,rust);dot(10,12,1,rust)
+    break
+   case 3:
+    path('M-37 0Q-14 -30 17 -3L35 -18L32 0L35 19L15 5Q-13 28 -37 0Z','#8dd4d4',coal,3)
+    path('M-13 -12Q-4 0 -14 11 M-2 -5Q6 0 -1 5',null,blueInk,3)
+    dot(-22,-2,3.5,coal);rule(15,-2,27,1,white,2)
+    break
+   case 4:
+    path('M0 29Q-24 20 -17 -4L-9 6Q-12 -15 6 -33Q3 -16 16 -5Q28 18 0 29Z','#fa6833',coal,3)
+    path('M1 24Q-13 19 1 -7Q14 12 1 24Z',white)
+    break
+   case 5:
+    for(let j=0;j<3;j++)group(0,0,()=>star(0,0,32,j?gold:white,.56),1,j*U/12)
+    dot(0,0,8,white,maroon,2);break
+  }
+ },k,a)
+}
+const blueInk='#166282'
+function stud(x,y,r,i=-1,lit=true){
+ dot(x+3,y+6,r+1,'#0f193e61')
+ dot(x,y,r,gild(y-r,y+r),coal,3.4)
+ dot(x,y,r*.88,null,white,1.3)
+ dot(x,y,r*.74,lit?lamps[i]?.hue||pine:navy,coal,2)
+ for(let j=0;j<12;j++)dot(x+r*.823*cos(j*T/12),y+r*.823*sin(j*T/12),r*.033,maroon)
+ if(i>=0)motif(i,x,y,.018*r)
+ else for(let j of [-1,1])dot(x+r*j*.31,y,r*.11,gold,coal,1.75)
+}
+function sprig(x,y,r,c,a){
+ group(x,y,()=>{
+  path('M0 0Q8 -50 68 -52Q58 -5 0 0Z',c)
+  rule(1,-2,48,-38,navy,2.2)
+ },r,a)
+}
+
+function casement(x,y,k,lit=true,kind=0){
+ group(x,y,()=>{
+  tile(-24,-33,48,74,6,coal,ivory,3)
+  tile(-19,-28,38,61,5,lit?vgrad(-22,26,white,'#ffac37'):blueInk)
+  rule(0,-29,0,35,navy,4)
+  rule(-19,-7,21,-7,navy,4)
+  if(kind)rule(-19,16,21,16,navy,3)
+  tile(-29,37,58,8,2,ivory,coal,2)
+ },k)
+}
+function shop(i,x,y,k,lit=true){
+ group(x,y,()=>{
+  const {hue,trim,shop:title}=lamps[i]
+  if(i===1||i===4){
+   // Bell and light rise above the roofs.
+   tile(-55,-313,112,193,5,ivory,coal,6)
+   for(let j=0;j<3;j++){
+    box(-51,-282+j*57,103,21,i===4?fire:blueInk)
+    casement(0,-268+j*63,.54,true)
+   }
+   tile(-66,-416,132,115,21,hue,coal,6)
+   poly([-82,-394,0,-493,82,-394],hue,coal,6)
+   dot(0,-494,9,gold,coal,3)
+   tile(-74,-319,148,16,5,navy,ivory,3)
+   if(i===1){
+    dot(0,-362,34,white,coal,5)
+    for(let j=0;j<12;j++)dot(28*cos(j*T/12),-362+28*sin(j*T/12),2.2,maroon)
+    line([0,-384,0,-362,14,-356],coal,4)
+   }else{
+    box(-51,-384,102,55,gold)
+    for(let j=-2;j<=2;j++)rule(j*25,-387,j*25,-323,navy,6)
+    star(0,-356,39,white,.9)
+   }
+  }else{
+   box(66,-280,35,87,maroon)
+   tile(61,-288,45,13,2,ivory,coal,3)
+   for(let j=0;j<3;j++)oval(92+j*12,-311-j*26,14+j*5,9+j*3,'#fbfada63')
+  }
+  tile(-129,-199,258,199,8,hue,coal,6)
+  for(let x of [-113,113])rule(x,-158,x,-9,trim,6)
+  if(i===2){
+   path('M-145 -171Q-116 -309 0 -321Q112 -309 145 -171Z','#8bbed1',coal,6)
+   for(let d of [-1,1])for(let j=1;j<4;j++)path('M0 -319 Q'+[d*26*j,-264]+' '+[39*j*d,-179],null,navy,5)
+   rule(-106,-235,105,-235,navy,6)
+  }else{
+   poly([-153,-171,-118,-247,119,-247,153,-171],i===5?blueInk:maroon,coal,6)
+   for(let j=-6;j<=6;j++)rule(j*18,-244,j*22,-171,trim,2.8)
+   poly([-77,-183,0,-291,79,-183],hue,coal,6)
+   line([-77,-179,0,-287,79,-179],ivory,7)
+  }
+  stud(0,-218,36,i,true)
+  tile(-147,-177,294,15,6,trim,nightInk,4)
+  tile(-104,-156,208,38,7,navy,ivory,2.7)
+  print(title,0,-128,25,white,'bold',184)
+  tile(-30,-101,60,100,9,coal,trim,4)
+  tile(-20,-92,40,38,5,lit?honeyLamp:blueInk)
+  dot(15,-32,4.5,gold)
+  tile(-46,-12,92,17,4,creamStone,navy,4)
+  for(let d of [-1,1]){
+   casement(d*74,-68,.91,lit,1)
+   if(lit)halo(d*74,-68,77,'#ffad402e')
+  }
+  if(i===0||i===3){
+   for(let j=0;j<12;j++){
+    const c=j%2?ivory:i?blueInk:fire
+    tile(-124+20.5*j,-116,21,28,5,c,navy,1.4)
+   }
+  }
+  if(i===2)for(let d of [-1,1])for(let j=0;j<7;j++){
+   sprig(84*d,-4,.49,greenBush,j*.5-2)
+   dot(90*d+27*sin(j*5),-17-26*sin(j*.38),5.6,gold,maroon,2.1)
+  }
+  if(i===5){
+   dot(0,-322,34,gold);dot(12,-333,31,cloth)
+   for(let j of [-2,-1,1,2])star(j*53,-260-14*cos(j),10+j*j,white)
+  }
+ },k)
+}
+const nightInk=coal,creamStone='#dba97a',greenBush='#539277',honeyLamp='#ffda62'
+function ferry(x,y,k,ids=[],hand=false){
+ group(x,y,()=>{
+  if(hand)neighbour(6,-169,-30,.925)
+  rule(-59,-98,-59,-228,coal,8)
+  path('M-58 -231L32 -210L-58 -186Z',fire,coal,4)
+  tile(54,-173,48,118,4,maroon,nightInk,5)
+  rule(57,-147,101,-147,white,13)
+  tile(-137,-122,274,91,12,ivory,coal,6)
+  tile(-153,-136,304,24,8,fire,coal,5)
+  for(let j=0;j<6;j++){
+   const a=-108+j*43.2,b=ids[j],on=b!=null
+   if(on)halo(a,-76,64,'#fff28d93')
+   tile(a-18,-101,36,52,13,on?lamps[b].trim:'#154664',navy,4)
+   if(on)motif(b,a,-75,.44)
+  }
+  path('M-211 -48H205L165 18H-138Q-194 5 -211 -48Z',navy,coal,5)
+  path('M-183 -13H186L165 18H-138Q-153 16 -183 -13',fire)
+  for(let d=-3;d<=3;d++)dot(d*41,-29,8,creamStone,nightInk,3)
+  if(hand){
+   for(let j=0;j<3;j++)star(-255+12*j,-124-18*j,10,white,.95)
+  }
+ },k)
+}
+function neighbour(i,x,y,s=1){
+ const father=i===6
+ group(x,y,()=>{
+  const coat=father?blueInk:['#f8ecba','#ab6646','#618965','#65aab3','#e17842','#9376ae'][i]
+  const skin=['#db8d5b','#bc704a','#d6905d','#ffbd84','#b86443','#f2b181','#efaa72'][i]
+  const hair=[maroon,ivory,navy,coal,nightInk,'#cba97a','#522d34'][i]
+  for(let side of [-1,1])if(!father){
+   tile(10*side-6,-24,12,22,3,navy,coal,2)
+   tile(14*side-9,-10,18,10,4,coal,creamStone,1.4)
+  }
+  path('M-28 -16Q-25 -84 -3 -74Q29 -79 29 -16Z',coat,coal,3)
+  if(i===0||i===2)path('M-14 -59Q-1 -51 12 -59L17 -21H-18Z',white,maroon,2)
+  dot(0,-85,24,hair,coal,3)
+  dot(0,-83,21,skin,coal,2.4)
+  if(i===1||i===2||father)path('M-22 -86Q-18 -68 1 -76Q18 -68 21 -86Q26 -52 -2 -50Q-27 -57 -22 -86Z',hair,coal,2)
+  if(i===0||i===5){
+   for(let j=0;j<3;j++)dot(-17+17*j,-105-10*sin(j*1.55),13,i===0?white:hair,coal,1.5)
+  }else{
+   const hat=father||i===4?fire:coat
+   path('M-22 -99Q-22 -130 0 -125Q16 -126 22 -97Z',hat,coal,2.3)
+   tile(-25,-104,50,12,5,hat,coal,2.4)
+   dot(1,-125,5,ivory,navy,2)
+  }
+  for(let d of [-1,1]){
+   dot(9*d,-85,2.6,navy)
+   oval(d*14,-79,4.2,2,'#bd6147')
+  }
+  path('M-8 -71Q-1 -63 7 -71',null,father||i===2?milkWhite:wineRed,2.3)
+  if(i===5||i===1)for(let d of [-9,9])dot(d,-85,7,null,coal,1.4)
+  if(father||i===4){
+   path('M-18 -57Q-6 -43 16 -54L22 -44Q0 -30 -23 -44Z',gold,coal,2)
+   path('M17 -51L29 -27L12 -25L6 -40Z',gold,coal,2)
+  }
+  if(father){
+   group(-14,-44,()=>{
+    path('M-19 3L-25 -59H8L17 3Z',blueInk,coal,4)
+    path('M-25 -58Q-45 -83 -46 -95Q-43 -102 -32 -87L-38 -115Q-32 -124 -26 -103L-26 -126Q-19 -136 -16 -111L-9 -128Q-1 -130 -5 -103Q14 -126 7 -101L3 -89Q26 -113 18 -93L2 -58Z',skin,navy,3.5)
+    rule(-26,-53,9,-53,white,6)
+   },.62,-.62)
+  }else{
+   tile(-32,-50,60,14,7,coat,coal,2)
+   dot(-11,-41,12,skin,navy,2)
+   stud(-29,-44,20,i)
+   star(-43,-69,10,gold)
+  }
+ },s)
+}
+const milkWhite=white,wineRed=maroon
+
+function river(){
+ const cut='M-25 27Q396 -16 537 266 C590 402 738 594 909 559 C1127 510 1092 130 1470 192 L1540 265 Q1219 267 1215 396 C1144 796 645 815 431 452 Q238 110 -20 205Z'
+ path(cut,'#17485e',gold,4)
+ C.save();C.clip(new Path2D(cut))
+ for(let i=0;i<1278;i++){
+  const x=rnd(-50,1510),y=rnd(0,742)
+  path('M'+[x,y]+'q10 -12 20 0t21 0t20 0',null,i%5?'#71b4b745':'#f5e8ac73',2.7)
+ }
+ C.restore()
+ C.setLineDash([11,7]);path(cut,null,creamStone,2.1);C.setLineDash([])
+ for(let [x,y,a] of [[417,249,.92],[757,636,.42],[1147,420,-.98]])group(x,y,()=>{
+  for(let j=-4;j<=4;j++)tile(16*j,-94+9*cos(j*.53),14,179,4,'#975546',navy,2)
+  for(let v of [-66,65])rule(-72,v,76,v,ivory,6)
+ },1,a-PI*.5)
+}
+function spokes(){
+ for(let i of [0,1]){
+  const w=i?H:W,n=Math.floor(w/24)
+  for(let j=0;j<n;j++)for(let d of [-1,1])group(i?(d===1?0:W):18+24*j,i?18+24*j:(d===1?0:H),()=>{
+   rule(0,20,0,j%4?31:43,gold,j%4?1.8:3.6)
+  },1,i?-d*PI/2:d===1?0:PI)
+ }
+}
+function backing(){
+ seed=192819
+ box(0,0,W,H,vgrad(0,H,'#1c4961','#223f5c','#102d47'))
+ for(let j=-650;j<=W*2;j+=7.7)rule(j,0,j+317,H,'#fff0c411',1.5)
+ for(let i=0;i<21;i++){
+  const x=rnd(60,W-50),y=rnd(76,H-76)
+  for(let j=0;j<7;j++)oval(x,y,95+j*16,55+j*9,null,'#75bdbc26',1.7)
+ }
+ for(let j=0;j<52;j++){
+  let x=rnd(36,1434),y=rnd(35,1000)
+  if(pins.some(p=>dist(p,[x,y])<130))continue
+  for(let i=0;i<4;i++)sprig(x,y,.57+.11*sin(i),i%2?'#2d7667':'#36767a',i*.66-1.23)
+  dot(x,y,4,gold)
+ }
+ river()
+ for(let j=0;j<290;j++){
+  const x=rnd(47,1453),y=rnd(34,1009)
+  if(j%8)dot(x,y,rnd(1,2.5),'#ffedb361')
+  else star(x,y,rnd(5,13),ivory,.85)
+ }
+ for(let j=0;j<6;j++)group(...pins[j],()=>{
+  C.setLineDash([9,7]);dot(0,0,119,null,'#e3c682b3',2);C.setLineDash([])
+  for(let n=0;n<12;n++)group(0,0,()=>dot(0,-119,3.5,creamStone),1,n*T/12)
+  shop(j,93,5,j===1||j===4?.285:.405)
+ })
+ // The far end of the road is a brass ring in the pier.
+ ferry(1333,161,.478)
+ for(let i=0;i<9;i++)tile(1316+i*9.2-37,190+12*cos(i),9.2,93,2,creamStone,coal,2)
+ // The empty space between the banks is marked with a tailor's running stitch.
+ C.setLineDash([11,9])
+ path('M118 475C215 684 379 383 583 468S892 785 1030 564 M401 839Q345 654 256 654M604 964Q737 824 809 964',null,'#e6cf95a6',3)
+ C.setLineDash([])
+ for(let n of [8,18,48])tile(n,n,W-2*n,H-2*n,12,null,n===48?ivory:gold,n===8?6:1.9)
+ spokes()
+ for(let x of [33,W-33])for(let y of [33,H-33]){
+  dot(x,y,24,navy,gold,3);star(x,y,18,creamStone,.95)
+ }
+ grist(W,H,31661)
+}
+let tableCloth
+function spool(){
+ group(...bobbin,()=>{
+  oval(14,25,115,90,'#0f18386f')
+  dot(0,0,99,gild(-95,116),coal,7)
+  for(let i=0;i<11;i++)dot(0,0,91-i*3,i%2?maroon:fire,redSilk,2.3)
+  dot(-7,-6,63,gild(-69,63),coal,5)
+  dot(-7,-6,48,navy,white,3)
+  for(let j of [-1,1])for(let d of [-1,1])dot(-7+j*17,-6+d*17,8,honeyLamp)
+  print('START',0,147,34,ivory,'bold')
+ })
+}
+const redSilk='#ff8060'
+function routeLine(r,style,w,shadow=0){
+ C.save();C.translate(0,shadow)
+ C.beginPath();C.moveTo(...bobbin)
+ for(let part of r.pieces)if(part.pivot){
+  C.arc(...part.pivot,R,part.startAngle,part.startAngle+part.sweep,part.side<0)
+ }else C.lineTo(...part.b)
+ C.lineWidth=w;C.strokeStyle=style;C.stroke();C.restore()
+}
+function silk(r){
+ routeLine(r,'#070d3089',22,7)
+ routeLine(r,'#510f27',21)
+ routeLine(r,white,17)
+ routeLine(r,'#e3372b',13)
+ C.setLineDash([3.2,8]);routeLine(r,'#ff8460',9);C.setLineDash([])
+ routeLine(r,'#ffa370',2.5,-2.7)
+}
+function board(s,busy=null,mark=false,plain=false){
+ if(!tableCloth)tableCloth=paper(backing)
+ C.drawImage(tableCloth,0,0,W,H)
+ const r=busy?loose(busy):s.road
+ pins.forEach(([x,y],i)=>{
+  if(r.ids.includes(i))halo(x,y,166,'#ffcc4885')
+  dot(x,y+7,41,coal)
+  dot(x,y,35,gild(y-48,y+47),navy,3.2)
+ })
+ eyeletRoad()
+ if(!plain)silk(r)
+ spool()
+ for(let j=0;j<6;j++){
+  const [x,y]=pins[j],k=plain?-1:r.ids.indexOf(j)
+  stud(x,y,plain?44:32,j,k>=0)
+  tile(x-123,y+56,246,61,26,k>=0?ivory:navy,gold,2.7)
+  print(lamps[j].name,x,y+98,37,k>=0?navy:white,'',220)
+  if(k>=0){
+   dot(x-54,y-58,24,fire,creamStone,3.7)
+   print(k+1,x-54,y-48,31,white,'bold')
+  }
+ }
+ if(busy){
+  group(...busy.tip,()=>{
+   tile(-12,-78,24,98,12,ivory,navy,4)
+   poly([-11,-72,0,-147,11,-72],ivory,navy,3)
+   oval(0,0,6,11,maroon,navy,3)
+  },1,.58)
+ }
+ if(mark){
+  const [x,y]=walkAt(r,s.m).p
+  halo(x,y,110,'#fffebdb2')
+  dot(x,y,21,gold,nightInk,4);star(x,y,20,white)
+ }
+}
+function eyeletRoad(){
+ const [x,y]=jetty
+ dot(x,y,31,gild(y-45,y+15),coal,5);dot(x,y,16,nightInk,creamStone,3)
+ tile(x-91,y+67,182,57,23,navy,gold,3)
+ print('PIER',x,y+107,34,white,'bold')
+}
+
+// The same centreline, at the height of a child. Walk the arcs as well as the straight runs.
+const lens=717,eye=15.7
+const soften=u=>{u=restrict(u,0,1);return u*u*(3-2*u)}
+function sight(road,m){
+ const {p,z}=walkAt(road,m)
+ let yaw=z
+ for(let v of road.visits){
+  const distance=Math.max(v.start-m,m-v.end,0)
+  if(distance>=96)continue
+  const attention=1-soften(distance/96)
+  yaw+=turn(theta(p,pins[v.id])-yaw)*attention
+ }
+ const lift=eye+.24*Math.sin(m*.38)
+ const hz=553+2*Math.sin(m*.197)
+ const f=[Math.cos(yaw),Math.sin(yaw)]
+ function view(point){
+  const x=point[0]-p[0],y=point[1]-p[1]
+  return [f[0]*y-f[1]*x,f[0]*x+f[1]*y]
+ }
+ function project(point,height=0){
+  const [across,depth]=view(point),k=lens/depth
+  return {x:750+across*k,y:hz+(lift-height)*k,k,depth}
+ }
+ return {yaw,hz,view,project,lift}
+}
+const roadside=new WeakMap()
+function dressing(road){
+ if(roadside.has(road))return roadside.get(road)
+ const result=[]
+ seed=291334
+ for(let i=0;i<400;i++){
+  const p=[rnd(-285,1795),rnd(-194,1212)]
+  if(dist(p,jetty)<252||pins.some(a=>dist(a,p)<62))continue
+  if(road.pieces.some(segment=>segment.pivot?dist(segment.pivot,p)<73:hit(segment.a,segment.b,p).d<33))continue
+  result.push({p,t:'tree',size:rnd(.6,1.5),color:pick(['#152f45','#124448','#386363'])})
+ }
+ const ribbon=plot(road,6.5)
+ for(let m=108;m<road.length-154;m+=117){
+  let {p,z}=walkAt(road,m),side=m%4<2?-1:1
+  const a=rad(p,24,z+side*T/4)
+  if(pins.some(h=>dist(h,a)<57)||ribbon.some(q=>dist(q.p,a)<15))continue
+  result.push({p:a,t:'post'})
+ }
+ const d={trees:result,ribbon}
+ roadside.set(road,d)
+ return d
+}
+function horizon(cam){
+ const {yaw,hz:h}=cam
+ box(0,0,W,H,vgrad(0,h+65,'#101835','#214771','#996786','#fab073'))
+ seed=178362
+ for(let i=0;i<567;i++){
+  const x=750+turn(rnd(-PI,PI)-yaw)*lens,y=rnd(11,430)
+  if(x<0||x>W)continue
+  if(i%5)dot(x,y,1+.79*sin(i*2.87),ivory)
+  else star(x,y,5+3*sin(i*4),white)
+ }
+ const moon=750+turn(-.953-yaw)*lens
+ halo(moon,139,189,'#fff6c26b')
+ group(moon,139,()=>path('M4 -68C-84 -26 -36 84 63 19C33 95 -68 74 -68 2Q-66 -48 4 -68Z',white))
+ for(let i=0;i<3;i++){
+  const pts=[-20,h+37]
+  for(let j=-2;j<=152;j++){
+   const a=yaw+(j*10-750)/lens
+   pts.push(j*10,h-198+i*65+43*sin(7*a+i)+31*cos(13*a-2*i)+12*sin(57*a))
+  }
+  poly([...pts,1540,h+33],['#715274','#3e4661','#233756'][i])
+ }
+ for(let j=0;j<223;j++){
+  const x=750+turn(j*T/223-yaw)*lens
+  if(x<-32||x>1532)continue
+  const u=h-49-57*sin(j*4.35)**2
+  box(x-15,u,34,h-u+3,navy);poly([x-19,u,x+2,u-33,x+22,u],coal)
+  for(let n=0;n<3;n++)if(cos(n+j*5)>.09)box(x-14+10*n,u+9,6,11,n%2?gold:ivory)
+ }
+ box(0,h,W,H-h,vgrad(h,H,'#6d7585','#3b5268','#222940'))
+}
+function paving(cam,last){
+ const {hz:h,project}=cam
+ for(let n=0;n<30;n++){
+  const u=n/30,yy=h+u*u*504
+  rule(0,yy,W,yy,n%3?'#a2b8ab47':'#0e2a455e',1+2*u)
+  for(let j=0;j<4;j++){
+   const x=(331*j+19*cos(j)+n*234)%1578
+   rule(x,yy+6,x+72*u,yy+6,'#122a414a',3*u+1)
+  }
+ }
+ if(last<147){
+  const top=h+lens*cam.lift/(last+173)
+  box(0,h,W,H-h,vgrad(h,top+99,'#214764','#397686','#15334a'))
+  for(let i=0;i<112;i++){
+   const y=h+(top-h+67)*abs(sin(687*i))
+   const x=759+693*sin(i*39.35)
+   rule(x,y,x+12+40*cos(i*9.93),y,'#ffd27882',1+1.8*sin(i)**2)
+  }
+ }
+}
+function carpet(cam,ribbon,m,total){
+ // Project short quadrilaterals of the road. The near clipping plane is below the field of view.
+ const rows=[]
+ for(let n=0;n<ribbon.length;n++){
+  const p=ribbon[n].p
+  const [across,depth]=cam.view(p)
+  const h=cam.hz+cam.lift*lens/Math.max(depth,1)
+  if(depth<5||depth>643||abs(across)>depth*1.6+40){rows.push(null);continue}
+  const ang=theta((ribbon[n-1]||ribbon[n]).p,(ribbon[n+1]||ribbon[n]).p)
+  const l=cam.project(rad(p,10.5,ang+T/4)),r=cam.project(rad(p,10.5,ang-T/4))
+  rows.push({x:750+across*lens/depth,y:h,depth,l,r})
+ }
+ for(let j=0;j<4;j++)for(let i=1;i<rows.length;i++){
+  const a=rows[i-1],b=rows[i]
+  if(!a||!b||a.l.depth<1||a.r.depth<1||b.l.depth<1||b.r.depth<1)continue
+  const k=2*lens/(a.depth+b.depth),near=abs(m-ribbon[i].m)<260
+  if(!j){
+   poly([a.l.x,a.l.y,b.l.x,b.l.y,b.r.x,b.r.y,a.r.x,a.r.y],i%4?'#535160':'#484b59','#535160',1.45)
+   for(let side of ['l','r'])if(i%2)rule(a[side].x,a[side].y,b[side].x,b[side].y,creamStone,k*.58)
+  }else{
+   if(j===1)rule(a.x,a.y,b.x,b.y,near?maroon:'#913d43',k*3.2)
+   if(j===2)rule(a.x,a.y,b.x,b.y,near?'#ff6842':'#cc5855',k*2.3)
+   if(j===3&&i%3===0)rule(a.x,a.y,b.x,b.y,ivory,k*.53)
+  }
+ }
+ if(total-m<=156){
+  const end=total-m
+  for(let j=28;j>=0;j--){
+   const d=end-164+6*j
+   if(d<14)continue
+   const k=lens/d,w=16*k,y=cam.hz+cam.lift*k
+   box(750-w,y,w*2,cam.lift*k*5.6/d+2,j%3?'#8e5044':'#965f4c')
+   rule(750-w,y,750+w,y,coal,.27*k)
+   if(j%3===1){
+    for(let u of [-1,1])tile(750+u*w-1.3*k,y-9*k,2.6*k,10*k,k*.37,navy,creamStone,1.2)
+   }
+   rule(750,y,750,y+cam.lift*k*5.6/d,fire,2.4*k)
+  }
+ }
+}
+function pineTree(n){
+ const c=n.color
+ box(-2,-25,4,25,maroon)
+ for(let j=0;j<3;j++){
+  const y=-j*9-6,w=17-3*j
+  poly([-w,y,0,y-28,w,y],c,navy,.86)
+  poly([0,y-27,w,y,0,y-5],'#f1f6c317')
+ }
+}
+function lamplight(){
+ tile(-1.8,-32,3.6,33,.71,coal,creamStone,.28)
+ tile(-3,-3,6,4,.75,navy,gold,.28)
+ halo(0,-35,22,'#ffb53680')
+ path('M-3 -29L-5 -41L5 -41L3 -29Z',honeyLamp,navy,.65)
+ poly([-6,-41,0,-46,6,-41],coal,gold,.4)
+ rule(0,-30,0,-41,nightInk,.5)
+ star(0,-35,5,white)
+}
+const signs=new Map()
+function shopCard(i,lit){
+ const key=i+(lit?6:0)
+ if(!signs.has(key))signs.set(key,paper(()=>shop(i,166,533,1,lit),332,552,2.3))
+ return signs.get(key)
+}
+function village(cam,s,trees){
+ const last=s.road.length-s.m
+ const shops=pins.map((p,i)=>({t:'shop',p,i}))
+ const actors=shops.concat(trees).map(a=>({...a,...cam.project(a.p)})).filter(a=>a.depth>6&&a.depth<623&&a.x+30*a.k>0&&a.x-30*a.k<W)
+ actors.sort((a,b)=>b.depth-a.depth)
+ for(const a of actors){
+  if(last<95&&a.depth>last+38)continue
+  C.save()
+  C.globalAlpha=clamp((630-a.depth)/408,.018,1)*soften((last+40-a.depth+max(0,last-95)*15)/43)
+  group(a.x,a.y,()=>{
+   if(a.t==='tree'){
+    oval(0,0,12,1.86,'#08172a5e')
+    C.scale(a.size,a.size);pineTree(a)
+   }else if(a.t==='post')lamplight()
+   else{
+    const lit=s.ids.includes(a.i)
+    const k=a.i===1||a.i===4?.084:.115
+    if(lit)halo(0,-19,45,'#ffbd5442')
+    oval(0,0,22,3,'#03182780')
+    C.drawImage(shopCard(a.i,lit),-166*k,-533*k,332*k,552*k)
+    if(lit&&a.depth<178)neighbour(a.i,135*k,2.1,.139)
+   }
+  },a.k)
+  C.restore()
+ }
+ if(last<296){
+  const y=cam.hz+cam.lift*lens/(last+78),k=193/(last+78)
+  C.save();C.globalAlpha=soften((296-last)/142)
+  for(let j=0;j<8;j++){
+   const r=11-7*sin(j*.7),x=750+(54+sin(j*12)*11+j*3)*k
+   oval(x,y-k*(191+13*j),k*r,k*r*.61,'#ffecc458')
+  }
+  for(let i=0;i<s.ids.length;i++){
+   const u=750+(i*43.2-108)*k
+   for(let j=0;j<8;j++){
+    const v=y+k*(28+4*j)
+    rule(u-k*(14-1.3*j),v,u+11*k,v,lamps[s.ids[i]].trim+'86',1.9*k)
+   }
+  }
+  ferry(750,y,k,s.ids,true);C.restore()
+ }
+}
+function street(s){
+ const cam=sight(s.road,s.m),set=dressing(s.road)
+ horizon(cam)
+ paving(cam,s.road.length-s.m)
+ carpet(cam,set.ribbon,s.m,s.road.length)
+ village(cam,s,set.trees)
+ for(let n of [13,22])tile(n,n,W-2*n,H-2*n,22,null,n===13?gold:ivory,n===13?4:1.6)
+ for(let x of [26,W-26])for(let y of [26,H-26])star(x,y,17,white)
+ const list=received(s)
+ tile(405,915,690,97,41,'#0c233bf5',gold,3)
+ for(let j=0;j<6;j++){
+  let x=484+106*j
+  if(j<list.length)stud(x,963,38,list[j])
+  else{
+   dot(x,963,30,null,creamStone,1.8)
+   tile(x-15,959,30,8,4,creamStone)
+  }
+ }
+}
+
+// Six buttonholes, exactly the spacing used on the paper coat.
+function child(ids,pattern=false){
+ group(425,0,()=>{
+  for(let d of [-1,1]){
+   group(0,0,()=>{
+    C.scale(d,1)
+    tile(37,924,67,199,14,'#405570',coal,7)
+    for(let j=0;j<4;j++)rule(44,1031+j*19,98,1031+j*19,ivory,7)
+    path('M27 1101Q93 1118 113 1098Q109 1124 153 1133Q181 1135 176 1172Q121 1187 27 1176Z',maroon,coal,7)
+    rule(34,1161,172,1161,gold,6)
+    for(let j=0;j<3;j++)rule(103+j*8,1119+j*5,91+j*10,1128+j*6,ivory,4)
+   })
+  }
+  // The knitted cap, escaping hair, and scarf.
+  path('M-132 411Q-174 344 -171 229C-182 -18 199 18 158 235Q182 375 100 416Z','#5f302e',coal,8)
+  for(let j of [-1,1]){
+   for(let a=0;a<4;a++)oval(j*(139-4*a),327+43*a,34,38,'#73392f',coal,5)
+   path('M'+[134*j,459]+'l'+[-48*j,-31]+'l'+[77*j,-27]+'l'+[-25*j,68]+'Z',gold,nightInk,4)
+   oval(j*130,244,25,35,'#c9764d',coal,5)
+  }
+  path('M-135 170Q-144 343 -26 346Q93 368 125 272L126 171Z','#efb374',coal,6)
+  path('M-139 253L-146 142L130 129L132 218Q107 194 68 165Q24 228 -99 215Q-52 199 -49 185Q-109 220 -139 253Z','#632e26',coal,5)
+  for(let d of [-1,1]){
+   oval(d*63,249,14,19,navy);dot(d*63+4,242,5,white)
+   path('M'+[d*48,226]+'q'+[d*22,-15]+' '+[d*34,-3],null,maroon,5)
+   oval(d*79,283,28,13,'#d9674b')
+   for(let j=0;j<4;j++)dot(d*(89-j*11),272+6*sin(j*3.7),2.35,maroon)
+  }
+  path('M8 265Q-13 282 9 278M-19 304Q2 321 26 300',null,wineRed,5)
+  group(0,134,()=>{
+   path('M-165 20Q-136 -90 -24 -95C102 -96 160 -39 166 25Z',redSilk,coal,6)
+   for(let j=-4;j<=4;j++)path('M-19 -91 Q'+[j*24,-101]+' '+[j*36,14],null,maroon,3.3)
+   tile(-185,5,369,49,21,fire,coal,6)
+   for(let i=-10;i<=10;i++)rule(i*16,14,i*16+3,42,'#ffbe63',5)
+   dot(-31,-98,31,gold,navy,5)
+  },1,-.102)
+  for(let d of [-1,1])group(0,0,()=>{
+   C.scale(d,1)
+   path('M269 691Q318 694 321 750Q323 801 286 797Q255 801 250 753Q207 728 222 714Z',fire,coal,8)
+   path('M155 401Q238 424 256 517L317 692L222 736L128 539Z',blueInk,coal,8)
+   path('M212 693L312 657L324 699L222 735Z',pine,coal,6)
+   rule(231,710,308,682,gold,5)
+  })
+  path('M-143 410L-57 350L63 350L158 405L219 971Q0 1047 -222 971Z',vgrad(370,989,'#216277','#1d495c','#183655'),coal,9)
+  for(let d of [-1,1])group(0,0,()=>{
+   C.scale(d,1)
+   path('M77 726L166 695L174 818Q133 862 83 835Z',pine,navy,5)
+   rule(77,743,166,716,creamStone,5)
+   sprig(105,807,.67,celadon,-.53)
+   star(139,780,17,gold)
+  })
+  C.setLineDash([12,9])
+  path('M-202 957Q-4 1022 196 957M-53 426L-53 991M53 426L53 991',null,creamStone,3)
+  C.setLineDash([])
+  path('M-120 323Q-20 393 113 322L148 393Q5 461 -146 400Z',maroon,coal,7)
+  path('M-132 330Q-32 376 88 340L131 324L155 375Q-4 422 -154 377Z',fire,coal,5)
+  path('M-148 379Q-175 555 -75 627L-61 545Q-126 482 -79 390Z',fire,coal,6)
+  for(let j=0;j<5;j++)rule(-82+j*6,611-j*13,-53+j*4,633-j*14,gold,5)
+  path('M-136 349Q2 397 129 342M-122 415Q-154 535 -72 593',null,gold,6)
+  for(let j=0;j<6;j++){
+   const y=474+84*j
+   if(ids[j]!==undefined)stud(0,y,37,ids[j])
+   else{
+    dot(0,y,36,null,creamStone,2.5)
+    tile(-21,y-5,42,10,4,creamStone)
+    if(pattern)print(j+1,0,y+24,18,white)
+   }
+  }
+ })
+}
+function portrait(ids){
+ seed=82361;horizon({yaw:-.159,hz:614})
+ for(let j=0;j<24;j++)group(61*j,736+98*cos(j*46),()=>pineTree({color:j%2?pine:navy}),3.6+7*(.5+.5*cos(j*32)))
+ for(let x of [222,1293]){
+  oval(x,923,77,15,'#0a122c56')
+  group(x,929,lamplight,15)
+ }
+ for(let j=0;j<145;j++)dot(rnd(0,W),rnd(0,1010),rnd(.7,3.6),'#fff5cc9a')
+ oval(750,992,193,21,'#071c3459')
+ group(399,7,()=>child(ids),.826)
+ for(let j of [12,24])tile(j,j,W-j*2,H-j*2,19,null,ivory,j===24?1.8:4.2)
+}
+function landing(){
+ horizon({yaw:-.23,hz:518})
+ box(0,557,W,483,vgrad(552,1040,blueInk,navy))
+ for(let i=0;i<250;i++){
+  const x=rnd(0,W),y=rnd(571,1022)
+  rule(x,y,x+rnd(13,90),y,'#fff3c841',2.8)
+ }
+ ferry(750,790,3,[],true)
+ for(let j=0;j<6;j++){
+  const x=750+(43.2*j-108)*3
+  dot(x,562,54,null,white,3)
+  print(j+1,x,573,33,white)
+ }
+}
+
+// Street scenery is allowed to spill past the viewfinder only on the drawing board.
+function inset(fn){
+ C.save();C.beginPath();C.rect(0,0,W,H);C.clip()
+ try{fn()}finally{C.restore()}
+}
+function edging(w,h){
+ box(0,0,w,h,'#fff2ce')
+ for(let j of [24,39]){
+  if(j===39)C.setLineDash([6,8])
+  tile(j,j,w-2*j,h-2*j,14,null,j===24?pine:maroon,j===24?6:3)
+  C.setLineDash([])
+ }
+ for(let x of [39,w-39])for(let y of [39,h-39])stud(x,y,26)
+}
+function postcard(s,mapped,fitting){
+ return paper(()=>{
+  edging(1660,1480)
+  print('Where the Red Road Ends',830,146,83,pine,'italic')
+  group(80,208,()=>inset(()=>{
+   if(fitting)portrait(received(s))
+   else if(s.mode==='table'||mapped)board(s,null,s.mode!=='table')
+   else street(s)
+  }))
+  print(story(s)[0],830,1341,55,navy,'italic')
+  print('S T I L L P O I N T    I X       ·       '+yards(s.road.length)+' of thread',830,1409,31,maroon,'bold')
+ },1660,1480,1.3)
+}
+function lines(text,x,y,w,h,c){
+ C.font=h+'px Georgia,serif';C.textAlign='left';C.textBaseline='alphabetic';C.fillStyle=c
+ let ln='',count=0
+ for(let piece of text.split(' ')){
+  if(ln&&C.measureText(ln+' '+piece).width>w){
+   C.fillText(ln,x,y);y+=h*1.31;ln='';count++
+  }
+  ln+=(ln?' ':'')+piece
+ }
+ C.fillText(ln,x,y)
+ return count+1
+}
+function roll(s){
+ const m=s.ids.length
+ const rows=Math.ceil(m/2),height=1275+815*rows
+ return paper(()=>{
+  edging(1800,height)
+  print('Where the Red Road Ends',900,156,93,pine,'italic')
+  print('S T I L L P O I N T    I X       ·       '+yards(s.road.length)+' of red thread',900,224,36,maroon,'bold')
+  const intro='Mother cuts a coat for the child who waits for the late boat. “How will Father know me in the dark?”'
+  const panel=(fn,x,y,number,title,body)=>{
+   const k=.497
+   tile(x-8,y-9,764,535,18,navy,creamStone,4)
+   group(x,y,()=>inset(fn),k)
+   print(title,x+373,y+588,48,pine,'italic',730)
+   const n=lines(body,x+3,y+648,742,30,navy)
+   if(n>4)throw Error('This paragraph does not fit '+title)
+   if(Number.isInteger(number))stud(x+710,y+565,39,number)
+  }
+  panel(()=>board(s),103,305,null,'The late boat',intro+' “We’ll put the lights of the street where the buttons go.”')
+  const stops=s.road.visits
+  stops.forEach(({mid,id},n)=>{
+   const roadPage={...s,mode:'walk',m:mid}
+   panel(()=>street(roadPage),n%2?103:950,305+Math.floor((n+1)/2)*815,id,(n+1)+'   '+lamps[id].name,lamps[id].near)
+  })
+  const [t,b]=lastPage(s.ids)
+  const y=305+Math.floor((m+1)/2)*815
+  panel(()=>street({...s,m:s.road.length}),m%2?103:950,y,null,t,b)
+  if(m%2){
+   panel(()=>portrait(s.ids),950,y,null,'The coat','One button for each light along the street. Tomorrow, in the bottom of a pocket, she will find a little sea salt and a length of red thread.')
+  }
+  print('One length of thread    ·    The road from home to the pier',900,height-102,35,maroon,'italic')
+ },1800,height,1.06)
+}
+
+const s=book(),get=k=>document.getElementById(k),pref=matchMedia('(prefers-reduced-motion: reduce)')
+const words=(k,t)=>{if(get(k).textContent!==t)get(k).textContent=t}
+const hide=(k,yes)=>get(k).hidden=!!yes
+const pressed=(k,b)=>get(k).setAttribute('aria-pressed',String(b))
+const presets=[[1,5,3],[2,0,4,3],[0,1,2,3,4,5],[4,0],[5,2,1,4,3,0],[3]]
+let sample=0,motion=!pref.matches,mapped=false,fitting=false,busy=null,frame=0
+function drawing(){
+ C=screen;C.setTransform(scene.width/W,0,0,scene.height/H,0,0)
+ C.lineJoin='round';C.lineCap='round'
+ if(fitting)portrait(received(s))
+ else if(s.mode==='table'||mapped)board(s,busy?.chain,s.mode==='walk')
+ else street(s)
+}
+function itinerary(ids){
+ return ids.map(i=>lamps[i].name).join('  ·  ')||'Straight to the pier'
+}
+function running(){
+ const st=s.mode==='table',m=st?busy?loose(busy.chain).length:s.road.length:s.m
+ words('length',yards(m)+(st?' of thread':' walked'))
+ const count=st?(busy?busy.chain.ids.length:s.ids.length):received(s).length
+ words('total',count+(count===1?' button':' buttons'))
+ if(!st){
+  const t=get('travel')
+  t.value=Math.round(1000*s.m/s.road.length)
+  t.setAttribute('aria-valuetext',yards(s.m)+' of '+yards(s.road.length))
+  for(let b of get('scraps').children){
+   if(abs(Number(b.dataset.m)-s.m)<1)b.setAttribute('aria-current','step')
+   else b.removeAttribute('aria-current')
+  }
+  get('skip').disabled=reached(s)
+  get('previous').disabled=s.m<=0
+ }
+ drawing()
+}
+function listStops(){
+ const panel=get('scraps')
+ panel.replaceChildren()
+ for(let j of landmarks(s).keys()){
+  const b=document.createElement('button')
+  const k=j===0?-1:s.ids[j-1],m=landmarks(s)[j]
+  b.dataset.m=m
+  b.id='mile'+j
+  b.textContent=k===-1?'Home':k===undefined?'Pier':lamps[k].gift
+  if(k>=0)b.setAttribute('aria-label',lamps[k].name+', '+lamps[k].gift+' button')
+  b.onclick=()=>seek(m);panel.append(b)
+ }
+}
+function describe(){
+ const st=s.mode==='table',atEnd=reached(s)
+ const [title,body]=story(s)
+ words('title',title);words('tale',body)
+ words('folio',st?'The pattern':atEnd?'At the water':fitting?'The coat':mapped?'From above':'The walk')
+ words('line',st?'Tap the pins in any order, or sweep the thread round them from the red spool.':itinerary(s.ids))
+ words('motion',motion?'Motion on':'Motion off');pressed('motion',motion)
+ hide('make',!st);hide('night',st);hide('both',st)
+ scene.classList.toggle('motor',!st)
+ scene.setAttribute('aria-label',(st?'Sewing board. ':fitting?'Child wearing the coat. ':mapped?'Road from above. ':'Street at dusk. ')+itinerary(s.ids)+'. '+(st?'Use the six lamp buttons to lay the road.':title))
+ if(st){
+  get('none').disabled=!s.ids.length
+  get('undo').disabled=!s.stack.length&&!s.ids.length
+  for(let j=0;j<6;j++){
+   let m=s.ids.indexOf(j)
+   pressed('pin'+j,m>=0)
+   words('number'+j,m>=0?String(m+1):'○')
+  }
+ }else{
+  words('coat',fitting?'Street view':'The coat');pressed('coat',fitting)
+  words('map',mapped?'Street view':'See the map');pressed('map',mapped)
+  words('play',atEnd?'Walk again':frame?'Pause':!motion?'Turn the page':nextDoor(s)===s.road.length?'Walk to the pier':'Walk to the next light')
+ }
+ running()
+}
+function stop(){
+ if(frame)cancelAnimationFrame(frame)
+ frame=0
+ if(busy&&scene.hasPointerCapture(busy.id))scene.releasePointerCapture(busy.id)
+ busy=null;scene.classList.remove('sweep')
+}
+function seek(m){stop();moveAlong(s,m);describe()}
+function switchView(mode){
+ stop();s.mode=mode;mapped=false;fitting=false;s.m=0
+ if(mode==='walk')listStops()
+ describe()
+ get(mode==='walk'?'play':'walk').focus({preventScroll:true})
+ if(scene.getBoundingClientRect().top<0)scene.scrollIntoView({block:'start'})
+}
+function player(){
+ if(frame){seek(s.m);return}
+ if(reached(s)){seek(0);return}
+ const start=s.m,limit=nextDoor(s)
+ if(!motion){seek(limit);return}
+ const when=performance.now(),ms=clamp(10*(limit-start),480,9850)
+ function run(now){
+  const v=clamp((now-when)/ms,0,1)
+  if(v>=1){seek(limit);return}
+  moveAlong(s,start+(limit-start)*(.62*v+.38*soften(v)))
+  running();frame=requestAnimationFrame(run)
+ }
+ frame=requestAnimationFrame(run);describe()
+}
+function knob(i){
+ if(s.mode==='table'){stop();toggle(s,i);describe()}
+ else if(s.ids.includes(i))seek(s.road.visits[s.ids.indexOf(i)].mid)
+}
+for(let j=0;j<6;j++){
+ const b=document.createElement('button'),tag=document.createElement('b')
+ b.id='pin'+j;tag.id='number'+j
+ tag.setAttribute('aria-hidden','true')
+ b.append(tag,lamps[j].name);b.onclick=()=>knob(j)
+ get('lamps').appendChild(b)
+}
+get('walk').onclick=()=>switchView('walk')
+get('return').onclick=()=>switchView('table')
+get('map').onclick=()=>{mapped=!mapped;fitting=false;describe()}
+get('coat').onclick=()=>{fitting=!fitting;mapped=false;describe()}
+get('play').onclick=player
+get('skip').onclick=()=>seek(nextDoor(s))
+get('previous').onclick=()=>seek(nextDoor(s,-1))
+get('travel').oninput=e=>seek(s.road.length*e.target.value/1000)
+get('long').onclick=()=>{stop();tie(s,presets[sample++%presets.length]);describe()}
+get('none').onclick=()=>{stop();tie(s,[]);describe()}
+get('undo').onclick=()=>{stop();unpick(s);describe()}
+get('learn').onclick=()=>{stop();describe();get('manual').showModal()}
+function setMotion(active){stop();motion=active;describe()}
+get('motion').onclick=()=>setMotion(!motion)
+pref.addEventListener('change',e=>setMotion(!e.matches))
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();describe()}})
+document.addEventListener('keydown',e=>{
+ if(get('manual').open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(/^[1-6]$/.test(e.key))knob(Number(e.key)-1)
+ if(e.key==='Escape'){stop();describe()}
+})
+function pointer(e){
+ const r=scene.getBoundingClientRect()
+ return [clamp(W*(e.clientX-r.left)/r.width,18,W-18),clamp(H*(e.clientY-r.top)/r.height,18,H-18)]
+}
+function findPin([x,y]){
+ return pins.findIndex(([a,b])=>hypot(a-x,b-y)<86||
+  abs(a-x)<125&&y-b>=41&&y-b<=124||x-a>36&&x-a<156&&y-b<18&&y-b>-128)
+}
+scene.onpointerdown=e=>{
+ if(s.mode!=='table'||e.button!==0||!e.isPrimary)return
+ const p=pointer(e)
+ if(dist(p,bobbin)<140){
+  busy={id:e.pointerId,chain:bob(),moved:false}
+  scene.setPointerCapture(e.pointerId);scene.classList.add('sweep')
+  return
+ }
+ const j=findPin(p)
+ if(j>=0)knob(j)
+ else if(dist(p,jetty)<134)switchView('walk')
+}
+scene.onpointermove=e=>{
+ if(!busy||e.pointerId!==busy.id)return
+ const events=e.getCoalescedEvents?.()||[]
+ for(let sample of events.length?events:[e]){
+  const p=pointer(sample)
+  if(dist(p,bobbin)>145)busy.moved=true
+  drawTo(busy.chain,p)
+ }
+ running()
+}
+scene.onpointerup=e=>{
+ if(!busy||e.pointerId!==busy.id)return
+ drawTo(busy.chain,pointer(e))
+ if(busy.moved)tie(s,busy.chain.ids)
+ stop();describe()
+}
+scene.onpointercancel=scene.onlostpointercapture=e=>{
+ if(busy&&e.pointerId===busy.id){stop();describe()}
+}
+function keep(fn,label){
+ stop();describe()
+ const a=document.createElement('a')
+ a.download='Where the Red Road Ends - '+label+'.png'
+ a.href=fn(s,mapped,fitting).toDataURL()
+ a.click()
+}
+get('keep').onclick=()=>keep(postcard,story(s)[0])
+get('book').onclick=()=>keep(roll,'A length of road')
+describe()
+</script>
+</html>

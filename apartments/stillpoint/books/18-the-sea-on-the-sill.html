@@ -1,0 +1,1315 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>The Sea on the Sill · Stillpoint XVIII</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#10152d;--fog:#bacde2;--brass:#ffcf81;--jade:#83e0ca;--pearl:#fff1d1;--rim:#45566e;--coral:#ff967c}
+body{margin:auto;padding:0 clamp(15px,3.4vw,55px);max-width:1500px;color:var(--pearl);background:radial-gradient(ellipse at 20% 20%,#1b3a52,transparent 68%),var(--ink) fixed;font:17px/1.47 Georgia,serif}
+header,nav,main,.pair,.row,.key,#stats,label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{padding:22px 0 19px;border-bottom:1px solid #b8895b}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(35px,4vw,56px);letter-spacing:-.035em}
+h2{font-size:clamp(31px,3vw,43px);letter-spacing:-.022em}
+h3{font-size:23px}
+p{text-wrap:pretty;margin:9px 0 14px}
+small,button,input,select,label,.hint,footer,#stats,.key,output,.pair b,a,summary,#fold{font:600 14px/1.4 system-ui,sans-serif}
+small,footer{color:var(--brass);text-transform:uppercase;letter-spacing:.18em;font-size:11px}
+main{align-items:flex-start;gap:clamp(19px,3.2vw,52px);margin:25px 0}
+#stage{flex:1.85;min-width:0;position:sticky;top:12px}
+article{flex:1;min-width:367px}
+canvas{display:block;max-width:100%;height:auto}
+#plate,#endingArt{border-radius:2.5%;box-shadow:0 17px 31px -20px #06091c}
+#plate{cursor:grab;touch-action:pan-y}
+#plate:active{cursor:grabbing}
+button,select{color:var(--pearl);background:#203551;border:1px solid #51677b;border-radius:8px;min-height:41px;padding:6px 10px;cursor:pointer}
+button{touch-action:manipulation}
+button:enabled:hover,button.text:hover,summary:hover,a:hover{border-color:var(--brass);color:var(--brass)}
+button:disabled{background:#1b2941;color:#899db3;border-color:#354b64;cursor:default}
+button:enabled:active{transform:translateY(1px)}
+.row button{flex:1}
+button[aria-pressed=true],#carry,#try{background:var(--brass);border-color:var(--brass);color:#1b203a}
+button[aria-pressed=true]:hover,#carry:hover,#try:hover{background:var(--pearl);color:#132238}
+nav button{min-width:50px;min-height:48px;font:20px Georgia;position:relative}
+nav button[data-home=true]:after{position:absolute;content:'✦';right:-4px;bottom:-5px;color:var(--brass);background:#77384a;border-radius:50%;width:22px;height:22px;font:16px/22px Georgia}
+:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
+.row{margin:12px 0}
+.transport{margin:16px 0}
+label,output,.pair b{color:var(--fog);font-variant-numeric:tabular-nums}
+output,.pair b{color:var(--jade)}
+input[type=range]{accent-color:var(--brass);min-width:0;min-height:35px;width:100%;margin:0;cursor:pointer}
+input[type=checkbox]{accent-color:var(--brass);width:18px;height:18px}
+.dial{gap:12px;margin:3px 0}
+.dial button{flex:0 0 42px;font-size:19px;min-height:35px;padding:0}
+button.text{background:transparent;padding:4px 8px;color:var(--jade);border-color:var(--rim)}
+#stats{text-align:center;margin:12px 0;color:var(--fog);font-size:13px}
+#stats div{flex:1}
+#stats div:nth-child(2){border-inline:1px solid var(--rim)}
+#stats b{font:25px/1.37 Georgia;color:var(--pearl);display:block;font-variant-numeric:lining-nums tabular-nums}
+.hint,.key{font-size:13px;font-weight:400;color:var(--fog)}
+#viewer{text-align:center;margin-bottom:0}
+#story{font-size:clamp(17px,1.44vw,21px);line-height:1.38}
+#task{color:var(--brass);font-style:italic;border-bottom:1px solid var(--rim);padding-bottom:14px}
+#strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:13px 0 8px}
+#strip button{font-size:22px;line-height:1;min-width:0;padding:6px 0 8px;border-radius:5px;background:#1c2c47;color:#9db2c8;border-color:var(--rim)}
+#strip button span{display:block;font-size:11px;margin-bottom:4px}
+#strip .push{color:#171c36;background:var(--brass)}
+#strip .brake{color:#171c36;background:var(--jade)}
+#strip button.current{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--coral)}
+#strip button:hover{border-color:white}
+.key{justify-content:flex-start;gap:20px;margin-bottom:19px}
+.key span:first-child{color:var(--brass)}.key span:nth-child(2){color:var(--jade)}
+#response{border-inline-start:3px solid var(--coral);background:#20263e;border-radius:2px 10px 10px 2px;padding:11px 15px}
+#response[data-quiet=true]{border-color:var(--jade);background:#143d44}
+#verdict{color:var(--brass);font:21px Georgia}
+#advice{margin:2px 0}
+#clueLine{color:var(--brass)}
+#fold{border-radius:9px;background:#102139;margin:15px 0;padding:12px}
+#fold div{display:grid;grid-template-columns:40% repeat(4,1fr);text-align:center}
+#fold div:last-child{border-top:1px solid var(--brass);padding-top:7px;color:var(--jade)}
+#fold div span:first-child{color:var(--fog);text-align:left}
+#fold div span{padding:3px}
+details{border-top:1px solid var(--rim)}
+details[open]{padding-bottom:15px}
+summary{cursor:pointer;padding:15px 0;color:var(--pearl);font-size:16px}
+summary::marker{color:var(--brass)}
+#light label{justify-content:flex-start}
+#letters,#drawer{max-width:966px;margin:auto}
+#letters{padding:24px 0;border-top:1px solid #b8895b}
+a{color:var(--jade);text-underline-offset:4px}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#cards button{padding:12px;text-align:left;border:1px dashed var(--rim)}
+#cards button.full{background:var(--pearl);color:var(--ink);border:1px solid var(--brass)}
+#cards p{font:18px/1.38 Georgia;margin:5px}
+#cards b{font-size:13px;display:block;margin:6px}
+#ending{max-width:780px;margin:24px auto 0;font-size:20px}
+#ending h2{margin-top:20px}
+footer{text-align:center;padding:26px 0 36px;border-top:1px solid var(--rim)}
+@media(max-width:1010px){button{padding:6px;font-size:13px}article{min-width:346px}.row{gap:6px}}
+@media(max-width:835px){
+ body{max-width:644px}
+ main{display:block;margin-top:14px}
+ #stage{position:static}
+ header{flex-wrap:wrap;gap:11px;padding:12px 0}
+ nav{flex:1 0 100%}nav button{flex:1;min-width:0;min-height:41px;font-size:18px}
+ article{min-width:0;margin-top:21px}
+ #cards{grid-template-columns:1fr}
+ #stats b{font-size:21px}
+ .transport{margin:11px 0}
+ #letters h2{font-size:25px}
+ #letters a{flex-shrink:0;font-size:12px}
+}
+@media(max-width:407px){
+ button,select,label,.pair b,output,.text{font-size:12px;padding:5px 3px}
+ .row{gap:4px}
+ #stats{font-size:11px}
+ #stats b{font-size:18px}
+ .hint,.key{font-size:12px}
+ #strip{gap:4px}
+ h1{font-size:32px}
+ #strip button{font-size:19px}
+ #cards p{font-size:17px}
+}
+</style>
+<body>
+<header><div><small>Stillpoint &nbsp; ✦ &nbsp; Book XVIII</small><h1>The Sea on the Sill</h1></div>
+<nav id="shelf" aria-label="Four journeys and a free table"></nav></header>
+<main>
+<div id="stage">
+<canvas id="plate" width="2480" height="1720" tabindex="0" role="img" aria-label="Harbour and its reflection in a glass dish. Space to carry. Left and right to move one beat."></canvas>
+<div class="row transport">
+<button id="carry">Carry</button><button id="start">Start</button><button id="land">Set down</button><button id="glass" aria-pressed="false">Star glass</button></div>
+<div class="pair"><label for="time" id="beat">Beat 1</label><output id="clock"></output></div>
+<div class="row dial"><button id="back" aria-label="One beat back">−</button><input type="range" id="time" min="0" max="960" value="0"><button id="next" aria-label="One beat ahead">+</button></div>
+<div id="stats">
+ <div>Travelled<b id="path"></b></div>
+ <div>Dish speed<b id="speed"></b></div>
+ <div>Star images<b id="stars"></b></div>
+</div>
+<div class="pair extras"><button class="text" id="split">See three stars ✦</button>
+<label for="tempo">Pace <select id="tempo"><option value="0.2">⅕ speed</option><option value="0.4" selected>⅖ speed</option><option value="1">Real time</option></select></label>
+</div>
+<p class="hint" id="viewer">Scrub through the last eight beats to watch the water after the dish stops.</p>
+</div>
+<article>
+ <div id="prism" hidden>
+  <small>At the star glass</small><h2>One star, three glints</h2>
+  <p class="story">The girl’s hands have stopped. A wave runs under the reflection. For a moment, three different places on its curved surface send light from the very same point into her eye.</p>
+  <p>Try making her hands move more gently. She still starts and finishes at the same times. Only the length of each push and brake changes.</p>
+  <div class="row"><button id="sharp">Half beats</button><button id="gentle">Whole beats</button></div>
+  <p class="hint">Both buttons return to the same instant, four and a half beats after landing. The wide circles mark the centre of the painted star.</p>
+  <div class="row"><button id="return">Return to my dish</button></div>
+ </div>
+ <div id="ordinary"><small id="address"></small><h2 id="title"></h2>
+ <p class="story" id="story"></p>
+ <p id="task"></p>
+ <div class="pair"><h3 id="count"></h3><b id="goal"></b></div>
+ <div id="strip" aria-label="Journey marks"></div>
+ <div class="key"><span>+ &nbsp;Speed up</span><span>− &nbsp;Slow down</span><span>· &nbsp;Glide</span></div>
+ <div id="pairing">
+  <div class="pair"><label for="choice">Move both middle marks</label><output id="number"></output></div>
+  <div class="row dial"><button id="earlier" aria-label="Earlier">−</button><input id="choice" type="range" min="1" max="7" value="1"><button id="later" aria-label="Later">+</button></div>
+ </div>
+ <div id="open" hidden>
+  <label for="length">Length <output id="nb"></output></label><input type="range" id="length" min="9" max="24">
+  <label for="push">Other push <output id="pb"></output></label><input type="range" id="push" min="2">
+  <label for="brake">Other brake <output id="mb"></output></label><input type="range" id="brake" min="2">
+  <p class="hint" id="freeStatus"></p>
+ </div>
+ <div class="row action"><button id="try">Carry this rhythm</button><button id="check">Check landing</button></div>
+ <div id="response" role="status"><strong id="verdict"></strong><p id="advice"></p></div>
+ <div class="row"><button id="clue">A clue</button><button id="answer">Quiet rhythm</button><button id="onward">Next →</button></div>
+ <p class="hint" id="clueLine"></p>
+ <details id="method"><summary>Why four beats matter</summary>
+  <p>It takes four beats for a wave to cross the dish. With the walls reflecting it back, another push in the same direction four beats later can cancel its travelling wave. A brake eight beats after a push can do the same.</p>
+  <p>Fold the journey into rows of four beats. In every other row the wave is travelling the other way, so reverse the signs. Here’s what your marks become.</p>
+  <div id="fold"></div>
+  <p id="ruleText"></p>
+  <p>A quiet landing has four zero totals. Try testing this in Free. At the instant the surface looks flat, water may still be rushing underneath.</p>
+ </details>
+ <details id="light"><summary>Why the star can split</summary>
+  <p>Imagine looking through a glass sheet at a painted harbour. The same painting appears upside down in the dish. A sliver of water can lean just far enough to catch a piece of sky meant for its neighbour.</p>
+  <p>The glass follows the centre of the first star. Each ring is one place the light from that same point reaches your eye. When their paths are very close the rings may overlap. The star’s painted rays are larger than its centre.</p>
+  <p>Choose See three stars, then soften the pushes. The dish makes the same journey in the same time. What happens to the reflection?</p>
+  <label><input type="checkbox" id="soft"> Spread each push over a whole beat</label>
+ </details></div>
+</article>
+</main>
+<section id="letters"><div class="pair"><h2>Four things she brought home</h2><a href="#shelf">Up to the sill ↑</a></div>
+<p class="hint" id="progress"></p><div id="cards"></div>
+<div id="ending" hidden>
+<canvas id="endingArt" width="1960" height="860" role="img" aria-label="A child and her grandmother sit together in the light of the harbour."></canvas>
+<h2>The bottom of the stairs</h2>
+<p>At the bottom of the stairs I’d been so careful to keep my piece of sea still. On the last step Grandmother put out a hand and shook the dish.</p>
+<p>We sat in the dark, side by side. The star divided up like mercury. For a moment there were three.</p>
+<p>“That’s it,” she said. “That’s the bit I missed.”</p>
+</div></section>
+<section id="drawer">
+<details id="how"><summary>At the window</summary>
+<p>Slide the two inside marks earlier or later. Carry plays the movement. Check landing goes directly to the instant the dish stops. Both keep a quiet landing. You can visit the four journeys in any order. Free lets you choose your own timing. On each journey the distance, duration, first push and last brake stay fixed.</p>
+<p>A push adds 22 mm/s over half a beat. A brake takes the same amount away. The marks show when your hands change the dish’s speed. Even when the blue line looks flat, the water has to be at rest relative to the dish for a quiet landing.</p>
+<p>This little sea is a thought experiment. The rectangular pan is 400 mm long and holds 40 mm of water. The waves obey a one-dimensional linear shallow-water model with perfect reflections and no damping. The side trace enlarges the rise and fall in millimetres. The number on the right is the largest current departure from level. The sky is reflected in the calculated surface. The brass rim, glass and colours are illustrations.</p>
+<p>On the picture, Space starts or pauses. Left and right move by one beat. Hold Shift to move one sample. Click a mark to go to its beat. On a narrow screen the journey controls are below the picture. No motion begins on its own. Nothing is stored or sent. Reload for a fresh crossing.</p></details>
+<details id="press"><summary>Pictures &amp; an experiment on paper</summary>
+<p>Keep a view from the window. The folding sheet uses the current rhythm. The little album opens when all four things are home.</p>
+<div class="row"><button id="picture">My window</button><button id="paperGame">Paper waves</button><button id="book" disabled>Album</button></div>
+<p class="hint" id="notice">All three are PNG pictures. Print the experiment on a single sheet at any size.</p></details>
+</section>
+<footer>Stillpoint &nbsp; ✦ &nbsp; The room above the water &nbsp; ✦ &nbsp; XVIII</footer>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+// Linear shallow water in a rectangular pan. The two travelling wave
+// components advance exactly one cell, including the half-cell at a wall.
+const Sea=(()=>{
+ const N=160,L=.4,H=.04,c=Math.sqrt(9.81*H),crossing=L/c,tick=crossing/N
+ const beat=N/4,dv=.022,step=dv*tick*beat
+ function address(n,b,d){
+  if(![n,b,d].every(Number.isInteger)||n<9||n>24||b===d||Math.min(b,d)<1||Math.max(b,d)>n-2)throw RangeError('Not four separate marks')
+  const cuts=[[0,1],[b,1],[d,-1],[n-1,-1]]
+  const marks=Array(n).fill(0),echo=[0,0,0,0]
+  for(let [k,m]of cuts){marks[k]=m;echo[k%4]+=(k%8<4?m:-m)}
+  const offset=n-1+d-b
+  return {n,b,d,cuts,marks,offset,echo,distance:offset*step}
+ }
+ function play(score,width=40){
+  if(![10,20,40].includes(width))throw RangeError("Push width")
+  const {n,marks}=score,end=n*beat,wait=end+2*N
+  let p=new Float64Array(N),m=p.slice(),P=p.slice(),M=p.slice()
+  const frames=[]
+  let V=0,x=0,after=0,highest=0
+  function take(t){
+   const eta=new Float64Array(N)
+   let height=0,power=0,mass=0
+   for(let i=0;i<N;i++){
+    eta[i]=(p[i]-m[i])*H/(2*c)
+    height=Math.max(height,Math.abs(eta[i]))
+    power+=p[i]*p[i]+m[i]*m[i]
+    mass+=eta[i]
+   }
+   if(Math.abs(mass)>1e-11)throw Error('lost a drop')
+   if(t>=end)after=Math.max(after,height)
+   highest=Math.max(highest,height)
+   frames.push({t,x,V,eta,height,power:power/(2*N)})
+  }
+  take(0)
+  for(let t=0;t<wait;t++){
+   const k=Math.floor(t/beat)
+   const phase=t%beat-(beat-width)/2
+   const kick=t<end&&phase>=0&&phase<width?marks[k]*dv*(1-Math.cos(2*Math.PI*(phase+.5)/width))/width:0
+   x+=tick*(V+kick*.5);V+=kick
+   P[0]=-m[0];M[N-1]=-p[N-1]
+   for(let i=1;i<N;i++){P[i]=p[i-1]-kick;M[i-1]=m[i]-kick}
+   ;[p,P]=[P,p];[m,M]=[M,m]
+   take(t+1)
+  }
+  return {score,width,end,wait,frames,after,highest,quiet:frames[end].power<1e-22}
+ }
+ // The echo test is kept separate. It never zeroes a surface.
+ function answers(n,offset){
+  const choices=[]
+  for(let b=1;b<=n-2;b++)for(let d=1;d<=n-2;d++){
+   if(b===d)continue
+   const s=address(n,b,d)
+   if((offset==null||s.offset===offset)&&!s.echo.some(Boolean))choices.push(s)
+  }
+  return choices
+ }
+ const games=[22,16,14,6].map(offset=>{
+  const pairs=[]
+  for(let i=1;i<15;i++){
+   const j=i+offset-15
+   if(j>=1&&j<15)pairs.push(address(16,i,j))
+  }
+  return pairs
+ })
+ return {N,L,H,c,crossing,tick,beat,dv,step,address,play,answers,games}
+})()
+if(typeof module!=='undefined')module.exports=Sea
+
+const W=1240,H=860,U=T
+const $=id=>document.getElementById(id)
+const ink='#11162f',shadow='#1b1532',marine='#174b65',night='#112346',ocean='#10526d',lagoon='#187b89',foam='#93e3cd'
+const coral='#fc8660',tomato='#de4637',tide='#075763',copper='#c87843',mahogany='#633038',plum='#472438'
+const rice='#fff3d4',butter='#ffde84',glow='#fff6a2',seaGreen='#25a596',slate='#3f5878'
+const shine=(x,y,r,c=glow)=>{halo(x,y,r*2.9,c+'44');star(x,y,r,c);dot(x,y,r*.11,rice)}
+function crescent(x,y,r){
+ group(x,y,()=>{
+  halo(0,0,366,'#ffd28150');halo(-20,10,195,'#fff49c55')
+  path('M21 -96A99 99 0 1 0 84 54A95 95 0 0 1 21 -96',butter)
+  path('M0 -88Q-118 7 -1 91Q-152 33 0 -88',rice)
+  shine(52,-16,24,rice)
+ },r/100,-.31)
+}
+function lamp(x,y,k){
+ group(x,y,()=>{
+  poly([-23,0,-15,-103,15,-103,23,0],rice,ink,4)
+  for(let i=0;i<2;i++)poly([-20+2*i,-23-42*i,-18+2*i,-42-42*i,18-2*i,-42-42*i,20-2*i,-23-42*i],tomato)
+  for(let a of [-34,-74])tile(-3,a,6,10,2,ink)
+  tile(-17,-139,34,35,4,butter,ink,4)
+  poly([-23,-138,0,-159,23,-138],tomato,ink,4)
+  rule(-25,-104,25,-104,ink,6)
+  rule(0,-158,0,-171,ink,3)
+  halo(0,-122,81,'#fff185b2')
+  shine(0,-122,29,rice)
+ },k)
+}
+function fishingBoat(x,y,k,a=0){
+ group(x,y,()=>{
+  path('M-73 -18L2 -10L76 -22L60 -2Q9 9 -55 -1Z',ink)
+  path('M-57 -11Q11 0 63 -13',null,gold,3)
+  rule(-7,-11,-7,-130,ink,5)
+  path('M-15 -119L-16 -23L-77 -31Z',rice,ink,3)
+  path('M0 -101Q30 -46 50 -27L2 -23Z',butter,ink,3)
+  poly([-9,-140,44,-130,-9,-119],tomato,ink,3)
+ },k,a)
+}
+// A painted, vertical scene. Local coordinates are millimetres in its plane.
+// The same pigment is sampled by the eye and on the reflected ray.
+function paintedSky(){
+ seed=2883
+ box(-700,-260,1400,1110,night)
+ box(-700,-100,1400,379,vgrad(-90,240,'#0d153a','#213b67','#47819a','#d68184','#ffb475','#ffe393'))
+ for(let j=0;j<1900;j++){
+  const x=rnd(-700,700),y=rnd(-30,209)
+  if(j%69===0)shine(x,y,rnd(4,8),butter)
+  else dot(x,y,rnd(.18,1.11),pick(['#ffefb8a5','#9ddedef2','#efbc9689']))
+ }
+ crescent(206,93,43)
+ for(let j=0;j<24;j++)group(rnd(-620,491),rnd(36,202),()=>{
+  path('M-68 1Q-32 -3 -14 -11Q11 -27 34 -13Q50 -18 62 -9L175 1Z','#f7a48e54')
+  rule(-28,5,119,5,'#ffd99091',1.5)
+ },rnd(.47,1.14))
+ // The star and her little companions
+ for(let [x,y,r]of [[-58,154,17],[-4,94,7],[22,135,9],[37,88,5],[-79,89,8]]){
+  shine(x,y,r,rice)
+  if(r>14)group(x,y,()=>star(0,0,14,butter,1),1,PI/4)
+ }
+ for(let i=0;i<3;i++){
+  const m=[-710,256]
+  for(let x=-705;x<714;x+=6)m.push(x,177+17*i+sin(x*.019+i)*13+sin(x*.084)*5+rnd(-5,5))
+  poly([...m,715,276],['#a26171','#6a4c6a','#36324d'][i])
+ }
+ for(let j=0;j<64;j++)group(-701+j*22,rnd(200,220),()=>{
+  const wall=pick([plum,mahogany,night,marine,copper])
+  box(0,0,22,44,wall)
+  poly([-2,0,9,-10,24,0],ink)
+  for(let x of [4,13])for(let y of [4,15])box(x,y,5,7,pick([butter,coral,shadow]))
+ })
+ path('M-710 228H-380L-307 202L-245 193L-196 207L-171 229L-62 238L104 234L225 219L415 228L701 215V298H-710Z',ink)
+ lamp(-229,202,.76)
+ // Washing strung between two houses in the light
+ group(86,205,()=>{
+  for(let s of [-1,1]){
+   const X=58*s
+   tile(X-19,-36,38,59,2,s===1?marine:mahogany,ink,2)
+   poly([X-24,-34,X,-57,X+24,-34],tomato,ink,2)
+   for(let v of [-12,3])box(X+v,-27,8,10,butter)
+   box(X-5,-6,11,30,ink)
+  }
+  path('M-48 -32Q0 -14 47 -32',null,ink,1.7)
+  for(let i=0;i<4;i++)group(-29+i*18,-23-abs(i-1.5)*2,()=>{
+   if(i%2)tile(-8,0,16,17,1,i===1?rice:butter)
+   else path('M-6 1H6L10 9L5 10L6 18H-6L-5 10L-11 8Z',i?tomato:rice,ink,.6)
+  },.88,(1.4-i)*.15)
+ })
+ box(-708,229,1416,581,vgrad(229,412,lagoon,marine,night))
+ for(let i=0;i<3500;i++){
+  const y=rnd(230,401),x=rnd(-700,700)
+  const c=min(abs(x+231),abs(x-199),abs(x-42))<rnd(8,36)?pick([butter,'#ed786a99']):pick(['#99d6d998','#1c2c4997','#8ab8b861'])
+  oval(x,y,rnd(1,18),rnd(.35,1.14),c)
+ }
+ fishingBoat(-99,250,.61,.05);fishingBoat(286,274,.82,-.095)
+ for(let x of [-178,-141,66,108,143])group(x,95+14*sin(x),()=>{
+  path('M-14 -3Q-3 -1 0 5Q4 -1 13 -4',null,ink,2.3)
+ },.61+.1*cos(x),-.15)
+ for(let j=0;j<11040;j++)box(rnd(-700,700),rnd(-14,436),rnd(.37,1.51),rnd(.22,.92),'#ffdaa91e')
+}
+function rosette(x,y,r,c=tomato){
+ group(x,y,()=>{
+  dot(0,0,30,ink,gold,2)
+  for(let j=0;j<8;j++)group(0,0,()=>path('M0 2Q-14 18 0 26Q14 18 0 2',j%2?c:butter),1,j*U/8)
+  dot(0,0,10,tide,gold,2)
+  star(0,0,8,rice)
+ },r/30)
+}
+function runner(){
+ seed=7564
+ box(0,381,W,H-381,vgrad(381,H,ink,plum,'#894139',plum,shadow,ink))
+ for(let i=0;i<2450;i++)oval(rnd(0,W),rnd(401,H),rnd(4,82),rnd(.45,1.4),pick(['#ef965e39','#16112557','#ed846834']))
+ for(let y of [389,433,488,559,658,773]){
+  rule(0,y,W,y,ink,4)
+  rule(0,y+4,W,y+4,mahogany,2)
+ }
+ // A woven strip under the dish
+ poly([0,472,W,472,W,765,0,765],tide,ink,5)
+ for(let y of [481,754]){
+  rule(0,y,W,y,gold,2)
+  for(let x=0;x<W+25;x+=25){
+   poly([x-5,y,x+8,y-7,x+21,y,x+8,y+7],x%2?mahogany:marine,butter,1)
+   dot(x+8,y,3,x%2?coral:foam)
+  }
+ }
+ for(let j=0;j<2700;j++)box(rnd(0,W),rnd(476,756),rnd(3,11),rnd(.5,1.6),'#b6f1cc1b')
+}
+function frame(){
+ const arch='M0 0H590Q227 17 138 212V383H0Z'
+ for(let s of [1,-1])group(W/2,0,()=>{
+  C.scale(s,1);C.translate(-W/2,0)
+  path(arch,ink)
+  path('M85 382L85 211Q194 -16 572 -5M127 381V209Q232 8 590 -1',null,copper,4)
+  path('M134 382V210Q226 11 582 1',null,butter,2)
+  path('M18 0V370H87Q-11 241 220 15Z',plum,mahogany,4)
+  for(let i=0;i<8;i++)group(100+38*i,162-38*i+2.64*i*i,()=>{
+   star(0,0,10,butter,.89)
+  },1,i*.31)
+  for(let y of [241,353]){
+   tile(67,y,73,21,3,mahogany,copper,3)
+   rule(70,y+6,136,y+6,gold,2)
+  }
+  rosette(99,301,23);rosette(56,57,32)
+  rule(45,139,45,284,copper,2)
+  for(let j=0;j<5;j++)dot(45,153+j*31,7,j%2?seaGreen:gold,ink,2)
+  path('M-30 -5Q70 42 21 137T42 269L0 310Z',maroon,copper,3)
+ })
+ tile(0,379,W,21,0,plum,ink,4);rule(0,385,W,385,copper,4)
+ for(let i=0;i<28;i++)dot(26+44*i,395,3,'#ffcf79')
+}
+
+function surround(){
+ tile(5,5,W-10,H-10,25,null,ink,10)
+ tile(11,11,W-22,H-22,18,null,copper,2)
+ for(let x of [30,W-30])for(let y of [30,H-30])star(x,y,11,glow)
+}
+
+// Coordinates in mm. The viewer looks towards negative Y. Z is up.
+// The centre of the lens lies on the line of the undisturbed surface.
+const eye=(()=>{
+ const ey=820,ez=328,F=1540,wall=-340
+ const c=ey/hypot(ey,ez-40),s=(ez-40)/hypot(ey,ez-40)
+ const ox=W/2,oy=530
+ function pt(x,y,z){
+  const depth=c*(ey-y)+s*(ez-z)
+  return [ox+x*F/depth,oy+(c*(ez-z)-s*(ey-y))*F/depth]
+ }
+ function ray(u,v){
+  v=(v-oy)/F
+  return [(u-ox)/F,-c+s*v,-s-c*v]
+ }
+ function skyAt(u,v){
+  const [x,y,z]=ray(u,v),t=(wall-ey)/y
+  return [x*t,ez+t*z]
+ }
+ // Mirror the eye ray's intersection with the vertical painted panel
+ // across the local water plane. Its normal has no Y component, so
+ // reflection does not change the distance travelled along Y.
+ function reflected(x,z,m,a){
+  const r=2*(z-m*x-a)/(1+m*m)
+  return [x+m*r,z-r]
+ }
+ const paintScale=2,tw=1400*paintScale,th=1040*paintScale
+ let texture,buffer,sheet
+ function pigment(){
+  if(!texture){
+   const pic=paper(()=>group(700,240,paintedSky),1400,1040,paintScale)
+   texture=pic.getContext('2d').getImageData(0,0,tw,th).data
+  }
+  return texture
+ }
+ function direct(){
+  const k=2,w=W*k,h=397*k,tex=pigment(),dst=surface(1,w,h)
+  const im=dst.createImageData(w,h),rgb=im.data
+  for(let y=0,o=0;y<h;y++){
+   const [x,z]=skyAt(.5/k,(y+.5)/k),dx=-x*2/(w-1)
+   const row=tw*clamp(Math.floor((580-z)*paintScale),0,th-1)
+   for(let u=0;u<w;u++){
+    const q=4*(row+clamp(Math.floor((x+dx*u+700)*paintScale),0,tw-1))
+    rgb[o++]=tex[q];rgb[o++]=tex[q+1];rgb[o++]=tex[q+2];rgb[o++]=255
+   }
+  }
+  dst.putImageData(im,0,0)
+  return dst.canvas
+ }
+ function wet(curve,k){
+  const {x0,a:z,L:dx,N,scale,d:sl}=curve
+  const tex=pigment()
+  const w=W*k,h=212*k,y0=433
+  if(!sheet||sheet.canvas.width!==w){sheet=surface(1,w,h);buffer=sheet.createImageData(w,h)}
+  const dst=buffer.data
+  dst.fill(0)
+  const xw=Float64Array.from(z,(v,i)=>x0+dx*i)
+  for(let row=0;row<h;row++){
+   const v=(y0+(row+.5)/k-oy)/F
+   const dy=-c+s*v,dz=-s-c*v,skyT=(wall-ey)/dy,flat=ez+dz*skyT
+   const px=skyT/(k*F)
+   const zNorth=ez+(-140-ey)*dz/dy,zSouth=ez+(140-ey)*dz/dy
+   const perspective=F*k*dz
+
+   // Find the occupied screen span of each cell. At each pixel, intersect
+   // its eye ray with the quadratic and reflect in the local tangent.
+   const offset=ox*k-.5
+   for(let i=0;i<N;i++){
+    const first=z[i],second=z[i+1],x=xw[i],d=sl[i],m2=scale[i]
+    if(max(first,second)<zNorth-1||min(first,second)>zSouth+1)continue
+    const from=max(0,Math.ceil(offset+perspective*x/(first-ez)))
+    const end=min(w,Math.ceil(offset+perspective*(x+dx)/(second-ez)))
+    for(let j=from,t=4*(row*w+j);j<end;j++,t+=4){
+     const a=(j-offset)/perspective
+     let u=(a*(first-ez)-x)/(1-a*(d+m2*dx))
+     for(let it=0;it<2;it++)u-=(u+x-a*(first-ez+u*(d+m2*u)))/(1-a*(d+2*m2*u))
+     const water=first+u*(d+u*m2)
+     if(water<zNorth||water>zSouth)continue
+     const m=d+2*m2*u,p=(j-offset)*px
+     const r=2*(flat-water-m*(p-x-u))/(1+m*m)
+     const skyX=(p+m*r+700)*paintScale,skyY=(580-flat+r)*paintScale
+     const q=4*(clamp(skyY|0,0,th-1)*tw+clamp(skyX|0,0,tw-1))
+     const tint=clamp(1+m*.92,.71,1.22)
+     dst[t]=tex[q]*.84*tint+4
+     dst[t+1]=tex[q+1]*.95*tint+13
+     dst[t+2]=tex[q+2]*.90*tint+19
+     dst[t+3]=255
+    }
+   }
+  }
+  sheet.putImageData(buffer,0,0)
+  return {image:sheet.canvas,top:y0,w:W,h:212}
+ }
+ return {pt,ray,skyAt,reflected,ey,ez,wall,direct,wet}
+})()
+
+// Continuous reconstruction with quadratic pieces meeting halfway between
+// finite volume samples. Reflection in a tangent line, measured in mm.
+const target=[-58,186]
+function profile(f,x0){
+ const y=f.eta,N=y.length,L=400/N
+ const a=new Float64Array(N+1),d=new Float64Array(N+1)
+ for(let i=0;i<=N;i++){
+  const l=1000*y[max(0,i-1)],r=1000*y[min(N-1,i)]
+  d[i]=(r-l)/L
+ }
+ for(let i=0;i<=N;i++)a[i]=40+1000*y[max(0,i-1)]+.5*L*d[i]
+ const scale=new Float64Array(N)
+ for(let i=0;i<N;i++)scale[i]=(d[i+1]-d[i])/(2*L)
+ function at(i,t){
+  const m=d[i]+2*scale[i]*t
+  return [a[i]+t*(d[i]+scale[i]*t),m]
+ }
+ return {x0,a,d,scale,L,N,at}
+}
+
+// Polynomials on a single cell in local mm. Find every real intersection
+// by first cutting at the zeros of the derivative, down to linear pieces.
+function plus(a,b,k=1){
+ const r=a.slice()
+ for(let j=0;j<b.length;j++)r[j]=(r[j]||0)+k*b[j]
+ return r
+}
+function times(a,b){
+ const r=Array(a.length+b.length-1).fill(0)
+ for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j]
+ return r
+}
+function zeros(coef,L){
+ while(coef.length&&abs(coef.at(-1))<1e-14)coef.pop()
+ if(coef.length<=1)return []
+ if(coef.length===2){
+  const x=-coef[0]/coef[1]
+  return x<0||x>L?[]:[x]
+ }
+ function val(t){
+  let u=0
+  for(let j=coef.length-1;j>=0;j--)u=u*t+coef[j]
+  return u
+ }
+ const s=[0,...zeros(coef.slice(1).map((v,i)=>v*(i+1)),L),L]
+ const out=[]
+ for(let i=1;i<s.length;i++){
+  let l=s[i-1],r=s[i],f=val(l),g=val(r)
+  if(abs(f)<1e-9)out.push(l)
+  if(f*g<0){
+   for(let k=0;k<40;k++){
+    const mid=.5*(l+r)
+    if((val(mid)>0)===(f>0))l=mid
+    else r=mid
+   }
+   out.push(.5*(l+r))
+  }
+ }
+ if(abs(val(L))<1e-9)out.push(L)
+ return out
+}
+
+// Polynomials on a single cell in local mm. Find every real intersection
+// by first cutting at the zeros of the derivative, down to linear pieces.
+function plus(a,b,k=1){
+ const r=a.slice()
+ for(let j=0;j<b.length;j++)r[j]=(r[j]||0)+k*b[j]
+ return r
+}
+function times(a,b){
+ const r=Array(a.length+b.length-1).fill(0)
+ for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j]
+ return r
+}
+function zeros(coef,L){
+ while(coef.length&&abs(coef.at(-1))<1e-14)coef.pop()
+ if(coef.length<=1)return []
+ if(coef.length===2){
+  const x=-coef[0]/coef[1]
+  return x<0||x>L?[]:[x]
+ }
+ function val(t){
+  let u=0
+  for(let j=coef.length-1;j>=0;j--)u=u*t+coef[j]
+  return u
+ }
+ const s=[0,...zeros(coef.slice(1).map((v,i)=>v*(i+1)),L),L]
+ const out=[]
+ for(let i=1;i<s.length;i++){
+  let l=s[i-1],r=s[i],f=val(l),g=val(r)
+  if(abs(f)<1e-9)out.push(l)
+  if(f*g<0){
+   for(let k=0;k<40;k++){
+    const mid=.5*(l+r)
+    if((val(mid)>0)===(f>0))l=mid
+    else r=mid
+   }
+   out.push(.5*(l+r))
+  }
+ }
+ if(abs(val(L))<1e-9)out.push(L)
+ return out
+}
+function glints(curve,X=target[0],Z=target[1]){
+ const hits=[],{x0,a,d,scale,L,N,at}=curve
+ for(let i=0;i<N;i++){
+  const x=x0+i*L,u=[x,1],m=[d[i],2*scale[i]],height=[a[i],d[i],scale[i]]
+  const above=plus([eye.ez],height,-1)
+  const B=plus(plus([Z],height,-1),times(m,[X-x,-1]),-1)
+  const base=plus(times(above,[X]),u,Z-eye.ez)
+  const coeff=plus(times(base,plus([1],times(m,m))),times(B,plus(times(m,above),u,-1)),2)
+  for(let t of zeros(coeff,L)){
+   const [z,M]=at(i,t),xp=x+t
+   const [xx,zz]=eye.reflected(X,Z,M,z-M*xp)
+   const q=(eye.ez-z)/(eye.ez-zz),y=eye.ey+q*(eye.wall-eye.ey)
+   if(q>0&&q<1&&abs(y)<=140&&abs(xp-q*xx)<1e-6&&(!hits.length||abs(xp-hits.at(-1).u)>1e-6))
+    hits.push({u:xp,z,y,m:M,screen:eye.pt(xp,y,z)})
+  }
+ }
+ return hits
+}
+
+function panorama(){
+ C.save()
+ tile(0,0,W,H,27,ink);C.clip()
+ C.drawImage(eye.direct(),0,0,W,397)
+ runner();frame()
+ C.restore()
+}
+function scallop(x,y,k){
+ group(x,y,()=>{
+  path('M0 -48Q23 -48 22 -31Q46 -27 35 -8L12 22Q17 31 0 28Q-17 31 -12 22L-35 -8Q-46 -27 -22 -31Q-23 -48 0 -48Z',coral,ink,3)
+  for(let j=-2;j<=2;j++)rule(0,18,15*j,-42+abs(j)*11,mahogany,3)
+  rule(-12,20,12,20,rice,3)
+ },k)
+}
+function tray(x,curve,k){
+ const z=curve.a
+ const at=(u,y,h)=>eye.pt(x+u,y,h)
+ const corners=h=>[at(-200,-140,h),at(200,-140,h),at(200,140,h),at(-200,140,h)]
+ const [A,B,D,E]=corners(51),base=corners(-3),[A0,B0,D0,E0]=base
+ const S=eye.pt(x,135,-13)
+ oval(S[0],S[1]-17,434,25,'#06152acd')
+ for(let side of [-1,1]){
+  const [u,y]=at(side*179,139,-7)
+  tile(u-32,y-9,64,22,9,mahogany,ink,3)
+  rule(u-25,y+6,u+25,y+6,copper,3)
+  const [h,v]=at(side*198,12,32)
+  group(h,v,()=>{
+   C.scale(side,1)
+   path('M-22 -32C66 -66 74 -2 38 20Q15 37 -21 39',null,ink,23)
+   path('M-22 -32C66 -66 74 -2 38 20Q15 37 -21 39',null,copper,15)
+   path('M-22 -36C66 -70 74 -6 38 16Q15 33 -21 35',null,butter,3)
+  })
+ }
+ poly(base.flat(),marine,ink,4)
+ poly([...A0,...A,...B,...B0],tide,ink,3)
+ for(let [p,t,d,e]of [[A,E,E0,A0],[B,D,D0,B0]])poly([...p,...t,...d,...e],ocean,ink,3)
+ rule(...A,...B,ink,13)
+ rule(...A,...B,butter,6)
+ let N=z.length-1
+ const f=[],r=[]
+ for(let i=0;i<=N;i++){
+  let u=i*400/N-200
+  f.push(...at(u,140,z[i]))
+  r.push(...at(u,-140,z[i]))
+ }
+ // A dark lining beneath the reflected surface.
+ poly([...r,...D,...D0,...E0,...E],marine)
+ const water=eye.wet(curve,k)
+ C.drawImage(water.image,0,water.top,water.w,water.h)
+ line(r,foam,2)
+ poly([...f,...D0,...E0],vgrad(E[1],E0[1],lagoon,marine,navy),ink,2)
+ line(f,rice,2.7)
+ for(let j=0;j<65;j++){
+  const X=-192+j*6
+  const main=j%4===0
+  rule(...at(X,140,8),...at(X,140,main?14:11),main?butter:foam,main?2.6:1.3)
+ }
+ for(let j=-9;j<=9;j++){
+  const [u,y]=at(j*19,140,24)
+  if(!j){scallop(u,y,.48);continue}
+  for(let d of [-1,1])path('M'+u+' '+y+'q'+(d*10)+' -12 '+(d*16)+' -2t'+d*2+' 9',null,foam,1.8)
+  dot(u,y,3,gold)
+ }
+ for(let [p,t]of [[E,D],[E0,D0],[A,E],[B,D]]){
+  rule(...p,...t,ink,13);rule(...p,...t,copper,9);rule(...p,...t,butter,2.5)
+ }
+ for(let [p,t]of [[E,E0],[D,D0]]){
+  rule(...p,...t,ink,21);rule(...p,...t,copper,15)
+  rule(...p,...t,gold,5)
+  rosette(p[0],p[1]+2,15)
+  dot(t[0],t[1]-1,7,ink,gold,2)
+ }
+ return water
+}
+function reading(f,quiet){
+ const x=229,y=808,w=782,S=4.65
+ tile(52,774,W-104,67,14,ink,copper,2)
+ print('At the surface',139,y-4,20,rice,'italic')
+ print('height in mm',139,y+18,16,foam)
+ for(let v of [-4,0,4]){
+  rule(x,y-v*S,x+w,y-v*S,v?'#4b5c77':slate,1.2)
+  print(v===4?'+4':v,x+w+25,y-v*S+6,15,butter)
+ }
+ const points=[]
+ for(let [i,v]of f.eta.entries())points.push(x+w*(i+.5)/f.eta.length,y-clamp(1000*v*S,-29,29))
+ C.save();tile(x,y-30,w,60,0,null);C.clip()
+ poly([...points,x+w,y+40,x,y+40],'#2597b074')
+ line(points,quiet?glow:foam,3.6)
+ C.restore()
+ print((f.height*1000).toFixed(2),1096,y+6,20,quiet?butter:rice,'bold')
+}
+function paintTrip(j,t,k=1,finder=false){
+ const f=j.frames[t],x=1000*(f.x-j.score.distance*.5),curve=profile(f,x-200)
+ const sky=paintTrip.view||(paintTrip.view=paper(panorama,W,H,2))
+ C.drawImage(sky,0,0,W,H)
+ C.save();tile(0,0,W,H,27,null);C.clip()
+ const water=tray(x,curve,k)
+ if(finder)starFinder(curve,glints(curve),water)
+ reading(f,j.quiet&&t>=j.end)
+ surround();C.restore()
+}
+
+function starFinder(curve,hits,water){
+ const home=eye.pt(target[0],eye.wall,target[1])
+ const mark=(x,y,r,c)=>{
+  dot(x,y,r+1,null,ink,3)
+  dot(x,y,r,null,c,1.7)
+  for(let i=0;i<4;i++)group(x,y,()=>rule(0,r+3,0,r+8,c,2.5),1,i*PI/2)
+ }
+ mark(...home,29,glow)
+ if(!hits.length)return
+ const mid=hits[Math.floor(hits.length/2)].screen
+ const x=(hits[0].screen[0]+hits.at(-1).screen[0])*.5,y=mid[1]
+ C.save();C.setLineDash([6,8])
+ rule(home[0],home[1]+35,x,y-12,butter,2.2)
+ C.restore()
+ const factor=min(5.4,210/(abs(hits.at(-1).screen[0]-hits[0].screen[0])+8))
+ for(let q of hits)dot(...q.screen,6,null,rice,2)
+ group(966,211,()=>{
+  dot(3,5,156,'#11162f9a')
+  dot(0,0,152,gild(-153,306),ink,4)
+  dot(0,0,139,ink,rice,2)
+  for(let i=0;i<48;i++)dot(146*cos(i*U/48),146*sin(i*U/48),2.5,plum)
+  circlip(0,0,134,()=>{
+   C.imageSmoothingQuality='high'
+   C.drawImage(water.image,-x*factor,(water.top-y)*factor,W*factor,water.h*factor)
+   for(let q of hits){
+    const u=(q.screen[0]-x)*factor,v=(q.screen[1]-y)*factor
+    mark(u,v,14,glow)
+   }
+  })
+  tile(-78,108,156,44,17,ink,butter,2)
+  print(hits.length+' '+(hits.length===1?'glint':'glints'),0,139,27,rice,'italic')
+ })
+}
+
+const chapters=[
+ ['I','The washing','The girl in the yellow coat came in with a bucket. “For Grandmother,” she said. “She hasn’t been down to the sea since the steps went.”',
+  'I poured a little into a glass dish. Could we slide it to the other end of the sill and have the water stop when the dish did?',
+  'A pair of pushes four beats apart can put each other’s waves to sleep. The brakes can make a pair too.',
+  'The first thing she brought home was a red shirt, drying between two houses on the far side of the harbour.'],
+ ['II','The mail boat','“There’s a boat in it,” she said. “I should be careful. Somebody’s father is on that boat.”',
+  'This time the inside marks are neighbours. Try setting the wave a longer journey.',
+  'One push can answer one brake. The wave needs time to get to the other wall and back.',
+  'Then the sail of the mail boat, close enough to see the patch on it. She knew whose father had sewn it.'],
+ ['III','The lighthouse','“Hold still,” I said. She put her chin on the sill. The white line in the window stopped moving. Then it started up again.',
+  'The middle brake now comes first. Can you stop the dish twice? There are two quiet ways across.',
+  'Let one pair of like signs stand four beats apart. The other pair can be three crossings apart.',
+  'She brought the lighthouse. Grandmother put a thumbnail over it. Our own came on at once, through the thin pink nail.'],
+ ['IV','The first star','She saved the shortest journey for last. “You must come and help me with this one,” she said to Grandmother.',
+  'Let the dish stand a long time between two short journeys. Set the star down whole.',
+  'Start, stop, start, stop. Let the second little journey begin three crossings after the first.',
+  'Last, the very first star. It took both of them to carry it a distance smaller than my thumb.'],
+ ['Free','The long table','Four changes of speed, as much room between them as you please. Let a wave cross the dish in four beats. Let it come back in eight.',
+  'Choose nine to twenty-four beats. If you slide a mark onto the other one they exchange places.',
+  'For a quiet journey try ten beats. Put the middle push at five and the middle brake at six.']
+]
+const keeps=[null,null,null,null],places=[0,0,0,0]
+const s={page:0,at:0,soft:false,glass:false,free:Sea.address(16,1,8),star:null}
+let trip,motor=0
+const mm=x=>(1000*x).toFixed(2)+' mm'
+const score=()=>s.page===4?s.free:Sea.games[s.page][places[s.page]]
+function setup(){
+ for(let j=0;j<5;j++){
+  const z=document.createElement('button')
+  z.textContent=chapters[j][0]
+  z.onclick=()=>go(j)
+  z.setAttribute('aria-label',chapters[j][1])
+  $('shelf').append(z)
+  if(j===4)continue
+  const e=document.createElement('button')
+  e.append(document.createElement('b'),document.createElement('p'))
+  e.onclick=()=>{
+   go(j)
+   if(keeps[j]){s.soft=keeps[j].width===40;places[j]=keeps[j].place;resetBoard();jump(trip.end)}
+   $('stage').scrollIntoView({block:'start'})
+  }
+  $('cards').append(e)
+ }
+ updateCards()
+}
+function updateCards(){
+ const n=keeps.filter(Boolean).length
+ for(let j=0;j<4;j++){
+  const k=keeps[j],c=chapters[j]
+  $('shelf').children[j].dataset.home=!!k
+  const e=$('cards').children[j]
+  e.classList.toggle('full',!!k)
+  e.children[0].textContent=c[0]+'   ·   '+c[1]+(k?'   /   '+mm(k.score.distance):'')
+  e.children[1].textContent=k?c[5]:'Try the journey →'
+ }
+ $('progress').textContent=n+' of 4 home. '+(n===4?'Select a page to see how it travelled.':'A quiet landing keeps a page here.')
+ $('ending').hidden=n!==4
+ $('book').disabled=n!==4
+ if(n===4&&!$('endingArt').dataset.inked){
+  $('endingArt').getContext('2d').drawImage(paper(grandmother,980,430,2),0,0)
+  $('endingArt').dataset.inked='yes'
+ }
+}
+function row(f,label,data){
+ const el=document.createElement('div')
+ for(let text of [label,...data]){
+  const z=document.createElement('span')
+  z.textContent=text;el.append(z)
+ }
+ f.append(el)
+}
+function echoLine(q){
+ const f=$('fold')
+ f.replaceChildren()
+ const v=n=>n>0?'+'+n:n<0?'−'+abs(n):'·'
+ for(let i=0;i<q.n;i+=4){
+  row(f,(i+1)+'–'+min(i+4,q.n)+(i%8?'  flip':''),[0,1,2,3].map(k=>i+k>=q.n?'':v(q.marks[i+k]*(i%8?-1:1))))
+ }
+ row(f,'Left over',q.echo.map(n=>n?v(n):'0'))
+ $('ruleText').textContent=q.echo.some(Boolean)?'One or more columns have a wave left over.':'All four columns balance. The water can come to rest.'
+}
+function resetBoard(){
+ haltTrip()
+ const q=score()
+ trip=Sea.play(q,s.soft?40:20)
+ const [p,title,story,task]=chapters[s.page],free=s.page===4
+ $('address').textContent=free?'An experiment':'Journey '+p+'   ·   '+(s.page+1)+' of 4'
+ $('title').textContent=title;$('story').textContent=story;$('task').textContent=task
+ for(let [i,b]of [...$('shelf').children].entries())b.setAttribute('aria-pressed',s.page===i)
+ $('count').textContent=q.n+' beats'
+ $('goal').textContent=mm(q.distance)
+ $('time').max=trip.wait
+ $('soft').checked=s.soft
+ $('strip').replaceChildren()
+ q.marks.forEach((v,i)=>{
+  const e=document.createElement('button'),a=document.createElement('span')
+  a.textContent=i+1
+  e.append(a,document.createTextNode(v>0?'+':v<0?'−':'·'))
+  e.className=v>0?'push':v<0?'brake':''
+  e.setAttribute('aria-label','Go to beat '+(i+1)+', '+(v>0?'push':v<0?'brake':'glide'))
+  e.onclick=()=>{leaveStar();jump(i*Sea.beat)}
+  $('strip').append(e)
+ })
+ $('pairing').hidden=free;$('open').hidden=!free
+ if(!free){
+  const j=places[s.page],n=Sea.games[s.page].length
+  $('choice').max=n;$('choice').value=j+1
+  $('number').textContent=(j+1)+' of '+n
+  $('earlier').disabled=j===0;$('later').disabled=j===n-1
+ }else{
+  $('push').max=$('brake').max=q.n-1
+  $('length').value=q.n;$('push').value=q.b+1;$('brake').value=q.d+1
+  $('nb').textContent=q.n+' beats';$('pb').textContent=q.b+1;$('mb').textContent=q.d+1
+  const options=Sea.answers(q.n)
+  $('freeStatus').textContent=options.length?options.length+' quiet rhythm'+(options.length===1?'':'s')+' at this length.':'No quiet rhythm here. Try adding one beat.'
+ }
+ $('answer').disabled=!Sea.answers(q.n,free?null:q.offset).length
+ $('onward').textContent=s.page===4?'Home':'Next →'
+ $('viewer').textContent='Scrub through the last eight beats to watch the water after the dish stops.'
+ $('verdict').textContent='Ready on the sill'
+ $('advice').textContent='Carry to watch it move, or check the landing straight away.'
+ $('clueLine').textContent=''
+ $('response').dataset.quiet='false'
+ echoLine(q)
+ draw(0)
+}
+function result(){
+ const ok=trip.quiet
+ let note='The dish stops. In the next eight beats the water still moves up to '+mm(trip.after)+' from level.'
+ $('verdict').textContent=ok?'A quiet landing':'Water still travelling'
+ $('response').dataset.quiet=ok
+ if(ok){
+  note='Water and glass came to rest together.'
+  if(s.page<4&&!s.star){
+   keeps[s.page]={score:trip.score,place:places[s.page],width:trip.width}
+   updateCards()
+   note+=' '+(keeps.every(Boolean)?'The last page is open below.':chapters[s.page][1]+' is home.')
+  }
+ }
+ $('advice').textContent=note
+ $('viewer').textContent=note
+}
+function guide(){
+ const q=score()
+ const opts=Sea.answers(q.n,s.page===4?null:q.offset)
+ if(!opts.length)return
+ const m=opts.findIndex(p=>p.b===q.b&&p.d===q.d)
+ const next=opts[(m+1)%opts.length]
+ if(s.page===4)s.free=next
+ else places[s.page]=Sea.games[s.page].findIndex(p=>p.b===next.b)
+ resetBoard()
+ $('clueLine').textContent='Try marks '+(next.b+1)+' for the second push and '+(next.d+1)+' for the other brake.'
+}
+
+function grandmother(){
+ seed=862
+ tile(0,0,980,430,28,ink);C.save();C.clip()
+ box(0,0,980,430,plum)
+ // The sky with a thin rim of daylight left along the water
+ tile(170,-18,640,344,55,ink,copper,8)
+ tile(188,-6,604,316,26,vgrad(0,271,'#0f234d','#705c87','#e5807d','#ffe79d'),butter,2)
+ for(let i=0;i<380;i++){
+  const x=rnd(196,785),y=rnd(0,220)
+  if(i%39)dot(x,y,rnd(.45,1.2),butter)
+  else star(x,y,rnd(4,11),glow)
+ }
+ shine(483,83,28,rice)
+ crescent(580,60,29)
+ for(let i=0;i<30;i++){
+  const x=190+i*20,y=rnd(212,246)
+  box(x,y,22,68,pick([plum,navy,marine,rust]))
+  poly([x-2,y,x+10,y-11,x+22,y],ink)
+  for(let k of [3,12])box(x+k,y+5,6,11,butter)
+ }
+ box(190,258,600,60,marine)
+ for(let i=0;i<190;i++)oval(rnd(190,790),rnd(259,315),rnd(7,31),1.6,pick([foam,gold,tide,slate]))
+ fishingBoat(498,275,.64,-.07)
+ for(let x of [228,381,602,742]){rule(x,0,x,316,ink,13);rule(x,0,x,316,copper,3)}
+ for(let i=0;i<2;i++){
+  const x=i?825:155
+  path('M'+x+' 0q-109 130 -67 244l-42 115h198l-21 -113q35 -149 -68 -246',i?maroon:mahogany,ink,4)
+  for(let y=18;y<330;y+=44)for(let x0 of [-50,33])star(x+x0,y,14,coral)
+ }
+ // Granny, leaning on the table
+ group(693,141,()=>{
+  path('M-57 72Q-156 96 -135 237H135Q181 98 57 65Z',tide,ink,5)
+  for(let i=0;i<11;i++)rule(-104+23*i,109,-103+23*i,221,'#28837d',5)
+  dot(88,-57,47,'#d8d2b2',ink,5)
+  path('M-72 -20Q-71 -104 12 -87Q93 -71 72 15Q54 72 -2 71Q-74 65 -72 -20', '#e7a278',ink,5)
+  path('M-33 -56Q18 -25 28 9Q13 31 46 33Q85 36 90 -24Q87 -102 -8 -100Q-105 -102 -83 -2Q-45 -17 -33 -56',rice,ink,5)
+  for(let i=0;i<3;i++)path('M'+(-1+i*14)+' -84Q45 -58 49 -23',null,'#c49881',3)
+  dot(45,26,17,'#f2b381',ink,3)
+  dot(49,44,7,gold,ink,3)
+  for(let x of [-65,-18]){
+   dot(x,7,19,'#f6bf8599',ink,4)
+   path('M'+(x-9)+' 9q7 -10 16 0',null,ink,3)
+  }
+  rule(-45,5,-38,5,ink,4);rule(1,3,40,7,ink,4)
+  path('M-47 16L-55 31L-39 32M-38 45Q-24 49 -16 37',null,ink,3)
+  path('M-51 64Q-14 95 50 43L80 78Q53 107 -50 98Z',tomato,ink,4)
+  for(let x of [-19,13,45])dot(x,81,5,butter)
+  path('M45 119Q101 177 3 186H-97L-109 217H72Q166 217 130 136',marine,ink,5)
+  path('M-101 178Q-149 176 -162 202L-150 213L-109 209L-90 193Z','#f0b68c',ink,4)
+ },1,.14)
+ // A hood, the little hand, a single drop of sea
+ group(257,224,()=>{
+  path('M-51 17Q-100 45 -89 155H78Q83 65 51 18Z',gold,ink,5)
+  path('M-67 -30Q-80 -90 1 -102Q70 -98 71 -37Q77 3 42 24Q-5 47 -50 19Z','#ffba83',ink,5)
+  path('M-20 32Q-27 2 -34 -23L-17 -65L-6 -42L6 -61Q32 -66 40 -88Q-8 -105 -51 -70Z',ink)
+  path('M-49 30Q-101 -2 -86 -71Q-72 -122 5 -121L79 -88Q-9 -93 -26 -42Q-40 -10 -18 34L-46 52Z',butter,ink,5)
+  path('M-38 22Q-50 -52 10 -90',null,copper,4)
+  oval(23,-3,15,8,coral)
+  dot(37,-28,6,ink)
+  path('M59 -9L66 -2L58 0M34 15Q46 19 51 8',null,ink,3)
+  path('M-45 79Q-37 125 104 123L108 81Q48 90 21 62',gold,ink,5)
+  path('M100 84Q118 70 148 87L160 106Q135 121 106 114Z','#ffb675',ink,4)
+  rule(80,89,77,120,mahogany,4)
+ },1,-.065)
+ box(0,351,980,79,vgrad(352,430,copper,mahogany,plum))
+ for(let i=0;i<170;i++)oval(rnd(0,980),rnd(355,425),rnd(11,76),1.2,'#eaa85c48')
+ tile(315,344,350,55,6,marine,ink,5)
+ poly([309,334,673,334,665,369,315,369],night,butter,3)
+ for(let i=0;i<3;i++)shine(442+43*i,350+(i%2?6:-4),15,glow)
+ rule(318,390,662,390,foam,3)
+ for(let x of [333,649])rosette(x,376,16)
+ for(let j=0;j<5000;j++)box(rnd(0,980),rnd(0,430),rnd(.5,2),rnd(.5,1.6),'#f0b77d1c')
+ tile(8,8,964,414,20,null,butter,2)
+ C.restore()
+}
+
+const paperTint='#fff2d3'
+function stationery(w,h){
+ box(0,0,w,h,paperTint)
+ tile(22,22,w-44,h-44,23,null,mahogany,3)
+ tile(32,32,w-64,h-64,18,null,copper,1.4)
+ for(let x of [50,w-50])for(let y of [50,h-50])star(x,y,14,maroon)
+}
+function still(){
+ stationery(1380,1220)
+ print('S T I L L P O I N T      ✦      X V I I I',690,82,26,mahogany,'bold')
+ print('The Sea on the Sill',690,158,69,ink,'italic')
+ group(70,192,()=>paintTrip(trip,s.at,2,s.glass))
+ const z=trip.frames[s.at]
+ print('After '+(s.at*Sea.tick).toFixed(3)+' seconds    ·    '+mm(z.x)+' along the sill',690,1115,35,ink)
+ print('Push on '+[1,trip.score.b+1].join(' and ')+'     ✦     Brake on '+[trip.score.d+1,trip.score.n].join(' and ')+'     ✦     '+(trip.width===40?'Whole':'Half')+' beats',690,1164,26,maroon,'italic')
+}
+function markArrow(x,y,sgn){
+ group(x,y,()=>{
+  C.scale(1,sgn)
+  poly([0,-46,20,-12,6,-12,6,43,-6,43,-6,-12,-20,-12],ink)
+ })
+}
+function waveLetter(q){
+ box(0,0,1080,1512,'#ffffff')
+ print('S T I L L P O I N T      ✦      X V I I I',540,72,24,maroon,'bold')
+ print('Paper waves',540,148,69,ink,'italic')
+ print(q.n+' beats    ·    Push on 1 and '+(q.b+1)+'    ·    Brake on '+(q.d+1)+' and '+q.n,540,206,31,ink)
+ print('Keep the rectangle. The six rows fold like a fan.',540,264,27,mahogany,'italic')
+ tile(60,328,960,840,0,null,ink,2.6)
+ for(let c=0;c<4;c++){
+  if(c)rule(60+c*240,328,60+c*240,1168,'#7bb7ad',2)
+  for(let r=0;r<6;r++){
+   const v=4*r+c
+   print(v<q.n?v+1:'·',78+c*240,404+r*140,19,'#92a9ad')
+  }
+ }
+ for(let j=1;j<6;j++){
+  const y=328+j*140
+  C.save();C.setLineDash([11,12]);rule(60,y,1020,y,'#b48a83',1.9);C.restore()
+  for(let x of [38,1042])star(x,y,11,copper,1)
+ }
+ q.cuts.forEach(([i,sgn],lane)=>markArrow(60+240*(i%4)+48+lane*48,398+140*Math.floor(i/4),sgn))
+ print('Make the first fold away from you. Fold only across the dotted lines.',540,1239,27,ink)
+ print('Hold it to the window with the first four beats facing you.',540,1288,27,ink)
+ print('Read the four wide columns between the green lines.',540,1337,27,ink)
+ print('In each column, pair each up arrow with a down arrow.',540,1386,27,ink)
+ print('If all are paired, your little sea comes home still.',540,1456,31,maroon,'italic')
+}
+function paragraph(str,x,y,w,size){
+ const rows=[]
+ C.font=size+'px Georgia,serif'
+ for(let word of str.split(' ')){
+  if(!rows.length||C.measureText(rows.at(-1)+' '+word).width>w)rows.push(word)
+  else rows[rows.length-1]+=' '+word
+ }
+ rows.forEach((a,i)=>print(a,x,y+i*1.24*size,size,ink))
+}
+function album(){
+ stationery(1440,2010)
+ print('S T I L L P O I N T    ✦    X V I I I',720,85,25,maroon,'bold')
+ print('Four things she brought home',720,166,67,ink,'italic')
+ group(102,214,grandmother,1236/980)
+ print('“That’s it,” she said. “That’s the bit I missed.”',720,818,38,maroon,'italic')
+ for(let j=0;j<4;j++)group(73+661*(j%2),881+521*Math.floor(j/2),()=>{
+  const {score:q,width}=keeps[j]
+  tile(0,0,628,495,22,null,copper,2)
+  tile(17,17,594,211,12,ink);C.save();C.clip()
+  const [x,y,m]=[[-86,-175,1.54],[103,-199,1.45],[229,-144,1.31],[58,-142,1.6]][j]
+  group(313,120,()=>{C.scale(m,m);C.translate(x,y);paintedSky()})
+  C.restore()
+  print(chapters[j][0]+'   ·   '+chapters[j][1],314,274,35,maroon,'bold')
+  paragraph(chapters[j][5],314,318,566,26)
+  for(let i=0;i<16;i++){
+   const x=44+i*36,v=q.marks[i]
+   tile(x-15,402,31,33,4,v>0?butter:v<0?foam:navy)
+   print(v>0?'+':v<0?'−':'·',x,427,26,v?ink:rice,'bold')
+  }
+  print(mm(q.distance)+'   ·   '+(width===40?'Whole':'Half')+' beats   ·   Water at rest',314,469,23,marine,'italic')
+ })
+}
+function press(i){
+ jump(s.at)
+ const drawing=[still,()=>waveLetter(trip.score),album][i]
+ const size=[[1380,1220],[1080,1512],[1440,2010]][i]
+ const title=['The sea on the sill','Paper waves','Four things she brought home'][i]
+ const picture=paper(drawing,...size,2)
+ $('notice').textContent='Putting the harbour on paper…'
+ picture.toBlob(blob=>{
+  if(!blob){$('notice').textContent='The print could not be made.';return}
+  const url=URL.createObjectURL(blob),a=document.createElement('a')
+  a.href=url;a.download=title+'.png'
+  document.body.append(a);a.click();a.remove()
+  $('notice').textContent=title+' · PNG '+picture.width+' × '+picture.height
+  setTimeout(()=>URL.revokeObjectURL(url),15000)
+ },'image/png')
+}
+
+const narrow=matchMedia('(max-width:835px)')
+function draw(t){
+ const x=clamp(Math.round(t),0,trip.wait),f=trip.frames[x]
+ s.at=x
+ screen.setTransform(2,0,0,2,0,0)
+ screen.lineJoin='round';screen.lineCap='round'
+ screen.clearRect(0,0,W,H)
+ paintTrip(trip,x,motor?1:2,s.glass)
+ const curve=profile(f,(f.x-trip.score.distance*.5)*1000-200)
+ const count=glints(curve).length
+ $('time').value=x
+ const beat=Math.floor(x/Sea.beat)
+ $('beat').textContent=x>=trip.end?'After landing · '+((x-trip.end)/Sea.beat).toFixed(1)+' beats':'Beat '+(beat+1)+' / '+trip.score.n
+ $('clock').textContent=(x*Sea.tick).toFixed(2)+' s'
+ $('path').textContent=mm(f.x)
+ $('speed').textContent=Math.round(f.V*1000)+' mm/s'
+ $('stars').textContent=count
+ $('back').disabled=x===0;$('next').disabled=x===trip.wait
+ $('glass').setAttribute('aria-pressed',s.glass)
+ $('plate').setAttribute('aria-label',$('beat').textContent+'. '+mm(f.x)+' travelled, '+count+' star images. Largest surface displacement '+mm(f.height)+'.')
+ for(let [i,m]of [...$('strip').children].entries())m.classList.toggle('current',i===beat)
+ $('carry').textContent=motor?'Pause':x===trip.wait?'Replay':x===0?'Carry':'Resume'
+ if(x>=trip.end&&!s.star&&$('verdict').textContent==='Ready on the sill')result()
+}
+function haltTrip(){
+ cancelAnimationFrame(motor);motor=0
+ $('carry').textContent=trip&&s.at>=trip.wait?'Replay':s.at===0?'Carry':'Resume'
+}
+function jump(t){haltTrip();draw(t)}
+function leaveStar(restore=true){
+ if(!s.star)return
+ const old=s.star;s.star=null
+ $('prism').hidden=true;$('ordinary').hidden=false
+ $('split').textContent='See three stars ✦'
+ $('viewer').textContent='Scrub through the last eight beats to watch the water after the dish stops.'
+ s.glass=old.glass;s.soft=old.soft
+ if(restore){resetBoard();jump(old.at)}
+}
+function demo(){
+ haltTrip()
+ if(s.star)return leaveStar()
+ s.star={at:s.at,glass:s.glass,soft:s.soft}
+ $('prism').hidden=false;$('ordinary').hidden=true
+ s.glass=true;s.soft=false
+ trip=Sea.play(Sea.games[0][0],20)
+ $('split').textContent='Back to my dish'
+ $('viewer').textContent='A separate look at Journey I · rhythm 1. Compare the same moment with whole beats.'
+ $('soft').checked=false
+ $('time').max=trip.wait
+ $('sharp').setAttribute('aria-pressed',true);$('gentle').setAttribute('aria-pressed',false)
+ draw(820)
+}
+function carry(){
+ if(motor){jump(s.at);return}
+ const from=trip&&s.at>=trip.wait?0:s.at
+ const start=performance.now(),speed=+$('tempo').value
+ function frame(now){
+  const tick=from+max(0,now-start)*speed/(Sea.tick*1000)
+  if(tick>=trip.wait){jump(trip.wait);return}
+  motor=requestAnimationFrame(frame)
+  if(Math.round(tick)!==s.at)draw(tick)
+ }
+ motor=requestAnimationFrame(frame)
+ draw(from)
+}
+function go(page){
+ leaveStar(false);s.page=page;resetBoard()
+}
+function newChoice(j){
+ leaveStar(false)
+ places[s.page]=j
+ resetBoard()
+}
+function custom(key,value){
+ leaveStar(false)
+ let {n,b,d}=s.free
+ if(key==='length'){
+  n=value;b=min(b,n-2);d=min(d,n-2)
+  if(b===d)d=b-1
+ }else if(key==='push'){if(d===value-1)d=b;b=value-1}
+ else{if(b===value-1)b=d;d=value-1}
+ s.free=Sea.address(n,b,d)
+ resetBoard()
+}
+function runFromEdge(land){
+ leaveStar(false);resetBoard()
+ if(land)jump(trip.end)
+ else carry()
+ if(narrow.matches)$('stage').scrollIntoView({block:'start'})
+}
+function changeWidth(){
+ const t=s.at
+ s.soft=$('soft').checked;haltTrip()
+ if(s.star){
+  trip=Sea.play(Sea.games[0][0],s.soft?40:20)
+  s.glass=true;draw(820)
+  $('sharp').setAttribute('aria-pressed',!s.soft);$('gentle').setAttribute('aria-pressed',s.soft)
+  $('viewer').textContent=s.soft?'One star on the longer push. Compare the same instant with half beats.':'The same instant with shorter pushes. See the three rings.'
+ }else{resetBoard();draw(t)}
+ if(narrow.matches)$('stage').scrollIntoView({block:'start'})
+}
+const handlers={
+ sharp:()=>{$('soft').checked=false;changeWidth()},gentle:()=>{$('soft').checked=true;changeWidth()},return:()=>leaveStar(),
+ carry,back:()=>jump(s.at-Sea.beat),next:()=>jump(s.at+Sea.beat),start:()=>jump(0),land:()=>jump(trip.end),
+ try:()=>runFromEdge(false),check:()=>runFromEdge(true),
+ earlier:()=>newChoice(places[s.page]-1),later:()=>newChoice(places[s.page]+1),
+ onward:()=>go((s.page+1)%5),answer:()=>{leaveStar(false);guide()},clue:()=>{$('clueLine').textContent=chapters[s.page][4]},
+ glass:()=>{s.glass=!s.glass;draw(s.at)},split:demo,
+ picture:()=>press(0),paperGame:()=>press(1),book:()=>press(2)
+}
+for(let [name,fn]of Object.entries(handlers))$(name).onclick=fn
+$('choice').oninput=e=>newChoice(+e.target.value-1)
+for(let name of ['length','push','brake'])$(name).oninput=e=>custom(name,+e.target.value)
+$('time').oninput=e=>jump(+e.target.value)
+$('soft').onchange=changeWidth
+$('tempo').onchange=()=>{if(motor){haltTrip();carry()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)haltTrip()})
+window.addEventListener('pagehide',haltTrip)
+scene.onkeydown=e=>{
+ const k=e.shiftKey?1:Sea.beat
+ if(e.key==='ArrowLeft')jump(s.at-k)
+ else if(e.key==='ArrowRight')jump(s.at+k)
+ else if(e.key===' ')carry()
+ else return
+ e.preventDefault()
+}
+let hand=null
+scene.onpointerdown=e=>{
+ if(hand||e.button!==0)return
+ haltTrip()
+ hand={id:e.pointerId,x:e.clientX,at:s.at,drag:false};scene.setPointerCapture(e.pointerId)
+}
+scene.onpointermove=e=>{
+ if(!hand||e.pointerId!==hand.id)return
+ const dx=e.clientX-hand.x
+ if(!hand.drag&&abs(dx)<5)return
+ hand.drag=true
+ draw(hand.at+dx*trip.wait/scene.clientWidth)
+}
+scene.onpointerup=e=>{
+ if(!hand||e.pointerId!==hand.id)return
+ if(!hand.drag)handlers.glass()
+ hand=null
+}
+scene.onpointercancel=scene.onlostpointercapture=e=>{if(hand&&e.pointerId===hand.id)hand=null}
+setup();go(0)
+</script></body></html>

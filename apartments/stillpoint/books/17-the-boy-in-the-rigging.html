@@ -1,0 +1,1171 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>The Boy in the Rigging · Stillpoint XVII</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--navy:#0c162b;--panel:#142945;--text:#fff0ce;--muted:#b0cbe2;--red:#ff9079;--jade:#66e1ca;--rim:#385777;--gold:#ffd184}
+body{margin:0 auto;padding:0 clamp(15px,3.5vw,60px);max-width:1500px;background:radial-gradient(ellipse at 22% 10%,#1c3651,transparent 65%),var(--navy) fixed;color:var(--text);font:17px/1.49 Georgia,serif}
+header,.row,.pair,.scale,.rail,main,#areas,.colophon{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header{padding:24px 0 20px;border-bottom:1px solid #b08759}
+small,footer,.rail,.scale,label,output,.pair a,.hint,button,summary,.colophon,#areas{font:600 14px/1.4 system-ui,sans-serif}
+small,footer{text-transform:uppercase;letter-spacing:.21em;color:var(--gold);font-size:11px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:400;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(35px,4.25vw,60px);letter-spacing:-.03em}
+h2{font-size:clamp(24px,2.2vw,31px)}
+p{text-wrap:pretty;margin:9px 0}
+.colophon{flex-direction:column;align-items:flex-end;color:var(--gold);font-variant-numeric:tabular-nums}
+a{color:var(--jade);text-underline-offset:5px;text-decoration-color:#5ab7ae89}
+a:hover{color:var(--text)}
+main{align-items:flex-start;gap:clamp(20px,3vw,53px);padding:27px 0}
+#stage{position:sticky;top:14px;flex:1.89;min-width:0;text-align:center}
+#instruments{flex:1;min-width:365px}
+#instruments section{padding:16px 0;border-top:1px solid var(--rim);margin-top:16px}
+#instruments #mark{padding-bottom:0;margin-top:0}
+canvas{display:block;width:100%;height:auto}
+#plate,#chart{touch-action:none}
+#plate,#shore{border-radius:2.3%;box-shadow:0 20px 35px -22px #050719;cursor:grab}
+#plate:active{cursor:grabbing}
+#shore{cursor:default}
+#chart{cursor:crosshair;border:1px solid var(--rim);border-radius:6px;margin-top:12px}
+.scale{font-weight:400;color:var(--muted);font-size:12px;padding-top:4px}
+.row{margin:12px 0}
+.row button{flex:1}
+button{background:#193351;border:1px solid #4a6883;color:var(--text);padding:7px 11px;border-radius:9px;min-height:42px;cursor:pointer;touch-action:manipulation}
+button:disabled{color:#849cb1;cursor:default;border-color:#263f5c;background:#17283f}
+button:enabled:hover{border-color:var(--gold);color:var(--gold)}
+button:enabled:active{transform:translateY(1px)}
+button[aria-pressed=true],#save:enabled{border-color:var(--gold);background:var(--gold);color:#142139}
+button[aria-pressed=true]:hover,#save:enabled:hover{background:var(--text);color:#142139}
+:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
+#areas{justify-content:space-evenly;color:var(--muted);font-size:13px;margin:17px auto}
+#areas div{flex:1}
+#areas div:nth-child(2){border-inline:1px solid var(--rim)}
+#areas b{font:27px/1.4 Georgia;display:block;font-variant-numeric:lining-nums tabular-nums;color:var(--text)}
+#areas #lost,em{color:var(--red)}
+#areas #gained,i{color:var(--jade)}
+.hint{font-size:13px;font-weight:400;color:var(--muted)}
+.intro{font-size:clamp(17px,1.45vw,21px);line-height:1.37}
+.intro+.intro{margin-bottom:20px;font-style:italic;color:var(--gold)}
+input{margin:0;cursor:pointer;min-width:0;width:100%;accent-color:var(--gold);min-height:35px}
+.rail{margin:2px 0 9px;gap:12px}
+.rail button{padding:0;width:44px;min-height:36px;flex-shrink:0;font-size:20px;line-height:1}
+label{color:var(--muted)}
+output{font-variant-numeric:tabular-nums;color:var(--gold);font-size:16px}
+.link{background:transparent;color:var(--jade);min-height:36px;padding:4px 11px}
+#mark .pair{margin-top:6px}
+#save{flex-shrink:0}
+#reading{min-height:3em}
+#seals button{padding:7px 0;border-radius:50%;aspect-ratio:1;min-height:0;max-width:52px;font:19px Georgia}
+#seals button.full{background:#1a5159;color:var(--jade);border-color:var(--jade)}
+#seals button.target{box-shadow:0 0 0 3px var(--navy),0 0 0 5px var(--gold)}
+#clue{color:var(--gold);font-style:italic}
+#letters,#desk{max-width:945px;margin:auto}
+#letters{border-block:1px solid #bc8f56;padding:30px 0}
+#letters .pair h2{font-size:clamp(24px,4vw,45px)}
+#log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+#log button{padding:14px 20px;display:block;color:var(--muted);border:1px dashed var(--rim);background:#142439;text-align:left}
+#log button:hover{border-color:var(--gold)}
+#log button span{display:block;margin-bottom:8px;font:normal 19px/1.42 Georgia,serif}
+#log button.full{background:var(--text);color:#22223e;border-color:var(--gold)}
+#log button.full b{color:#8e352d}
+#lastPage{max-width:765px;margin:28px auto 4px}
+#lastPage canvas{margin-bottom:20px}
+#lastPage p{font-size:20px}
+details{padding:5px 0;border-bottom:1px solid var(--rim)}
+summary{cursor:pointer;color:var(--text);padding:14px 0;font-size:16px}
+summary::marker,summary:hover{color:var(--gold)}
+details[open]{padding-bottom:20px}
+#models{margin:18px 0}
+#fact{color:var(--gold)}
+footer{text-align:center;margin:30px 0 38px}
+@media(max-width:1050px){.row{gap:6px}button{font-size:13px;padding:7px}#instruments{min-width:341px}}
+@media(max-width:825px){
+ body{max-width:638px}
+ main{display:block;padding:14px 0}
+ #stage{position:static}
+ #instruments{min-width:0;margin-top:17px}
+ header{padding:15px 0;flex-wrap:wrap}
+ .colophon{flex:1 0 100%;flex-direction:row;align-items:center;font-size:13px;margin-top:5px}
+ #log{grid-template-columns:1fr}
+ #areas{margin:12px 0}
+ #areas b{font-size:22px}
+ #areas div{font-size:12px}
+ #seals button{max-width:48px}
+}
+@media(max-width:390px){
+ h1{font-size:30px}
+ .row{gap:5px}button{font-size:12px;padding:5px 4px}
+ #areas{gap:2px}#areas div{font-size:11px}
+ #seals button{font-size:15px}
+ #letters a{font-size:12px}
+ #letters .pair h2{font-size:23px}
+ .intro{font-size:16px}
+ #mark h2{font-size:22px}
+}
+#quick{display:none}
+@media(max-width:825px){#quick{display:flex;gap:6px}#quick button{flex:1}#capture:enabled{background:var(--gold);color:var(--navy)}}
+</style>
+<body>
+<header>
+<div><small>Stillpoint &nbsp; ✦ &nbsp; Book XVII</small><h1>The Boy in the Rigging</h1></div>
+<div class="colophon"><b id="kept"></b><a href="#letters">Read the log ↓</a></div>
+</header>
+<main>
+<div id="stage">
+ <canvas width="2320" height="1656" id="plate" tabindex="0" role="img" aria-describedby="how"></canvas>
+ <div class="row" id="compare">
+  <button id="then">Before</button><button id="now">After</button>
+  <button id="both">Both</button><button id="glass">Glass</button>
+ </div>
+ <div id="areas">
+  <div>Before only<b id="lost"></b></div><div>Common ink<b id="shared"></b></div><div>After only<b id="gained"></b></div>
+ </div>
+ <div id="quick"><button id="backLamp">Next light</button><button id="capture">Keep light</button></div>
+ <p class="hint" id="how">Drag on the sail to turn or lift the light. Tap the cloth to magnify a spot. Areas are in square units.</p>
+</div>
+<div id="instruments">
+ <small>From the last mail boat</small>
+ <p class="intro">“They’ve put the steps back wrong,” said the boy. We took the lantern all the way round the pier. On the sail the shadow matched our drawing from last winter exactly.</p>
+ <p class="intro">“Let me take it up the mast.”</p>
+ <div class="pair"><label for="turn">Bearing</label><output id="a" for="turn"></output></div>
+ <div class="rail"><button id="west" aria-label="Decrease bearing one degree">−</button><input id="turn" type="range" min="0" max="359" value="28"><button id="east" aria-label="Increase bearing one degree">+</button></div>
+ <div class="pair"><label for="lift">Lantern height</label><output id="b" for="lift"></output></div>
+ <div class="rail"><button id="down" aria-label="Lower light one degree">−</button><input id="lift" type="range" min="0" max="90" value="0"><button id="up" aria-label="Raise light one degree">+</button></div>
+ <div class="row" id="moves"><button id="low">Level</button><button id="high">Overhead</button><button id="round">One turn</button></div>
+ <section>
+  <div class="pair"><h2>Chart of the light</h2><button class="link" id="mapHelp" aria-expanded="false">Key</button></div>
+  <canvas id="chart" tabindex="0" width="1440" height="364" role="img" aria-label="Map of differences by angle. Use the arrow keys to move the lamp."></canvas>
+  <div class="scale"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+  <p class="hint">Touch the chart to steer. Height runs up from the horizon. Brighter patches of each colour mean more ink has moved.</p>
+  <div id="key" hidden>
+   <p>Dark blue means identical shadows. <em>Coral</em> marks a piece of the old shadow that disappeared. <i>Green</i> marks a new piece. Gold has some of each.</p>
+   <p>The chart has one address per whole degree. The red arrow on the little compass follows the beam. At 0° the light travels from left to right on the plan, at 90° from top to bottom.</p>
+  </div>
+ </section>
+ <section id="mark">
+  <small>On the sail now</small>
+  <div class="pair"><h2 id="found"></h2><button id="save">Keep light</button></div>
+  <p id="reading"></p>
+  <div id="seals" class="row" aria-label="Six lights in the log"></div>
+  <p class="hint" id="note" role="status">Keep this first light. Find six kinds of shadow to finish the letter.</p>
+  <div class="row"><button id="help">Next clue</button><button id="guide">Take me there</button></div>
+  <p id="clue" role="status"></p>
+ </section>
+</div>
+</main>
+<section id="letters">
+ <div class="pair"><h2>The harbour log</h2><a href="#stage">Back to the sail ↑</a></div>
+ <p>Each light uncovers a line. Select a line to revisit its bearing or ask for a clue.</p>
+ <div id="log"></div>
+ <div id="lastPage" hidden>
+  <canvas id="shore" width="1720" height="764" role="img" aria-label="Dawn. Wet footprints on the planks lead to a child with a bucket on the far side of the pier."></canvas>
+  <h2>At the top of the tide</h2>
+  <p>In the morning I took a boat hook and went round to the near side to count the steps. There were two on the right and one on the left. There had been one on the right and two on the left.</p>
+  <p>The carpenter came down in his slippers. “I’m sorry,” he said. “I can put it right by teatime.”</p>
+  <p>“Oh, leave them,” said my brother. “Look.”</p>
+  <p>On the new low step was a pair of very small wet footprints. There was a pause of about three steps and then another pair. Across the water from us a girl in a yellow coat was walking home with a bucket. Every few yards she put it down to look inside.</p>
+  <p>That was the first time I ever saw him old enough to remember something.</p>
+ </div>
+</section>
+<section id="desk">
+<details id="box"><summary>Look at the two piers</summary>
+<p>A little model from the parcels window. Each pier takes exactly 104 cubes of wood. Every post stands in the same place. The tops of just four posts have changed. Turn the model to check.</p>
+<canvas id="models" width="2000" height="940" role="img" aria-label="Twin models with the four posts at the centre marked. The diagonally taller pair switches to the other diagonal."></canvas>
+<label for="modelTurn">Turn the models together</label><input type="range" id="modelTurn" min="0" max="359" value="38">
+<p>In each plan, read the middle four squares like a little staircase. The old top row is 1, 2 and the bottom row is 2, 1. The new top row is 2, 1 and the bottom row is 1, 2. From directly overhead they cover the very same wood.</p></details>
+<details id="score"><summary>How the shadow works</summary>
+<p>Imagine a toy pier between two sheets of glass. The boy sets the direction of a distant light. The rays are parallel, and a flat screen stays square to them. The big sail shows the result enlarged to fit. A real lamp close to the pier would give a different picture.</p>
+<p>Anything along a ray stops it. Five timbers in a row can cast the same shadow as one. At sea level the two winters give the same outline for <strong>every</strong> bearing, including between the marks. The tall outside posts take turns hiding the little step. Looking straight down gives the same plan. Try something in between.</p>
+<p>In Both, dark ink is common to both years. The other colours mark the two differences. Add either difference to the common ink to get that winter’s area. The size on the cloth adjusts to the view. The figures below it are measured before enlargement, in squares the size of a post’s end.</p>
+<p>For an even trade, aim along the steps at 0° around and 45° up. Seen along each of those two short rows, a cube casts an extra strip one post wide and about 0.707 units high. One winter has the extra strip in the upper row on the plan. The next winter has it in the lower row. That’s how we lost a step without losing any shadow area.</p>
+<p id="fact"></p>
+<p>The chart is a finder. The sail is calculated separately by cutting the projected posts into narrow strips wherever any edges meet and measuring what overlaps. Tiny differences can be smaller than a screen pixel. Try Glass or a brighter patch of the chart.</p>
+<p>Arrow keys on the sail or chart move the light by one degree. With Shift they move ten. Press Enter there to keep a light. One turn stops after a circuit. With reduced motion you get a single step instead. The six places are yours to revisit and replace. Reload to put everything back. No progress is stored or sent anywhere.</p>
+</details>
+<details id="press"><summary>A letter for a window &amp; other prints</summary>
+<p>Save this night as a picture. Or make a folding experiment with the two shadows at your present bearing. Print on thin paper, fold on the dotted line with the ink outside and hold the two little stars together against a bright window.</p>
+<p>On their own the two drawings each have only one colour. Together the common ink darkens. Look for the leftover edges. Try a level light and a sloping light.</p>
+<div class="row"><button id="photo">Night picture</button><button id="leaf">Window fold</button><button id="album" disabled>Full log</button></div>
+<p class="hint" id="pressText" role="status">All three prints are PNG pictures. The full log opens after six lights.</p>
+</details>
+</section>
+<footer>Stillpoint &nbsp; ✦ &nbsp; The harbour after dark &nbsp; ✦ &nbsp; XVII</footer>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+// The sail is square to the rays. u points along the horizon.
+// Light travels along (cos a cos b, sin a cos b, -sin b).
+const Sounding=(()=>{
+ const {min,max,abs,cos,sin}=Math,R=Math.PI/180,eps=1e-10
+ const shore=[[2,1],[1,2],[-3,-2],[-2,-3],[3,-2],[-2,3],[-4,1],[1,-4],[4,-2],[-2,4],[-5,1],[1,-5],[5,-2],[-2,5],[-6,1],[1,-6],[6,-2],[-2,6],[-7,-2],[-2,-7],[7,-2],[-2,7],[-8,-2],[-2,-8],[8,-2],[-2,8],[-9,1],[1,-9]]
+ const posts=shore.map(([x,y])=>{const h=abs(x+.5)>2?3:4;return [x,y,h,h]})
+ for(let x of [-1,0])for(let y of [-1,0])posts.push([x,y,x===y?1:2,x===y?2:1])
+ const uniq=a=>a.sort((l,r)=>l-r).filter((v,i)=>!i||v-a[i-1]>eps)
+ const mix=(x,y,t)=>x+(y-x)*t
+ const trim=x=>abs(x)<eps?0:x
+ function view(a,b){
+  const c=trim(cos(R*a)),s=trim(sin(R*a)),h=trim(sin(R*b)),d=trim(cos(R*b))
+  const at=(x,y,z=0)=>[c*y-s*x,h*(c*x+s*y)+d*z]
+  return {at,c,s,h,d,depth:(x,y,z)=>-d*(c*x+s*y)+h*z}
+ }
+ function project(a,b,model=posts){
+  const frame=view(a,b),{at,d}=frame
+  const xs=[]
+  const boxes=model.map(([x,y,z,w])=>{
+   const q=[at(x,y),at(x+1,y),at(x+1,y+1),at(x,y+1)]
+   const edges=[]
+   for(let i=0;i<4;i++){
+    let [u,v]=q[i],[r,t]=q[(i+1)%4]
+    xs.push(u)
+    if(abs(r-u)>eps)edges.push({lo:min(u,r),hi:max(u,r),height:f=>mix(v,t,(f-u)/(r-u))})
+   }
+   return {edges,z:z*d,w:w*d}
+  })
+  const faces=[[],[],[],[]],area=[0,0,0,0],us=uniq(xs)
+  let least=Infinity,greatest=-Infinity
+  let widest=null,steps=0
+  // Between projected corners every bottom and top edge is a straight line.
+  for(let j=1;j<us.length;j++){
+   const l=us[j-1],r=us[j],mid=(l+r)/2
+   const events=[]
+   for(let q of boxes){
+    let low1=Infinity,low2=Infinity,high1=-Infinity,high2=-Infinity
+    for(let e of q.edges)if(e.lo<mid&&mid<e.hi){
+     const v=e.height(l),w=e.height(r)
+     low1=min(low1,v);low2=min(low2,w)
+     high1=max(high1,v);high2=max(high2,w)
+    }
+    if(!isFinite(low1))continue
+    events.push([low1,low2,1,1])
+    if(q.z===q.w)events.push([high1+q.z,high2+q.z,-1,-1])
+    else events.push([high1+q.z,high2+q.z,-1,0],[high1+q.w,high2+q.w,0,-1])
+   }
+   if(!events.length)continue
+   // Cut again where two of these lines exchange order.
+   const cuts=[0,1]
+   for(let k=0;k<events.length;k++)for(let i=0;i<k;i++){
+    const a=events[i][0]-events[k][0],b=events[i][1]-events[k][1]
+    if((a>eps&&b<-eps)||(b>eps&&a<-eps))cuts.push(a/(a-b))
+   }
+   const parts=uniq(cuts)
+   for(let k=1;k<parts.length;k++){
+    steps++
+    const f=parts[k-1],g=parts[k],u=mix(l,r,f),v=mix(l,r,g)
+    const center=e=>mix(e[0],e[1],(f+g)/2)
+    events.sort((p,q)=>center(p)-center(q))
+    let red=0,blue=0,bottom=null,ink=0
+    // Integrate each visible run once, however many posts overlap there.
+    for(let e of events){
+     red+=e[2];blue+=e[3]
+     const state=(red?1:0)|(blue?2:0)
+     if(ink===state)continue
+     if(ink&&center(e)-center(bottom)>eps){
+      const p=mix(bottom[0],bottom[1],f),q=mix(bottom[0],bottom[1],g)
+      const P=mix(e[0],e[1],f),Q=mix(e[0],e[1],g)
+      const value=(v-u)*((P-p)+(Q-q))/2
+      if(value>eps*eps){
+       least=min(least,p,q);greatest=max(greatest,P,Q)
+       area[ink]+=value
+       faces[ink].push([u,p,v,q,v,Q,u,P])
+       if(ink!==3&&(!widest||widest.value<value))widest={value,x:(u+v)/2,y:(p+q+P+Q)/4,ink}
+      }
+     }
+     ink=state;bottom=e
+    }
+   }
+  }
+  const different=area[1]+area[2]
+  return {frame,a,b,faces,area,different,steps,widest,box:[us[0],least,us.at(-1),greatest]}
+ }
+ function locate(result,x,y){
+  for(let m=1;m<=3;m++)for(let [u,p,v,q,,Q,,P] of result.faces[m]){
+   if(x<u||x>v)continue
+   const t=(x-u)/(v-u)
+   if(y>=mix(p,q,t)&&y<=mix(P,Q,t))return m
+  }
+  return 0
+ }
+ return {posts,project,locate,view}
+})()
+if(typeof module!=='undefined')module.exports=Sounding
+
+const W=1160,H=828,U=T,R=PI/180
+const black='#0d132b',ebony='#151933',sea='#163456',ocean='#10516a',deep='#0a2444'
+const jade='#078778',pop='#db4938',newLight='#52dfca',oldLight='#ff8f78',pollen='#ffe197'
+const warm='#ffedc1',mist='#7ad2d9',ash='#354567',steel='#407da1',wine='#792b40'
+const post='#5c3035',wood='#a84732',iron='#353253',pale='#fff1ce',rim='#bd7648'
+function glint(x,y,r,c=pollen){halo(x,y,r*1.65,c+'45');star(x,y,r,c)}
+function harbour(){
+ seed=9534
+ box(0,0,W,H,vgrad(0,490,black,'#12274d','#255483','#5b90a2','#b99194','#ffc68a'))
+ // Indigo cloud bank
+ for(let s=0;s<12;s++){
+  const pts=[-100,510]
+  const y=155+s*24
+  for(let x=-100;x<W+121;x+=5)
+   pts.push(x,y+24*sin(.013*x+s*.73)+15*sin(.037*x+s*11)+6*sin(.11*x+s)+rnd(-3,3))
+  poly([...pts,W+120,510],s%2?'#32305a26':'#94374b14')
+ }
+ for(let j=0;j<4800;j++){
+  const x=rnd(0,W),y=rnd(0,420)
+  if(j%81===0)glint(x,y,rnd(3,8))
+  else dot(x,y,rnd(.15,1.27),pick(['#fff7c788','#ace4fb9e','#d2ddfe78']))
+ }
+ // Moon between the shrouds
+ halo(1046,143,115,'#ffd6937a')
+ dot(1046,143,55,pollen)
+ dot(1046,143,51,warm)
+ for(let i=0;i<130;i++){
+  const a=rnd(0,U),r=rnd(17,43)
+  dot(1046+r*cos(a),143+r*sin(a),rnd(.7,5),'#efae6044')
+ }
+ for(let j=0;j<15;j++)group(rnd(-110,1053),rnd(147,352),()=>{
+  path('M0 0Q34 -7 41 -8T63 -11Q102 -38 141 -12Q168 -16 199 -8L307 0Z','#c07e8d61')
+  rule(30,4,266,4,'#ffe6a976',1.8)
+ },rnd(.47,1.4))
+ for(let j=0;j<3;j++){
+  let pts=[0,504]
+  for(let x=0;x<=W+10;x+=8)pts.push(x,387+j*30+24*sin(x*.02+j)+6*sin(.09*x+j*3)+rnd(-6,6))
+  poly([...pts,W,520],['#754461','#483656',ebony][j])
+ }
+ for(let j=0;j<58;j++)group(j*21,rnd(418,451),()=>{
+  box(0,0,21,57,pick([iron,wine,deep]))
+  poly([-3,0,10,-12,23,0],black)
+  for(let x of [3,12])for(let y of [5,16,27])box(x,y,4,7,pick([pollen,black,oldLight]))
+ })
+ box(0,465,W,H-465,vgrad(465,H,ocean,sea,deep,black))
+ for(let j=0;j<3000;j++){
+  const x=rnd(0,W),y=rnd(466,H)
+  const c=abs(x-1046)<rnd(15,78)?pick(['#ffca7688','#ffeeb693','#ee694e9b']):pick(['#96517645','#08c2b552','#83c7ce54','#111a3dbd'])
+  oval(x,y,rnd(1,34),rnd(.47,2.25),c)
+ }
+ for(let j=0;j<11;j++){
+  group(rnd(-82,1090),rnd(536,808),()=>{
+   path('M0 0q22 -20 44 0t44 0t44 0t44 0t44 0',null,'#74dbd865',2)
+  },rnd(.32,1.45))
+ }
+ // Light on a small breakwater
+ group(75,408,()=>{
+  path('M-36 37Q-17 0 -8 -16L17 -11Q25 16 69 36Z',black)
+  poly([-17,7,-10,-71,10,-71,17,7],warm,black,3)
+  poly([-14,-18,-12,-42,12,-42,14,-18],pop)
+  tile(-12,-95,24,24,3,pollen,black,5)
+  poly([-20,-96,0,-114,20,-96],wine,black,3)
+  rule(-19,-70,19,-70,black,6)
+  halo(1,-82,65,'#ffde7c9f')
+  glint(1,-82,22,pale)
+ })
+ for(let [x,y,k]of [[53,217,.74],[110,234,.65],[77,249,.42],[1124,282,.66],[1074,305,.42]])
+  group(x,y,()=>path('M-23 -1Q-8 -9 1 6Q12 -9 24 -4',null,black,4),k,-.23)
+ for(let j=0;j<5;j++){
+  const x=1000+j*41,y=492+j*29
+  tile(x,y,13,76,4,black);rule(x+1,y+23,x+11,y+23,rim,4)
+  oval(x+5,y+75,23,2,mist)
+ }
+ for(let i=0;i<6700;i++)box(rnd(0,W),rnd(0,H),rnd(.62,1.88),rnd(.46,1.31),'#edc68327')
+}
+function rope(x,y,X,Y,w=4,tint=rim){
+ rule(x,y,X,Y,black,w+3)
+ rule(x,y,X,Y,tint,w)
+}
+function cord(x,y,X,Y,d,c,w){
+ path('M'+x+' '+y+'Q'+(x+X)/2+' '+((y+Y)/2+d)+' '+X+' '+Y,null,c,w)
+}
+function support(){
+ for(let x of [190,970]){
+  tile(x-13,20,26,694,6,vgrad(0,650,wood,post,black),black,4)
+  rule(x-6,27,x-6,625,rim,3)
+  for(let j=0;j<17;j++)for(let y of [36,42])rule(x-13,j*37+y,x+13,j*37+y,black,3)
+  for(let d of [-1,1])rope(x,74,x+d*173,685,3)
+  dot(x,29,15,black,gold,3)
+  glint(x,29,11)
+ }
+ // Ratlines
+ for(let x of [98,172])rope(x,24,x,670,3,tanCord)
+ for(let y=88;y<665;y+=31)rope(98,y,172,y,4,tanCord)
+ cord(0,25,190,46,109,black,5)
+ cord(970,27,1160,59,118,black,4)
+ for(let j=0;j<10;j++){
+  const i=j%5,t=(i+.35)/5,x=(j<5?0:970)+190*t
+  const y=(j<5?25+21*t:27+32*t)+2*(j<5?109:118)*(1-t)*t
+  poly([x-10,y-3,x+11,y+1,x-4,y+35],[pop,pollen,jade,warm][j%4],black,2)
+ }
+ for(let y of [48,650]){
+  tile(166,y-9,827,18,7,post,black,4)
+  rule(172,y-3,986,y-3,rim,3.7)
+  for(let i=0;i<=14;i++)rope(234+i*49.6,y-8,239+i*49.6,y+(y<100?24:-23),4,pollen)
+ }
+ for(let x of [190,970])for(let y=87;y<635;y+=33){
+  rope(x-3,y,x===190?232:928,y+3,3,tanCord)
+ }
+ // Fixed square sail. Dark silhouettes belong to the two models.
+ tile(211,63,738,574,5,vgrad(63,638,'#c68651','#f0c98e',warm,'#e4aa68'),black,3)
+ tile(219,71,722,558,2,null,wine,2.5)
+ tile(225,77,710,546,1,null,wood,1)
+ for(let x=255;x<=915;x+=55){
+  rule(x,74,x,625,'#79482d22',1.2)
+  rule(x+2,74,x+2,625,'#fff2c340',1.3)
+ }
+ for(let s of [-1,1])for(let v of [-1,1])group(580+s*352,350+v*270,()=>{
+  C.scale(-s,-v)
+  path('M0 0H34L16 5L5 16L0 34Z',wine)
+  star(19,19,13,wood)
+ })
+ seed=381
+ for(let j=0;j<18000;j++)box(rnd(220,935),rnd(74,622),rnd(.65,2.6),rnd(.47,1.8),pick(['#73351914','#fff8bd35','#fe744d11']))
+}
+const tanCord='#c49467'
+function hull(){
+ for(let i=0;i<90;i++)oval(rnd(164,991),rnd(741,807),rnd(12,99),rnd(1,6),pick([black,'#77485967','#102443d4']))
+ // The keel, a white gunwale and a painted eye
+ path('M43 632Q302 687 970 656Q1051 653 1139 611L1088 693Q1063 753 925 764L226 764Q137 762 82 692Z',black,black,4)
+ path('M56 645Q316 704 973 669Q1075 662 1121 635L1104 663Q1027 693 944 696Q391 733 75 676Z',wine,gold,2.6)
+ path('M44 631Q398 703 969 655Q1051 652 1139 611',null,black,12)
+ path('M43 629Q398 701 969 653Q1051 650 1139 609',null,warm,4)
+ path('M119 705Q437 751 946 709Q996 707 1066 690L1048 710Q1032 747 902 753L240 753Q155 746 119 705',sea,rim,3)
+ for(let j=0;j<30;j++){
+  const t=j/29,x=110+936*t,y=669+21*t+110*t*(1-t)-15*t*t
+  dot(x,y-6,4,gold)
+ }
+ group(1056,676,()=>{
+  path('M-40 0Q-1 -31 40 0Q-3 27 -40 0',pale,black,3)
+  dot(0,0,12,jade,black,2.5);dot(0,0,5,black);dot(-3,-5,3,pale)
+ },1,-.23)
+ for(let i=0;i<15;i++)glint(240+i*47,739-8*cos(i*.48),i%2?4:8,mist)
+ for(let x of [151,974]){
+  oval(x,706,28,29,wood,black,4)
+  dot(x,705,20,sea,warm,8)
+  dot(x,705,10,black)
+  for(let m of [-1,1])rule(x-6,706+m*20,x+6,706+m*20,pop,8)
+ }
+ for(let j=0;j<35;j++){
+  const y=rnd(760,799)
+  group(rnd(-126,1160),y,()=>{
+   path('M0 0q23 -14 46 0t46 0t46 0t46 0',null,pick([steel,sea,ocean,mist]),1.8)
+  },rnd(.3,1))
+ }
+}
+function night(){
+ seed=8834
+ tile(0,0,W,H,25,black);C.save();C.clip()
+ harbour();support();hull()
+ tile(7,7,W-14,H-14,20,null,rim,1.7)
+ for(let x of [31,W-31])for(let y of [30,H-30])glint(x,y,14)
+ C.restore()
+}
+
+function lantern(x,y,k=1){
+ group(x,y,()=>{
+  halo(0,-4,82,'#fff082bc')
+  halo(0,-4,133,'#ff9f553d')
+  dot(0,-31,11,null,black,4)
+  path('M-20 21L-24 -20L22 -20L19 21Z',pollen,black,4)
+  tile(-27,18,53,10,4,post,black,3)
+  path('M-29 -21L-14 -34H14L29 -21Z',pop,black,4)
+  for(let X of [-11,11])rule(X,-20,X,20,wood,3)
+  glint(0,-1,31,pale)
+  dot(0,-2,6,'#fffef1')
+ },k)
+}
+function rigBoy(x,y,k,step){
+ // Both feet plant on actual ratlines. Each passes the other to gain two rungs.
+ function leg(right){
+  const t=step-(right?1:0),n=Math.floor(t/2),u=min(1,t-n*2)
+  const climb=right+2*n+2*u*u*(3-2*u)
+  const foot=(646-31*climb-y)/k-2
+  const ankleX=(right?24:-26)+8*sin(PI*u),ankleY=foot-15
+  const hipX=right?5:-16,hipY=65
+  const length=hypot(ankleX-hipX,ankleY-hipY)
+  const bend=sqrt(max(0,46*46-length*length/4))*(right?1:-1)
+  const kneeX=(ankleX+hipX)/2+bend*(ankleY-hipY)/length,kneeY=(ankleY+hipY)/2-bend*(ankleX-hipX)/length
+  const points=[hipX,hipY,kneeX,kneeY,ankleX,ankleY]
+  line(points,black,27);line(points,right?ash:deep,18)
+  group(ankleX,foot,()=>{
+   path('M-13 -24H10L13 -14Q30 -11 29 0H-13Z',black,black,2)
+   rule(-9,-9,17,-9,rim,3)
+  })
+ }
+ group(x,y,()=>{
+  // Hands closing on two ropes
+  path('M8 2Q18 4 21 -12L36 -57L50 -54L42 -2Q38 30 5 27Z',ash,black,4)
+  path('M37 -53Q32 -64 42 -76Q54 -81 55 -67Q54 -56 48 -52Z','#df8150',black,3)
+  for(let z of [-41,-30,-20])rule(34,z,46,z+4,warm,4)
+  // The feet find neighbouring rungs
+  leg(0);leg(1)
+  path('M-12 -2Q-31 4 -30 18L-37 76L22 73L31 39Q31 9 14 1Z',pale,black,5)
+  for(let i=0;i<4;i++)rule(-29-i*2,21+i*14,27-i*2,24+i*14,deep,7)
+  path('M-30 49Q-46 66 -71 54L-65 83L-35 89Z',post,black,4)
+  rule(-46,40,14,5,post,8);dot(-47,64,4,gold)
+  // Sleeve reaching up the ladder
+  path('M-13 17Q-29 32 -42 9L-48 -21L-62 -21Q-71 42 -43 51Q-24 62 -3 37',pale,black,5)
+  path('M-53 -17Q-74 -26 -64 -39L-59 -49Q-47 -55 -44 -43L-45 -32Q-37 -40 -35 -34L-42 -20Z','#ffbd78',black,4)
+  for(let i=0;i<4;i++)rule(-63+i*i,-7+15*i,-44+2*i*i,-9+i*13,deep,6)
+  // A muffler in the wind
+  path('M-15 -4Q-45 -17 -76 -6Q-99 0 -105 -23Q-93 -15 -92 -42Q-76 -23 -54 -29Q-29 -31 -12 -21Z',pop,black,4)
+  path('M-24 -19Q-1 -10 20 -16L24 2Q-5 15 -25 1Z',pop,black,4)
+  rule(-27,-9,15,-5,gold,2)
+  path('M-18 -48Q-18 -76 5 -75Q29 -73 28 -47L36 -37L29 -34Q27 -11 4 -11L-18 -16Z','#f8b877',black,4)
+  path('M-31 -67Q-43 -27 -17 -17L-6 -16L-4 -43L7 -53L12 -44L26 -65Z',black)
+  dot(-9,-34,9,'#ffb677',black,3)
+  dot(18,-43,3.4,black);oval(11,-32,8,4,'#dd6242')
+  path('M27 -26Q19 -23 16 -27',null,black,2)
+  path('M-38 -56Q-51 -69 -37 -87Q-11 -109 15 -84Q29 -74 30 -66Z',pop,black,4)
+  tile(-37,-70,69,13,5,wine,black,3)
+  dot(-16,-93,11,gold,black,3)
+  star(-15,-64,6,pollen)
+ },k)
+}
+function hoist(b){
+ const t=b*12/90,y=550-t*31
+ rope(67,57,67,y-97,2,rim)
+ rope(67,51,179,33,3)
+ dot(67,53,10,wood,black,3)
+ dot(67,53,4,pollen)
+ rigBoy(136,y,.72,t)
+ lantern(67,y-70,.71)
+}
+function dial(x,y,k,a,b){
+ group(x,y,()=>{
+  dot(0,0,64,black,rim,3)
+  dot(0,0,58,deep,pollen,1)
+  for(let i=0;i<36;i++)group(0,0,()=>rule(0,55,0,i%3?50:45,tanCord,i%3?1.5:3),1,i*U/36)
+  for(let i=0;i<4;i++)group(0,0,()=>{
+   poly([0,0,0,-43,8,-8],i%2?steel:warm)
+   poly([0,0,0,-43,-8,-8],i%2?deep:steel)
+  },1,i*PI/2)
+  group(0,0,()=>{
+   poly([-43,0,38,-5,37,5],oldLight,black,2)
+   poly([57,0,28,-13,30,13],pop,black,2)
+  },1,a*R)
+  dot(0,0,6,pollen,black,2)
+  dot(49*cos(b*R),-49*sin(b*R),4,newLight)
+ },k)
+}
+
+function littlePier(which,a){
+ const angle=R*a,c=cos(angle),s=sin(angle),k=22
+ const far=(x,y)=>y*c-x*s
+ const pt=(x,y,z)=>[k*(x*c+y*s),k*(.77*far(x,y)-.638*z)]
+ const tone=which===0?pop:jade
+ oval(0,0,k*10.2,k*10.2*.77,ocean,steel,2)
+ oval(0,0,k*9.95,k*9.95*.77,null,mist,1.1)
+ seed=1753
+ for(let i=0;i<200;i++){
+  const t=rnd(0,U),r=rnd(.4,9.12)
+  oval(k*r*cos(t),k*.77*r*sin(t),rnd(2,15),rnd(.4,1.6),pick(['#b4eece54','#419dad80','#092640a4']))
+ }
+ const order=Sounding.posts.slice().sort(([x,y],[u,v])=>far(x,y)-far(u,v))
+ for(let [x,y,h,g]of order){
+  const v=which?g:h,paint=h!==g
+  const around=[[x,y],[x+1,y],[x+1,y+1],[x,y+1]]
+  const cap=around.map(([x,y])=>pt(x,y,v))
+  const base=around.map(([x,y])=>pt(x,y,0))
+  oval(...pt(x+.5,y+.5,0),17,13,null,'#e6cf9277',1.5)
+  for(let j=0;j<4;j++){
+   const i=(j+1)%4,A=cap[j],B=cap[i],P=base[j],Q=base[i]
+   if(B[0]>A[0])continue
+   poly([...A,...B,...Q,...P],paint?(j%2?tone:which?'#044f57':wine):(j%2?post:rim),black,1.6)
+   for(let t of [.08,.15,.82,.88])
+    rule(A[0],A[1]*(1-t)+P[1]*t,B[0],B[1]*(1-t)+Q[1]*t,t<.5?pollen:black,1.25)
+   for(let m=0;m<2;m++){
+    const k=.34+m*.32
+    const y=A[1]*k+B[1]*(1-k),x=A[0]*k+B[0]*(1-k)
+    rule(x,y+6,x,y+(P[1]-A[1])*.69,'#0e12314a',1.2)
+   }
+  }
+  poly(cap.flat(),paint?which?newLight:oldLight:pollen,black,1.7)
+  const [X,Y]=pt(x+.5,y+.5,v)
+  if(paint)print(v,X,Y+4,13,black,'bold')
+  else oval(X,Y,5,3.5,null,wood,1.25)
+ }
+ group(168,144,()=>{
+  dot(0,0,60,black,gold,2)
+  for(let x=0;x<2;x++)for(let y=0;y<2;y++){
+   const h=1+Number((x===y)===!!which)
+   tile(-39+x*41,-39+y*41,37,37,4,h===1?warm:tone)
+   print(h,-21+41*x,-11+41*y,27,h===1?black:pale,'bold')
+  }
+ })
+}
+function drawModels(){
+ const a=+$('modelTurn').value
+ const canvas=paper(()=>{
+  tile(0,0,1000,470,29,black)
+  for(let j=0;j<2;j++){
+   const x=250+500*j
+   print(j?'After':'Before',x,42,31,j?newLight:oldLight,'italic')
+   group(x,240,()=>littlePier(j,a))
+  }
+  rule(500,40,500,430,steel,2)
+ },1000,470,2)
+ $('models').getContext('2d').drawImage(canvas,0,0)
+}
+function dawn(){
+ seed=103
+ tile(0,0,860,382,18,black);C.save();C.clip()
+ box(0,0,860,186,vgrad(0,185,'#597496','#efa389','#ffda93',warm))
+ halo(605,125,154,'#fffad4a6')
+ dot(605,125,70,warm)
+ for(let j=0;j<26;j++){
+  let y=rnd(14,152),x=rnd(-104,815)
+  oval(x,y,rnd(48,171),rnd(.44,3),'#ffebbd8b')
+ }
+ for(let j=0;j<2;j++){
+  let p=[0,188]
+  for(let i=0;i<=860;i+=10)p.push(i,112+j*28+14*sin(i*.029-j*3)+12*sin(i*.064)+rnd(-3,3))
+  poly([...p,860,188],j?'#716079':'#af7380')
+ }
+ for(let j=0;j<33;j++){
+  const x=28*j,y=rnd(132,165)
+  box(x,y,29,72,pick([post,wood,iron,wine]))
+  poly([x-2,y,x+12,y-11,x+30,y],ebony)
+  for(let X of [4,17])box(x+X,y+6,6,9,pollen)
+  if(j%4===2)rule(x+22,y-4,x+22,y-18,post,4)
+ }
+ box(0,180,860,202,vgrad(180,381,'#9a8a80','#467488',ocean,black))
+ for(let j=0;j<950;j++){
+  const x=rnd(0,860),y=rnd(182,382)
+  oval(x,y,rnd(2,41),rnd(.5,2.2),abs(x-605)<rnd(12,116)?pick([pollen,warm,'#de9071']):pick(['#86bcb87a','#2a4c698a','#ebc07653']))
+ }
+ for(let j=0;j<5;j++)group(477+j*37,61+sin(2*j)*14,()=>path('M-20 -6Q-5 -6 0 4Q8 -6 22 -4',null,ebony,3),.65-j*.052,-.21)
+ // Timber receding across the harbour and a sunlit road out
+ path('M147 265L816 185L860 184V199L180 322Z',post,black,3)
+ for(let x=0;x<11;x++){
+  const t=x/11,K=1-t*.65,X=125+703*t,Y=297-104*t
+  tile(X,Y,23*K,91*K,5,black);oval(X+11*K,Y+88*K,23*K,3,steel)
+ }
+ path('M117 262L811 178L860 177V192L127 305Z',rim,black,3)
+ for(let j=1;j<28;j++){
+  const u=j/28,t=(1.6*u-.6*u*u)
+  rule(117+712*t,262-85*t,128+732*t,305-113*t,post,1.7)
+ }
+ group(665,213,()=>{
+  // Child with a pail. She walks towards the sunlit end of the planks.
+  line([-10,-33,-8,-13,-17,-1],black,8);line([11,-32,19,-6,27,-6],black,8)
+  path('M-22 -74Q-9 -81 9 -76Q19 -66 25 -29L-30 -22Z',gold,black,3)
+  path('M-16 -78Q-27 -88 -20 -103Q-10 -116 3 -106Q13 -105 10 -85L20 -84L17 -78Q2 -68 -16 -78Z',pollen,black,3)
+  path('M-7 -69L-23 -49L-34 -55',null,black,14)
+  line([-7,-69,-23,-49,-34,-55],gold,9)
+  dot(-39,-54,5,'#ef9868',black,2)
+  path('M-52 -38Q-40 -67 -29 -38',null,black,2)
+  path('M-55 -39H-27L-31 -16H-50Z',pop,black,3)
+  rule(-53,-35,-29,-35,pollen,2)
+  path('M13 -80Q27 -66 53 -77L47 -67Q20 -57 3 -72Z',wine,black,2)
+ },.76,.12)
+ // Closest timbers and wet bare feet
+ for(let i=0;i<4;i++)group(10+i*89,260-i*11,()=>{
+  tile(-15,-44,41,160,8,post,black,3);oval(5,-44,21,9,tanCord,black,3)
+  for(let y of [-24,-18,-12])rule(-11,y,23,y+2,pollen,4)
+  rule(-5,1,-5,46,rim,3)
+ })
+ path('M-5 268L292 278L500 382H0Z',post,black,4)
+ for(let k=0;k<5;k++){
+  const v=267+k*25
+  poly([0,v,278+44*k,v+9,323+44*k,v+33,0,v+24],k%2?wood:rim,black,2.5)
+  for(let j=0;j<20;j++)oval(rnd(3,245+44*k),v+rnd(7,21),rnd(9,38),rnd(.3,1.14),'#ffc78747')
+ }
+ for(let j=0;j<4;j++)group(70+(j%2)*48+Math.floor(j/2)*143,336+(j%2)*17-Math.floor(j/2)*30,()=>{
+  if(!(j%2))C.scale(-1,1)
+  path('M-4 15Q-15 8 -8 -8Q0 -19 10 -11Q16 -4 6 5L7 12Q4 20 -4 15',deep)
+  for(let i=0;i<5;i++)dot(-9+i*5,-16+.52*(i-2)**2,3.1-i*.35,deep)
+ },j>1?.79:1,j%2?1.55:1.22)
+ for(let i=0;i<3300;i++)box(rnd(0,860),rnd(0,382),rnd(.55,2.8),rnd(.65,1.4),'#fff8d02e')
+ C.restore()
+ tile(7,7,846,368,16,null,warm,1.5)
+}
+
+const $=id=>document.getElementById(id)
+const tidy=n=>n<1e-8?'0':n<.0005?'<0.001':n.toFixed(3)
+const skyText=(a,b)=>String(a).padStart(3,'0')+'°  /  '+b+'°'
+const fillInk=[null,'#dd3f30','#00887e','#1d1d38']
+const colors=[gold,oldLight,newLight,pollen]
+function way(q){
+ const [u,v,x,y]=q.box
+ const scale=min(646/(x-u),415/(y-v))
+ return {s:scale,x:580-(u+x)/2*scale,y:349+(v+y)/2*scale}
+}
+// Use one path per ink so adjacent trapezoids leave no hairline gaps.
+function pigment(q,stamp,color,outline){
+ C.beginPath()
+ for(let m of stamp)for(let [a,b,c,d,e,f,g,h] of q.faces[m]){
+  C.moveTo(a,b);C.lineTo(c,d);C.lineTo(e,f);C.lineTo(g,h);C.closePath()
+ }
+ finish(color,outline,0.009)
+}
+function sailInk(q,x,y,k,mode=0,line=null){
+ C.save()
+ C.translate(x,y);C.scale(k,-k)
+ if(mode) pigment(q,[mode,3],fillInk[3],line)
+ else{
+  pigment(q,[1,2,3],fillInk[3],line)
+  for(let i=1;i<=2;i++)pigment(q,[i],fillInk[i])
+ }
+ C.restore()
+}
+function focus(q,mode,spot){
+ const {s,x,y}=way(q),r=132,X=973,Y=361
+ const u=spot?spot[0]:0,v=spot?spot[1]:q.frame.d*1.5
+ const cx=x+u*s,cy=y-v*s
+ const zoom=spot?202:67
+ C.save();C.setLineDash([5,5]);rule(cx,cy,X,Y,wine,2.6);C.restore()
+ dot(cx,cy,12,null,pale,1.4);dot(cx,cy,10,null,wood,2.2)
+ group(X,Y,()=>{
+  dot(3,7,r+16,'#0d1128aa')
+  dot(0,0,r+12,wood,black,4)
+  dot(0,0,r+6,gild(-142,282),warm,2.7)
+  dot(0,0,r-3,pale,black,5)
+  for(let j=0;j<36;j++)dot(r*cos(U*j/36),r*sin(U*j/36),2.1,black)
+  circlip(0,0,r-7,()=>{
+   sailInk(q,-u*zoom,v*zoom,zoom,mode)
+   const grad=C.createRadialGradient(0,0,84,0,0,r)
+   grad.addColorStop(0,'#10223a00');grad.addColorStop(1,'#11264568')
+   box(-r,-r,r*2,r*2,grad)
+   path('M-101 -35Q-87 -79 -44 -96',null,'#fffed77e',8)
+   for(let j=0;j<4;j++)group(0,0,()=>rule(0,105,0,125,tanCord,3),1,PI*j/2)
+  })
+ })
+}
+function theatre(q,mode=0,glass=false,spot=null){
+ const backdrop=theatre.scene||(theatre.scene=paper(night,W,H,2))
+ C.drawImage(backdrop,0,0,W,H)
+ const {s,x,y}=way(q)
+ const subtitle=['Both winters','Before the storm','After the storm'][mode]
+ print(subtitle,580,118,30,wine,'italic')
+ print(skyText(q.a,q.b),580,600,24,post,'bold')
+ for(let j of [-1,1]){
+  rule(580+j*104,592,580+j*201,592,post,1.9)
+  star(580+j*219,592,10,wine)
+ }
+ sailInk(q,x,y,s,mode)
+ hoist(q.b);dial(1032,561,.92,q.a,q.b)
+ if(glass)focus(q,mode,spot)
+}
+
+const chartData=Uint8Array.from(atob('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6Ofm5uXk5OPi4eHg397e3dzb29rZ2NfV1NPSUU9MSQAAAAAAAEBBQUJCQ0RDAEVGRkZFRURDQkRGSUtNTUxMS0tKSkpKSkpJys3P0dLV19na3N7f4OLj5Obn6Obk4+Hf3NrY1dHPjY6PlZmbnt/f3t3bmZiXlpWUk5KRkNDR0tTW2Nrb3NzcXN3e3+Dg4N/g4OHj5OTk5OXl5ebm5+fm5ubmpqSjoqGhoeHi4uPk5OXl5ufn6ejn5+bm5eTk4+Li4eDg397e3d3c2tnY1tXUUlBNSQBAQEFBQkJDQ0RERUVEAEZHSEhISEhHR0hJS01PT05OTU1MS0tKSUdEx83Q0tPV2Nnb3d7g4ePk5ebo6efl5OLg3tzZ19TRz4+QlZqeouPj4uDe3NqYmJeWlZTT0tLT1dbY2dvc3N3d3d7f4OHh4eHi4uTl5ubm5+fn5+jo6Ofn5+fnpqWko6Oi4uPj5OTl5ebn5+jo6ejn5+bm5eTk4+Li4eDg397e3d3c2tnY1tXUUlBNSQBAQEFBQkJDQ0RERUVEAEZHSEhISEhHR0hJS01PT05OTU1MTU1NTExKy87Q0tPV2Nnb3d7g4ePk5ebo6efl5OLg3tzZ19TRz4+QlZqdn+Dh4ODe3NqYmJeWlZTT0tLT1dbY2dvc3N3d3d7f4OHh4eHi4uTl5ubm5+fn5+jo6Ofn5+fnpqWko6Oi4uPj5OTl5ebn5+jo6eno6Ofn5ubl5OTj4+Li4eHg4N/e3dza2dfWVFFOSkFCQkJDQ0RERUVGRkZFAEdJSkpKSkpKSktMTU9SUVBPT05OTUxLSkhGys/R09TW2Nrc3t/h4uPl5ufo6ejm5ePh393b2dbU0ZCRlpqeoePk4+Lh393bmdjY19bW1tbW19jZ29zd3d7e3t/g4eLi4+Pj5Obn6Ojo6enp6enp6Ojo6Ojop6empaSk5OXl5ebm5+fo6Onp6eno6Ofn5ubl5OTj4+Li4eHg4N/e3dza2dfWVFFOSkFCQkJDQ0RERUVGRkZFAEdJSkpKSkpKSktMTU9SUVBPT09PT09PTk1MzM/R09TW2Nrc3t/h4uPl5ufo6ejm5ePh393b2dbU0ZCRlpqeoOHi4uLh393bmdjY19bW1tbW19jZ29zd3d7e3t/g4eLi4+Pj5Obn6Ojo6enp6enp6Ojo6Ojop6empaSk5OXl5ebm5+fo6Onp6urp6ejo5+fm5uXl5eTk4+Pi4uHg397c29nXVVJOSkNDQ0RERUVGRkdHR0dFAEdKS0xMTExMTU1OUFJUU1JRUVBQT05MSkpKzdDS1NXX2dvd3uDh4+Tl5+jp6unn5uTi4d/d29jW1NKSlpqeoeTk5OPj4uDe3Nra2dnZ2dna2tvb3N3e39/f3+Hi4+Pk5OXl5+jp6urq6uvr6urq6enp6ejoqKinpqbl5ubm5+fo6Ojp6erq6urp6ejo5+fm5uXl5eTk4+Pi4uHg397c29nXVVJOSkNDQ0RERUVGRkdHR0dFAEdKS0xMTExMTU1OUFJUU1JRUVFRUVFRUE9NzdDS1NXX2dvd3uDh4+Tl5+jp6unn5uTi4d/d29jW1NKSlpqeoePj4+Pj4uDe3Nra2dnZ2dna2tvb3N3e39/f3+Hi4+Pk5OXl5+jp6urq6uvr6urq6enp6ejoqKinpqbl5ubm5+fo6Ojp6erq6+vq6unp6ejo5+fn5ubl5eXk5OPi4N/e3NrYVlNPS0RERUVGRkdHSEhJSEdGAEhLTE5OTk5PT09QUlRVVFNTU1NSUlFQT05Oz9HT1dbY2tze3+Hi5OXm6Onq6+ro5+Xk4uDe3NrY1tTTl5ufouTl5eXl5OPi4N7c29vc3Nzd3t7f39/g4eHh4ePk5OXm5ufo6err7Ozs7Ozs6+vq6urp6enpqaiop+fn5+jo6Onp6enq6urr6+vq6unp6ejo5+fn5ubl5eXk5OPi4N/e3NrYVlNPS0RERUVGRkdHSEhJSEdGAEhLTE5OTk5PT09QUlRVVFRUVFRUU1NSUVBOz9HT1dbY2tze3+Hi5OXm6Onq6+ro5+Xk4uDe3NrY1tTTl5ufouTk5eXl5OPi4N7c29vc3Nzd3t7f39/g4eHh4ePk5OXm5ufo6err7Ozs7Ozs6+vq6urp6enpqaiop+fn5+jo6Onp6enq6urr7Ovr6+rq6unp6Ojo5+fn5ubl5eTj4uDf3dvaV1RRTEVGRkdHSEhJSUpKSUhGAElMTk9QUFBRUVFTVFZXVlZWVVVVVFRTUlHQ0NLU1tfZ293e4OHj5Obn6Onr7Ovp6Ofl5OLh397c2tnZm56ho+Xm5ubm5uXk4+Hg397e39/g4eHi4uPj4+Pk5OXm5+fo6enq6+zt7u7u7e3t7Ozr6+rq6urqqqmpqOjo6enp6erq6urr6+vs7Ovr6+rq6unp6Ojo5+fn5ubl5eTj4uDf3dvaV1RRTEVGRkdHSEhJSUpKSUhGAElMTk9QUFBRUVFTVFZXVlZWVlZWVVVUU1LQ0NLU1tfZ293e4OHj5Obn6Onr7Ovp6Ofl5OLh397c2tnZm56ho+Xm5ubm5uXk4+Hg397e39/g4eHi4uPj4+Pk5OXm5+fo6enq6+zt7u7u7e3t7Ozr6+rq6urqqqmpqOjo6enp6erq6urr6+vs7ezs7Ovr6urq6enp6Ojo5+fn5ubk4+Lg3t3bWFVSTkhHSEhJSUpKS0tLSklGQElNT1BRUlJSU1NUVldZWFhYWFhXV1ZVVFPR0tTV19ja3N3f4eLk5ebo6err7evq6ejn5uXj4uHg3t3d3qCjpebn6Ojo6Ofm5eTj4uLh4uLj5OTl5eXl5ubm5ufo6err6+vs7e7v7+/v7u7t7ezs6+vr6+vqqqqp6enp6urq6uvr6+vs7Ozs7ezs7Ovr6urq6enp6Ojo5+fn5ubk4+Lg3t3bWFVSTkhHSEhJSUpKS0tLSklGQElNT1BRUlJSU1NUVldZWFhYWFhXV1ZVVFPR0tTV19ja3N3f4eLk5ebo6err7evq6ejn5uXj4uHg3t3d3qCjpebn6Ojo6Ofm5eTj4uLh4uLj5OTl5eXl5ubm5ufo6err6+vs7e7v7+/v7u7t7ezs6+vr6+vqqqqp6enp6urq6uvr6+vs7Ozs7e3t7Ozs6+vr6urq6enp6ejo6Ofm5OPh4N7cWVdTT0pKSUlKSktMTExLS0lHREpNUFFTU1RUVFVWWFlbWlpaWllZWFhXVtTT09XX2Nnb3d7g4uPl5ufp6uvs7ezr6urp6Ofm5eTj4uHh4uOlpujo6erq6enp6Ofm5uXl5eXm5ubn5+fo6Ojo6Onr6+zt7e7u7/Dx8fDw7+/u7u3t7Ozs6+vrqqrq6urq6uvr6+vs7Ozs7e3t7e3t7Ozs6+vr6urq6enp6ejo6Ofm5OPh4N7cWVdTT0pKSUlKSktMTExLS0lHREpNUFFTU1RUVFVWWFlbWlpaWllZWFhXVtTT09XX2Nnb3d7g4uPl5ufp6uvs7ezr6urp6Ofm5eTj4uHh4uOlpujo6erq6enp6Ofm5uXl5eXm5ubn5+fo6Ojo6Onr6+zt7e7u7/Dx8fDw7+/u7u3t7Ozs6+vrqqrq6urq6uvr6+vs7Ozs7e3t7u7t7e3t7Ozs6+vr6urq6unp6ejn5eTi4d/dW1hVUUxMTEtLTExNTU1MTEtJR0xPUVNUVVVWVldYWltdXFxbW1taWllYV9XU1dfY2drc3t/h4uTl5+jp6+zt7u3s7Ovq6ejo5+bl5eTk5eWmqOnq6uvr6+vq6unp6ejo6Ojo6Ojp6erq6urq6uvs7e7v7/Dw8fHy8vHw8O/v7u7t7ezs7Ovrq6rq6+vr6+zs7Ozs7e3t7e7u7u7t7e3t7Ozs6+vr6urq6unp6ejn5eTi4d/dW1hVUUxMTEtLTExNTU1MTEtJR0xPUVNUVVVWVldYWltdXFxbW1taWllYV9XU1dfY2drc3t/h4uTl5+jp6+zt7u3s7Ovq6ejo5+bl5eTk5eWmqOnq6uvr6+vq6unp6ejo6Ojo6Ojp6erq6urq6uvs7e7v7/Dw8fHy8vHw8O/v7u7t7ezs7Ovrq6rq6+vr6+zs7Ozs7e3t7e7u7+7u7u7t7e3t7Ozs6+vr6+rq6uno5uXj4uDeXFlWUk5OTU1NTU5OTk5OTk1MS05RU1RVVldXWFlbXF1eXl5dXd1cW1pZ2NfW1tjZ2tvd3+Di4+Xm5+nq6+zu7+7t7ezr6+rq6ejo5+fn5+joqerr7Ozt7e3s7Ozr6+vr6urq6urr6+zs7Ozs7O3u7/Dx8fHy8vPz8/Ly8fDw7+7u7e3t7Ozrq+vr6+zs7Ozs7e3t7e7u7u7u7+7u7u7t7e3t7Ozs6+vr6+rq6uno5uXj4uDeXFlWUk5OTU1NTU5OTk5OTk1MS05RU1RVVldXWFlbXF1eXl5dXd1cW1pZ2NfW1tjZ2tvd3+Di4+Xm5+nq6+zu7+7t7ezr6+rq6ejo5+fn5+joqerr7Ozt7e3s7Ozr6+vr6urq6urr6+zs7Ozs7O3u7/Dx8fHy8vPz8/Ly8fDw7+7u7e3t7Ozrq+vr6+zs7Ozs7e3t7e7u7u7u7+/v7+7u7u7t7e3t7Ozs7Ozr6+rp5+bk4+HfXVpXVFFPT09PT09QUFBQUE9PTlFTVVZXWFlaW1xdXl9gYGBgYN/e3tzb2djX2Nna29ze4OHj5Obn6Orr7O3u7+/u7u3t7Ozr6+rq6unp6urq6+vs7e3u7+/v7u7u7u3t7e3t7O3t7e7u7u7v7/Dw8fLy8/Pz9PT09PPz8vLx8PDv7+7t7ezs6+zs7Ozt7e3t7e7u7u7v7+/v7+/v7+7u7u7t7e3t7Ozs7Ozr6+rp5+bk4+HfXVpXVFFPT09PT09QUFBQUE9PTlFTVVZXWFlaW1xdXl9gYGBgYN/e3tzb2djX2Nna29ze4OHj5Obn6Orr7O3u7+/u7u3t7Ozr6+rq6unp6urq6+vs7e3u7+/v7u7u7u3t7e3t7O3t7e7u7u7v7/Dw8fLy8/Pz9PT09PPz8vLx8PDv7+7t7ezs6+zs7Ozt7e3t7e7u7u7v7+/v8PDw7+/v7+7u7u7u7e3t7ezs7Ovq6Ofl4+LgXlxZVlNRUFBQUFFRUlJSUlJSUlRWV1hZWltcXV5fYGFiYmJiYuHh4N/e3dzb2tvb3N7f4eLk5efo6ers7e7v8PDv7+7u7u3t7ezs7Ozr7Ozs7e3t7u/v8PHx8fDw8PDv7+/v7+/v7/Dw8PHx8fLz8/T09PX19fX19fX08/Py8vHx8O/v7u3t7e3t7e3t7e7u7u7v7+/v7/Dw8PDw7+/v7+7u7u7u7e3t7ezs7Ovq6Ofl4+LgXlxZVlNRUFBQUFFRUlJSUlJSUlRWV1hZWltcXV5fYGFiYmJiYuHh4N/e3dzb2tvb3N7f4eLk5efo6ers7e7v8PDv7+7u7u3t7ezs7Ozr7Ozs7e3t7u/v8PHx8fDw8PDv7+/v7+/v7/Dw8PHx8fLz8/T09PX19fX19fX08/Py8vHx8O/v7u3t7e3t7e3t7e7u7u7v7+/v7/Dw8fDw8PDw7+/v7+7u7u7u7e3t7ezq6efm5OPhX11bWFVTUlJSUlJTU1NUVVVVVVdYWltcXV5eX2BhYmNjY2NjY+Pj4uLh4N/e3d7e3+Di4+Tl5+jp6uvs7e/w8fDw8PDv7+/v7u7u7u7u7u7u7+/v8PDx8fLy8/Ly8vLy8fHx8fHx8fLy8/P09PT19fX29vb29vb29vb19fT08/Ly8fHw8O/v7+/v7+/v7+/v7+/v8PDw8PDw8fDw8PDw7+/v7+7u7u7u7e3t7ezq6efm5OPhX11bWFVTUlJSUlJTU1NUVVVVVVdYWltcXV5eX2BhYmNjY2NjY+Pj4uLh4N/e3d7e3+Di4+Tl5+jp6uvs7e/w8fDw8PDv7+/v7u7u7u7u7u7u7+/v8PDx8fLy8/Ly8vLy8fHx8fHx8fLy8/P09PT19fX29vb29vb29vb19fT08/Ly8fHw8O/v7+/v7+/v7+/v7+/v8PDw8PDw8fHx8fDw8PDw7+/v7+7u7u7t7ezr6ujn5eTiYF5cWlhVVFNTU1NUVFVVVldYWFpbXF1eX2BhYWJjZGRkZWVlZeXl5OTj4uHg4ODh4uPk5ebn6Onq6+zt7u/w8fHx8fHw8PDw8PDw8PDw8PDw8PDx8fHy8/P09PX09PT08/Pz8/Pz9PT09fX29/f39/f39/f39/j49/f29vX19PTz8/Lx8fHw8PDw8PDw8PDw8PDw8fHx8fHx8fHx8fDw8PDw7+/v7+7u7u7t7ezr6ujn5eTiYF5cWlhVVFNTU1NUVFVVVldYWFpbXF1eX2BhYWJjZGRkZWVlZeXl5OTj4uHg4ODh4uPk5ebn6Onq6+zt7u/w8fHx8fHw8PDw8PDw8PDw8PDw8PDx8fHy8/P09PX09PT08/Pz8/Pz9PT09fX29/f39/f39/f39/j49/f29vX19PTz8/Lx8fHw8PDw8PDw8PDw8PDw8fHx8fHx8vLx8fHx8fDw8PDv7+/v7u7u7u3s6+no5uXjYmBeXFpYVVRUVFVVVVZXV1jZ2txeX2BhYmJjY2RlZWZmZmZmZ+fm5ubl5OTj4+Pj5OXm5+jp6uvs7e3u7/Dx8vLy8vLx8fHx8fHx8fHx8vLy8vLy8vPz9PT19fb29vb29fX19fX19fb29/f4+Pj5+fn5+fn5+fn5+Pj39/b29fX09PPz8vLy8vLy8vHx8fHx8fHx8vLy8vLy8vLx8fHx8fDw8PDv7+/v7u7u7u3s6+no5uXjYmBeXFpYVVRUVFVVVVZXV1jZ2txeX2BhYmJjY2RlZWZmZmZmZ+fm5ubl5OTj4+Pj5OXm5+jp6uvs7e3u7/Dx8vLy8vLx8fHx8fHx8fHx8vLy8vLy8vPz9PT19fb29vb29fX19fX19fb29/f4+Pj5+fn5+fn5+fn5+Pj39/b29fX09PPz8vLy8vLy8vHx8fHx8fHx8vLy8vLy8vLy8vLx8fHx8PDw8O/v7+/u7u7t6+rp5+blY2FgXlxaWFZVVVZWV1dY2drb293f4WJjY2RlZWZnZ2dnZ2hoaOjo6Ofn5ubl5eXm5ufo6erq6+zt7u7v8PHy8vLy8vLy8vLy8vLz8/Pz8/Pz8/P09PT19fb29vf3+Pj49/f39/f39/j4+Pj5+fn6+vr6+vr6+vr6+fn4+Pf39vb29fX09PTz8/Pz8/Pz8/Py8vLy8vLy8vLy8vLy8vLx8fHx8PDw8O/v7+/u7u7t6+rp5+blY2FgXlxaWFZVVVZWV1dY2drb293f4WJjY2RlZWZnZ2dnZ2hoaOjo6Ofn5ubl5eXm5ufo6erq6+zt7u7v8PHy8vLy8vLy8vLy8vLz8/Pz8/Pz8/P09PT19fb29vf3+Pj49/f39/f39/j4+Pj5+fn6+vr6+vr6+vr6+fn4+Pf39vb29fX09PTz8/Pz8/Pz8/Py8vLy8vLy8vLy8/Pz8vLy8vHx8fHx8PDw8O/v7+7t7Ovq6efmZGNhYF5cW1lYV1dX2Nna29zc3d/h4uPk5WZmZ2doaGlpaWlpaurq6enp6Ojn5+fo6Onq6uvs7e3u7+/w8fLy8/Pz8/Pz8/Pz8/T09PT09PT09fX19fX29vf3+Pj4+fn5+fn5+fn5+fn5+fn5+vr6+vv7+/v7+/v7+vr5+fj4+Pf39vb19fX19fT09PT09PT08/Pz8/Pz8/Pz8/Pz8vLy8vHx8fHx8PDw8O/v7+7t7Ovq6efmZGNhYF5cW1lYV1dX2Nna29zc3d/h4uPk5WZmZ2doaGlpaWlpaurq6enp6Ojn5+fo6Onq6uvs7e3u7+/w8fLy8/Pz8/Pz8/Pz8/T09PT09PT09fX19fX29vf3+Pj4+fn5+fn5+fn5+fn5+fn5+vr6+vv7+/v7+/v7+vr5+fj4+Pf39vb19fX19fT09PT09PT08/Pz8/Pz8/Pz9PPz8/Py8vLy8vHx8fHw8PDv7+/u7ezr6ujnZmRjYmBfXVxa2dnZ2tvc3d7f3+Hi5OXm5ufo6Glpampqampra+vr6+rq6urp6enq6uvs7O3t7u/v8PDx8vLz9PT09PT09PT09PT19fX19fX29vb29/f39/j4+fn6+vr7+/v7+vr6+vr6+vr6+vr7+/v7/Pz8/Pz7+/v6+vr5+fj49/f39/b29vb19fX19fX09PT09PT09PT09PPz8/Py8vLy8vHx8fHw8PDv7+/u7ezr6ujnZmRjYmBfXVxa2dnZ2tvc3d7f3+Hi5OXm5ufo6Glpampqampra+vr6+rq6urp6enq6uvs7O3t7u/v8PDx8vLz9PT09PT09PT09PT19fX19fX29vb29/f39/j4+fn6+vr7+/v7+vr6+vr6+vr6+vr7+/v7/Pz8/Pz7+/v6+vr5+fj49/f39/b29vb19fX19fX09PT09PT09PT09PT08/Pz8/Py8vLy8fHx8fDw8O/v7u3s6+roZ2ZlY2Jh39/e3d3d3d7f3+Dh4uPk5ebn6Onp6urr62tra2xsbOzs7Ozs7Ovr6+vs7O3t7u7v7/Dw8fHy8vP09PT09PX19fX19fX29vb29vb39/f3+Pj4+fn5+vr7+/v8/Pz8+/v7+vr6+vr6+/v7+/v8/Pz8/Pz8/Pz7+/v6+vn5+fj4+Pf39/f29vb29vb19fX19fX19PT09PT08/Pz8/Py8vLy8fHx8fDw8O/v7u3s6+roZ2ZlY2Jh39/e3d3d3d7f3+Dh4uPk5ebn6Onp6urr62tra2xsbOzs7Ozs7Ovr6+vs7O3t7u7v7/Dw8fHy8vP09PT09PX19fX19fX29vb29vb39/f3+Pj4+fn5+vr7+/v8/Pz8+/v7+vr6+vr6+/v7+/v8/Pz8/Pz8/Pz7+/v6+vn5+fj4+Pf39/f29vb29vb19fX19fX19PT09fT09PT08/Pz8/Ly8vLx8fHw8PDv7u7t7OvqaGdm5eTj4+Lh4eHh4OHh4uLj5OXm5+jp6uvr7Ozs7Ozs7W1tbe3t7e3t7e3t7e3u7u7v7+/w8PHx8vLz8/T09fX19fX19vb29vb29/f39/f4+Pj4+fn5+vr6+/v7/Pz8/Pz8/Pv7+/v7+/v7+/v7+/z8/Pz8/Pz8/Pz8/Pv7+/r6+vn5+fj4+Pj39/f39/b29vb29vX19fX19fT09PT08/Pz8/Ly8vLx8fHw8PDv7u7t7OvqaGdm5eTj4+Lh4eHh4OHh4uLj5OXm5+jp6uvr7Ozs7Ozs7W1tbe3t7e3t7e3t7e3u7u7v7+/w8PHx8vLz8/T09fX19fX19vb29vb29/f39/f4+Pj4+fn5+vr6+/v7/Pz8/Pz8/Pv7+/v7+/v7+/v7+/z8/Pz8/Pz8/Pz8/Pv7+/r6+vn5+fj4+Pj39/f39/b29vb29vX19fX19fX19fT09PTz8/Pz8vLy8vHx8fDw7+7u7ezr6uno6Ofm5uXl5OTk5OTk5OXm5ufo6err7Ozt7e3t7e3t7u7u7u7u7+/v7+/v7+/v7/Dw8PHx8vLy8/P09PT19fX29vb29vb39/f39/j4+Pj5+fn5+vr6+/v7+/v7+/z8/Pz8/Pz7+/v7+/v7+/v7+/z8/Pz8/Pz8/Pz8+/v7+/v7+/r6+vn5+fn4+Pj49/f39/f29vb29vb19fX19fT09PTz8/Pz8vLy8vHx8fDw7+7u7ezr6uno6Ofm5uXl5OTk5OTk5OXm5ufo6err7Ozt7e3t7e3t7u7u7u7u7+/v7+/v7+/v7/Dw8PHx8vLy8/P09PT19fX29vb29vb39/f39/j4+Pj5+fn5+vr6+/v7+/v7+/z8/Pz8/Pz7+/v7+/v7+/v7+/z8/Pz8/Pz8/Pz8+/v7+/v7+/r6+vn5+fn4+Pj49/f39/f29vb29vb19vX19fX19PT09PPz8/Py8vLx8fHw8O/v7u3s7Ovq6uno6Ojn5+fn5ufn5+jo6err6+zt7e7u7u7u7u7u7+/v7+/v8PDw8PDw8PHx8fHx8vLy8/Pz9PT09fX19vb29vf39/f3+Pj4+Pj5+fn5+vr6+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7/Pv7+/v7+/v7+/v7+/v7+/v7+/r6+vn5+fn4+Pj4+Pf39/f39vb29vX19fX19PT09PPz8/Py8vLx8fHw8O/v7u3s7Ovq6uno6Ojn5+fn5ufn5+jo6err6+zt7e7u7u7u7u7u7+/v7+/v8PDw8PDw8PHx8fHx8vLy8/Pz9PT09fX19vb29vf39/f3+Pj4+Pj5+fn5+vr6+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7/Pv7+/v7+/v7+/v7+/v7+/v7+/r6+vn5+fn4+Pj4+Pf39/f39vb29vb29vX19fX09PT08/Pz8vLy8vHx8fDw7+7u7e3s7Ovr6urq6enp6enp6urr6+zt7e7v7+/v7+/v7+/v8PDw8PDw8PDx8fHx8vLy8vPz8/Pz9PT09PX19fb29vb39/f3+Pj4+Pj5+fn5+vr6+vr6+vr7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v6+vr6+vr6+vn5+fn4+Pj4+Pf39/f29vb29vX19fX09PT08/Pz8vLy8vHx8fDw7+7u7e3s7Ovr6urq6enp6enp6urr6+zt7e7v7+/v7+/v7+/v8PDw8PDw8PDx8fHx8vLy8vPz8/Pz9PT09PX19fb29vb39/f3+Pj4+Pj5+fn5+vr6+vr6+vr7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v6+vr6+vr6+vn5+fn4+Pj4+Pf39/f29/b29vb19fX19PT08/Pz8/Ly8vLy8fHw8PDv7+7u7e3s7Ozs7Ovr6+zs7Ozt7e7v7+/v8PDw8PDw8PDw8PDw8fHx8fHx8fLy8vLy8/Pz8/T09PX19fX29vb29/f39/j4+Pj4+fn5+fn5+fn6+vr6+vr6+vr6+vv7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+vr6+vr6+vr6+vr5+fn5+fn5+fj4+Pj49/f39/b29vb19fX19PT08/Pz8/Ly8vLy8fHw8PDv7+7u7e3s7Ozs7Ovr6+zs7Ozt7e7v7+/v8PDw8PDw8PDw8PDw8fHx8fHx8fLy8vLy8/Pz8/T09PX19fX29vb29/f39/j4+Pj4+fn5+fn5+fn6+vr6+vr6+vr6+vv7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+vr6+vr6+vr6+vr5+fn5+fn5+fj4+Pj49/f39vb29vX19fX09PT09PPz8/Py8vLy8vHx8fDw8O/v7+7u7u7u7e3t7u7u7u/v8PDw8PDw8PHx8fHx8fHx8fHx8fHx8fLy8vLy8vLz8/Pz9PT09PT19fX19vb29vb39/f3+Pj4+Pj4+fn5+fn5+fn6+vr6+vr6+vr6+vr6+vv7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+vr6+vr6+vr6+vr6+vr5+fn5+fn5+fj4+Pj4+Pf39/f29vb29vX19fX09PT09PPz8/Py8vLy8vHx8fDw8O/v7+7u7u7u7e3t7u7u7u/v8PDw8PDw8PHx8fHx8fHx8fHx8fHx8fLy8vLy8vLz8/Pz9PT09PT19fX19vb29vb39/f3+Pj4+Pj4+fn5+fn5+fn6+vr6+vr6+vr6+vr6+vv7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+vr6+vr6+vr6+vr6+vr5+fn5+fn5+fj4+Pj4+Pf39/f29vb19fX19fT09PT09PPz8/Pz8/Ly8vLy8vHx8fDw8PDw8O/v7+/v7/Dw8PHx8fHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8/Pz8/Pz9PT09PT09fX19fX29vb29vf39/f3+Pj4+Pj4+fn5+fn5+fn5+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vn5+fn5+fn5+fj4+Pj4+Pf39/f39vb29vb19fX19fT09PT09PPz8/Pz8/Ly8vLy8vHx8fDw8PDw8O/v7+/v7/Dw8PHx8fHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8/Pz8/Pz9PT09PT09fX19fX29vb29vf39/f3+Pj4+Pj4+fn5+fn5+fn5+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vn5+fn5+fn5+fj4+Pj4+Pf39/f39vb29fX19fX19PT09PT08/Pz8/Pz8/Py8vLy8vLy8fHx8fHx8fHx8fHx8fHy8vLy8vLy8vLy8vLy8vLz8vLy8vLy8vLy8vLy8vLz8/Pz8/Pz8/T09PT09PX19fX19fX29vb29/f39/f4+Pj4+Pj4+fn5+fn5+fn5+fn6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr5+fn5+fn5+fn5+fj4+Pj4+Pj39/f39/b29vb19fX19fX19PT09PT08/Pz8/Pz8/Py8vLy8vLy8fHx8fHx8fHx8fHx8fHy8vLy8vLy8vLy8vLy8vLz8vLy8vLy8vLy8vLy8vLz8/Pz8/Pz8/T09PT09PX19fX19fX29vb29/f39/f4+Pj4+Pj4+fn5+fn5+fn5+fn6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr5+fn5+fn5+fn5+fj4+Pj4+Pj39/f39/b29vb19fX19PT09PT09PT08/Pz8/Pz8/Pz8/Pz8vLy8vLy8vLy8vLy8vLz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/T09PT09PT09PX19fX19fb29vb29/f39/f4+Pj4+Pj4+Pn5+fn5+fn5+fn5+fn5+fr6+vr6+vr6+vr6+vr6+vr6+fn5+fn5+fn5+fn5+fn5+Pj4+Pj4+Pj39/f39/b29vb29fX19fX19PT09PT09PT08/Pz8/Pz8/Pz8/Pz8vLy8vLy8vLy8vLy8vLz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/T09PT09PT09PX19fX19fb29vb29/f39/f4+Pj4+Pj4+Pn5+fn5+fn5+fn5+fn5+fr6+vr6+vr6+vr6+vr6+vr6+fn5+fn5+fn5+fn5+fn5+Pj4+Pj4+Pj39/f39/b29vb29fX19PT09PT09PT09PPz8/Pz8/Pz8/Pz8/Pz8/Pz8/Ly8vPz8/Pz9PT09PT09PT09PT09PT09PT09PTz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz9PT09PT09PT09PT19fX19vb29vb39/f39/f3+Pj4+Pj4+Pj4+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fj4+Pj4+Pj4+Pf39/f39/f29vb29vX19fX09PT09PT09PT09PPz8/Pz8/Pz8/Pz8/Pz8/Pz8/Ly8vPz8/Pz9PT09PT09PT09PT09PT09PT09PTz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz9PT09PT09PT09PT19fX19vb29vb39/f39/f3+Pj4+Pj4+Pj4+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fj4+Pj4+Pj4+Pf39/f39/f29vb29vX19fX09PT09PTz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz9PT09PT19fX09PT09PT09PT19fX09PT09PTz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/P09PT09PT09PX19fX19vb29vb39/f39/f39/j4+Pj4+Pj4+Pj4+Pn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+Pj4+Pj4+Pj4+Pj49/f39/f39/f29vb29vX19fX19PT09PT09PTz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz9PT09PT19fX09PT09PT09PT19fX09PT09PTz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/P09PT09PT09PX19fX19vb29vb39/f39/f39/j4+Pj4+Pj4+Pj4+Pn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+Pj4+Pj4+Pj4+Pj49/f39/f39/f29vb29vX19fX19PT08/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/T09PT09PX19fX19fX19fX19fX19fX19PT09PT09PPz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/P09PT09fX19fX29vb29vb29/f39/f39/f4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj39/f39/f39/b29vb29vb19fX19fT09PTz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/T09PT09PX19fX19fX19fX19fX19fX19PT09PT09PPz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/P09PT09fX19fX29vb29vb29/f39/f39/f4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj39/f39/f39/b29vb29vb19fX19fT09PTz8vPz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/P09PT09PT09fX19fb29vb29vb29vb29fX19fT09PT09PTz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8vPz8/P09PT09fX19fX19vb29vb29vf39/f39/f39/f3+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pf39/f39/f39/f39vb29vb29vX19fX19fT09PTz8/Pz8vPz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/P09PT09PT09fX19fb29vb29vb29vb29fX19fT09PT09PTz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8vPz8/P09PT09fX19fX19vb29vb29vf39/f39/f39/f3+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pf39/f39/f39/f39vb29vb29vX19fX19fT09PTz8/Pz8vLy8vLy8vLy8vLy8vPz8/Pz8/Pz8/Pz8/Pz8/T09PT09PT19fX19fb29vb39/f29vb29fX19fX09PT09PT08/Pz8/Pz8/Pz8/Pz8/Pz8vLy8vLy8vLy8vLy8vLy8/Pz8/T09PT09fX19fX19vb29vb29vb29/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/b29vb29vb29vX19fX19fT09PT08/Pz8/Ly8vLy8vLy8vLy8vLy8vPz8/Pz8/Pz8/Pz8/Pz8/T09PT09PT19fX19fb29vb39/f29vb29fX19fX09PT09PT08/Pz8/Pz8/Pz8/Pz8/Pz8vLy8vLy8vLy8vLy8vLy8/Pz8/T09PT09fX19fX19vb29vb29vb29/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/b29vb29vb29vX19fX19fT09PT08/Pz8/Ly8fHx8vLy8vLy8vLy8vLy8vLz8/Pz8/Pz8/Pz8/T09PT09PX19fX19vb29vb39/f29vb29vX19fX19PT09PT08/Pz8/Pz8/Pz8/Py8vLy8vLy8vLy8vLy8vHx8fLy8vLz8/Pz8/T09PT09fX19fX19fb29vb29vb29vb29vf39/f39/f39/f39/f39/f39/f39/f39vb29vb29vb29vb29fX19fX19fT09PT08/Pz8/Py8vLy8fHx8vLy8vLy8vLy8vLy8vLz8/Pz8/Pz8/Pz8/T09PT09PX19fX19vb29vb39/f29vb29vX19fX19PT09PT08/Pz8/Pz8/Pz8/Py8vLy8vLy8vLy8vLy8vHx8fLy8vLz8/Pz8/T09PT09fX19fX19fb29vb29vb29vb29vf39/f39/f39/f39/f39/f39/f39/f39vb29vb29vb29vb29fX19fX19fT09PT08/Pz8/Py8vLy8fHx8fHx8fHy8vLy8vLy8vLy8vLz8/Pz8/Pz8/T09PT09PX19fX19vb29vb29vb29vb29vX19fX19PT09PT08/Pz8/Pz8/Py8vLy8vLy8vLy8vLx8fHx8fHx8fHx8fLy8vLz8/Pz8/T09PT09PX19fX19fX19fb29vb29vb29vb29vb29vb29vb29vb29vb29vb29vb29vb29fX19fX19fX19PT09PT08/Pz8/Py8vLy8fHx8fHx8fHx8fHy8vLy8vLy8vLy8vLz8/Pz8/Pz8/T09PT09PX19fX19vb29vb29vb29vb29vX19fX19PT09PT08/Pz8/Pz8/Py8vLy8vLy8vLy8vLx8fHx8fHx8fHx8fLy8vLz8/Pz8/T09PT09PX19fX19fX19fb29vb29vb29vb29vb29vb29vb29vb29vb29vb29vb29vb29fX19fX19fX19PT09PT08/Pz8/Py8vLy8fHx8PDw8PHx8fHx8fHx8vLy8vLy8vLy8/Pz8/Pz8/P09PT09PT19fX19fb29vb29vb29vb29fX19fX09PT09PTz8/Pz8/Pz8/Ly8vLy8vLy8vHx8fHx8fHx8PDw8PDx8fHx8vLy8vLz8/Pz8/T09PT09PT09fX19fX19fX19fX19vb29vb29vb29vb29vb29vb29vX19fX19fX19fX19fT09PT09PT08/Pz8/Py8vLy8vHx8fHw8PDw8PHx8fHx8fHx8vLy8vLy8vLy8/Pz8/Pz8/P09PT09PT19fX19fb29vb29vb29vb29fX19fX09PT09PTz8/Pz8/Pz8/Ly8vLy8vLy8vHx8fHx8fHx8PDw8PDx8fHx8vLy8vLz8/Pz8/T09PT09PT09fX19fX19fX19fX19vb29vb29vb29vb29vb29vb29vX19fX19fX19fX19fT09PT09PT08/Pz8/Py8vLy8vHx8fHw7/Dw8PDw8PDx8fHx8fHx8vLy8vLy8vLz8/Pz8/Pz9PT09PT19fX19fX19fX19fX19fX19fX19fX09PT09PPz8/Pz8/Py8vLy8vLy8vHx8fHx8fHw8PDw8PDw7/Dw8PDx8fHx8vLy8vLz8/Pz8/Pz9PT09PT09PT09fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fT09PT09PT09PPz8/Pz8/Py8vLy8vHx8fHw8PDw7/Dw8PDw8PDx8fHx8fHx8vLy8vLy8vLz8/Pz8/Pz9PT09PT19fX19fX19fX19fX19fX19fX19fX09PT09PPz8/Pz8/Py8vLy8vLy8vHx8fHx8fHw8PDw8PDw7/Dw8PDx8fHx8vLy8vLz8/Pz8/Pz9PT09PT09PT09fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fT09PT09PT09PPz8/Pz8/Py8vLy8vHx8fHw8PDw7+/v7+/w8PDw8PDx8fHx8fHx8vLy8vLy8vPz8/Pz8/T09PT09PT09PT09PT09PT09PT09PT09PT09PT08/Pz8/Pz8vLy8vLy8vHx8fHx8fHw8PDw8PDv7+/v7+/v8PDw8PDx8fHx8vLy8vLy8/Pz8/Pz8/P09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PTz8/Pz8/Pz8/Ly8vLy8vHx8fHw8PDw8O/v7+/v7+/w8PDw8PDx8fHx8fHx8vLy8vLy8vPz8/Pz8/T09PT09PT09PT09PT09PT09PT09PT09PT09PT08/Pz8/Pz8vLy8vLy8vHx8fHx8fHw8PDw8PDv7+/v7+/v8PDw8PDx8fHx8vLy8vLy8/Pz8/Pz8/P09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PTz8/Pz8/Pz8/Ly8vLy8vHx8fHw8PDw8O/v7u7u7+/v7+/w8PDw8PDx8fHx8fHy8vLy8vLz8/Pz8/Pz8/T09PT09PT09PT09PT09PT09PT09PT08/Pz8/Pz8/Py8vLy8vLx8fHx8fHw8PDw8PDv7+/v7+7u7u7v7+/v8PDw8PDx8fHx8fLy8vLy8vLz8/Pz8/Pz8/Pz8/T09PT09PT09PT09PT09PT09PT09PT08/Pz8/Pz8/Pz8/Py8vLy8vLy8fHx8fHw8PDw8O/v7+/u7u7u7+/v7+/w8PDw8PDx8fHx8fHy8vLy8vLz8/Pz8/Pz8/T09PT09PT09PT09PT09PT09PT09PT08/Pz8/Pz8/Py8vLy8vLx8fHx8fHw8PDw8PDv7+/v7+7u7u7v7+/v8PDw8PDx8fHx8fLy8vLy8vLz8/Pz8/Pz8/Pz8/T09PT09PT09PT09PT09PT09PT09PT08/Pz8/Pz8/Pz8/Py8vLy8vLy8fHx8fHw8PDw8O/v7+/u7e7u7u7u7+/v7+/w8PDw8PDx8fHx8fLy8vLy8vLy8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Ly8vLy8vLy8fHx8fHw8PDw8PDv7+/v7+7u7u7u7e7u7u7v7+/v8PDw8PDx8fHx8fHx8vLy8vLy8vLy8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Ly8vLy8vLy8vHx8fHx8fHw8PDw8O/v7+/u7u7u7e7u7u7u7+/v7+/w8PDw8PDx8fHx8fLy8vLy8vLy8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Ly8vLy8vLy8fHx8fHw8PDw8PDv7+/v7+7u7u7u7e7u7u7v7+/v8PDw8PDx8fHx8fHx8vLy8vLy8vLy8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Ly8vLy8vLy8vHx8fHx8fHw8PDw8O/v7+/u7u7u7e3t7e7u7u7u7+/v7+/w8PDw8PHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vHx8fHx8fHx8PDw8PDv7+/v7+7u7u7u7e3t7e3t7e7u7u7v7+/v7/Dw8PDw8PHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vHx8fHx8fHx8PDw8PDw7+/v7+/u7u7u7e3t7e3t7e7u7u7u7+/v7+/w8PDw8PHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vHx8fHx8fHx8PDw8PDv7+/v7+7u7u7u7e3t7e3t7e7u7u7v7+/v7/Dw8PDw8PHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vHx8fHx8fHx8PDw8PDw7+/v7+/u7u7u7e3t7Ozs7e3t7e7u7u7u7+/v7+/w8PDw8PDw8fHx8fHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8vHx8fHx8fHx8fHx8fDw8PDw8PDv7+/v7+7u7u7u7e3t7ezs7Ozs7e3t7e7u7u7u7+/v7+/w8PDw8PDw8fHx8fHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8vHx8fHx8fHx8fHx8fDw8PDw8PDv7+/v7+7u7u7u7e3t7ezs7Ozs7e3t7e7u7u7u7+/v7+/w8PDw8PDw8fHx8fHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8vHx8fHx8fHx8fHx8fDw8PDw8PDv7+/v7+7u7u7u7e3t7ezs7Ozs7e3t7e7u7u7u7+/v7+/w8PDw8PDw8fHx8fHx8fHx8fHx8vLy8vLy8vLy8vLy8vLy8vLy8vHx8fHx8fHx8fHx8fDw8PDw8PDv7+/v7+7u7u7u7e3t7ezs6+vs7Ozs7e3t7e7u7u7u7u/v7+/v7/Dw8PDw8PDw8PDx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHw8PDw8PDw8PDw7+/v7+/v7u7u7u7u7e3t7ezs7Ozr6+vs7Ozs7e3t7e7u7u7u7u/v7+/v7/Dw8PDw8PDw8PDx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHw8PDw8PDw8PDw7+/v7+/v7u7u7u7u7e3t7ezs7Ozr6+vs7Ozs7e3t7e7u7u7u7u/v7+/v7/Dw8PDw8PDw8PDx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHw8PDw8PDw8PDw7+/v7+/v7u7u7u7u7e3t7ezs7Ozr6+vs7Ozs7e3t7e7u7u7u7u/v7+/v7/Dw8PDw8PDw8PDx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHw8PDw8PDw8PDw7+/v7+/v7u7u7u7u7e3t7ezs7Ozr6uvr6+vs7Ozs7e3t7e3t7u7u7u7u7+/v7+/v7+/v8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8O/v7+/v7+/v7+7u7u7u7u3t7e3t7ezs7Ozr6+vr6uvr6+vs7Ozs7e3t7e3t7u7u7u7u7+/v7+/v7+/v8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8O/v7+/v7+/v7+7u7u7u7u3t7e3t7ezs7Ozr6+vr6uvr6+vs7Ozs7e3t7e3t7u7u7u7u7+/v7+/v7+/v8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8O/v7+/v7+/v7+7u7u7u7u3t7e3t7ezs7Ozr6+vr6uvr6+vs7Ozs7e3t7e3t7u7u7u7u7+/v7+/v7+/v8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8O/v7+/v7+/v7+7u7u7u7u3t7e3t7ezs7Ozr6+vr6erq6uvr6+vr7Ozs7O3t7e3t7e3u7u7u7u7u7u/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7u7u7u7u7u7t7e3t7e3t7Ozs7Ovr6+vr6urq6erq6uvr6+vr7Ozs7O3t7e3t7e3u7u7u7u7u7u/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7u7u7u7u7u7t7e3t7e3t7Ozs7Ovr6+vr6urq6erq6uvr6+vr7Ozs7O3t7e3t7e3u7u7u7u7u7u/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7u7u7u7u7u7t7e3t7e3t7Ozs7Ovr6+vr6urq6erq6uvr6+vr7Ozs7O3t7e3t7e3u7u7u7u7u7u/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7u7u7u7u7u7t7e3t7e3t7Ozs7Ovr6+vr6urq6enp6erq6urr6+vr6+zs7Ozs7e3t7e3t7e3u7u7u7u7u7u7u7u7u7u7u7u7v7+/u7u7u7u7u7u7u7u7u7u7u7u7t7e3t7e3t7ezs7Ozs6+vr6+vq6urq6enp6enp6erq6urr6+vr6+zs7Ozs7e3t7e3t7e3u7u7u7u7u7u7u7u7u7u7u7u7v7+/u7u7u7u7u7u7u7u7u7u7u7u7t7e3t7e3t7ezs7Ozs6+vr6+vq6urq6enp6enp6erq6urr6+vr6+zs7Ozs7e3t7e3t7e3u7u7u7u7u7u7u7u7u7u7u7u7v7+/u7u7u7u7u7u7u7u7u7u7u7u7t7e3t7e3t7ezs7Ozs6+vr6+vq6urq6enp6enp6erq6urr6+vr6+zs7Ozs7e3t7e3t7e3u7u7u7u7u7u7u7u7u7u7u7u7v7+/u7u7u7u7u7u7u7u7u7u7u7u7t7e3t7e3t7ezs7Ozs6+vr6+vq6urq6enp6Ojo6enp6erq6urq6+vr6+vr7Ozs7Ozs7O3t7e3t7e3t7e3t7e3t7u7u7u7u7u7u7u7u7u3t7e3t7e3t7e3t7e3t7Ozs7Ozs7Ovr6+vr6+rq6urq6enp6ejo6Ojo6enp6erq6urq6+vr6+vr7Ozs7Ozs7O3t7e3t7e3t7e3t7e3t7u7u7u7u7u7u7u7u7u3t7e3t7e3t7e3t7e3t7Ozs7Ozs7Ovr6+vr6+rq6urq6enp6ejo6Ojo6enp6erq6urq6+vr6+vr7Ozs7Ozs7O3t7e3t7e3t7e3t7e3t7u7u7u7u7u7u7u7u7u3t7e3t7e3t7e3t7e3t7Ozs7Ozs7Ovr6+vr6+rq6urq6enp6ejo6Ojo6enp6erq6urq6+vr6+vr7Ozs7Ozs7O3t7e3t7e3t7e3t7e3t7u7u7u7u7u7u7u7u7u3t7e3t7e3t7e3t7e3t7Ozs7Ozs7Ovr6+vr6+rq6urq6enp6ejo5+fn6Ojo6Onp6enq6urq6urr6+vr6+vr7Ozs7Ozs7Ozs7Ozs7O3t7e3t7e3t7e3t7e3t7e3t7Ozs7Ozs7Ozs7Ozs7Ovr6+vr6+vq6urq6urp6enp6Ojo6Ofn5+fn6Ojo6Onp6enq6urq6urr6+vr6+vr7Ozs7Ozs7Ozs7Ozs7O3t7e3t7e3t7e3t7e3t7e3t7Ozs7Ozs7Ozs7Ozs7Ovr6+vr6+vq6urq6urp6enp6Ojo6Ofn5+fn6Ojo6Onp6enq6urq6urr6+vr6+vr7Ozs7Ozs7Ozs7Ozs7O3t7e3t7e3t7e3t7e3t7e3t7Ozs7Ozs7Ozs7Ozs7Ovr6+vr6+vq6urq6urp6enp6Ojo6Ofn5+fn6Ojo6Onp6enq6urq6urr6+vr6+vr7Ozs7Ozs7Ozs7Ozs7O3t7e3t7e3t7e3t7e3t7e3t7Ozs7Ozs7Ozs7Ozs7Ovr6+vr6+vq6urq6urp6enp6Ojo6Ofn5ubn5+fn6Ojo6Ojp6enp6enq6urq6urq6+vr6+vr6+vr6+vr7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ovr6+vr6+vr6+vr6+rq6urq6urp6enp6eno6Ojo6Ofn5+fm5ubn5+fn6Ojo6Ojp6enp6enq6urq6urq6+vr6+vr6+vr6+vr7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ovr6+vr6+vr6+vr6+rq6urq6urp6enp6eno6Ojo6Ofn5+fm5ubn5+fn6Ojo6Ojp6enp6enq6urq6urq6+vr6+vr6+vr6+vr7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ovr6+vr6+vr6+vr6+rq6urq6urp6enp6eno6Ojo6Ofn5+fm5ubn5+fn6Ojo6Ojp6enp6enq6urq6urq6+vr6+vr6+vr6+vr7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ovr6+vr6+vr6+vr6+rq6urq6urp6enp6eno6Ojo6Ofn5+fm5eXm5ubm5+fn5+fo6Ojo6Onp6enp6enp6urq6urq6urq6urr6+vr6+vr6+vr6+vr6+vr6+vr6+vq6urq6urq6urq6unp6enp6enp6Ojo6Ojn5+fn5+bm5ubl5eXm5ubm5+fn5+fo6Ojo6Onp6enp6enp6urq6urq6urq6urr6+vr6+vr6+vr6+vr6+vr6+vr6+vq6urq6urq6urq6unp6enp6enp6Ojo6Ojn5+fn5+bm5ubl5eXm5ubm5+fn5+fo6Ojo6Onp6enp6enp6urq6urq6urq6urr6+vr6+vr6+vr6+vr6+vr6+vr6+vq6urq6urq6urq6unp6enp6enp6Ojo6Ojn5+fn5+bm5ubl5eXm5ubm5+fn5+fo6Ojo6Onp6enp6enp6urq6urq6urq6urr6+vr6+vr6+vr6+vr6+vr6+vr6+vq6urq6urq6urq6unp6enp6enp6Ojo6Ojn5+fn5+bm5ubl5OTl5eXl5ubm5ubn5+fn5+jo6Ojo6Ojo6enp6enp6enp6enp6urq6urq6urq6urq6urq6urq6unp6enp6enp6enp6ejo6Ojo6Ojo5+fn5+fm5ubm5uXl5eXk5OTl5eXl5ubm5ubn5+fn5+jo6Ojo6Ojo6enp6enp6enp6enp6urq6urq6urq6urq6urq6urq6unp6enp6enp6enp6ejo6Ojo6Ojo5+fn5+fm5ubm5uXl5eXk5OTl5eXl5ubm5ubn5+fn5+jo6Ojo6Ojo6enp6enp6enp6enp6urq6urq6urq6urq6urq6urq6unp6enp6enp6enp6ejo6Ojo6Ojo5+fn5+fm5ubm5uXl5eXk5OTl5eXl5ubm5ubn5+fn5+jo6Ojo6Ojo6enp6enp6enp6enp6urq6urq6urq6urq6urq6urq6unp6enp6enp6enp6ejo6Ojo6Ojo5+fn5+fm5ubm5uXl5eXk4+Pk5OTk5eXl5eXm5ubm5ubn5+fn5+fn6Ojo6Ojo6Ojo6Ojo6Onp6enp6enp6enp6enp6enp6Ojo6Ojo6Ojo6Ojo6Ofn5+fn5+fm5ubm5ubl5eXl5eTk5OTj4+Pk5OTk5eXl5eXm5ubm5ubn5+fn5+fn6Ojo6Ojo6Ojo6Ojo6Onp6enp6enp6enp6enp6enp6Ojo6Ojo6Ojo6Ojo6Ofn5+fn5+fm5ubm5ubl5eXl5eTk5OTj4+Pk5OTk5eXl5eXm5ubm5ubn5+fn5+fn6Ojo6Ojo6Ojo6Ojo6Onp6enp6enp6enp6enp6enp6Ojo6Ojo6Ojo6Ojo6Ofn5+fn5+fm5ubm5ubl5eXl5eTk5OTj4+Pk5OTk5eXl5eXm5ubm5ubn5+fn5+fn6Ojo6Ojo6Ojo6Ojo6Onp6enp6enp6enp6enp6enp6Ojo6Ojo6Ojo6Ojo6Ofn5+fn5+fm5ubm5ubl5eXl5eTk5OTj4uLj4+Pj5OTk5OTl5eXl5eXm5ubm5ubm5ufn5+fn5+fn5+fn5+fn5+jo6Ojo6Ojo6Ojo5+fn5+fn5+fn5+fn5+fn5ubm5ubm5ubl5eXl5eXk5OTk5OPj4+Pi4uLj4+Pj5OTk5OTl5eXl5eXm5ubm5ubm5ufn5+fn5+fn5+fn5+fn5+jo6Ojo6Ojo6Ojo5+fn5+fn5+fn5+fn5+fn5ubm5ubm5ubl5eXl5eXk5OTk5OPj4+Pi4uLj4+Pj5OTk5OTl5eXl5eXm5ubm5ubm5ufn5+fn5+fn5+fn5+fn5+jo6Ojo6Ojo6Ojo5+fn5+fn5+fn5+fn5+fn5ubm5ubm5ubl5eXl5eXk5OTk5OPj4+Pi4uLj4+Pj5OTk5OTl5eXl5eXm5ubm5ubm5ufn5+fn5+fn5+fn5+fn5+jo6Ojo6Ojo6Ojo5+fn5+fn5+fn5+fn5+fn5ubm5ubm5ubl5eXl5eXk5OTk5OPj4+Pi4eHi4uLi4uPj4+Pj5OTk5OTk5eXl5eXl5eXm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubl5eXl5eXl5eTk5OTk5OPj4+Pj4uLi4uLh4eHi4uLi4uPj4+Pj5OTk5OTk5eXl5eXl5eXm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubl5eXl5eXl5eTk5OTk5OPj4+Pj4uLi4uLh4eHi4uLi4uPj4+Pj5OTk5OTk5eXl5eXl5eXm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubl5eXl5eXl5eTk5OTk5OPj4+Pj4uLi4uLh4eHi4uLi4uPj4+Pj5OTk5OTk5eXl5eXl5eXm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubl5eXl5eXl5eTk5OTk5OPj4+Pj4uLi4uLh4ODg4eHh4eLi4uLi4uPj4+Pj4+Tk5OTk5OTk5OTl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXk5OTk5OTk5OTk4+Pj4+Pj4uLi4uLi4eHh4eDg4ODg4eHh4eLi4uLi4uPj4+Pj4+Tk5OTk5OTk5OTl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXk5OTk5OTk5OTk4+Pj4+Pj4uLi4uLi4eHh4eDg4ODg4eHh4eLi4uLi4uPj4+Pj4+Tk5OTk5OTk5OTl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXk5OTk5OTk5OTk4+Pj4+Pj4uLi4uLi4eHh4eDg4ODg4eHh4eLi4uLi4uPj4+Pj4+Tk5OTk5OTk5OTl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXk5OTk5OTk5OTk4+Pj4+Pj4uLi4uLi4eHh4eDg39/f4ODg4ODh4eHh4eHi4uLi4uLi4+Pj4+Pj4+Pj4+Pk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTj4+Pj4+Pj4+Pj4+Li4uLi4uLh4eHh4eHg4ODg4N/f39/f4ODg4ODh4eHh4eHi4uLi4uLi4+Pj4+Pj4+Pj4+Pk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTj4+Pj4+Pj4+Pj4+Li4uLi4uLh4eHh4eHg4ODg4N/f39/f4ODg4ODh4eHh4eHi4uLi4uLi4+Pj4+Pj4+Pj4+Pk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTj4+Pj4+Pj4+Pj4+Li4uLi4uLh4eHh4eHg4ODg4N/f39/f4ODg4ODh4eHh4eHi4uLi4uLi4+Pj4+Pj4+Pj4+Pk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTj4+Pj4+Pj4+Pj4+Li4uLi4uLh4eHh4eHg4ODg4N/f3t7e3t/f39/f3+Dg4ODg4OHh4eHh4eHh4uLi4uLi4uLi4uLi4uLi4+Pj4+Pj4+Pj4+Pj4+Li4uLi4uLi4uLi4uLi4uHh4eHh4eHh4ODg4ODg39/f39/f3t7e3t7e3t/f39/f3+Dg4ODg4OHh4eHh4eHh4uLi4uLi4uLi4uLi4uLi4+Pj4+Pj4+Pj4+Pj4+Li4uLi4uLi4uLi4uLi4uHh4eHh4eHh4ODg4ODg39/f39/f3t7e3t7e3t/f39/f3+Dg4ODg4OHh4eHh4eHh4uLi4uLi4uLi4uLi4uLi4+Pj4+Pj4+Pj4+Pj4+Li4uLi4uLi4uLi4uLi4uHh4eHh4eHh4ODg4ODg39/f39/f3t7e3t7e3t/f39/f3+Dg4ODg4OHh4eHh4eHh4uLi4uLi4uLi4uLi4uLi4+Pj4+Pj4+Pj4+Pj4+Li4uLi4uLi4uLi4uLi4uHh4eHh4eHh4ODg4ODg39/f39/f3t7e3N3d3d3d3t7e3t7f39/f39/f4ODg4ODg4ODg4OHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4ODg4ODg4ODg4N/f39/f39/e3t7e3t3d3d3d3N3d3d3d3t7e3t7f39/f39/f4ODg4ODg4ODg4OHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4ODg4ODg4ODg4N/f39/f39/e3t7e3t3d3d3d3N3d3d3d3t7e3t7f39/f39/f4ODg4ODg4ODg4OHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4ODg4ODg4ODg4N/f39/f39/e3t7e3t3d3d3d3N3d3d3d3t7e3t7f39/f39/f4ODg4ODg4ODg4OHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4ODg4ODg4ODg4N/f39/f39/e3t7e3t3d3d3d29vc3Nzc3Nzd3d3d3d3e3t7e3t7e3t/f39/f39/f39/f39/g4ODg4ODg4ODg4ODg4ODg4ODg4ODf39/f39/f39/f39/f3t7e3t7e3t7d3d3d3d3c3Nzc3Nzb29vc3Nzc3Nzd3d3d3d3e3t7e3t7e3t/f39/f39/f39/f39/g4ODg4ODg4ODg4ODg4ODg4ODg4ODf39/f39/f39/f39/f3t7e3t7e3t7d3d3d3d3c3Nzc3Nzb29vc3Nzc3Nzd3d3d3d3e3t7e3t7e3t/f39/f39/f39/f39/g4ODg4ODg4ODg4ODg4ODg4ODg4ODf39/f39/f39/f39/f3t7e3t7e3t7d3d3d3d3c3Nzc3Nzb29vc3Nzc3Nzd3d3d3d3e3t7e3t7e3t/f39/f39/f39/f39/g4ODg4ODg4ODg4ODg4ODg4ODg4ODf39/f39/f39/f39/f3t7e3t7e3t7d3d3d3d3c3Nzc3Nzb2tra2tvb29vb29zc3Nzc3Nzc3d3d3d3d3d3d3d7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3d3d3d3d3d3d3dzc3Nzc3Nzc29vb29vb2tra2tra2tvb29vb29zc3Nzc3Nzc3d3d3d3d3d3d3d7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3d3d3d3d3d3d3dzc3Nzc3Nzc29vb29vb2tra2tra2tvb29vb29zc3Nzc3Nzc3d3d3d3d3d3d3d7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3d3d3d3d3d3d3dzc3Nzc3Nzc29vb29vb2tra2tra2tvb29vb29zc3Nzc3Nzc3d3d3d3d3d3d3d7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3d3d3d3d3d3d3dzc3Nzc3Nzc29vb29vb2tra2NjZ2dnZ2dra2tra2trb29vb29vb29vc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3dzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzb29vb29vb29va2tra2tra2dnZ2dnY2NjZ2dnZ2dra2tra2trb29vb29vb29vc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3dzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzb29vb29vb29va2tra2tra2dnZ2dnY2NjZ2dnZ2dra2tra2trb29vb29vb29vc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3dzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzb29vb29vb29va2tra2tra2dnZ2dnY2NjZ2dnZ2dra2tra2trb29vb29vb29vc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3dzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzb29vb29vb29va2tra2tra2dnZ2dnY19fX19fY2NjY2NjY2dnZ2dnZ2dna2tra2tra2tra2tra2trb29vb29vb29vb29vb29vb29vb29va2tra2tra2tra2tra2trZ2dnZ2dnZ2djY2NjY2NjX19fX19fX19fY2NjY2NjY2dnZ2dnZ2dna2tra2tra2tra2tra2trb29vb29vb29vb29vb29vb29vb29va2tra2tra2tra2tra2trZ2dnZ2dnZ2djY2NjY2NjX19fX19fX19fY2NjY2NjY2dnZ2dnZ2dna2tra2tra2tra2tra2trb29vb29vb29vb29vb29vb29vb29va2tra2tra2tra2tra2trZ2dnZ2dnZ2djY2NjY2NjX19fX19fX19fY2NjY2NjY2dnZ2dnZ2dna2tra2tra2tra2tra2trb29vb29vb29vb29vb29vb29vb29va2tra2tra2tra2tra2trZ2dnZ2dnZ2djY2NjY2NjX19fX1dXV1tbW1tbW1tfX19fX19fX19jY2NjY2NjY2NjY2NjY2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2djY2NjY2NjY2NjY2NjY19fX19fX19fX1tbW1tbW1tXV1dXV1tbW1tbW1tfX19fX19fX19jY2NjY2NjY2NjY2NjY2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2djY2NjY2NjY2NjY2NjY19fX19fX19fX1tbW1tbW1tXV1dXV1tbW1tbW1tfX19fX19fX19jY2NjY2NjY2NjY2NjY2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2djY2NjY2NjY2NjY2NjY19fX19fX19fX1tbW1tbW1tXV1dXV1tbW1tbW1tfX19fX19fX19jY2NjY2NjY2NjY2NjY2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2djY2NjY2NjY2NjY2NjY19fX19fX19fX1tbW1tbW1tXV09PU1NTU1NTU1NXV1dXV1dXV1dbW1tbW1tbW1tbW1tbW1tbW19fX19fX19fX19fX19fX19fX19bW1tbW1tbW1tbW1tbW1tbW1dXV1dXV1dXV1NTU1NTU1NTT09PU1NTU1NTU1NXV1dXV1dXV1dbW1tbW1tbW1tbW1tbW1tbW19fX19fX19fX19fX19fX19fX19bW1tbW1tbW1tbW1tbW1tbW1dXV1dXV1dXV1NTU1NTU1NTT09PU1NTU1NTU1NXV1dXV1dXV1dbW1tbW1tbW1tbW1tbW1tbW19fX19fX19fX19fX19fX19fX19bW1tbW1tbW1tbW1tbW1tbW1dXV1dXV1dXV1NTU1NTU1NTT09PU1NTU1NTU1NXV1dXV1dXV1dbW1tbW1tbW1tbW1tbW1tbW19fX19fX19fX19fX19fX19fX19bW1tbW1tbW1tbW1tbW1tbW1dXV1dXV1dXV1NTU1NTU1NTT0dHR0tLS0tLS0tLT09PT09PT09PT09TU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU09PT09PT09PT09PS0tLS0tLS0tHR0dHR0tLS0tLS0tLT09PT09PT09PT09TU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU09PT09PT09PT09PS0tLS0tLS0tHR0dHR0tLS0tLS0tLT09PT09PT09PT09TU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU09PT09PT09PT09PS0tLS0tLS0tHR0dHR0tLS0tLS0tLT09PT09PT09PT09TU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU09PT09PT09PT09PS0tLS0tLS0tHRz8/Pz8/P0NDQ0NDQ0NDQ0NHR0dHR0dHR0dHR0dHR0dHR0dHR0tLS0tLS0tLS0tLS0tLS0tLS0tHR0dHR0dHR0dHR0dHR0dHR0dHR0NDQ0NDQ0NDQ0M/Pz8/Pz8/Pz8/P0NDQ0NDQ0NDQ0NHR0dHR0dHR0dHR0dHR0dHR0dHR0tLS0tLS0tLS0tLS0tLS0tLS0tHR0dHR0dHR0dHR0dHR0dHR0dHR0NDQ0NDQ0NDQ0M/Pz8/Pz8/Pz8/P0NDQ0NDQ0NDQ0NHR0dHR0dHR0dHR0dHR0dHR0dHR0tLS0tLS0tLS0tLS0tLS0tLS0tHR0dHR0dHR0dHR0dHR0dHR0dHR0NDQ0NDQ0NDQ0M/Pz8/Pz8/Pz8/P0NDQ0NDQ0NDQ0NHR0dHR0dHR0dHR0dHR0dHR0dHR0tLS0tLS0tLS0tLS0tLS0tLS0tHR0dHR0dHR0dHR0dHR0dHR0dHR0NDQ0NDQ0NDQ0M/Pz8/PzMzMzM3Nzc3Nzc3Nzc3Nzc3Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Nzc3Nzc3Nzc3Nzc3NzMzMzMzMzM3Nzc3Nzc3Nzc3Nzc3Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Nzc3Nzc3Nzc3Nzc3NzMzMzMzMzM3Nzc3Nzc3Nzc3Nzc3Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Nzc3Nzc3Nzc3Nzc3NzMzMzMzMzM3Nzc3Nzc3Nzc3Nzc3Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Nzc3Nzc3Nzc3Nzc3NzMzMycnJycnJycnJycnJycnJysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysnJycnJycnJycnJycnJycnJycnJycnJycnJycnJysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysnJycnJycnJycnJycnJycnJycnJycnJycnJycnJysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysnJycnJycnJycnJycnJycnJycnJycnJycnJycnJysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysnJycnJycnJycnJycnJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'),ch=>ch.charCodeAt(0))
+function paintChart(){
+ const shades=[[23,45,78],[237,76,63],[28,188,151],[240,160,67]]
+ for(let i=0;i<chartData.length;i++){
+  const cell=chartData[i],kind=cell>>6,p=shades[kind],f=(cell%64)/63
+  const channels=p.map((v,k)=>Math.round(kind?v*(.52+.61*f)+f*[2,18,23][k]:v))
+  box(i%360*4,(90-Math.floor(i/360))*4,4,4,'rgb('+channels.join(',')+')')
+ }
+ for(let i=0;i<360;i+=15)rule(i*4+2,0,i*4+2,364,i%90?'#15173332':'#fff6c553',i%90?1:3)
+ for(let j=0;j<=90;j+=15)rule(0,j*4+2,1440,j*4+2,j%45?'#15173347':'#ffe7ae88',j%45?1:2)
+}
+function crosshair(a,b){
+ const layer=paintChart.map||(paintChart.map=paper(paintChart,1440,364,1))
+ C.drawImage(layer,0,0)
+ const X=a*4+2,Y=(90-b)*4+2
+ for(let [color,w] of [[black,11],[pale,5]]){
+  dot(X,Y,27,null,color,w)
+  for(let s of [-1,1]){
+   rule(X+s*38,Y,X+s*63,Y,color,w);rule(X,Y+s*38,X,Y+s*63,color,w)
+  }
+ }
+ dot(X,Y,6,pale,black,4)
+}
+function drawChart(a,b){
+ const old=C
+ try{
+  C=$('chart').getContext('2d');C.lineJoin='round';C.lineCap='round'
+  crosshair(a,b)
+ }finally{C=old}
+}
+function readChart(x,y,w,h){return [clamp(Math.floor(x*360/w),0,359),clamp(90-Math.floor(y*91/h),0,90)]}
+
+const watches=[
+ ['I','The same shore',28,0,'Keep the beam level. Turn it any way you please.',
+  'I drew the pier on a piece of sailcloth last winter, when he was too small to come to sea.'],
+ ['II','What went away',243,41,'Look for a coral inlet on the chart. Try a little to the left of 270° and almost halfway up.',
+  'He used to eat his bread on the high step. A day came when the sea ate the step.'],
+ ['III','What came back',342,31,'A thin green inlet lies just short of a whole turn. Try a third of the way up.',
+  'In February the men came with a little iron stove on a barge and worked in their shirt sleeves.'],
+ ['IV','Uneven trade',145,40,'Go well up the mast into gold. Look for two different amounts of colour.',
+  'One had a scarlet bird on the back of his hand. When he made a fist to knock in a nail, it disappeared.'],
+ ['V','Even trade',0,45,'Try a beam straight along a row of posts at half the height of the sky. Equal areas can have different outlines.',
+  '“There’s just as much pier as there was before,” I told him. “Yes,” he said. “I know.”'],
+ ['VI','From the gulls',0,90,'Send him all the way to the top. Look straight down.',
+  'The boy slid down the rope and stood holding both my hands as if we’d been away for years.']
+]
+const diffKind=q=>{
+ const x=q.area[1],y=q.area[2]
+ if(q.b===90)return 5
+ if(q.b===0)return 0
+ if(x<1e-8&&y<1e-8)return -1
+ if(y<1e-8)return 1
+ if(x<1e-8)return 2
+ return abs(x-y)<1e-8?4:3
+}
+const readings=[
+ 'Both winters leave one shadow, all the way round the horizon.',
+ 'The new shadow fits inside the old one. Only coral is left over.',
+ 'The old shadow fits inside the new one. Only green is left over.',
+ 'Some shadow moved each way. One piece covers more sail than the other.',
+ 'Exactly as much disappeared as arrived. The outlines still disagree.',
+ 'Above the posts, the footprints agree. Even the changed steps look the same.'
+]
+const bag=watches.map(()=>null)
+let state={a:28,b:0,mode:0,glass:false,spot:null,target:0},cast
+function describe(){
+ const m=diffKind(cast),i=state.target
+ $('found').textContent=m<0?'Hidden in ink':watches[m][1]
+ $('reading').textContent=m<0?'The other posts hide the change completely here. Try a brighter patch of the chart.':readings[m]
+ $('lost').textContent=tidy(cast.area[1])
+ $('gained').textContent=tidy(cast.area[2])
+ $('shared').textContent=tidy(cast.area[3])
+ $('a').textContent=String(state.a).padStart(3,'0')+'°'
+ $('b').textContent=state.b+'°'
+ $('turn').value=state.a;$('lift').value=state.b
+ $('down').disabled=state.b<=0
+ $('up').disabled=state.b>=90
+ const held=bag[m]&&bag[m].a===state.a&&bag[m].b===state.b
+ $('save').disabled=m<0||!!held
+ $('save').textContent=held?'Kept':bag[m]?'Replace light':'Keep light'
+ $('capture').disabled=$('save').disabled
+ $('capture').textContent=$('save').textContent
+ $('plate').setAttribute('aria-label','The lantern at '+state.a+' degrees round and '+state.b+' degrees high. '+$('found').textContent+'. '+$('reading').textContent)
+ $('chart').setAttribute('aria-label','Light chart. '+$('found').textContent+'. Use the arrow keys to change bearing and height.')
+}
+function setupLog(){
+ for(let [i,w]of watches.entries()){
+  const seal=document.createElement('button'),page=document.createElement('button')
+  seal.textContent=w[0]
+  page.append(document.createElement('span'),document.createElement('b'))
+  seal.onclick=()=>openWatch(i)
+  page.onclick=()=>{openWatch(i);$(bag[i]?'stage':'mark').scrollIntoView({block:'start'})}
+  $('seals').append(seal);$('log').append(page)
+ }
+ fillLog()
+}
+function fillLog(){
+ const n=bag.filter(Boolean).length
+ $('kept').textContent=n+' of 6 lights'
+ for(let [i,[num,title,,,clue,line]] of watches.entries()){
+  const seal=$('seals').children[i],page=$('log').children[i],q=bag[i]
+  seal.classList.toggle('full',!!q);seal.classList.toggle('target',state.target===i)
+  seal.title=num+' · '+title+(q?' · '+skyText(q.a,q.b):' · Clue')
+  seal.setAttribute('aria-label',seal.title)
+  page.classList.toggle('full',!!q)
+  page.firstElementChild.textContent=q?line:num+' · '+title
+  page.lastElementChild.textContent=q?num+'  ·  '+title+'  /  '+skyText(q.a,q.b):'Ask for a clue →'
+ }
+ $('lastPage').hidden=n<6
+ $('album').disabled=n<6
+ if(n===6&&!$('shore').dataset.inked){
+  $('shore').getContext('2d').drawImage(paper(dawn,860,382,2),0,0)
+  $('shore').dataset.inked='yes'
+ }
+ $('help').disabled=n===6
+ $('guide').textContent=n===6?'Read the letter ↓':'Take me there'
+ $('backLamp').textContent=n===6?'Read the letter ↓':'Next light'
+}
+function hint(i){
+ state.target=i
+ $('clue').textContent=watches[i][0]+' · '+watches[i][4]
+ fillLog()
+}
+function openWatch(i){
+ const q=bag[i]
+ if(q){
+  $('clue').textContent=watches[i][0]+' · '+watches[i][5]
+  change(q.a,q.b)
+ }else hint(i)
+}
+function keep(){
+ halt()
+ const i=diffKind(cast)
+ if(i<0||$('save').disabled)return
+ bag[i]=cast
+ const last=state.target
+ state.target=last>=0&&!bag[last]?last:bag.findIndex(q=>!q)
+ fillLog();describe()
+ $('note').textContent=state.target<0?'Six lights aboard. The letter is complete.':'Kept · '+watches[i][0]+'. Next, look for '+watches[state.target][1].toLowerCase()+'.'
+ $('clue').textContent=watches[i][5]
+}
+function carry(){
+ const i=state.target
+ if(i<0){$('letters').scrollIntoView({block:'start'});return}
+ const [,title,a,b]=watches[i]
+ state.mode=0;state.glass=true
+ change(a,b);$('clue').textContent=title+' · '+skyText(a,b)+'. Keep this light or try a nearby one.'
+ if(narrow.matches)$('stage').scrollIntoView({block:'start'})
+}
+function nextClue(){
+ const i=state.target
+ if(i>=0)hint(i)
+}
+
+const sheet='#fff8e1'
+function border(w,h,col=sheet){
+ box(0,0,w,h,col)
+ tile(22,22,w-44,h-44,24,null,post,3)
+ tile(31,31,w-62,h-62,17,null,rim,1.7)
+}
+function letterHead(x,y,n){
+ print('S T I L L P O I N T      ✦      X V I I',x,y-60,22,wood,'bold')
+ print('The Boy in the Rigging',x,y,n,black,'italic')
+}
+function nightPicture(q,mode,glass,spot){
+ border(1340,1240)
+ letterHead(670,134,64)
+ group(90,174,()=>theatre(q,mode,glass,spot))
+ print('A lamp at '+q.b+'° above the water    ·    '+q.a+'° around',670,1059,33,black,'italic')
+ for(let j=1;j<=3;j++){
+  const x=[0,276,1064,670][j],shade=[null,wine,'#006554',black][j]
+  print(tidy(q.area[j]),x,1126,43,shade,'bold')
+  print(['','Before only','After only','Common ink'][j]+'   ·   sq. units',x,1166,24,shade)
+ }
+}
+const leafW=1320,leafH=1860
+function registration(x,y,shape){
+ group(x,y,()=>{
+  dot(0,0,16,null,black,2)
+  if(shape){rule(-22,0,22,0,black,3);rule(0,-22,0,22,black,3)}
+  else star(0,0,25,black,1)
+ })
+}
+function foldGeometry(q){
+ const [l,t,r,v]=q.box
+ return {u:(l+r)/2,y:(t+v)/2,k:min(706/(r-l),522/(v-t))}
+}
+function foldFilm(q,side){
+ const {u,y,k}=foldGeometry(q),color=side===1?'#d8423a':'#008c82'
+ const mirror=side===2
+ C.save()
+ if(mirror){C.translate(0,leafH);C.scale(1,-1)}
+ for(let X of [96,1224])for(let Y of [104,837])registration(X,Y,X<120)
+ tile(84,172,1152,573,12,null,post,2)
+ rule(840,174,840,744,post,1.7)
+ function ink(x,y,zoom){
+  group(x,y,()=>{C.scale(zoom,-zoom);pigment(q,[side,3],color)})
+ }
+ ink(462-k*u,459+k*y,k)
+ const cy=q.frame.d*1.5
+ dot(1038,459,170,null,post,3)
+ circlip(1038,459,165,()=>ink(1038,459+84*cy,84))
+ for(let i=0;i<4;i++)group(1038,459,()=>rule(0,171,0,183,post,3),1,PI*i/2)
+ C.restore()
+}
+function folded(q){
+ box(0,0,leafW,leafH,'#fff')
+ foldFilm(q,1);foldFilm(q,2)
+ C.save();C.setLineDash([11,11])
+ rule(56,930,1264,930,wood,2.2)
+ C.restore()
+ for(let x of [55,1265])poly([x,921,x,939,x+(x===55?-20:20),930],wood)
+ print('STILLPOINT XVII      ✦      A LETTER FOR A WINDOW',660,76,24,post,'bold')
+ print('Before the storm',660,135,53,wine,'italic')
+ print('On the sail',462,793,29,black,'italic')
+ print('A closer look',1038,793,29,black,'italic')
+ print('Light   '+skyText(q.a,q.b)+'    ·    Fold the ink outwards along the dotted line.',660,863,26,post)
+ print('Hold up to the window. Match the two crosses and the two stars.',660,995,26,post)
+ print('On the sail',462,1076,29,black,'italic')
+ print('A closer look',1038,1076,29,black,'italic')
+ print('After the storm',660,1765,53,'#006555','italic')
+ print('THE BOY IN THE RIGGING      ✦      THE SECOND SHADOW IS REFLECTED FOR FOLDING',660,1814,20,black,'bold')
+}
+function lines(str,x,y,w,size=24){
+ const rows=[]
+ C.font=size+'px Georgia,serif'
+ for(let word of str.split(' ')){
+  if(!rows.length||C.measureText(rows.at(-1)+' '+word).width>w)rows.push(word)
+  else rows[rows.length-1]+=' '+word
+ }
+ rows.forEach((s,i)=>print(s,x,y+size*1.23*i,size,black))
+}
+function fullLog(){
+ border(1440,2090)
+ letterHead(720,136,66)
+ print('The six lights of the mail boat',720,188,32,wine,'italic')
+ for(let i=0;i<6;i++)group(75+i%2*660,229+432*Math.floor(i/2),()=>{
+  const q=bag[i],[a,title,,,clue,note]=watches[i]
+  tile(0,0,630,404,19,null,rim,2)
+  tile(16,16,598,218,12,'#f4cd90')
+  print(a+'   ·   '+title,315,272,30,wine,'bold')
+  print(skyText(q.a,q.b),315,220,23,post,'bold')
+  const [l,t,r,b]=q.box,s=min(535/(r-l),157/(b-t))
+  sailInk(q,315-s*(l+r)/2,109+s*(b+t)/2,s)
+  lines(note,315,311,576,24)
+ })
+ group(180,1548,dawn,1080/860)
+}
+function savePrint(kind){
+ halt()
+ const sizes=[[1340,1240],[leafW,leafH],[1440,2090]]
+ const names=['A night on the pier','A letter for a window','The six lights']
+ const paint=[()=>nightPicture(cast,state.mode,state.glass,state.spot),()=>folded(cast),fullLog][kind]
+ const file=paper(paint,...sizes[kind],2)
+ $('pressText').textContent='Laying out the paper…'
+ file.toBlob(blob=>{
+  if(!blob){$('pressText').textContent='The picture could not be made.';return}
+  const url=URL.createObjectURL(blob)
+  const a=document.createElement('a')
+  a.href=url;a.download=names[kind]+'.png';document.body.append(a);a.click();a.remove()
+  $('pressText').textContent=names[kind]+' · PNG '+file.width+' × '+file.height
+  setTimeout(()=>URL.revokeObjectURL(url),15000)
+ },'image/png')
+}
+
+const narrow=matchMedia('(max-width:825px)'),still=matchMedia('(prefers-reduced-motion: reduce)')
+let orbit=0,hand=null
+function paint(){
+ C=screen
+ C.setTransform(2,0,0,2,0,0)
+ C.lineJoin='round';C.lineCap='round'
+ C.clearRect(0,0,W,H)
+ theatre(cast,state.mode,state.glass,state.spot)
+ for(let [key,m] of [['both',0],['then',1],['now',2]])$(key).setAttribute('aria-pressed',state.mode===m)
+ $('glass').setAttribute('aria-pressed',state.glass)
+}
+function setLight(A,B){
+ state.a=(Math.round(A)%360+360)%360;state.b=clamp(Math.round(B),0,90)
+ state.spot=null
+ cast=Sounding.project(state.a,state.b)
+ describe();paint();drawChart(state.a,state.b)
+}
+function halt(){
+ cancelAnimationFrame(orbit)
+ orbit=0;$('round').textContent=still.matches?'Turn 30°':'One turn'
+}
+function change(a,b){halt();setLight(a,b)}
+function circle(){
+ if(orbit)return halt()
+ if(still.matches)return change(state.a+30,state.b)
+ const t=performance.now(),a=state.a
+ function tick(now){
+  const u=clamp((now-t)/13500,0,1),angle=(a+Math.round(u*360))%360
+  if(angle!==state.a)setLight(angle,state.b)
+  if(u<1)orbit=requestAnimationFrame(tick)
+  else halt()
+ }
+ $('round').textContent='Stop'
+ orbit=requestAnimationFrame(tick)
+}
+function key(e){
+ if(e.metaKey||e.altKey||e.ctrlKey)return
+ const k=e.shiftKey?10:1,dir={ArrowLeft:[-k,0],ArrowRight:[k,0],ArrowDown:[0,-k],ArrowUp:[0,k]}[e.key]
+ if(dir){e.preventDefault();change(state.a+dir[0],state.b+dir[1])}
+ if(e.key==='Enter'){e.preventDefault();keep()}
+}
+function grip(el,isMap){
+ function touch(e){
+  const box=el.getBoundingClientRect()
+  setLight(...readChart(e.clientX-box.left,e.clientY-box.top,box.width,box.height))
+ }
+ el.onkeydown=key
+ el.onpointerdown=e=>{
+  if(hand||e.button!==0)return
+  halt();el.setPointerCapture(e.pointerId)
+  hand={id:e.pointerId,x:e.clientX,y:e.clientY,a:state.a,b:state.b,moved:false}
+  if(isMap)touch(e)
+ }
+ el.onpointermove=e=>{
+  if(!hand||hand.id!==e.pointerId)return
+  if(isMap)return touch(e)
+  const x=e.clientX-hand.x,y=e.clientY-hand.y
+  if(!hand.moved&&hypot(x,y)<5)return
+  hand.moved=true
+  const a=hand.a+Math.round(285*x/el.clientWidth),b=hand.b-Math.round(125*y/el.clientHeight)
+  if(state.a!==a||state.b!==b)setLight(a,b)
+ }
+ el.onpointerup=e=>{
+  if(!hand||hand.id!==e.pointerId)return
+  const moved=hand.moved;hand=null
+  if(moved||isMap)return
+  const box=el.getBoundingClientRect(),{x,y,s}=way(cast)
+  let X=(e.clientX-box.left)/box.width*W,Y=(e.clientY-box.top)/box.height*H
+  if(state.glass&&hypot(X-973,Y-361)<148){state.glass=false;state.spot=null}
+  else if(X>=210&&X<=950&&Y>=63&&Y<=636){
+   state.glass=true;state.spot=[(X-x)/s,(y-Y)/s]
+  }else{state.glass=!state.glass;state.spot=null}
+  paint()
+ }
+ el.onpointercancel=el.onlostpointercapture=e=>{if(hand&&hand.id===e.pointerId)hand=null}
+}
+grip(scene,false);grip($('chart'),true)
+$('turn').oninput=e=>change(+e.target.value,state.b)
+$('lift').oninput=e=>change(state.a,+e.target.value)
+const actions={
+ then:()=>look(1),now:()=>look(2),both:()=>look(0),
+ glass:()=>{state.glass=!state.glass;state.spot=null;paint()},
+ round:circle,high:()=>change(state.a,90),low:()=>change(state.a,0),
+ east:()=>change(state.a+1,state.b),west:()=>change(state.a-1,state.b),
+ up:()=>change(state.a,state.b+1),down:()=>change(state.a,state.b-1),
+ mapHelp:()=>{$('key').hidden=!$('key').hidden;$('mapHelp').setAttribute('aria-expanded',!$('key').hidden)},
+ backLamp:carry,capture:keep,help:nextClue,guide:carry,save:keep,photo:()=>savePrint(0),leaf:()=>savePrint(1),album:()=>savePrint(2)
+}
+function look(mode){state.mode=mode;paint()}
+for(let [id,fn]of Object.entries(actions))$(id).onclick=fn
+still.addEventListener('change',halt)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})
+window.addEventListener('pagehide',halt)
+$('box').ontoggle=()=>{if($('box').open)drawModels()}
+$('modelTurn').oninput=()=>drawModels()
+$('fact').textContent='Of 32,760 settings on the chart, 4,292 leave no visible difference. At 2,504 only the old shadow has extra ink. At 1,019 only the new shadow does. The other 24,945 have both colours. Only 356 of those trade exactly equal areas on this grid. The largest changed area on this one-degree grid is about 1.704 square units. Try 145° around and 40° high.'
+setupLog();change(28,0)
+</script></body></html>

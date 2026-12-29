@@ -1,0 +1,1704 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>The Extra Shutter · Stillpoint XIX</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ivory:#fff1d2;--salmon:#ffab81;--gold:#ffcd86;--green:#91e2ce;--line:#844352;--panel:#36182d;--rose:#ebbec0;--ink:#241329;--lip:#5b263e}
+body{margin:0;background:radial-gradient(ellipse at 25% 7%,#55172d,transparent 58%),linear-gradient(135deg,#221021,#180f20 75%);color:var(--ivory);min-height:100vh;font:18px/1.42 Georgia,serif}
+header,main{width:min(96%,1390px);margin:auto}header,nav,.row,.choice,.scrub,.caption{display:flex;align-items:center;gap:.55rem}
+header, .row,.caption{justify-content:space-between}
+header{padding:14px 0;border-bottom:1px solid var(--line)}
+.stamp,footer,label,.row span,.row strong,output,.scale,.muted,button,#count,#hint,#slip{font:500 15px/1.4 system-ui,sans-serif}
+.stamp,footer{text-transform:uppercase;letter-spacing:.21em;color:var(--salmon);font-size:14px}
+.stamp b{color:var(--gold);margin:0 9px}
+footer{text-align:center;padding:2.3rem 0;font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(384px,1fr);gap:clamp(20px,3vw,48px);align-items:start;margin:24px 0 18px}
+.grid>*{min-width:0}
+h1,h2,h3{font-weight:normal;margin:0;color:var(--gold);line-height:1.07}
+h1{font-size:clamp(39px,5.2vw,80px);letter-spacing:-.04em;font-style:italic;color:var(--ivory)}
+h2{font-size:clamp(25px,2.5vw,39px);font-style:italic}
+h3{font-size:1.2em;margin:1em 0 .5em}
+p{margin:.6em 0}
+.story{font-size:clamp(18px,1.47vw,23px);line-height:1.42;max-width:45em;margin:.7em 0 1em}
+q,i{font-style:italic;color:#ffd6a3}em,strong{color:var(--gold)}
+button,summary{color:inherit;background:var(--panel);border:1px solid var(--line);min-height:42px;border-radius:10px;padding:7px 13px;cursor:pointer;text-align:center;touch-action:manipulation}
+button:hover,summary:hover{border-color:var(--salmon);background:#602337}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true]{background:#194249;border-color:var(--green);color:#cefdeb}
+button:disabled{cursor:default;opacity:.61}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+canvas{width:100%;height:auto;display:block;border-radius:17px;box-shadow:0 7px 35px #1008168f}
+#film{cursor:crosshair;touch-action:manipulation}
+.caption{flex-wrap:wrap;margin:14px 0;gap:9px}
+.caption .row{flex:auto}
+.caption .row+.row{justify-content:flex-end}
+.row span,#count,.muted,.scale,#hint{color:var(--rose)}
+.thin{background:transparent;color:var(--gold)}
+.meter,aside,details{background:linear-gradient(120deg,#391a30,#30162a);border:1px solid var(--line);border-radius:18px;padding:16px 19px;margin:1rem 0}
+.meter{box-shadow:inset 0 0 0 4px #291225}
+.meter .row{gap:4px}
+label,.row strong{color:var(--salmon);font-weight:bold}
+output{font-variant-numeric:tabular-nums;text-align:right;font-size:14px;color:var(--green)}
+.scrub>div{flex:1;min-width:0}
+.scrub button{border-radius:50%;width:42px;padding:0;font-size:21px}
+input{width:100%;height:33px;margin:0;padding:0;accent-color:var(--gold);cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:13px;margin-top:-7px}
+.wide,.slips{margin:.65rem 0;align-items:stretch}
+.wide>*,.slips>*{flex:1;padding:8px 3px}
+.slips button{font:italic 22px Georgia;color:var(--gold)}
+.slips small{display:block;font:14px/1.36 system-ui,sans-serif;color:var(--ivory);margin:.25rem .1rem}
+button.big,#pick3{width:100%}
+button.big{background:linear-gradient(110deg,#f9745e,#ffbd77);font-weight:bold;font-size:17px;color:var(--ink);box-shadow:0 3px #94273d;border:1px solid var(--salmon);min-height:46px}
+button.big:hover{background:var(--gold)}
+#answer{min-height:228px}
+#result{color:var(--green);font-size:17px}
+#result.retry{color:var(--salmon)}
+#reference{font-size:17px}
+#new{color:var(--gold)}
+#slots{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+#slots button{position:relative;font:italic 22px Georgia;min-height:102px;background:repeating-linear-gradient(55deg,transparent,transparent 5px,#8a364533 6px,#8a364533 7px),#251425;color:var(--gold)}
+#slots small{font:14px system-ui,sans-serif;display:block;margin-top:6px}
+#slots button.kept{background:linear-gradient(155deg,#fff2c7,#f5b584);color:var(--ink);box-shadow:inset 0 0 0 5px #e3926e,inset 0 0 0 6px #772437}
+#hint{margin-top:.6em}
+#end{max-width:885px;margin:2rem auto 0}
+.text{max-width:640px;margin:1.6em auto 1em;font-size:20px}
+.text h2{text-align:center}
+#river>.art{margin-top:25px}
+#river .meter .row:not(:first-child){margin-top:1.25em}
+#river .muted{margin:18px 0}
+#stripText{color:var(--green)}
+details{padding:0}
+summary{font-size:20px;padding:18px;border-radius:16px;color:var(--salmon);border:none}
+details .text{padding:0 20px 24px;font-size:18px}
+[hidden]{display:none!important}
+@media(max-width:890px){
+header,main{width:min(94%,680px)}.grid{grid-template-columns:1fr;margin-top:19px;gap:9px}.art{position:static}
+h1{font-size:clamp(36px,8.2vw,56px)}
+#slots{grid-template-columns:repeat(2,1fr)}.caption{margin:12px 0}
+}
+@media(max-width:575px){
+header{flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 0}
+header button{min-height:39px}.row span,.row strong,.muted,button,label,output,.stamp{font-size:14px}
+.caption .row+.row{justify-content:space-between}
+button{padding:8px 10px}.story,body{font-size:17px}
+.choice,.scrub{gap:5px}.meter,aside{padding:14px 12px}#slots{gap:8px}
+#slots button{font-size:19px;padding:9px 5px}.text{font-size:18px}
+}
+@media(max-width:380px){
+.caption button{padding:7px}.caption .row{gap:4px}
+.slips small,.wide button,output{font-size:13px}
+}
+@media (min-width:891px) and (min-height:850px){
+#desk .art{position:sticky;top:12px}
+}
+</style>
+<body>
+<header><div class="stamp">Stillpoint <b>✦</b> Book XIX</div>
+<nav aria-label="Rooms"><button id="toDesk" aria-pressed="true">Darkroom</button><button id="toRiver" aria-pressed="false">River of light</button></nav></header>
+<main>
+<section id="desk" aria-label="Iris’s darkroom">
+<div class="grid">
+<div class="art">
+<h1>The Extra Shutter</h1>
+<p class="story">Iris takes portraits of boats for a living. One evening a girl brings her three rolls of film. <q>One of these is mine. I saw a star turn into three in Grandmother’s dish. It happened between the first two clicks.</q></p>
+<canvas id="plate" width="2480" height="1860" role="img" aria-label="The harbour in a dish under a red safelight"></canvas>
+<div class="caption"><div class="row"><span>Under glass</span><div class="choice" aria-label="Inspect one roll" role="group"><button id="glass0">Ivy</button><button id="glass1">Wren</button><button id="glass2">Fox</button></div></div>
+<div class="row"><span id="place"> </span><button id="saveRoom" class="thin">Keep a print ↓</button></div></div>
+</div>
+<div class="play">
+<h2>Which roll is hers?</h2>
+<p>Every roll has the same three pictures on the line. One sea stayed still. Two moved in opposite ways. One split the star in the <em>first</em> gap, the other in the <em>second</em>.</p>
+<p>Try <strong>one extra click</strong> at the same instant on all three rolls. Iris can read one thing from each. Take as many turns as you like.</p>
+<div class="meter">
+<div class="row"><label for="tick">Shutter</label> <output id="when" for="tick"></output></div>
+<div class="scrub"><button id="prev" aria-label="One tick earlier">−</button><div>
+<input id="tick" type="range" min="0" max="320" value="0">
+<div class="scale" aria-hidden="true"><span>0</span><span>1st gap</span><span>160</span><span>2nd gap</span><span>320</span></div></div>
+<button id="next" aria-label="One tick later">+</button></div>
+<div class="choice wide" aria-label="What shall we read?" role="group"><button id="probe0">Star</button><button id="probe1">Left edge</button><button id="probe2">Waterline</button></div>
+<p class="muted" id="explain"></p>
+<button class="big" id="open">✦ &nbsp; Open the shutter</button>
+</div>
+<div id="answer">
+<div class="row"><strong id="slip"></strong><span id="new" hidden>Previous click</span></div>
+<p id="reference"></p>
+<div class="choice slips" role="group" aria-label="Which roll belongs to the girl?">
+<button id="pick0">Ivy</button><button id="pick1">Wren</button><button id="pick2">Fox</button></div>
+<button id="pick3">Can’t tell from this click</button>
+<p id="result" role="status"></p>
+</div>
+</div>
+</div>
+<aside id="sleeve">
+<div class="row"><h2>Four pockets</h2><span id="count"></span></div>
+<p>Keep one of each kind of answer to finish the story. Touch an empty pocket for a suggested setting, a full one to see your print again.</p>
+<div id="slots"><button id="leaf0"></button><button id="leaf1"></button><button id="leaf2"></button><button id="leaf3"></button></div>
+<div id="hint" role="status"></div>
+<div id="end" hidden>
+<canvas id="final" width="2480" height="1256" role="img" aria-label="A girl and Iris watching a ribbon of light wind through a little wooden camera beside the harbour"></canvas>
+<div class="text"><h2>For the price of one</h2>
+<p>“And the other two?” Iris asked.</p>
+<p>“The still one belongs to Grandmother. She took it after I’d gone to bed.”</p>
+<p>“And the one that was late?”</p>
+<p>“That one’s yours. I saw your boat in the window.”</p>
+<p>Iris took down the last three portraits of the <i>Petrel</i>. She’d spent so long trying to get the harbour to hold still that she’d nearly forgotten she used to sail in it.</p>
+<p>They fetched her old race camera. A slit wide as a hair where the shutter ought to be. They put the film in together and turned the handle.</p>
+<p>On the paper the town came out like a river. Exactly the way Iris remembered it from the deck.</p></div>
+<div class="choice wide"><button id="toRiver2">Turn the handle →</button><button id="album">Pocket book ↓</button></div>
+</div>
+</aside>
+</section>
+<section id="river" hidden aria-label="A slit camera">
+<div class="art"><h1>River of light</h1>
+<p class="story">A camera from the boat races. The film moves past a narrow slit. Hold the camera still and you can see a second stretch out into a river.</p></div>
+<div class="grid">
+<div>
+<canvas id="film" width="2480" height="2200" role="img" aria-label="A line of reflected harbour light unfolded in time"></canvas>
+<p class="muted">Across the sheet is distance in the picture. Down the sheet is time. The top and bottom meet. Choose a row in the river to see its instant above.</p>
+</div>
+<div class="play">
+<h2>Through a hairline</h2>
+<p>Pick any roll. Slide the brass slit up and down the water in the picture. Try the fishing boats, the lanterns in the town or the first star.</p>
+<div class="choice wide" aria-label="Develop a strip from one roll" role="group"><button id="roll0">Ivy</button><button id="roll1">Wren</button><button id="roll2">Fox</button></div>
+<div class="meter">
+<div class="row"><label for="row">Slit height</label><output for="row" id="height"></output></div>
+<input id="row" type="range" min="486" max="588" step="1" value="558">
+<div class="choice wide"><button id="boats">Boats</button><button id="houses">Town</button><button id="beacon">Star</button></div>
+<div class="row"><label for="seek">Read along time</label><output for="seek" id="time"></output></div>
+<input id="seek" type="range" min="0" max="319" value="80">
+<div class="choice wide"><button id="turn">One slow turn</button><button id="marks" aria-pressed="false">Star paths</button></div>
+</div>
+<p id="stripText" role="status"></p>
+<button id="saveRiver" class="big">Keep this river ↓</button>
+<p class="muted">A hairline can miss some glints. Star paths trace the horizontal places where rays from the star’s centre meet your eye, at <em>all</em> heights. Small rings mark extra images. Hide the paths for a clean print.</p>
+<button id="toDesk2">← Return to the darkroom</button>
+</div>
+</div>
+</section>
+<details id="clockwork"><summary>The catch that sticks</summary>
+<div class="text">
+<h2>One penny for a photograph</h2>
+<p>There’s an old camera for sale at the harbour. The catch sticks. It can fire a little early or late and there’s no telling afterwards by how much.</p>
+<p>You get one click. Pick a time and a reading that will <em>always</em> let you find the girl’s roll, however the rolls are labelled.</p>
+<canvas id="watch" width="1800" height="1200" role="img" aria-label="The shutter dial"></canvas>
+<div class="meter">
+<div class="choice wide" aria-label="Test a reading with the old shutter" role="group"><button id="clock0">Star</button><button id="clock1">Left edge</button><button id="clock2">Waterline</button></div>
+<div class="row"><label for="aim">Aim for</label><output for="aim" id="aimText"></output></div>
+<input type="range" id="aim" min="0" max="319" value="80">
+<div class="row"><label for="slack">Early or late</label><output for="slack" id="wiggle"></output></div>
+<input type="range" id="slack" min="0" max="80" value="12">
+</div>
+<p id="certainty" role="status"></p>
+<p id="twins"></p>
+<p class="muted">Green arcs show where to aim for a certain answer. Brass hands span the possible clicks around the red pointer. Touch the dial to set it. The bars show the same full turn for each reading, starting at the left. The dial turns clockwise and starts again after tick 319. The old catch picks the same instant for all three rolls. It can land on any whole tick between the hands, including either end. Try increasing the play until the last green point disappears.</p>
+<button id="saveClock" class="big">Keep the dial ↓</button>
+</div></details>
+<details id="paper"><summary>A paper camera for two</summary><div class="text">
+<p>A camera to make from one sheet of paper. Try it here with the rolls from your darkroom. Pull one stripe into the slot at a time. Can you find her roll in just one look?</p>
+<canvas id="camera" width="1120" height="720" role="img" aria-label="The paper model"></canvas>
+<div class="meter">
+<div class="row"><label for="pull">Pull the film</label><output id="paperTime" for="pull"></output></div>
+<div class="scrub"><button id="returnFilm" aria-label="Previous stripe">−</button><div><input type="range" id="pull" min="0" max="17" value="0"></div><button id="drawFilm" aria-label="Next stripe">+</button></div></div>
+<p>The stars give counts, the blue stripes show the shape of the whole waterline. Each pair of stripes belongs to a single instant, with forty ticks between pairs. Print the sheet on one side at any size that fits the page.</p>
+<button id="savePaper" class="big">Keep the cutting sheet ↓</button>
+</div></details>
+<details>
+<summary>Inside the camera</summary>
+<div class="text"><h2>One star, several ways home</h2>
+<p>At the window is a glass dish 40 cm across, filled 4 cm deep. The sky is painted on a panel beyond it. You can see the panel reflected in the water. A wave can give light from one point on the panel three different routes to your eye.</p>
+<p>We follow the bright star just left of the houses. Its light has a soft halo. The glass circles each separate reflection of the exact centre even when the halos run together.</p>
+<h3>Why those three photographs?</h3>
+<p>The dish has just been carried across a sill, as in <i>The Sea on the Sill</i>. Two ways of carrying it leave very different seas. In one the pushes cancel out. In the other a wave keeps going. The third roll starts that moving sea half a cycle later.</p>
+<p>A wave takes about 0.639 seconds to cross the dish. At that interval the ordinary camera catches the water level every time. Water can still be moving sideways in a level photograph. In these three stories the hands have let go and the dish itself has stopped.</p>
+<p>A tick is one crossing divided by 160, just under four milliseconds. Each extra click is instantaneous. We can open a shutter in the past because we can run this little world again. The waves are linear and lossless, travel only across the dish and reflect perfectly at both ends. Real water loses energy. Real film gathers light for a while.</p>
+<h3>What can I tell?</h3>
+<p>The rolls stay in the same order until you reload. For each click consider only the three readings printed on the buttons. Ignore the decorative scene and what you remember from other clicks. Iris tries every assignment of the three seas to the three rolls. A roll is hers for certain only if it belongs to the girl in every assignment that gives those readings.</p>
+<p>The reference gives the reading her sea would make at the chosen tick. The left edge measures the first of 160 water heights. Waterline uses them all. Both round to a tenth of a millimetre. The red mark picks out the first nonzero reading from the left. In these three seas its sign alone distinguishes the two moving profiles when they are visible.</p>
+<p>The slit camera takes one horizontal row of reflected light every tick for a full cycle. Moving the slit changes which colours you collect. It leaves the waves alone. On level frames the printer uses a perfectly flat surface to keep tiny rounding errors from changing a fleck of paint.</p>
+<h3>To keep</h3>
+<p>Each down arrow saves a PNG on your device. Reloading shuffles the rolls and empties the pockets. The book runs offline, keeps no record of your choices and sends nothing away.</p></div></details>
+<footer>Stillpoint &nbsp; ✦ &nbsp; The Extra Shutter</footer>
+</main>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+// Linear shallow water in a rectangular pan. The two travelling wave
+// components advance exactly one cell, including the half-cell at a wall.
+const Sea=(()=>{
+ const N=160,L=.4,H=.04,c=Math.sqrt(9.81*H),crossing=L/c,tick=crossing/N
+ const beat=N/4,dv=.022,step=dv*tick*beat
+ function address(n,b,d){
+  if(![n,b,d].every(Number.isInteger)||n<9||n>24||b===d||Math.min(b,d)<1||Math.max(b,d)>n-2)throw RangeError('Not four separate marks')
+  const cuts=[[0,1],[b,1],[d,-1],[n-1,-1]]
+  const marks=Array(n).fill(0),echo=[0,0,0,0]
+  for(let [k,m]of cuts){marks[k]=m;echo[k%4]+=(k%8<4?m:-m)}
+  const offset=n-1+d-b
+  return {n,b,d,cuts,marks,offset,echo,distance:offset*step}
+ }
+ function play(score,width=40){
+  if(![10,20,40].includes(width))throw RangeError("Push width")
+  const {n,marks}=score,end=n*beat,wait=end+2*N
+  let p=new Float64Array(N),m=p.slice(),P=p.slice(),M=p.slice()
+  const frames=[]
+  let V=0,x=0,after=0,highest=0
+  function take(t){
+   const eta=new Float64Array(N)
+   let height=0,power=0,mass=0
+   for(let i=0;i<N;i++){
+    eta[i]=(p[i]-m[i])*H/(2*c)
+    height=Math.max(height,Math.abs(eta[i]))
+    power+=p[i]*p[i]+m[i]*m[i]
+    mass+=eta[i]
+   }
+   if(Math.abs(mass)>1e-11)throw Error('lost a drop')
+   if(t>=end)after=Math.max(after,height)
+   highest=Math.max(highest,height)
+   frames.push({t,x,V,eta,height,power:power/(2*N)})
+  }
+  take(0)
+  for(let t=0;t<wait;t++){
+   const k=Math.floor(t/beat)
+   const phase=t%beat-(beat-width)/2
+   const kick=t<end&&phase>=0&&phase<width?marks[k]*dv*(1-Math.cos(2*Math.PI*(phase+.5)/width))/width:0
+   x+=tick*(V+kick*.5);V+=kick
+   P[0]=-m[0];M[N-1]=-p[N-1]
+   for(let i=1;i<N;i++){P[i]=p[i-1]-kick;M[i-1]=m[i]-kick}
+   ;[p,P]=[P,p];[m,M]=[M,m]
+   take(t+1)
+  }
+  return {score,width,end,wait,frames,after,highest,quiet:frames[end].power<1e-22}
+ }
+ // The echo test is kept separate. It never zeroes a surface.
+ function answers(n,offset){
+  const choices=[]
+  for(let b=1;b<=n-2;b++)for(let d=1;d<=n-2;d++){
+   if(b===d)continue
+   const s=address(n,b,d)
+   if((offset==null||s.offset===offset)&&!s.echo.some(Boolean))choices.push(s)
+  }
+  return choices
+ }
+ const games=[22,16,14,6].map(offset=>{
+  const pairs=[]
+  for(let i=1;i<15;i++){
+   const j=i+offset-15
+   if(j>=1&&j<15)pairs.push(address(16,i,j))
+  }
+  return pairs
+ })
+ return {N,L,H,c,crossing,tick,beat,dv,step,address,play,answers,games}
+})()
+if(typeof module!=='undefined')module.exports=Sea
+
+const W=1240,H=860,U=T
+const $=id=>document.getElementById(id)
+const ink='#11162f',shadow='#1b1532',marine='#174b65',night='#112346',ocean='#10526d',lagoon='#187b89',foam='#93e3cd'
+const coral='#fc8660',tomato='#de4637',tide='#075763',copper='#c87843',mahogany='#633038',plum='#472438'
+const rice='#fff3d4',butter='#ffde84',glow='#fff6a2',seaGreen='#25a596',slate='#3f5878'
+const shine=(x,y,r,c=glow)=>{halo(x,y,r*2.9,c+'44');star(x,y,r,c);dot(x,y,r*.11,rice)}
+function crescent(x,y,r){
+ group(x,y,()=>{
+  halo(0,0,366,'#ffd28150');halo(-20,10,195,'#fff49c55')
+  path('M21 -96A99 99 0 1 0 84 54A95 95 0 0 1 21 -96',butter)
+  path('M0 -88Q-118 7 -1 91Q-152 33 0 -88',rice)
+  shine(52,-16,24,rice)
+ },r/100,-.31)
+}
+function lamp(x,y,k){
+ group(x,y,()=>{
+  poly([-23,0,-15,-103,15,-103,23,0],rice,ink,4)
+  for(let i=0;i<2;i++)poly([-20+2*i,-23-42*i,-18+2*i,-42-42*i,18-2*i,-42-42*i,20-2*i,-23-42*i],tomato)
+  for(let a of [-34,-74])tile(-3,a,6,10,2,ink)
+  tile(-17,-139,34,35,4,butter,ink,4)
+  poly([-23,-138,0,-159,23,-138],tomato,ink,4)
+  rule(-25,-104,25,-104,ink,6)
+  rule(0,-158,0,-171,ink,3)
+  halo(0,-122,81,'#fff185b2')
+  shine(0,-122,29,rice)
+ },k)
+}
+function fishingBoat(x,y,k,a=0){
+ group(x,y,()=>{
+  path('M-73 -18L2 -10L76 -22L60 -2Q9 9 -55 -1Z',ink)
+  path('M-57 -11Q11 0 63 -13',null,gold,3)
+  rule(-7,-11,-7,-130,ink,5)
+  path('M-15 -119L-16 -23L-77 -31Z',rice,ink,3)
+  path('M0 -101Q30 -46 50 -27L2 -23Z',butter,ink,3)
+  poly([-9,-140,44,-130,-9,-119],tomato,ink,3)
+ },k,a)
+}
+// A painted, vertical scene. Local coordinates are millimetres in its plane.
+// The same pigment is sampled by the eye and on the reflected ray.
+function paintedSky(){
+ seed=2883
+ box(-700,-260,1400,1110,night)
+ box(-700,-100,1400,379,vgrad(-90,240,'#0d153a','#213b67','#47819a','#d68184','#ffb475','#ffe393'))
+ for(let j=0;j<1900;j++){
+  const x=rnd(-700,700),y=rnd(-30,209)
+  if(j%69===0)shine(x,y,rnd(4,8),butter)
+  else dot(x,y,rnd(.18,1.11),pick(['#ffefb8a5','#9ddedef2','#efbc9689']))
+ }
+ crescent(206,93,43)
+ for(let j=0;j<24;j++)group(rnd(-620,491),rnd(36,202),()=>{
+  path('M-68 1Q-32 -3 -14 -11Q11 -27 34 -13Q50 -18 62 -9L175 1Z','#f7a48e54')
+  rule(-28,5,119,5,'#ffd99091',1.5)
+ },rnd(.47,1.14))
+ // The star and her little companions
+ for(let [x,y,r]of [[-58,154,17],[-4,94,7],[22,135,9],[37,88,5],[-79,89,8]]){
+  shine(x,y,r,rice)
+  if(r>14)group(x,y,()=>star(0,0,14,butter,1),1,PI/4)
+ }
+ for(let i=0;i<3;i++){
+  const m=[-710,256]
+  for(let x=-705;x<714;x+=6)m.push(x,177+17*i+sin(x*.019+i)*13+sin(x*.084)*5+rnd(-5,5))
+  poly([...m,715,276],['#a26171','#6a4c6a','#36324d'][i])
+ }
+ for(let j=0;j<64;j++)group(-701+j*22,rnd(200,220),()=>{
+  const wall=pick([plum,mahogany,night,marine,copper])
+  box(0,0,22,44,wall)
+  poly([-2,0,9,-10,24,0],ink)
+  for(let x of [4,13])for(let y of [4,15])box(x,y,5,7,pick([butter,coral,shadow]))
+ })
+ path('M-710 228H-380L-307 202L-245 193L-196 207L-171 229L-62 238L104 234L225 219L415 228L701 215V298H-710Z',ink)
+ lamp(-229,202,.76)
+ // Washing strung between two houses in the light
+ group(86,205,()=>{
+  for(let s of [-1,1]){
+   const X=58*s
+   tile(X-19,-36,38,59,2,s===1?marine:mahogany,ink,2)
+   poly([X-24,-34,X,-57,X+24,-34],tomato,ink,2)
+   for(let v of [-12,3])box(X+v,-27,8,10,butter)
+   box(X-5,-6,11,30,ink)
+  }
+  path('M-48 -32Q0 -14 47 -32',null,ink,1.7)
+  for(let i=0;i<4;i++)group(-29+i*18,-23-abs(i-1.5)*2,()=>{
+   if(i%2)tile(-8,0,16,17,1,i===1?rice:butter)
+   else path('M-6 1H6L10 9L5 10L6 18H-6L-5 10L-11 8Z',i?tomato:rice,ink,.6)
+  },.88,(1.4-i)*.15)
+ })
+ box(-708,229,1416,581,vgrad(229,412,lagoon,marine,night))
+ for(let i=0;i<3500;i++){
+  const y=rnd(230,401),x=rnd(-700,700)
+  const c=min(abs(x+231),abs(x-199),abs(x-42))<rnd(8,36)?pick([butter,'#ed786a99']):pick(['#99d6d998','#1c2c4997','#8ab8b861'])
+  oval(x,y,rnd(1,18),rnd(.35,1.14),c)
+ }
+ fishingBoat(-99,250,.61,.05);fishingBoat(286,274,.82,-.095)
+ for(let x of [-178,-141,66,108,143])group(x,95+14*sin(x),()=>{
+  path('M-14 -3Q-3 -1 0 5Q4 -1 13 -4',null,ink,2.3)
+ },.61+.1*cos(x),-.15)
+ for(let j=0;j<11040;j++)box(rnd(-700,700),rnd(-14,436),rnd(.37,1.51),rnd(.22,.92),'#ffdaa91e')
+}
+function rosette(x,y,r,c=tomato){
+ group(x,y,()=>{
+  dot(0,0,30,ink,gold,2)
+  for(let j=0;j<8;j++)group(0,0,()=>path('M0 2Q-14 18 0 26Q14 18 0 2',j%2?c:butter),1,j*U/8)
+  dot(0,0,10,tide,gold,2)
+  star(0,0,8,rice)
+ },r/30)
+}
+function runner(){
+ seed=7564
+ box(0,381,W,H-381,vgrad(381,H,ink,plum,'#894139',plum,shadow,ink))
+ for(let i=0;i<2450;i++)oval(rnd(0,W),rnd(401,H),rnd(4,82),rnd(.45,1.4),pick(['#ef965e39','#16112557','#ed846834']))
+ for(let y of [389,433,488,559,658,773]){
+  rule(0,y,W,y,ink,4)
+  rule(0,y+4,W,y+4,mahogany,2)
+ }
+ // A woven strip under the dish
+ poly([0,472,W,472,W,765,0,765],tide,ink,5)
+ for(let y of [481,754]){
+  rule(0,y,W,y,gold,2)
+  for(let x=0;x<W+25;x+=25){
+   poly([x-5,y,x+8,y-7,x+21,y,x+8,y+7],x%2?mahogany:marine,butter,1)
+   dot(x+8,y,3,x%2?coral:foam)
+  }
+ }
+ for(let j=0;j<2700;j++)box(rnd(0,W),rnd(476,756),rnd(3,11),rnd(.5,1.6),'#b6f1cc1b')
+}
+function frame(){
+ const arch='M0 0H590Q227 17 138 212V383H0Z'
+ for(let s of [1,-1])group(W/2,0,()=>{
+  C.scale(s,1);C.translate(-W/2,0)
+  path(arch,ink)
+  path('M85 382L85 211Q194 -16 572 -5M127 381V209Q232 8 590 -1',null,copper,4)
+  path('M134 382V210Q226 11 582 1',null,butter,2)
+  path('M18 0V370H87Q-11 241 220 15Z',plum,mahogany,4)
+  for(let i=0;i<8;i++)group(100+38*i,162-38*i+2.64*i*i,()=>{
+   star(0,0,10,butter,.89)
+  },1,i*.31)
+  for(let y of [241,353]){
+   tile(67,y,73,21,3,mahogany,copper,3)
+   rule(70,y+6,136,y+6,gold,2)
+  }
+  rosette(99,301,23);rosette(56,57,32)
+  rule(45,139,45,284,copper,2)
+  for(let j=0;j<5;j++)dot(45,153+j*31,7,j%2?seaGreen:gold,ink,2)
+  path('M-30 -5Q70 42 21 137T42 269L0 310Z',maroon,copper,3)
+ })
+ tile(0,379,W,21,0,plum,ink,4);rule(0,385,W,385,copper,4)
+ for(let i=0;i<28;i++)dot(26+44*i,395,3,'#ffcf79')
+}
+
+function surround(){
+ tile(5,5,W-10,H-10,25,null,ink,10)
+ tile(11,11,W-22,H-22,18,null,copper,2)
+ for(let x of [30,W-30])for(let y of [30,H-30])star(x,y,11,glow)
+}
+
+// Coordinates in mm. The viewer looks towards negative Y. Z is up.
+// The centre of the lens lies on the line of the undisturbed surface.
+const eye=(()=>{
+ const ey=820,ez=328,F=1540,wall=-340
+ const c=ey/hypot(ey,ez-40),s=(ez-40)/hypot(ey,ez-40)
+ const ox=W/2,oy=530
+ function pt(x,y,z){
+  const depth=c*(ey-y)+s*(ez-z)
+  return [ox+x*F/depth,oy+(c*(ez-z)-s*(ey-y))*F/depth]
+ }
+ function ray(u,v){
+  v=(v-oy)/F
+  return [(u-ox)/F,-c+s*v,-s-c*v]
+ }
+ function skyAt(u,v){
+  const [x,y,z]=ray(u,v),t=(wall-ey)/y
+  return [x*t,ez+t*z]
+ }
+ // Mirror the eye ray's intersection with the vertical painted panel
+ // across the local water plane. Its normal has no Y component, so
+ // reflection does not change the distance travelled along Y.
+ function reflected(x,z,m,a){
+  const r=2*(z-m*x-a)/(1+m*m)
+  return [x+m*r,z-r]
+ }
+ const paintScale=2,tw=1400*paintScale,th=1040*paintScale
+ let texture,buffer,sheet
+ function pigment(){
+  if(!texture){
+   const pic=paper(()=>group(700,240,paintedSky),1400,1040,paintScale)
+   texture=pic.getContext('2d').getImageData(0,0,tw,th).data
+  }
+  return texture
+ }
+ function direct(){
+  const k=2,w=W*k,h=397*k,tex=pigment(),dst=surface(1,w,h)
+  const im=dst.createImageData(w,h),rgb=im.data
+  for(let y=0,o=0;y<h;y++){
+   const [x,z]=skyAt(.5/k,(y+.5)/k),dx=-x*2/(w-1)
+   const row=tw*clamp(Math.floor((580-z)*paintScale),0,th-1)
+   for(let u=0;u<w;u++){
+    const q=4*(row+clamp(Math.floor((x+dx*u+700)*paintScale),0,tw-1))
+    rgb[o++]=tex[q];rgb[o++]=tex[q+1];rgb[o++]=tex[q+2];rgb[o++]=255
+   }
+  }
+  dst.putImageData(im,0,0)
+  return dst.canvas
+ }
+ function wet(curve,k,strip=null){
+  const {x0,a:z,L:dx,N,scale,d:sl}=curve
+  const tex=pigment()
+  const w=W*k,h=strip==null?212*k:1,y0=strip==null?433:strip-.5/k
+  if(!sheet||sheet.canvas.width!==w||sheet.canvas.height!==h){sheet=surface(1,w,h);buffer=sheet.createImageData(w,h)}
+  const dst=buffer.data
+  dst.fill(0)
+  const xw=Float64Array.from(z,(v,i)=>x0+dx*i)
+  for(let row=0;row<h;row++){
+   const v=(y0+(row+.5)/k-oy)/F
+   const dy=-c+s*v,dz=-s-c*v,skyT=(wall-ey)/dy,flat=ez+dz*skyT
+   const px=skyT/(k*F)
+   const zNorth=ez+(-140-ey)*dz/dy,zSouth=ez+(140-ey)*dz/dy
+   const perspective=F*k*dz
+
+   // Find the occupied screen span of each cell. At each pixel, intersect
+   // its eye ray with the quadratic and reflect in the local tangent.
+   const offset=ox*k-.5
+   for(let i=0;i<N;i++){
+    const first=z[i],second=z[i+1],x=xw[i],d=sl[i],m2=scale[i]
+    if(max(first,second)<zNorth-1||min(first,second)>zSouth+1)continue
+    const from=max(0,Math.ceil(offset+perspective*x/(first-ez)))
+    const end=min(w,Math.ceil(offset+perspective*(x+dx)/(second-ez)))
+    for(let j=from,t=4*(row*w+j);j<end;j++,t+=4){
+     const a=(j-offset)/perspective
+     let u=(a*(first-ez)-x)/(1-a*(d+m2*dx))
+     for(let it=0;it<2;it++)u-=(u+x-a*(first-ez+u*(d+m2*u)))/(1-a*(d+2*m2*u))
+     const water=first+u*(d+u*m2)
+     if(water<zNorth||water>zSouth)continue
+     const m=d+2*m2*u,p=(j-offset)*px
+     const r=2*(flat-water-m*(p-x-u))/(1+m*m)
+     const skyX=(p+m*r+700)*paintScale,skyY=(580-flat+r)*paintScale
+     const q=4*(clamp(skyY|0,0,th-1)*tw+clamp(skyX|0,0,tw-1))
+     const tint=clamp(1+m*.92,.71,1.22)
+     dst[t]=tex[q]*.84*tint+4
+     dst[t+1]=tex[q+1]*.95*tint+13
+     dst[t+2]=tex[q+2]*.90*tint+19
+     dst[t+3]=255
+    }
+   }
+  }
+  sheet.putImageData(buffer,0,0)
+  return {image:sheet.canvas,top:y0,w:W,h:h/k}
+ }
+ return {pt,ray,skyAt,reflected,ey,ez,wall,direct,wet}
+})()
+
+// Continuous reconstruction with quadratic pieces meeting halfway between
+// finite volume samples. Reflection in a tangent line, measured in mm.
+const target=[-58,186]
+function profile(f,x0){
+ const y=f.eta,N=y.length,L=400/N
+ const a=new Float64Array(N+1),d=new Float64Array(N+1)
+ for(let i=0;i<=N;i++){
+  const l=1000*y[max(0,i-1)],r=1000*y[min(N-1,i)]
+  d[i]=(r-l)/L
+ }
+ for(let i=0;i<=N;i++)a[i]=40+1000*y[max(0,i-1)]+.5*L*d[i]
+ const scale=new Float64Array(N)
+ for(let i=0;i<N;i++)scale[i]=(d[i+1]-d[i])/(2*L)
+ function at(i,t){
+  const m=d[i]+2*scale[i]*t
+  return [a[i]+t*(d[i]+scale[i]*t),m]
+ }
+ return {x0,a,d,scale,L,N,at}
+}
+
+// Polynomials on a single cell in local mm. Find every real intersection
+// by first cutting at the zeros of the derivative, down to linear pieces.
+function plus(a,b,k=1){
+ const r=a.slice()
+ for(let j=0;j<b.length;j++)r[j]=(r[j]||0)+k*b[j]
+ return r
+}
+function times(a,b){
+ const r=Array(a.length+b.length-1).fill(0)
+ for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j]
+ return r
+}
+function zeros(coef,L){
+ while(coef.length&&abs(coef.at(-1))<1e-14)coef.pop()
+ if(coef.length<=1)return []
+ if(coef.length===2){
+  const x=-coef[0]/coef[1]
+  return x<0||x>L?[]:[x]
+ }
+ function val(t){
+  let u=0
+  for(let j=coef.length-1;j>=0;j--)u=u*t+coef[j]
+  return u
+ }
+ const s=[0,...zeros(coef.slice(1).map((v,i)=>v*(i+1)),L),L]
+ const out=[]
+ for(let i=1;i<s.length;i++){
+  let l=s[i-1],r=s[i],f=val(l),g=val(r)
+  if(abs(f)<1e-9)out.push(l)
+  if(f*g<0){
+   for(let k=0;k<40;k++){
+    const mid=.5*(l+r)
+    if((val(mid)>0)===(f>0))l=mid
+    else r=mid
+   }
+   out.push(.5*(l+r))
+  }
+ }
+ if(abs(val(L))<1e-9)out.push(L)
+ return out
+}
+function glints(curve,X=target[0],Z=target[1]){
+ const hits=[],{x0,a,d,scale,L,N,at}=curve
+ for(let i=0;i<N;i++){
+  const x=x0+i*L,u=[x,1],m=[d[i],2*scale[i]],height=[a[i],d[i],scale[i]]
+  const above=plus([eye.ez],height,-1)
+  const B=plus(plus([Z],height,-1),times(m,[X-x,-1]),-1)
+  const base=plus(times(above,[X]),u,Z-eye.ez)
+  const coeff=plus(times(base,plus([1],times(m,m))),times(B,plus(times(m,above),u,-1)),2)
+  for(let t of zeros(coeff,L)){
+   const [z,M]=at(i,t),xp=x+t
+   const [xx,zz]=eye.reflected(X,Z,M,z-M*xp)
+   const q=(eye.ez-z)/(eye.ez-zz),y=eye.ey+q*(eye.wall-eye.ey)
+   if(q>0&&q<1&&abs(y)<=140&&abs(xp-q*xx)<1e-6&&(!hits.length||abs(xp-hits.at(-1).u)>1e-6))
+    hits.push({u:xp,z,y,m:M,screen:eye.pt(xp,y,z)})
+  }
+ }
+ return hits
+}
+
+function panorama(){
+ C.save()
+ tile(0,0,W,H,27,ink);C.clip()
+ C.drawImage(eye.direct(),0,0,W,397)
+ runner();frame()
+ C.restore()
+}
+function scallop(x,y,k){
+ group(x,y,()=>{
+  path('M0 -48Q23 -48 22 -31Q46 -27 35 -8L12 22Q17 31 0 28Q-17 31 -12 22L-35 -8Q-46 -27 -22 -31Q-23 -48 0 -48Z',coral,ink,3)
+  for(let j=-2;j<=2;j++)rule(0,18,15*j,-42+abs(j)*11,mahogany,3)
+  rule(-12,20,12,20,rice,3)
+ },k)
+}
+function tray(x,curve,k){
+ const z=curve.a
+ const at=(u,y,h)=>eye.pt(x+u,y,h)
+ const corners=h=>[at(-200,-140,h),at(200,-140,h),at(200,140,h),at(-200,140,h)]
+ const [A,B,D,E]=corners(51),base=corners(-3),[A0,B0,D0,E0]=base
+ const S=eye.pt(x,135,-13)
+ oval(S[0],S[1]-17,434,25,'#06152acd')
+ for(let side of [-1,1]){
+  const [u,y]=at(side*179,139,-7)
+  tile(u-32,y-9,64,22,9,mahogany,ink,3)
+  rule(u-25,y+6,u+25,y+6,copper,3)
+  const [h,v]=at(side*198,12,32)
+  group(h,v,()=>{
+   C.scale(side,1)
+   path('M-22 -32C66 -66 74 -2 38 20Q15 37 -21 39',null,ink,23)
+   path('M-22 -32C66 -66 74 -2 38 20Q15 37 -21 39',null,copper,15)
+   path('M-22 -36C66 -70 74 -6 38 16Q15 33 -21 35',null,butter,3)
+  })
+ }
+ poly(base.flat(),marine,ink,4)
+ poly([...A0,...A,...B,...B0],tide,ink,3)
+ for(let [p,t,d,e]of [[A,E,E0,A0],[B,D,D0,B0]])poly([...p,...t,...d,...e],ocean,ink,3)
+ rule(...A,...B,ink,13)
+ rule(...A,...B,butter,6)
+ let N=z.length-1
+ const f=[],r=[]
+ for(let i=0;i<=N;i++){
+  let u=i*400/N-200
+  f.push(...at(u,140,z[i]))
+  r.push(...at(u,-140,z[i]))
+ }
+ // A dark lining beneath the reflected surface.
+ poly([...r,...D,...D0,...E0,...E],marine)
+ const water=eye.wet(curve,k)
+ C.drawImage(water.image,0,water.top,water.w,water.h)
+ line(r,foam,2)
+ poly([...f,...D0,...E0],vgrad(E[1],E0[1],lagoon,marine,navy),ink,2)
+ line(f,rice,2.7)
+ for(let j=0;j<65;j++){
+  const X=-192+j*6
+  const main=j%4===0
+  rule(...at(X,140,8),...at(X,140,main?14:11),main?butter:foam,main?2.6:1.3)
+ }
+ for(let j=-9;j<=9;j++){
+  const [u,y]=at(j*19,140,24)
+  if(!j){scallop(u,y,.48);continue}
+  for(let d of [-1,1])path('M'+u+' '+y+'q'+(d*10)+' -12 '+(d*16)+' -2t'+d*2+' 9',null,foam,1.8)
+  dot(u,y,3,gold)
+ }
+ for(let [p,t]of [[E,D],[E0,D0],[A,E],[B,D]]){
+  rule(...p,...t,ink,13);rule(...p,...t,copper,9);rule(...p,...t,butter,2.5)
+ }
+ for(let [p,t]of [[E,E0],[D,D0]]){
+  rule(...p,...t,ink,21);rule(...p,...t,copper,15)
+  rule(...p,...t,gold,5)
+  rosette(p[0],p[1]+2,15)
+  dot(t[0],t[1]-1,7,ink,gold,2)
+ }
+ return water
+}
+
+// The three index cards all describe histories from The Sea on the Sill.
+// Time zero is 100 samples after landing. Use only the unforced orbit.
+const Loom=(()=>{
+ const moving=Sea.play(Sea.games[0][0],20),quiet=Sea.play(Sea.games[0][3],20)
+ const T=2*Sea.N,wrap=t=>(t%T+T)%T
+ // Retain the raw motion and raw ray solutions. When the entire
+ // profile is level within 1e-16 m the print uses the analytic plane.
+ // A residual tilt of 1e-17 can tip a texel over a paint boundary.
+ const levelX=moving.score.distance*500
+ const flat=profile({eta:new Float64Array(Sea.N)},levelX-200)
+ const cache=[new Map(),new Map()]
+ function shot(id,n){
+  const j=id===1?quiet:moving
+  const t=wrap(n+(id===2?Sea.N:0))
+  const bank=cache[+(id===1)]
+  if(bank.has(t))return bank.get(t)
+  const tick=j.end+wrap(100+t)
+  const f=j.frames[tick],x=(f.x-j.score.distance/2)*1000
+  const water=profile(f,x-200)
+  const image=glints(water)
+  const line=Array.from(f.eta,m=>Math.round(10000*m)||0)
+  const level=f.height<1e-16
+  const result={x,f,water,image,line,star:image.length,edge:line[0],
+   sheet:level?flat:water,centre:level?levelX:x}
+  bank.set(t,result)
+  return result
+ }
+ const names=['Ivy','Wren','Fox']
+ const pairs=[[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]]
+ const probes=['Star','Left edge','Waterline']
+ const period=Array.from({length:T+1},(_,i)=>i)
+ const digit=v=>v?((v>0?'+':'−')+(Math.abs(v)/10).toFixed(1)):'0.0'
+ function match(i,k,p){
+  const v=shot(i,k)
+  return p===0?v.star:p===1?v.edge:v.line.join(';')
+ }
+ function develop(order,k,p){
+  const kinds=[0,1,2].map(i=>match(i,k,p))
+  const actual=order.map(id=>kinds[id])
+  const fits=pairs.filter(pi=>pi.every((id,i)=>kinds[id]===actual[i]))
+  const possible=[...new Set(fits.map(pi=>pi.indexOf(0)))].sort()
+  const tag=possible.length>1?3:possible[0]
+  // The drawer rewards four distinct things you can learn from one shot.
+  const leaf=possible.length===3?0:possible.length===2?1:p===0?2:3
+  return {k,p,fits,possible,tag,leaf,order,actual}
+ }
+ function measured(v,p){
+  if(p===0)return v.star+(v.star===1?' glint':' glints')
+  if(p===1)return digit(v.edge)+' mm'
+  const f=v.line.find(x=>x!==0)
+  return f?'First change '+digit(f):'Level throughout'
+ }
+ function describe(order,k,p){
+  return order.map(id=>measured(shot(id,k),p))
+ }
+ const seconds=k=>k*Sea.tick
+ return {moving,quiet,shot,names,pairs,probes,period,develop,measured,describe,digit,seconds,wrap}
+})()
+
+// Ask about the photograph BEFORE we know which instant the catch chose.
+// Up to a whole orbit can pass. No probabilities. Set of possible instants.
+// One ticket on the plate is a tuple of three readings in film-tag order.
+const Catch=(()=>{
+ const stocks=[]
+ function stock(p){
+  if(stocks[p])return stocks[p]
+  const deck=[],dict=new Map()
+  for(let k=0;k<320;k++){
+   const batch=[]
+   for(let order of Loom.pairs){
+    // A three-sign code suffices for discrimination at any single instant,
+    // but timing uncertainty means the magnitude can now matter. Keep
+    // the actual reading, including every height, until we test a match.
+    const vals=order.map(i=>{
+     const s=Loom.shot(i,k)
+     return p===0?s.star:p===1?s.edge:s.line.join(',')
+    })
+    const key=vals.join('|')
+    if(!dict.has(key))dict.set(key,dict.size)
+    batch.push({code:dict.get(key),girl:order.indexOf(0),k,order})
+   }
+   deck.push(batch)
+  }
+  return stocks[p]={deck,n:dict.size}
+ }
+ // A conflicting pair can be kept as a witness. The plate on the back
+ // of the camera cannot distinguish these two different stories.
+ function judge(p,t,J){
+  const {deck}=stock(p)
+  const book=new Map()
+  for(let d=-J;d<=J;d++)for(let v of deck[Loom.wrap(t+d)]){
+   const prior=book.get(v.code)
+   if(!prior)book.set(v.code,v)
+   else if(prior.girl!==v.girl)return [prior,v]
+  }
+  return null
+ }
+ function margin(p,t){
+  if(judge(p,t,0))return -1
+  // At radius 80 even the best window includes a level shutter.
+  let lo=0,hi=80
+  while(hi>lo+1){
+   let m=Math.floor((lo+hi)/2)
+   if(judge(p,t,m))hi=m
+   else lo=m
+  }
+  return lo
+ }
+ const widths=[]
+ function bands(p){return widths[p]??=Array.from({length:320},(_,t)=>margin(p,t))}
+ return {judge,margin,bands}
+})()
+
+// Stillpoint XIX • Iris's print room
+const dark='#1d1124',damson='#36152c',wine='#74223f',claret='#a22b42',verm='#ff5546',brass='#c47a4e',paperTint='#ffebc2',verdigris='#60caba'
+const plumwood=(y,b)=>vgrad(y,b,'#af453e','#74303c','#492036','#381630')
+const brasswork=(x,e)=>hgrad(x,e,'#833342','#f0854a','#ffe0a3','#aa4843','#441831')
+const mat=(x,y,w,h)=>tile(x,y,w,h,5,vgrad(y,y+h,'#fff5d0','#ffdfac','#ffcc93'),damson,3)
+const dial=(x,y,r,marks=36)=>{
+ dot(x,y,r+6,dark,dark,3)
+ dot(x,y,r,vgrad(y-r,y+r,'#fff2b5','#fb8b57','#942742','#e97548','#ffda94'),dark,4)
+ dot(x,y,r-11,damson,damson,3)
+ dot(x,y,r-26,null,brass,4)
+ for(let k=0;k<marks;k++)group(x,y,()=>{
+  rule(0,r-12,0,r-(k%3?16:22),k%3?brass:butter,k%3?1.6:3)
+ },1,k*U/marks)
+}
+function sprig(x,y,s=1,a=0,co=brass){
+ group(x,y,()=>{
+  path('M0 0Q32 -39 104 -24Q142 -13 165 -43 M53 -26C75 -54 40 -65 38 -42Q40 -33 49 -43 M86 -27C106 -12 82 11 69 -7Q66 -21 77 -11',null,co,2.5)
+  for(let [x,y,a]of [[8,-9,-1.2],[24,-17,-.85],[37,-21,0],[107,-23,-.9],[120,-22,.45],[139,-26,-1.39]])group(x,y,()=>path('M0 0Q13 -13 28 0Q11 8 0 0',co),1,a)
+  star(165,-43,10,co)
+ },s,a)
+}
+function emblem(i,x,y,k=1,col=wine){
+ group(x,y,()=>{
+  if(i===0){
+   path('M-23 -13Q-5 -19 0 -7Q5 -19 23 -13L18 -2L28 3Q8 4 0 25Q-6 6 -28 3L-17 -2Z',col)
+   path('M0 -13Q3 -24 13 -25 M0 -14L0 -4',null,col,4)
+   path('M-12 -8L0 0L13 -8M0 0V15',null,paperTint,2)
+  }else if(i===1){
+   path('M-12 -3L-25 -21L-17 5Q-6 24 9 12Q16 8 17 0L27 -5L16 -6Q7 -24 -5 -6Z',col)
+   dot(10,-6,2,paperTint)
+   path('M-14 0Q-11 8 -2 6L6 2Q0 -3 -14 0',paperTint)
+   line([-1,9,3,20,10,20],col,3)
+  }else{
+   path('M0 -12L10 -11L22 -24L21 2L27 5L0 22L-27 5L-21 2L-22 -24L-10 -11Z',col)
+   for(let side of [-1,1])group(0,0,()=>{C.scale(side,1);path('M2 15Q8 3 21 5L2 16 M6 1L13 -3L11 1Z',paperTint)})
+   dot(0,15,3,paperTint)
+  }
+ },k)
+}
+function safelight(){
+ path('M-16 -20V56H16V-20',brasswork(-16,16),dark,4)
+ tile(-32,31,64,51,14,brasswork(-32,32),dark,6)
+ halo(0,166,423,'#fc1d269f');halo(0,169,274,'#fa3333c9')
+ tile(-83,100,166,186,64,vgrad(100,280,'#c70a3b','#ff2637','#ff9552','#ff462b'),dark,5)
+ halo(0,200,130,'#ffcf6fc4')
+ for(let i of [-1,1])group(0,0,()=>{C.scale(i,1)
+  path('M58 148Q77 209 47 266 M30 151Q42 204 24 267',null,'#ffe385',5)
+  path('M75 133Q104 203 66 260',null,dark,12)
+  path('M75 133Q104 203 66 260',null,brass,5)
+ })
+ star(0,206,38,glow)
+ path('M-113 143Q-56 118 -46 62H46Q56 118 113 143Z',plumwood(62,143),dark,7)
+ for(let i=-3;i<=3;i++)path('M'+i*12+' 67Q'+i*16+' 103 '+i*31+' 138',null,brass,3)
+ for(let y of [65,140,265,286]){const w=y===65?57:y===140?117:y===265?75:54;tile(-w,y-7,w*2,15,7,brasswork(-w,w),dark,4)}
+ oval(0,280,67,8,damson)
+ dot(0,299,13,gild(286,312),dark,4)
+}
+function planks(y,w,h){
+ box(0,y,w,h,plumwood(y,y+h))
+ for(let j=0;j<590;j++){
+  let a=rnd(-180,w),b=rnd(y,y+h),d=rnd(18,365)
+  rule(a,b,a+d,b,pick(['#bf54443f','#1c0b2450','#f091554d']),rnd(1,4))
+ }
+ for(let b=y;b<y+h;b+=178){
+  rule(0,b,w,b,dark,6);rule(0,b+6,w,b+6,brass,1.7)
+  for(let x of [23,w-23]){dot(x,b+21,7,wine,dark,2);rule(x-3,b+18,x+3,b+24,dark,2)}
+ }
+}
+let wallImage,harbour,firstPrint
+function photograph(shot,k=2){
+ harbour??=paper(panorama,W,H,2)
+ return paper(()=>{
+  C.drawImage(harbour,0,0,W,H)
+  tray(shot.centre,shot.sheet,k)
+ },W,766,k)
+}
+function dry(){
+ seed=7275
+ box(0,0,W,340,vgrad(0,333,dark,'#8d2241',damson))
+ for(let x=0;x<W;x+=62){
+  rule(x,0,x,337,'#3010247f',6)
+  for(let j=0;j<5;j++)star(x+30,j*80+25,20,'#ef725b33')
+ }
+ planks(328,W,604)
+ halo(199,341,542,'#ff643161')
+ path('M-10 1Q680 177 1250 14',null,dark,11)
+ path('M-10 0Q680 176 1250 13',null,brass,4)
+ group(131,0,safelight)
+ firstPrint??=photograph(Loom.shot(1,0))
+ for(let [i,x,y,a]of [[0,390,80,-.046],[1,715,91,.018],[2,1040,62,.055]]){
+  group(x,y,()=>{
+   box(-139,14,296,228,'#110b22a6');mat(-147,0,294,227)
+   C.drawImage(firstPrint,-134,14,268,165.55)
+   box(-134,14,268,165.55,'#a7172744')
+   print(['I    ·    0','II    ·    160','III    ·    320'][i],0,213,30,damson,'bold')
+   for(let s of [-1,1])star(s*102,202,10,claret)
+   group(0,-3,()=>{
+    tile(-11,-38,22,72,4,gild(-37,32),dark,3)
+    tile(-7,-40,11,67,3,'#ffca89')
+    dot(0,-2,7,damson,brass,2)
+   },1,i%2?.13:-.09)
+  },1,a)
+ }
+ halo(118,248,307,'#ff382533')
+ // Developer tray
+ group(436,622,()=>{
+  tile(-409,-271,846,562,67,'#170b1e9c')
+  tile(-422,-279,845,553,58,vgrad(-275,277,verm,claret,plum),dark,9)
+  tile(-409,-266,819,527,53,damson,brass,4)
+  tile(-398,-255,797,505,46,vgrad(-255,250,dark,wine),dark,4)
+ },1,-.023)
+ sprig(12,914,.82)
+}
+function matchGlass(shot,p,pic,r=192){
+ const hits=shot.image
+ const mid=hits[Math.floor(hits.length/2)].screen
+ if(p===0){
+  const x=(hits[0].screen[0]+hits.at(-1).screen[0])*.5,y=mid[1]
+  const z=min(7,r*1.48/(hits.at(-1).screen[0]-hits[0].screen[0]+1))
+  C.drawImage(pic,-x*z,-y*z,W*z,766*z)
+  for(let q of hits){
+   const dx=(q.screen[0]-x)*z,dy=(q.screen[1]-y)*z
+   dot(dx,dy,25,null,dark,5);dot(dx,dy,25,null,rice,2)
+   for(let i=0;i<4;i++)group(dx,dy,()=>rule(0,26,0,36,dark,3),1,i*PI/2)
+  }
+  return
+ }
+ box(-r,-r,r*2,r*2,vgrad(-r,r,marine,night,ink))
+ for(let j=-3;j<=3;j++){
+  const y=-j*32
+  rule(-r,y,r,y,j?'#62cabc64':ivory,j?1.7:3)
+  if(j%2)print((j>0?'+':'−')+abs(j),-116,y-5,18,rice)
+ }
+ print('mm',0,-139,24,rice,'italic')
+ let points=[]
+ if(p===1){
+  const h=-3.2*shot.edge
+  points=[-31,h,r,h]
+  tile(-52,-126,18,252,4,brasswork(-56,-34),dark,3)
+  for(let i=-30;i<=30;i++)rule(-34,i*3.2,i%10?-29:-20,i*3.2,rice,1.4)
+  poly([-65,h,-96,h-13,-96,h+13],butter)
+ }else for(let [i,v]of shot.line.entries())points.push(2*i-159,-v*3.2)
+ poly([...points,points.at(-2),r,points[0],r],'#46b9be84')
+ line(points,dark,10);line(points,butter,5)
+ if(p===2){
+  const h=shot.line.findIndex(x=>x)
+  if(h>=0)dot(2*h-159,-shot.line[h]*3.2,7,verm,rice,2)
+ }
+}
+function room(q,i){
+ const shot=Loom.shot(q.order[i],q.k)
+ const pic=photograph(shot)
+ C.save();C.lineJoin=C.lineCap='round'
+ wallImage??=paper(dry,W,930,2)
+ C.drawImage(wallImage,0,0,W,930)
+ group(426,617,()=>{
+  box(-370,-234,761,499,'#150b23ab')
+  mat(-380,-249,760,496)
+  C.drawImage(pic,-362,-232,724,447)
+  emblem(i,-313,230,.55)
+  print(Loom.names[i]+'    /    exposure '+q.k,-20,239,25,damson,'italic')
+  for(let j=0;j<2;j++)star(262+25*j,229,8,claret)
+ },1,-.04)
+ // Folding magnifier with a striped ebonite handle
+ group(988,571,()=>{
+  dot(6,24,229,'#160b2588')
+  group(0,0,()=>{
+   tile(-29,192,58,211,26,brasswork(-30,30),dark,6)
+   tile(-36,264,72,149,27,hgrad(-38,38,dark,wine,claret,damson,dark),dark,6)
+   for(let y of [242,260,278,390,405])tile(-36,y-6,72,12,6,brasswork(-34,34),dark,3)
+   for(let j=0;j<3;j++)star(0,305+j*28,13,butter)
+  },1,-.51)
+  dial(0,0,221,72)
+  circlip(0,0,192,()=>{
+   matchGlass(shot,q.p,pic)
+   path('M-169 -60Q-136 -135 -53 -174',null,'#fff6df65',16)
+   path('M-163 -34Q-143 -115 -72 -149',null,'#fff6dfad',3)
+   tile(-144,112,288,43,14,dark,brass,2)
+   print(Loom.measured(shot,q.p),0,142,27,paperTint,'italic',258)
+  })
+ })
+ group(931,849,()=>{
+  mat(-121,-37,242,74)
+  print(Loom.probes[q.p],0,11,33,wine,'italic')
+ },1,.05)
+ C.restore()
+}
+
+let instrument=0
+function mechanism(t,J,p,good){
+ box(0,0,900,600,vgrad(0,600,damson,wine,dark))
+ tile(11,11,878,578,21,null,brass,3)
+ group(302,300,()=>{
+  dial(0,0,268,80)
+  dot(0,0,236,ink,brass,2)
+  for(let j=0;j<320;j++){
+   group(0,0,()=>{
+    rule(0,-234,0,j%10?-230:-222,j%10?brass:ivory,j%10?1:2)
+    if(Catch.bands(p)[j]>=J)rule(0,-216,0,-192,foam,4.2)
+   },1,U*j/320)
+  }
+  const a=t*U/320,b=J*U/320
+  if(b){
+   C.beginPath();C.moveTo(0,0);C.arc(0,0,136,a-b-PI/2,a+b-PI/2)
+   C.closePath();finish('#e6954755',brass,2)
+  }
+  for(let q of [-b,b])group(0,0,()=>{
+   poly([-11,5,0,-194,11,5],gold,dark,2)
+  },1,a+q)
+  group(0,0,()=>{
+   rule(0,0,0,-186,coral,6)
+   poly([-11,-178,0,-201,11,-178],verm,paperTint,2)
+  },1,a)
+  for(let j=0;j<320;j+=40){
+   let x=153*sin(U*j/320),y=-153*cos(U*j/320)
+   tile(x-23,y-14,46,29,9,'#11162fed')
+   print(j,x,y+8,23,ivory)
+  }
+  dot(0,0,59,damson,brass,5)
+  dot(0,0,51,good?pine:wine,good?foam:coral,2)
+  print(t,0,14,40,rice,'bold')
+ })
+ print('One penny',718,86,42,paperTint,'italic')
+ sprig(638,146,.98,.04,brass)
+ for(let j=0;j<3;j++){
+  const y=195+j*96
+  if(j===p)star(602,y-8,16,coral)
+  print(Loom.probes[j],727,y,29,ivory,'italic')
+  const w=226
+  tile(611,y+16,w,21,3,dark,brass,2)
+  C.save();tile(611,y+16,w,21,3,null);C.clip()
+  for(let i=0;i<320;i++)if(Catch.bands(j)[i]>=J)box(611+w*i/320,y+16,1.42,21,foam)
+  C.restore()
+  const x=611+w*(t+.5)/320
+  rule(x,y+12,x,y+41,coral,2.2)
+ }
+ print('± '+J+' ticks',718,492,35,butter)
+ print(good?'A sure click':'Two stories fit',718,542,30,good?foam:coral,'italic')
+}
+function checkCatch(){
+ const t=+$('aim').value,J=+$('slack').value,p=instrument
+ const pair=Catch.judge(p,t,J)
+ const margin=Catch.bands(p)[t]
+ const wins=Catch.bands(p).filter(r=>r>=J).length
+ const a=pair?.[0],b=pair?.[1]
+ const reason=pair?'Two stories fit. Ivy, Wren and Fox would read '+Loom.describe(a.order,a.k,p).join(', ')+'.':'You can always tell, even without knowing which tick the camera chose.'
+ const witness=pair?'The girl could be on '+Loom.names[a.girl]+' at tick '+a.k+' or on '+Loom.names[b.girl]+' at tick '+b.k+'. The readings would be identical.':'Iris tried every order of the rolls at each of the '+(2*J+1)+' possible instants. No reading gives her two different answers.'
+ set('aimText',timesign(t))
+ set('wiggle','± '+J+' ticks · ± '+Math.round(Loom.seconds(J)*1000)+' ms')
+ set('certainty',reason)
+ set('twins',witness+' '+(wins===0?'There’s nowhere safe to aim for this reading.':wins===1?'One safe setting remains.':wins+' safe settings remain.'))
+ const c=$('watch')
+ c.setAttribute('aria-label',Loom.probes[p]+'. '+wins+' safe settings. '+(margin>=0?'At this tick you can allow up to '+margin+' ticks early or late.':'This tick cannot guarantee an answer.'))
+ for(let j=0;j<3;j++)highlight('clock'+j,j===p)
+ const prev=C
+ try{
+  C=c.getContext('2d');C.setTransform(2,0,0,2,0,0)
+  C.lineJoin=C.lineCap='round'
+  mechanism(t,J,p,!pair)
+ }finally{C=prev}
+}
+for(let i=0;i<3;i++)$('clock'+i).onclick=()=>{instrument=i;checkCatch()}
+$('clockwork').ontoggle=()=>{if($('clockwork').open)checkCatch()}
+$('watch').onclick=e=>{
+ const r=e.currentTarget.getBoundingClientRect()
+ const x=(e.clientX-r.left)*900/r.width,y=(e.clientY-r.top)*600/r.height
+ if(hypot(x-302,y-300)<265)$('aim').value=Loom.wrap(Math.round(320*atan2(x-302,300-y)/U))
+ else if(x>=611&&x<=837&&y>154&&y<442){
+  instrument=Math.floor((y-154)/96)
+  $('aim').value=min(319,Math.floor((x-611)*320/226))
+ }else return
+ checkCatch()
+}
+$('aim').oninput=$('slack').oninput=checkCatch
+$('saveClock').onclick=()=>save($('watch'),'One penny - '+Loom.probes[instrument]+' - tick '+$('aim').value+' - play '+$('slack').value)
+
+// One horizontal line of the reflected harbour per tick. A turn spans
+// precisely one orbit. No interpolation in time, even on the final row.
+const gate={x:112,y:393,w:1016,h:640,left:162,top:414}
+let selected=0,paths=false,stock=null,turnId=null
+function cutFilm(id,v){
+ const n=320
+ const ctx=surface(1,W,320)
+ for(let y=0;y<n;y++){
+  const image=eye.wet(Loom.shot(id,y).sheet,1,v+.5).image
+  ctx.drawImage(image,0,y)
+ }
+ return ctx.canvas
+}
+function expose(id,v){
+ if(!stock||stock.id!==id||stock.v!==v)stock={id,v,pic:cutFilm(id,v)}
+ return stock.pic
+}
+function perforations(w,h,c){
+ for(let j=0;j<h;j+=40)tile(-w/2,j+4,w,24,5,c)
+}
+function pinhole(t,id){
+ const {x,y,w,h,left}=gate
+ const a=Loom.shot(id,t).image
+ return a.map(q=>[x+q.screen[0]-left,y+t*2+1])
+}
+function rayLines(id){
+ for(let col of [dark,glow]){
+  const one=[]
+  for(let t=0;t<320;t++){
+   const a=pinhole(t,id)
+   one.push(...a[0])
+   if(a.length>1)for(let xy of a){
+    if(col===glow)dot(...xy,4.5,verm,glow,1.5)
+    else dot(...xy,6,dark)
+   }
+  }
+  line(one,col,col===glow?1.8:5)
+ }
+}
+function showRiver(i,v,t,tracking,fast=false){
+ const {x,y,w,h,left,top}=gate,id=order[i],r=Loom.shot(id,t)
+ const pic=expose(id,v)
+ // Draw the window
+ box(0,0,W,1100,vgrad(0,1100,damson,wine,damson))
+ tile(15,14,W-30,1072,21,dark,brass,3)
+ tile(42,44,W-84,262,14,plumwood(44,306),brass,3)
+ tile(94,53,1052,244,16,dark,brass,3)
+ const k=fast?1:2,a=photograph(r,k)
+ C.drawImage(a,left*k,top*k,w*k,226*k,x,62,w,226)
+ const yy=62+v-top+.5
+ for(let X of [68,W-68]){
+  group(X,176,()=>{
+   for(let j of [-1,1]){
+    dot(0,j*100,13,brass,dark,4);rule(-6,j*100-6,6,j*100+6,dark,3)
+   }
+   tile(-6,-79,12,158,6,dark)
+   tile(-14,yy-182,28,12,4,gild(yy-182,yy-170),dark,2)
+  })
+ }
+ rule(80,yy,1160,yy,dark,5)
+ rule(80,yy,1160,yy,butter,2)
+ for(let X of [x,x+w])dot(X,yy,9,coral,dark,4)
+ emblem(i,120,350,.98,coral)
+ print(Loom.names[i],212,363,38,paperTint,'italic')
+ print('A   R I V E R   O F   L I G H T',W/2,360,26,butter)
+ print('Slit '+v+'   /   Tick '+t,1015,360,26,paperTint)
+ // Film between registration holes
+ box(x,y,w,h,marine)
+ C.save();C.imageSmoothingEnabled=false
+ C.drawImage(pic,left,0,w,320,x,y,w,h);C.restore()
+ tile(x,y,w,h,1,null,brass,3)
+ if(tracking)rayLines(id)
+ group(1171,y+3,()=>perforations(36,h,brass))
+ for(let j=0;j<=320;j+=10){
+  const b=y+2*j
+  rule(98-(j%40?8:17),b,98,b,brass,j%40?2:4)
+  if(j%40===0)print(j,51,b+8,23,paperTint)
+ }
+ for(let j=0;j<=320;j+=160){
+  const b=y+2*j
+  rule(x-14,b,x,b,gold,3);rule(x+w,b,x+w+12,b,gold,3)
+ }
+ // Reading cursor in the margin, allowing undisturbed printing.
+ const yp=y+t*2+1
+ for(let s of [-1,1])group(W/2,yp,()=>{
+  C.scale(s,1);poly([w/2-2,0,w/2+29,-14,w/2+29,14],verm,rice,2)
+ })
+ print(tracking?'Horizontal star positions at every height':'One line of the harbour at a time',W/2,1070,23,paperTint,'italic')
+}
+function printStrip(){
+ const v=+$('row').value,t=+$('seek').value
+ const z=$('film'),prev=C
+ try{
+  C=z.getContext('2d')
+  C.setTransform(2,0,0,2,0,0);C.lineCap=C.lineJoin='round'
+  showRiver(selected,v,t,paths,turnId!=null)
+ }finally{C=prev}
+ for(let j=0;j<3;j++)highlight('roll'+j,selected===j)
+ highlight('marks',paths)
+ set('height','Row '+v)
+ set('time',timesign(t))
+ const shot=Loom.shot(order[selected],t)
+ const lead=Loom.names[selected]+', tick '+t+'. '
+ const txt=lead+Loom.measured(shot,0)+' in the whole dish. Left edge '+Loom.measured(shot,1)+'.'
+ if(turnId===null){
+  set('stripText',txt)
+  z.setAttribute('aria-label',txt+(order[selected]===1?' Steady bands from top to bottom.':' Waves rise and fall through the film.')+(paths?' Star paths marked.':''))
+ }
+}
+function stopTurn(){
+ if(turnId===null)return
+ cancelAnimationFrame(turnId)
+ turnId=null;set('turn','One slow turn')
+ printStrip()
+}
+function beginTurn(){
+ if(turnId!==null){stopTurn();return}
+ const origin=+$('seek').value
+ let start=null,prior=origin
+ set('turn','Stop');set('stripText','Turning one full cycle in slow motion.')
+ function frameAt(now){
+  if(turnId===null)return
+  start??=now
+  let delta=Math.floor((now-start)/40)
+  if(delta>=320){
+   $('seek').value=origin
+   stopTurn()
+   return
+  }
+  turnId=requestAnimationFrame(frameAt)
+  let k=(origin+delta)%320
+  if(k!==prior){$('seek').value=k;prior=k;printStrip()}
+ }
+ turnId=requestAnimationFrame(frameAt)
+}
+function setFilm(k,v){
+ stopTurn();$(k).value=v;printStrip()
+}
+$('film').onclick=e=>{
+ const box=$('film').getBoundingClientRect()
+ const y=(e.clientY-box.top)*1100/box.height
+ if(y>=gate.y&&y<=gate.y+gate.h)setFilm('seek',clamp(Math.floor((y-gate.y)*.5),0,319))
+ else if(y>=62&&y<=288)setFilm('row',Math.floor(y-62+gate.top))
+}
+for(let id of ['row','seek'])$(id).oninput=()=>{stopTurn();printStrip()}
+for(let j=0;j<3;j++)$('roll'+j).onclick=()=>{stopTurn();selected=j;printStrip()}
+for(let [id,k] of [['boats',493],['houses',521],['beacon',559]])$(id).onclick=()=>setFilm('row',k)
+$('marks').onclick=()=>{stopTurn();paths=!paths;printStrip()}
+$('turn').onclick=beginTurn
+$('saveRiver').onclick=()=>{
+ stopTurn()
+ save($('film'),'River of light - '+Loom.names[selected]+' - slit '+$('row').value+' - tick '+$('seek').value+(paths?' - star paths':''))
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTurn()})
+window.addEventListener('pagehide',stopTurn)
+
+// Iris, the Petrel, and her first paying customer that evening
+function lastPage(){
+ C.save();tile(0,0,W,628,5,null);C.clip()
+ seed=1915
+ box(0,0,W,628,plum)
+ tile(102,-85,1036,545,67,ink,brass,12)
+ tile(119,-96,1002,540,55,vgrad(0,388,ink,'#254580','#98608b','#fa8275','#ffd579'))
+ for(let i=0;i<354;i++){
+  const x=rnd(125,1105),y=rnd(8,310)
+  if(i%22)dot(x,y,rnd(.3,1.7),rice)
+  else shine(x,y,rnd(3,10),butter)
+ }
+ crescent(489,88,54)
+ shine(742,63,31,rice)
+ for(let x of [115,957])group(x,0,()=>{
+  for(let j=0;j<3;j++)rule(j*35,0,j*35,376,dark,9)
+ })
+ for(let i=0;i<3;i++){
+  const m=[121,395]
+  for(let x=121;x<=1120;x+=9)m.push(x,265+30*i+sin(x*.017)*28+cos(x*.043)*10+rnd(-4,4))
+  poly([...m,1120,397],['#a25572','#69345a','#362344'][i])
+ }
+ for(let j=0;j<24;j++){
+  const h=rnd(290,335),x=130+j*39
+  tile(x,h,44,93,2,pick([marine,wine,ink,mahogany]))
+  poly([x-4,h,x+23,h-22,x+47,h],dark)
+  for(let k of [8,25])box(x+k,h+8,9,17,pick([coral,rice,butter]))
+ }
+ box(120,349,999,101,marine)
+ for(let j=0;j<384;j++)oval(rnd(160,1090),rnd(351,443),rnd(5,45),1.9,pick([foam,tide,slate,copper,gold]))
+ fishingBoat(625,355,1.44,-.08)
+ for(let x of [0,W])group(x,0,()=>{
+  if(x)C.scale(-1,1)
+  path('M0 0H413Q330 100 192 139Q213 289 69 342Q153 388 138 465H0Z',wine,dark,7)
+  path('M21 331Q153 224 148 119Q338 63 354 -15 M57 326Q173 215 180 127Q330 82 404 -20',null,brass,3)
+  for(let j=0;j<6;j++)sprig(4,j*59,.74,-.09,coral)
+  for(let j=0;j<8;j++)star(195+j*26,96-j*15,10,gold)
+ })
+ // The girl in her yellow sou'wester
+ group(294,295,()=>{
+  path('M-94 82Q-160 105 -152 279L91 278Q108 124 29 79Z',gold,ink,6)
+  path('M-60 -43Q-35 -122 45 -99Q97 -93 100 -46L102 -3L115 18L99 22Q93 90 23 88Q-72 103 -60 -43','#ffbb8d',ink,6)
+  path('M-36 72Q-75 -107 11 -105H88Q78 -68 50 -58L27 -69L28 -39L9 -55Q-25 -38 -22 31Z',ink)
+  path('M-54 102Q-172 -14 -89 -118Q-36 -180 66 -134L134 -84Q-48 -128 -15 57L29 103Z',butter,ink,6)
+  path('M-47 67Q-106 -98 23 -107M-86 -2Q-138 -68 -41 -122',null,copper,4)
+  oval(38,29,20,11,coral)
+  dot(61,-9,8,ink);dot(63,-12,2,rice)
+  path('M45 -26Q52 -37 68 -34M54 45Q78 60 86 37',null,ink,4)
+  path('M-57 89L17 77L38 112L-63 144Z',butter,ink,6)
+  path('M-100 155Q-94 262 143 224L137 166Q10 183 -13 142',gold,ink,7)
+  rule(93,174,98,220,brass,6);rule(117,171,122,218,brass,6)
+  path('M136 174Q166 149 201 160L212 180Q218 202 141 211Z','#ffbb8d',ink,5)
+  path('M170 172Q196 159 198 183',null,ink,4)
+ },1,.024)
+ // Iris on the right, an old silver plate earring
+ group(934,199,()=>{
+  path('M-58 105Q-201 171 -130 362H181Q188 91 62 88Z',tide,ink,7)
+  for(let j=0;j<5;j++)path('M-118 '+(200+j*27)+'q90 -27 201 19',null,foam,8)
+  dot(68,-38,96,dark,ink,6);dot(139,-5,54,dark,ink,6)
+  for(let j=0;j<5;j++)dot(121+j*9,43-j*23,37,dark)
+  path('M-92 -80C-123 -39 -82 5 -129 26L-106 37Q-108 102 -33 112L-13 145L57 104L74 14L12 -99Z','#bf6b4c',ink,6)
+  path('M-124 -38Q-128 -136 -34 -145Q70 -164 109 -77Q147 11 58 59L32 24Q23 -22 -35 -55Q-71 -18 -124 -38',dark,ink,5)
+  for(let j=0;j<6;j++)path('M'+(-41+27*j)+' -112q30 17 36 56',null,wine,5)
+  path('M-120 -77Q-32 -148 89 -60L158 -146Q159 -167 41 -136Q-55 -184 -120 -77Z',maroon,ink,5)
+  for(let i=0;i<9;i++)star(-77+26*i,-113-13*sin(i*.8),10,coral)
+  dot(6,27,25,'#d17c58',ink,4)
+  dot(14,52,13,brass,paperTint,3);star(14,77,20,butter)
+  oval(-45,46,20,9,'#b03e39')
+  path('M-90 -12Q-77 -22 -60 -12M-86 65Q-69 74 -52 58',null,ink,4)
+  dot(-76,12,7,ink);dot(-74,10,2,rice)
+  path('M-73 122L48 83L106 111Q22 187 -68 157Z',tomato,ink,6)
+  path('M61 206Q95 268 -118 252L-138 333Q241 392 146 175',tide,ink,7)
+  for(let i=0;i<5;i++)rule(-95+22*i,259,-114+24*i,333,foam,7)
+  path('M-116 262Q-174 228 -194 258Q-206 289 -179 308L-132 321Z','#d77e5d',ink,6)
+  path('M-167 259Q-214 292 -169 298M-158 274Q-190 300 -155 304',null,ink,4)
+ },1,-.19)
+ planks(546,W,120)
+ group(620,471,()=>{
+  // Twin spools, long side crank and a polished lens
+  tile(-170,-80,340,198,17,plumwood(-82,120),dark,7)
+  tile(-148,-62,295,160,12,damson,brass,3)
+  for(let s of [-1,1])group(0,0,()=>{
+   C.scale(s,1)
+   rule(107,-89,107,-114,dark,22)
+   tile(68,-128,78,26,8,gild(-128,-102),dark,5)
+   rule(161,33,204,33,dark,21)
+   tile(192,-33,18,77,6,brasswork(192,210),dark,4)
+   tile(170,-48,74,24,11,brasswork(170,244),dark,4)
+   for(let y of [-33,73])dot(126,y,8,gold,ink,3)
+   sprig(92,34,.3,-1,coral)
+  })
+  dial(0,15,108)
+  dot(0,15,79,vgrad(-61,91,marine,ink,tide),dark,3)
+  dot(0,15,62,night,foam,3)
+  dot(-8,22,48,ink)
+  oval(-24,-12,19,15,foam)
+  shine(26,34,22,rice)
+ })
+ // The strip curling on the counter is genuinely developed from Iris's sea.
+ group(832,543,()=>{
+  tile(-10,-15,333,83,5,dark,brass,3)
+  C.drawImage(expose(2,505),359,0,621,320,0,0,313,53)
+  for(let i=0;i<18;i++)for(let y of [-9,56])tile(2+i*17.5,y,10,5,1,paperTint)
+ },1,.046)
+ for(let d of [-1,1])group(620,471,()=>{
+  C.scale(d,1)
+  path('M222 -27Q207 -43 192 -34Q179 -24 192 -14L211 -11Q199 -10 196 1Q196 12 218 13Q238 10 233 -12Z',d===1?'#d77e5d':'#ffbb8d',ink,5)
+  path('M207 -14L220 -9',null,ink,3)
+ })
+ sprig(26,609,1.2,-.04,butter)
+ C.restore()
+}
+function album(){
+ box(0,0,W,1690,vgrad(0,1690,paperTint,'#ffdeb6'))
+ tile(16,16,W-32,1658,22,null,brass,4)
+ print('The four pockets',W/2,91,65,damson,'italic')
+ for(let s of [-1,1])group(W/2,0,()=>{C.scale(s,1);sprig(316,94,1.18,.01,wine)})
+ group(62,130,lastPage,.9)
+ for(let i=0;i<4;i++){
+  const q=pockets[i]
+  group(62+(i%2)*567,731+Math.floor(i/2)*431,()=>{
+   tile(0,0,549,405,18,damson,brass,3)
+   print(labels[i],274,48,38,butter,'italic')
+   print(Loom.probes[q.p]+'    /    tick '+q.k,274,87,26,paperTint)
+   const seen=Loom.describe(q.order,q.k,q.p)
+   for(let j=0;j<3;j++)group(98+176*j,209,()=>{
+    const r=Loom.shot(q.order[j],q.k)
+    dot(0,0,84,dark,q.possible.includes(j)?foam:brass,5)
+    const pic=q.p===0?photograph(r):null
+    group(0,0,()=>circlip(0,0,192,()=>matchGlass(r,q.p,pic)),.417)
+    print(Loom.names[j],0,123,26,butter,'italic')
+    print(seen[j],0,157,23,rice,'',161)
+   })
+  })
+ }
+ print('Sea green rings mark the rolls that could be hers on that click.',620,1634,30,wine,'italic')
+}
+
+// A paper camera. One page. One long strip, one sleeve.
+const cut={x:40,y:50,wide:560,high:360,filmX:64,filmY:451,w:512,h:1170,start:189,pitch:44,slit:36}
+const rollsAt=[111,258,405] // to be measured from 44 pt after the left edge of the strip
+function cameraFace(){
+ const {x,y,wide:w,high:h}=cut
+ group(x,y,()=>{
+  box(0,0,w,h,damson)
+  for(let s of [1,-1])group(w/2,0,()=>{
+   C.scale(s,1)
+   sprig(124,59,.8,.06,brass)
+   for(let u of [18,h-18])dot(257,u,6,brass,ivory,1.8)
+  })
+  tile(8,8,w-16,h-16,7,null,brass,2)
+  print('The Extra Shutter',w/2,52,32,paperTint,'italic')
+  for(let i=0;i<3;i++){
+   const a=68+rollsAt[i]
+   dot(a,99,31,paperTint,brass,3)
+   emblem(i,a,99,.83)
+   print(Loom.names[i],a,150,21,butter,'italic')
+   poly([a-4,152,a+4,152,a,158],coral)
+  }
+  print('tick',63,146,19,rice,'italic')
+  // Window, all white including a small allowance outside the strip.
+  box(20,162,520,36,'#ffffff')
+  tile(18,160,524,40,2,null,coral,2)
+  print('Open this window',280,186,17,ink,'italic')
+  for(let s of [1,-1])group(280,288,()=>{
+   C.scale(s,1)
+   for(let j=0;j<3;j++)path('M83 '+(-16+16*j)+'q20 -11 39 0t39 0t39 0t39 0',null,brass,2)
+   star(153,-45,22,paperTint)
+   star(191,-56,10,butter)
+   star(132,-55,10,butter)
+   sprig(79,50,.98,-.03,brass)
+  })
+  group(280,276,()=>{
+   dial(0,0,91)
+   dot(0,0,61,vgrad(-62,60,lagoon,ink,tide),dark,1)
+   dot(0,0,45,ink,foam,2)
+   dot(-13,-14,14,foam)
+   shine(16,19,16,rice)
+  },.74)
+ })
+ group(x+w,y,()=>{
+  box(0,0,w,h,paperTint)
+  tile(18,18,w-36,h-36,5,null,brass,2)
+  tile(41,52,w-82,215,6,ink)
+  const img=expose(0,507)
+  C.drawImage(img,300,0,702,320,50,62,w-100,195)
+  for(let s of [-1,1])group(280,0,()=>{C.scale(s,1);sprig(95,321,.8,.05,wine)})
+  print('The Petrel',280,310,35,wine,'italic')
+  rule(0,0,0,h,wine,2)
+ })
+ tile(x,y,w*2,h,0,null,dark,1.6)
+}
+function filmBody(){
+ const {filmX:x,filmY:y,w,h,start,pitch}=cut
+ group(x,y,()=>{
+  box(0,0,w,h,paperTint)
+  for(let s of [0,h-start])group(0,s,()=>{
+   for(let i=0;i<3;i++)emblem(i,44+rollsAt[i],86,1.3)
+   for(let j=0;j<2;j++)sprig(30+j*252,149,.94,0,brass)
+   for(let j=0;j<2;j++)rule(12,13+j*157,w-12,13+j*157,wine,1.5)
+  })
+  for(let j=0;j<18;j++){
+   const isWater=j%2,k=(j>>1)*40
+   const y=start+pitch*j+pitch/2
+   group(0,y,()=>{
+    box(1,-22,w-2,44,isWater?marine:dark)
+    print(k,33,8,21,rice)
+    if(!isWater)star(69,0,12,butter)
+    else path('M57 1q6 -8 12 0t12 0',null,foam,3)
+    for(let i=0;i<3;i++){
+     const x=44+rollsAt[i]
+     rule(x-73,-18,x-73,18,brass,1.4)
+     const v=Loom.shot(order[i],k)
+     if(isWater){
+      rule(x-61,0,x+61,0,slate,2)
+      const trace=[]
+      for(let a=0;a<160;a++)trace.push(x-60+120*a/159,-v.line[a]*.37)
+      line(trace,foam,3.4)
+     }else for(let a=0;a<v.star;a++)star(x+36*(a-(v.star-1)/2),0,14,butter,.86)
+    }
+   })
+  }
+  tile(0,0,w,h,0,null,dark,1.8)
+ })
+}
+function sheetForPocket(){
+ seed=8813
+ box(0,0,1200,1680,'#ffffff')
+ cameraFace()
+ filmBody()
+ function label(s,y,k=25){print(s,878,y,k,damson,'',505)}
+ print('A camera for two',878,530,48,wine,'italic')
+ label('A little game for a kitchen table',574,27)
+ for(let [index,title,rows] of [
+  [0,'Cut',['Cut out the long strip and the wide case.','Open the white slot inside the copper line.','A grown-up can help with the fiddly bit.']],
+  [1,'Fold',['Fold the case in half at the colour change,','pictures outside. Tape the side edges','together. Leave the top and bottom open.']],
+  [2,'Load',['Slide the strip down behind the slot.','Begin with the zero nearest the top.','Read one stripe at a time.']],
+  [3,'Play',['The girl’s star split before tick 160.','A friend’s split later. One sea was still.','Can you find hers in one look?']]
+ ]){
+  const y=658+index*185
+  print(title,878,y,34,wine,'italic')
+  for(let i=0;i<3;i++)label(rows[i],y+40+i*33,24)
+ }
+ label('Stars give counts. Blue stripes give the',1397)
+ label('shape of the water, enlarged in height.',1431)
+ label('Compare ticks 0, 160 and 320.',1487)
+ label('Then try the spaces in between.',1521)
+ sprig(662,1609,1.09,.05,wine)
+ group(1095,1609,()=>{C.scale(-1,1);sprig(0,0,1.09,.05,wine)})
+ star(878,1580,19,brass)
+}
+let originalSheet
+function paperToy(){
+ const j=+$('pull').value
+ const {x,y,wide,high,filmX,filmY,w,start,pitch,slit}=cut
+ originalSheet??=paper(sheetForPocket,1200,1680,2)
+ const c=$('camera').getContext('2d')
+ const Y=filmY+start+pitch*j+(pitch-slit)/2
+ c.drawImage(originalSheet,x*2,y*2,wide*2,high*2,0,0,wide*2,high*2)
+ c.drawImage(originalSheet,filmX*2,Y*2,w*2,slit*2,48,324,w*2,slit*2)
+ set('paperTime','Tick '+((j>>1)*40)+' · '+(j%2?'Waterline':'Star'))
+ const labels=Loom.describe(order,(j>>1)*40,j%2===0?0:2)
+ $('camera').setAttribute('aria-label','Paper camera. '+$('paperTime').textContent+'. '+labels.map((l,i)=>Loom.names[i]+', '+l).join('. '))
+ $('returnFilm').disabled=j===0;$('drawFilm').disabled=j===17
+}
+$('paper').ontoggle=()=>{if($('paper').open)paperToy()}
+$('pull').oninput=paperToy
+for(let [id,d] of [['returnFilm',-1],['drawFilm',1]])$(id).onclick=()=>{$('pull').value=+$('pull').value+d;paperToy()}
+$('savePaper').onclick=()=>{paperToy();save(originalSheet,'A camera for two')}
+
+const order=Loom.pairs[Math.floor(Math.random()*6)]
+const pockets=[null,null,null,null]
+const labels=['Three possible','Two possible','Found by the star','Found by water']
+const suggest=[[160,0],[240,0],[80,0],[62,1]]
+const counts=()=>pockets.filter(Boolean).length
+let shotNow=null,pending=0,under=0
+const set=(id,str)=>$(id).textContent=str
+const on=(id,fn)=>$(id).onclick=fn
+const highlight=(id,v)=>$(id).setAttribute('aria-pressed',String(v))
+const timesign=k=>'Tick '+k+' · '+Loom.seconds(k).toFixed(3)+' s'
+function save(pic,title){
+ const a=document.createElement('a')
+ a.download=title+'.png';a.href=pic.toDataURL();a.click()
+}
+function change(){
+ const k=+$('tick').value
+ set('when',timesign(k))
+ set('result','')
+ $('prev').disabled=k===0;$('next').disabled=k===320
+ for(let i=0;i<3;i++)highlight('probe'+i,i===pending)
+ set('explain',[
+  'Count reflections of one star. A split can vanish in a few ticks.',
+  'Read the rise or fall at the left wall in millimetres.',
+  'Compare 160 heights. Look for the first rise or fall from the left, in mm.'
+ ][pending])
+ const stale=shotNow&&(shotNow.p!==pending||k!==shotNow.k)
+ $('new').hidden=!stale
+ for(let i=0;i<4;i++)$('pick'+i).disabled=!!stale
+}
+function inspect(i){
+ under=i
+ const q=shotNow
+ for(let j=0;j<3;j++)highlight('glass'+j,j===i)
+ room(q,i)
+ set('place',Loom.names[i]+' · '+q.k+' · '+Loom.probes[q.p])
+ scene.setAttribute('aria-label','Three identical photographs of a harbour. In the tray, '+Loom.names[i]+', tick '+q.k+'. The magnifier reads '+Loom.measured(Loom.shot(q.order[i],q.k),q.p)+'.')
+}
+function develop(k=+$('tick').value,p=pending){
+ $('tick').value=k;pending=p
+ const q=shotNow=Loom.develop(order,k,p)
+ change()
+ set('slip',Loom.probes[p]+'  /  Tick '+k)
+ const reference=Loom.measured(Loom.shot(0,k),p)
+ set('reference','Her sea would read “'+reference+'”. Can you identify her roll from these three readings alone?')
+ Loom.describe(order,k,p).forEach((v,i)=>{
+  const b=$('pick'+i)
+  b.textContent=Loom.names[i]
+  const m=document.createElement('small')
+  m.textContent=v;b.append(m)
+ })
+ $('result').className=''
+ set('result','')
+ set('hint','')
+ inspect(under)
+}
+function pocketsView(){
+ for(let j=0;j<4;j++){
+  const b=$('leaf'+j),r=pockets[j]
+  b.className=r?'kept':''
+  b.textContent=labels[j]
+  const m=document.createElement('small')
+  m.textContent=r?Loom.probes[r.p]+' · '+r.k:'✧  Try a setting'
+  b.append(m)
+ }
+ set('count',counts()+' / 4')
+}
+function verdict(i){
+ const q=shotNow,n=q.possible.length
+ const listed=q.possible.map(j=>Loom.names[j]).join(' or ')
+ const ok=q.tag===i
+ $('result').className=ok?'':'retry'
+ if(!ok){
+  set('result',i===3?'One reading matches her sea and the other two don’t. Look again.':q.possible.includes(i)?'It could be '+Loom.names[i]+'. But is that the only roll with her reading?':'That reading doesn’t fit her sea on this click. Try again.')
+  return
+ }
+ const before=counts()
+ const reason=[
+  'All three fit. Identical photographs can hide different seas.',
+  listed+' would fit. The other roll split the star a whole gap too late.',
+  'It’s '+listed+'. Light from one star has found three ways to reach us.',
+  'It’s '+listed+'. The water gives the game away, even without counting stars.'
+ ][q.leaf]
+ if(!pockets[q.leaf])pockets[q.leaf]=q
+ pocketsView()
+ if(n===1)inspect(i)
+ set('result',reason+' '+(before===4||before===counts()?'That pocket is already full.':counts()===4?'All four pockets are full. Read on below.':'Kept in pocket '+(q.leaf+1)+'.'))
+ if(counts()===4&&$('end').hidden){
+  $('end').hidden=false
+  $('final').getContext('2d').drawImage(paper(lastPage,W,628,2),0,0)
+ }
+}
+$('tick').oninput=change
+for(let [id,d] of [['prev',-1],['next',1]])on(id,()=>{$('tick').value=+$('tick').value+d;change()})
+for(let i=0;i<4;i++){
+ on('pick'+i,()=>verdict(i))
+ on('leaf'+i,()=>{
+  const q=pockets[i],[k,p]=q?[q.k,q.p]:suggest[i]
+  if(q){develop(k,p);verdict(q.tag);set('hint','Back at '+labels[i].toLowerCase()+'.')}
+  else{
+   $('tick').value=k;pending=p;change()
+   set('hint','Set to '+Loom.probes[p].toLowerCase()+' at tick '+k+'. Open the shutter above.')
+  }
+  $(q?'answer':'open').scrollIntoView({block:'center'})
+  $(q?'pick'+q.tag:'open').focus({preventScroll:true})
+ })
+ if(i<3){
+  on('probe'+i,()=>{pending=i;change()})
+  on('glass'+i,()=>inspect(i))
+ }
+}
+on('open',()=>develop())
+on('saveRoom',()=>save(scene,'The extra shutter - '+Loom.names[under]+' - '+Loom.probes[shotNow.p]+' - '+shotNow.k))
+on('album',()=>save(paper(album,W,1690,2),'The four pockets'))
+function pageTo(isRiver){
+ stopTurn()
+ $('desk').hidden=isRiver;$('river').hidden=!isRiver
+ highlight('toRiver',isRiver);highlight('toDesk',!isRiver)
+ if(isRiver)printStrip()
+ window.scrollTo(0,0)
+ $(isRiver?'toRiver':'toDesk').focus({preventScroll:true})
+}
+for(let n of ['','2']){
+ on('toDesk'+n,()=>pageTo(false));on('toRiver'+n,()=>pageTo(true))
+}
+screen.setTransform(2,0,0,2,0,0)
+pocketsView()
+develop()
+</script></body></html>

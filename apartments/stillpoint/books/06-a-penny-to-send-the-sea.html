@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>A Penny to Send the Sea · Stillpoint VI</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#232c38;--sea:#07554e;--red:#963323;--rule:#35706466;--light:#fffae9}
+html{background:#faecc5;color:var(--ink);font:clamp(16px,1.27vw,21px) Georgia,serif}
+body{margin:0;background:radial-gradient(ellipse at top,#fff9e7 9%,#ffefca 68%,#f4ddb0);min-height:100vh;display:grid;align-items:center}
+main{width:min(96%,85rem);margin:1.2rem auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(19rem,30%);gap:1.28rem 2.28rem}
+header,nav,figcaption,.pair,#edit,#choice,#mail{display:flex;align-items:center;gap:.52rem;flex-wrap:wrap}
+header{grid-column:1/-1;border-bottom:4px double var(--red);padding:.4rem 0 1.15rem;gap:1rem}
+.mark,small,#counter,#mail{font: bold .76rem 'Trebuchet MS',sans-serif;letter-spacing:.17em;color:var(--red);text-transform:uppercase}
+.mark{border-right:1px solid var(--red);padding:.17rem 1.2rem .17rem .1rem;text-align:center}
+small{display:block;color:var(--sea);font-size:.65rem;letter-spacing:.125em;margin-top:.34rem}
+h1,h2{font-weight:normal;margin:0;color:var(--ink)}
+h1{font-size:clamp(1.7rem,4.3vw,3.4rem);line-height:1.1;letter-spacing:-.054em}
+h1 em{color:var(--red)}
+nav{margin-left:auto}
+button,select{font:inherit;color:var(--ink);background:rgba(255,251,227,.68);min-height:44px;border:1px solid #303a3a75;border-radius:.44rem;padding:.41rem .73rem;cursor:pointer}
+button:not(:disabled):hover,button[aria-pressed=true],select:hover{border-color:var(--red);color:var(--red);background:var(--light)}
+button:disabled,select:disabled{opacity:.51;cursor:default}
+button.main{color:var(--light);width:100%;background:linear-gradient(#147069,#0a4843);box-shadow:0 3px 0 #073c39;font-size:1.12rem;font-weight:bold;min-height:2.85rem}
+button.main:not(:disabled):hover{background:#143f3d;color:white;border-color:var(--sea)}
+:focus-visible{outline:3px solid #246aa4;outline-offset:3px}
+[hidden]{display:none!important}
+figure{margin:0;align-self:center}
+canvas{width:100%;display:block;border-radius:.45rem;box-shadow:0 .64rem 1.2rem #45244230,0 0 0 2px #462723;touch-action:pan-y}
+canvas.work{touch-action:none}
+figcaption{margin-top:.83rem;justify-content:center;font-size:.91rem}
+#address{margin-right:auto;line-height:1.38}
+article{text-align:center;align-self:center}
+#story{border-bottom:1px solid var(--rule);padding:.5rem 0 .84rem}
+#counter{margin:0 0 .59rem}
+h2{font-size:1.84rem;line-height:1.16;letter-spacing:-.037em;color:var(--sea)}
+#passage{font-size:1.12rem;line-height:1.43;margin:.52rem auto 0;max-width:33rem}
+#choice{justify-content:space-around;margin-top:.7rem}
+#choice label{font: bold .78rem 'Trebuchet MS',sans-serif;color:var(--sea);flex:1}
+select{width:100%;margin-top:.22rem;font:1rem Georgia,serif;padding:.35rem .1rem}
+#hint{line-height:1.33;min-height:2.55em;margin:.78rem auto .76rem;max-width:27rem;display:grid;align-items:center}
+#edit{margin-top:.74rem;justify-content:center}
+#edit button{flex:1 1 auto}
+#repeat,#treasure{margin-top:.7rem}
+#treasure{background:#fff4d5;color:var(--red);font-style:italic;border:3px double var(--red)}
+#album{width:min(96vw,64rem);text-align:center;padding:1rem}
+#album h2{padding:0}
+#shut{position:absolute;top:.22rem;right:.22rem;width:44px;height:44px;border-radius:50%;padding:0;font:1.45rem Georgia;color:var(--red);background:var(--light);border:1px solid #96654384;z-index:2}
+#keepsake{display:grid;align-items:center;gap:1.3rem;grid-template-columns:minmax(0,1fr) minmax(18rem,41%)}
+#mount canvas{margin:auto;max-height:81dvh;max-width:100%;height:auto;width:auto;aspect-ratio:1500 / 2060;cursor:pointer;box-shadow:0 4px 16px #341b1836;border-radius:2px}
+#pick{display:flex;gap:.24rem;margin-bottom:.7rem}
+#pick button{flex:1;padding:.15rem}
+#album .main{margin-top:1rem}
+#album .kicker{text-transform:uppercase;color:var(--red);letter-spacing:.14rem;font: bold .74rem 'Trebuchet MS',sans-serif}
+#album section p{line-height:1.46}
+#album section>button{margin-top:.36rem}
+@media(max-width:785px){
+ #keepsake{grid-template-columns:100%;gap:.6rem}
+ #mount canvas{max-height:42dvh}
+ #album section p{margin:.46rem 0}
+ #album{max-width:32rem}
+}
+
+details{margin-top:.64rem}
+summary{color:var(--sea);text-decoration:underline;text-underline-offset:3px;padding:.52rem;cursor:pointer}
+details label,#mail{display:flex;justify-content:space-between}
+input{width:100%;margin:0;height:2.18rem;accent-color:var(--sea);cursor:pointer}
+footer{border-top:1px solid var(--rule);padding-top:.86rem;margin:1rem 0}
+#row{display:grid;grid-template-columns:repeat(8,1fr);gap:.24rem;margin-top:.45rem}
+#row button{padding:.15rem;position:relative;min-width:0}
+#row button.posted{box-shadow:inset 0 -5px #13867b}
+#row button[aria-current=true]{color:#fff8dd;background:var(--red)}
+dialog{border:1px solid var(--sea);padding:1.4rem;color:var(--ink);background:var(--light);width:min(33rem,94vw);border-radius:.7rem;line-height:1.44;max-height:92dvh}
+dialog h2{padding-right:1.5rem}
+dialog::backdrop{background:#0c1e28b0}
+#close{position:absolute;right:.5rem;top:.5rem;border:none;background:none;font-size:1.5rem}
+.pair button{flex:1}
+@media(max-width:1150px){main{gap:1rem 1.28rem}h1{font-size:3.88vw}.mark{padding-right:.64rem}header{gap:.67rem}}
+@media(max-width:930px){
+ main{width:min(94%,45rem);grid-template-columns:100%;margin:1rem auto;gap:1rem}
+ h1{font-size:clamp(1.45rem,5vw,2.62rem)}
+ nav{margin:auto}
+ article{width:min(100%,34rem);margin:auto}
+ #story{padding-top:0}
+ #counter{margin-bottom:.35rem}
+ #hint{min-height:0}
+ header{justify-content:center;padding:.16rem 0 .68rem}
+}
+@media(max-width:675px){
+ main{margin:.62rem auto}
+ .mark{display:none}
+ h1{font-size:7.3vw}
+ nav{width:100%;justify-content:center}
+ figcaption{font-size:.86rem;margin-top:.47rem;gap:.27rem}
+ #address{flex:1 1 10rem;text-align:left}
+ #passage{font-size:1.06rem;margin-top:.33rem}
+ h2{font-size:1.59rem}
+ #hint{margin:.61rem auto}
+ #row{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+<main>
+ <header>
+  <div class="mark">Stillpoint &nbsp; VI <small>The penny post</small></div>
+  <h1>A Penny <em>to</em> Send <em>the</em> Sea</h1>
+  <nav aria-label="At the counter">
+   <button id="help" aria-haspopup="dialog">How to play</button>
+   <button id="motion" aria-pressed="true">Motion on</button>
+  </nav>
+ </header>
+ <figure>
+  <canvas width="2010" height="1404" id="plate" role="img" aria-label="Two windows above a street of seven houses."></canvas>
+  <figcaption>
+   <span id="address"></span>
+   <button id="keep">Keep a picture</button>
+   <button id="show" aria-haspopup="dialog" hidden>Open the album</button>
+  </figcaption>
+ </figure>
+ <article>
+  <div aria-live="polite" aria-atomic="true" id="story">
+   <p id="counter"></p><h2 id="piece"></h2>
+   <p id="passage"></p>
+  </div>
+  <div id="choice" hidden>
+   <label>From<select id="a"></select></label>
+   <label>To<select id="b"></select></label>
+  </div>
+  <div id="instructions">
+   <p id="hint" aria-live="polite"></p>
+   <button class="main" id="action">Trace for me</button>
+   <div id="edit">
+    <button id="assist">Trace for me</button><button id="undo">Undo stroke</button>
+   </div>
+   <button id="treasure" aria-haspopup="dialog" hidden>Look in the stamp album</button>
+   <button id="repeat" hidden>Try this one again</button>
+   <details id="hand">
+    <summary>Fold by hand</summary>
+    <label for="fold">Paper <output id="how" for="fold">0%</output></label>
+    <input id="fold" type="range" min="0" max="100" value="0">
+   </details>
+  </div>
+  <footer>
+   <div id="mail"><span>Letters</span><span id="count"></span></div>
+   <div id="row" role="group" aria-label="Choose a letter"></div>
+  </footer>
+ </article>
+</main>
+<dialog id="guide" aria-labelledby="title">
+ <button id="close" aria-label="Close">×</button>
+ <h2 id="title">The wren’s post office</h2>
+ <p>Seven little deliveries make a round trip along one street. The post accepts anything you can draw, including a puff of steam.</p>
+ <p>Trace on the left with a finger or pointer. <b>Trace for me</b> follows the dots. Both ways work, and you can add marks of your own.</p>
+ <p>Fold the street where the wren is standing. The drawing will meet the empty place on the other side. Press the big penny by rubbing across it, or choose <b>Make a rubbing</b>. Open the letter.</p>
+ <p>Try <b>Fold by hand</b> to see how it works. Press while the fold is completely shut. The buttons and the arrow keys also do everything needed to tell the story.</p>
+ <p>Seven deliveries unlock the wren’s stamp album. Open it to read what happened the next day. Choose the star at any time for a blank letter. Changing letters clears unfinished work and blank letters. Closing this book clears the whole post office. Only pictures you choose to keep are saved to your device.</p>
+ <button id="resume" class="main">Back to the counter</button>
+</dialog>
+<dialog id="confirm" aria-labelledby="leave">
+ <h2 id="leave">Leave this drawing?</h2>
+ <p id="warn">Keep a picture first if you like.</p>
+ <div class="pair"><button id="cancel" autofocus>Stay here</button><button id="yes">Leave it</button></div>
+</dialog>
+<dialog id="album" aria-labelledby="bookTitle">
+ <button id="shut" aria-label="Close the stamp album">×</button>
+ <div id="keepsake">
+  <div id="mount"></div>
+  <section>
+   <p class="kicker">A word from the wren</p>
+   <div aria-live="polite"><h2 id="bookTitle"></h2><p id="postscript"></p></div>
+   <p>Lift a stamp to read the back.</p>
+   <div id="pick" aria-label="Pages in the stamp album" role="group"></div>
+   <button id="all" hidden>The whole sheet</button>
+   <button id="gift" hidden>Keep this stamp</button>
+   <button id="sheet">Keep the set</button>
+   <button id="return" class="main">Back to the street</button>
+  </section>
+ </div>
+</dialog>
+<noscript>The paper version in the folder works without JavaScript.</noscript>
+<script>
+// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+// All coordinates are in a square of 1,120 drawing units.
+const sea='#112339',night='#09172b',shale='#334663',brass='#d38a40',gilt='#ffc66e',acid='#fff2bc',pearl='#ffefd4',ink='#2e1822',petrol='#12606b',jade='#46afac',silver='#9fcec8',burnt='#944034',rose='#d85e46',mahogany='#5a2829',pine='#583239'
+const edge=(x,y,u,v,c,w=1)=>line([x,y,u,v],c,w)
+const disc=(x,y,r,c,s,d=1)=>oval(x,y,r,r,c,s,d)
+const rim=(x,y,r,c,w=1)=>disc(x,y,r,null,c,w)
+function tile(x,y,w,h,r,fill,line,d){
+ C.beginPath();C.roundRect(x,y,w,h,r);finish(fill,line,d)
+}
+function word(s,x,y,k,c=pearl,style='bold',width=700,font='Georgia'){
+ C.textAlign='center';C.font=style+' '+k+'px '+font;C.fillStyle=c;C.fillText(s,x,y,width)
+}
+function clipped(shape,draw){
+ C.save();C.clip(new Path2D(shape));draw();C.restore()
+}
+function baked(draw,w=1120,h=1120,s=1.45){
+ const old=C;C=surface(s,w,h)
+ C.lineJoin='round';C.lineCap='round'
+ try{draw();return C.canvas}finally{C=old}
+}
+function tack(x,y,r=4){
+ disc(x,y,r,brass,ink,.9);disc(x-.21*r,y-.24*r,.55*r,gilt)
+}
+const gold=(x1,x2)=>hgrad(x1,x2,'#824025','#ffc765','#ef9947','#a4532d','#6a3927')
+
+const branch={x:976,y:262}
+function feather(x,y,len,w,a,c){
+ group(x,y,()=>{
+  path('M0 0Q'+(-w*1.63)+' '+(-len*.45)+' 0 '+(-len)+' Q'+(w*1.63)+' '+(-len*.49)+' 0 0',c,ink,1.23)
+  edge(0,0,0,-len*.93,caramel,1.12)
+  for(let j=0;j<3;j++){
+   let h=-len*(.47+.16*j)
+   line([-w*.43,h-3,0,h,w*.43,h-3],pearl,1.04)
+  }
+ },1,a)
+}
+const caramel='#c67137',chest='#e0a360'
+// Feet are the pivot. On arrival the legs fold and the head keeps looking up.
+function wren(x,y,k=1,dir=1,t=0,flight=0,load=null,squat=0){
+ group(x,y,()=>{
+  C.scale(dir,1)
+  const fluttering=sin(6*T*t)
+  const wing=flight*(.6+fluttering*.45)
+  if(flight>.04)for(let j=0;j<5;j++){
+   feather(2,-45,50+j*4,13,-.26-j*.18+wing*.86,pine)
+  }
+  for(let d of [-1,1]){
+   let m=d*8
+   group(m,-flight*13,()=>{
+    line([-6,-24-squat,2,-14,0,-1,-5,1],ink,3.4)
+    line([-5,-24-squat,2,-14,0,-1,6,-.53],brass,1.99)
+    edge(-1,-1,4,2,ink,2.12)
+   })
+  }
+  group(0,4*squat-1.3*sin(t*3),()=>{
+   group(-28,-46,()=>{
+    for(let j=0;j<3;j++)feather(-2,j*2,46+j*3,9.6,-1.1+j*.14,mahogany)
+   },1,.24*(1-flight)+sin(t*4)*.09-flight*.49)
+   path('M-46 -58Q-35 -58 -7 -68 C26 -93 57 -71 38 -31 C26 -8 -6 -6 -25 -24 Q-38 -33 -46 -58',vgrad(-70,-9,'#793624','#bf6329','#f6af62'),ink,2.9)
+   path('M-21 -25Q12 -26 12 -50Q19 -70 38 -61Q49 -37 28 -22Q8 -9 -21 -25',milk)
+   for(let j=0;j<7;j++)edge(-7+j*5,-23-j%3, -8+j*5,-21-j%3,'#d49c5b',1.42)
+   group(21,-57,()=>{
+    path('M-18 -9C-15 -38 39 -43 31 -4Q28 11 10 15L-8 13Z',caramel)
+    path('M-21 -8C-14 -39 38 -42 31 -4',null,ink,2.7)
+    path('M-6 5 Q19 3 31 -7 Q33 13 5 21L-16 17Z',milk)
+    path('M-17 -4Q7 -17 30 -12 M-16 -12Q1 -23 26 -18',null,pine,5.2)
+    path('M-18 -12Q4 -24 28 -17',null,milk,3.3)
+    const blink=sin(t*2.18+1.7)>.998
+    group(13,-9,()=>{
+     C.scale(1,blink?.17:1)
+     disc(0,0,7.33,night,gilt,1.42)
+     disc(2,-2,2.08,milk)
+    })
+    poly([28,-11,62,-9,30,-5],ink)
+    poly([30,-5,58,-9,31,-3],brass,ink,1.3)
+    if(load){
+     for(let j=0;j<3;j++)path('M43 -8 Q'+(38+j*3)+' -14 '+(35+j*6)+' -29 M43 -8Q49 4 '+(58+j*5)+' '+(6+j*6),null,load,2.6)
+    }
+   },1,.1+.13*sin(t*3.4)-flight*.25)
+   if(flight>.04){
+    for(let j=0;j<8;j++)feather(-7,-43,58+(7-j)*3,14,-1.28+j*.18+wing*1.44,pickFeather(j))
+    oval(-6,-43,21,14,caramel,ink,1.8)
+   }else{
+    group(0,-48,()=>{
+     path('M8 -2 Q-9 -19 -43 -1 Q-45 8 -21 15 Q1 17 8 -2',pine,ink,2)
+     for(let j=0;j<6;j++)line([-33+j*4,-2-j*.7,-27+j*4,6-j*.3],j%2?rose:chest,2.63)
+     path('M8 -2Q-1 4 -9 2 Q-17 0 -23 -10 Q-2 -17 8 -2',caramel,ink,1.5)
+    },1,.05*sin(2*t))
+   }
+  })
+ },k,flight*(-.17+.19*sin(5*t)))
+}
+function pickFeather(j){return [pine,'#783329',caramel,'#a55026'][j%4]}
+
+const letters=[["A length of thread","Ada","the guard","The locomotive has lost its voice. Ada unwinds a little of the white thread she keeps for clouds.","Steam! The guard asks the engine to whistle very softly. There is a gentleman asleep in the last carriage.","Trace the two curls above Ada’s spool.","The curls rise from the chimney of the engine."],["One spare wheel","The guard","the captain","The captain is waiting for a tide that will not come. The guard goes to look in the lost property room.","The paddle turns. One spoonful of the sea at a time, the ferry takes the island out for a walk.","Trace the round wheel and its spokes.","The wheel turns into the paddle of a little steamer."],["A pair of sails","The captain","Leda","The blue cat won’t come out of the bath. All Leda can see is a row of whiskers on the water.","Two ears! Leda calls his name. Very slowly, the port ear and then the starboard ear turn towards her.","Trace the two sails above the hull.","The two triangles give the blue cat his ears."],["A little air","Leda","Kit","Kit’s best cup is very plain. Leda catches five bubbles between her wet hands and asks for an envelope.","Kit holds the cup up to the light. Through each little round window she can see somebody having tea.","Trace the five bubbles over the bath.","The bubbles settle on the side of Kit’s cup."],["The handle","Kit","Nell","Nell says the moon has gone out. Kit looks from the sky to the cupboard. She has a spare cup.","The moon is warm to the touch. Nell hangs it by the handle on the smallest nail in the sky.","Trace both curves of the handle.","The handle hangs above the lighthouse as a crescent."],["A measure of light","Nell","Mr Orr","The clock has lost its hands. No two neighbours can agree whether it is time to go in or stay out.","Ten minutes past five. By general agreement everyone stays out for another ten minutes.","Trace both long fingers of light.","The rays on the pier give the clock two hands."],["The last penny","Mr Orr","Ada","A wren is tapping at the glass. Mr Orr opens the clock and lets her have the round brass weight.","Ada recognises the penny she spent on the first stamp. She puts it under the leg of the table. For once the wren can have her breakfast in peace.","Trace the round weight, its inner ring and the little one.","The wren has brought Ada’s penny home."]]
+const route=[4,1,6,5,3,7,2,4]
+const names=["Train","Clock","Kit","Ada","Baths","Ferry","Light"]
+const full=["The last train","Mr Orr’s clock","Kit’s windowsill","The String Works","The Lemon Baths","The little ferry","The end of the pier"]
+const pictures={"send":[[["box",-18,9,36,19,"#086962","#222d3b",2],["path",["M",-16.0,13.0,"L",16.0,11.0],"","#c4dfcf",1.7],["path",["M",-16.0,17.0,"L",16.0,15.0],"","#c4dfcf",1.7],["path",["M",-16.0,21.0,"L",16.0,19.0],"","#c4dfcf",1.7],["path",["M",-16.0,25.0,"L",16.0,23.0],"","#c4dfcf",1.7],["box",-22,5,44,5,"#eab44c","#222d3b",2],["box",-22,27,44,5,"#eab44c","#222d3b",2],["path",["M",2.0,32.0,"L",18.0,0.0],"","#222d3b",2.6],["oval",17,1,1.6,1.6,"#fffdf1","#222d3b",1],["path",["M",-20.0,-7.0,"L",-24.769634200735407,-5.769634200735407,"L",-26.0,-1.0,"L",-27.230365799264593,-5.769634200735407,"L",-32.0,-6.999999999999999,"L",-27.230365799264593,-8.230365799264593,"L",-26.0,-13.0,"L",-24.769634200735407,-8.230365799264593,"Z"],"#eab44c","",2],["path",["M",34.0,-4.0,"L",30.820243866176394,-3.179756133823605,"L",30.0,0.0,"L",29.179756133823606,-3.179756133823605,"L",26.0,-3.9999999999999996,"L",29.179756133823606,-4.820243866176395,"L",30.0,-8.0,"L",30.820243866176394,-4.820243866176395,"Z"],"#ae3b23","",2]],[["box",-33,-18,66,10,"#086962","#222d3b",2],["box",-36,-22,72,5,"#ae3b23","#222d3b",2],["box",-27,-8,54,6,"#eab44c","#222d3b",2],["box",-36,-12,5,10,"#222d3b","#222d3b",2],["box",31,-12,5,10,"#222d3b","#222d3b",2],["path",["M",-24.0,-6.0,"L",-24.0,7.0],"","#222d3b",2],["path",["M",-18.0,7.0,"L",-29.0,7.0],"","#222d3b",2],["path",["M",24.0,-6.0,"L",24.0,7.0],"","#222d3b",2],["path",["M",18.0,7.0,"L",29.0,7.0],"","#222d3b",2],["path",["M",-28.0,32.0,"L",28.0,32.0],"","#222d3b",2]],[["path",["M",-36.0,-3.0,"L",36.0,-3.0,"L",27.0,12.0,"L",-22.0,12.0,"Z"],"#ae3b23","#222d3b",2],["path",["M",-30.0,2.0,"L",31.0,2.0],"","#eab44c",1.5],["oval",-14,7,2,2,"#fff5d9","#222d3b",1.2],["oval",16,7,2,2,"#fff5d9","#222d3b",1.2],["path",["M",0.0,-3.0,"L",0.0,-34.0],"","#222d3b",2],["path",["M",1.0,-32.0,"L",11.0,-28.0,"L",1.0,-24.0,"Z"],"#086962","#086962",1],["path",["M",-36.0,22.0,"L",-28.0,22.0],"","#086962",1.55],["path",["M",-15.0,22.0,"L",-7.0,22.0],"","#086962",1.55],["path",["M",7.0,22.0,"L",15.0,22.0],"","#086962",1.55],["path",["M",26.0,22.0,"L",34.0,22.0],"","#086962",1.55],["path",["M",-13.0,27.0,"L",-3.0,27.0],"","#086962",1.55],["path",["M",9.0,27.0,"L",19.0,27.0],"","#086962",1.55]],[["path",["M",-34.0,18.0,"L",34.0,18.0,"L",29.0,24.0,"C",26.0,34.0,-22.0,34.0,-28.0,26.0,"Z"],"#086962","#222d3b",2],["box",-36,17,72,5,"#fffdf1","#222d3b",2],["path",["M",-30.0,17.0,"L",-30.0,-14.0,"C",-30.0,-26.0,-15.0,-26.0,-15.0,-17.0],"","#222d3b",4],["path",["M",-30.0,15.0,"L",-30.0,-14.0,"C",-30.0,-26.0,-15.0,-26.0,-15.0,-17.0],"","#eab44c",1.7],["path",["M",-32.0,-6.0,"L",-24.0,-6.0],"","#222d3b",2],["path",["M",26.0,-22.0,"L",20.435426765808693,-20.564573234191307,"L",19.0,-15.0,"L",17.564573234191307,-20.564573234191307,"L",12.0,-22.0,"L",17.564573234191307,-23.435426765808693,"L",19.0,-29.0,"L",20.435426765808693,-23.435426765808693,"Z"],"#eab44c","",2],["path",["M",35.0,0.0,"L",31.820243866176394,0.8202438661763951,"L",31.0,4.0,"L",30.179756133823606,0.8202438661763951,"L",27.0,4.898587196589413e-16,"L",30.179756133823606,-0.820243866176395,"L",31.0,-4.0,"L",31.820243866176394,-0.8202438661763952,"Z"],"#ae3b23","",2]],[["path",["M",-32.0,-22.0,"L",11.0,-22.0,"L",8.0,9.0,"C",6.0,16.0,-26.0,16.0,-28.0,9.0,"Z"],"#ae3b23","#222d3b",2],["oval",-10.5,-22,21.5,3,"#eab44c","#222d3b",2],["path",["M",0.0,-5.0,"L",-8.744329368014913,-2.7443293680149132,"L",-11.0,6.0,"L",-13.255670631985087,-2.7443293680149132,"L",-22.0,-4.999999999999998,"L",-13.255670631985087,-7.255670631985087,"L",-11.000000000000002,-16.0,"L",-8.744329368014913,-7.255670631985087,"Z"],"#fff5d9","",2],["path",["M",-27.0,6.0,"L",7.0,6.0],"","#eab44c",1.5],["oval",-9,18,30,3,"#086962","#222d3b",2]],[["path",["M",1.0,32.0,"L",4.0,8.0,"L",16.0,8.0,"L",22.0,32.0,"Z"],"#fff5d9","#222d3b",2],["path",["M",2.0,22.0,"L",17.0,12.0,"L",19.0,22.0,"L",1.0,30.0,"Z"],"#ae3b23","#222d3b",1.35],["box",-1,-6,18,13,"#eab44c","#222d3b",2],["box",-4,6,24,4,"#086962","#222d3b",2],["path",["M",-4.0,-6.0,"L",9.0,-19.0,"L",20.0,-6.0,"Z"],"#ae3b23","#222d3b",2],["path",["M",-20.0,33.0,"L",26.0,33.0],"","#222d3b",2],["path",["M",-10.0,-25.0,"L",-14.769634200735407,-23.769634200735407,"L",-16.0,-19.0,"L",-17.230365799264593,-23.769634200735407,"L",-22.0,-25.0,"L",-17.230365799264593,-26.230365799264593,"L",-16.0,-31.0,"L",-14.769634200735407,-26.230365799264593,"Z"],"#eab44c","",2],["path",["M",31.0,-7.0,"L",27.025304832720494,-5.974695167279506,"L",26.0,-2.0,"L",24.974695167279506,-5.974695167279506,"L",21.0,-6.999999999999999,"L",24.974695167279506,-8.025304832720494,"L",26.0,-12.0,"L",27.025304832720494,-8.025304832720494,"Z"],"#ae3b23","",2]],[["oval",0,-22,13,13,"#eab44c","#222d3b",2],["path",["M",-24.0,-19.0,"L",-24.0,24.0],"","#086962",3],["oval",-24,0,3,3,"#eab44c","#222d3b",2],["path",["M",24.0,-19.0,"L",24.0,24.0],"","#086962",3],["oval",24,0,3,3,"#eab44c","#222d3b",2],["path",["M",0.0,-22.0,"L",0.0,-30.0],"","#222d3b",2],["path",["M",0.0,-22.0,"L",6.0,-19.0],"","#222d3b",2],["oval",0,-22,1.8,1.8,"#ae3b23","",2],["path",["M",0.0,-9.0,"L",0.0,-3.0],"","#222d3b",2]]],"receive":[[["path",["M",-32.0,33.0,"L",32.0,33.0],"","#222d3b",2],["oval",-13,25,7.7,7.7,"#ae3b23","#222d3b",2],["oval",-13,25,3.2,3.2,"#eab44c","#222d3b",1.3],["oval",8,25,7.7,7.7,"#ae3b23","#222d3b",2],["oval",8,25,3.2,3.2,"#eab44c","#222d3b",1.3],["oval",23,25,7.7,7.7,"#ae3b23","#222d3b",2],["oval",23,25,3.2,3.2,"#eab44c","#222d3b",1.3],["box",-30,-8,19,27,"#086962","#222d3b",2],["box",-27,-4,12,11,"#eab44c","#222d3b",2],["box",-33,-11,25,5,"#ae3b23","#222d3b",2],["box",-10,9,35,12,"#086962","#222d3b",2],["box",-3,3,8,7,"#ae3b23","#222d3b",2],["box",-6,2,14,3,"#eab44c","#222d3b",2],["oval",25,14,5,8,"#ae3b23","#222d3b",2],["oval",28,14,2.8,2.8,"#eab44c","#222d3b",2],["path",["M",-23.0,23.0,"L",23.0,26.0],"","#eab44c",2]],[["path",["M",-39.0,0.0,"L",-32.0,15.0,"L",-20.0,22.0,"L",25.0,22.0,"L",38.0,0.0,"Z"],"#ae3b23","#222d3b",2],["box",-26,-17,52,17,"#fffdf1","#222d3b",2],["box",-32,-20,62,4,"#086962","#222d3b",2],["box",-21,-12,7,9,"#086962","#222d3b",1.5],["box",-10,-12,7,9,"#086962","#222d3b",1.5],["box",1,-12,7,9,"#086962","#222d3b",1.5],["box",12,-12,7,9,"#086962","#222d3b",1.5],["box",-19,-32,10,12,"#ae3b23","#222d3b",2],["box",-20,-33,12,4,"#222d3b","#222d3b",2],["box",7,-32,10,12,"#ae3b23","#222d3b",2],["box",6,-33,12,4,"#222d3b","#222d3b",2],["oval",0,12,18.8,18.8,"#fff5d9","#ae3b23",1],["path",["M",-36.0,30.0,"L",-28.0,30.0],"","#086962",1.55],["path",["M",-15.0,30.0,"L",-7.0,30.0],"","#086962",1.55],["path",["M",7.0,30.0,"L",15.0,30.0],"","#086962",1.55],["path",["M",26.0,30.0,"L",34.0,30.0],"","#086962",1.55],["path",["M",-13.0,35.0,"L",-3.0,35.0],"","#086962",1.55],["path",["M",9.0,35.0,"L",19.0,35.0],"","#086962",1.55]],[["path",["M",-28.0,-8.0,"C",-20.0,-14.0,18.0,-15.0,28.0,-8.0,"L",27.0,13.0,"C",23.0,35.0,-24.0,35.0,-28.0,11.0,"Z"],"#086962","#222d3b",2],["oval",-11,0,6,7,"#eab44c","#222d3b",2],["oval",-11,0,1.5,5,"#222d3b","",2],["oval",11,0,6,7,"#eab44c","#222d3b",2],["oval",11,0,1.5,5,"#222d3b","",2],["path",["M",-14.0,13.0,"L",-36.0,7.0],"","#222d3b",1.8],["path",["M",-14.0,13.0,"L",-36.0,13.0],"","#222d3b",1.8],["path",["M",-14.0,13.0,"L",-36.0,19.0],"","#222d3b",1.8],["path",["M",14.0,13.0,"L",36.0,7.0],"","#222d3b",1.8],["path",["M",14.0,13.0,"L",36.0,13.0],"","#222d3b",1.8],["path",["M",14.0,13.0,"L",36.0,19.0],"","#222d3b",1.8],["path",["M",-5.0,11.0,"L",5.0,11.0,"L",0.0,15.0,"Z"],"#e97c47","#222d3b",2],["path",["M",-8.0,18.0,"C",-6.0,22.0,0.0,19.0,0.0,15.0,"C",0.0,19.0,7.0,22.0,8.0,18.0],"","#fffdf1",1.65],["path",["M",-36.0,30.0,"L",-28.0,30.0],"","#086962",1.55],["path",["M",-15.0,30.0,"L",-7.0,30.0],"","#086962",1.55],["path",["M",7.0,30.0,"L",15.0,30.0],"","#086962",1.55],["path",["M",26.0,30.0,"L",34.0,30.0],"","#086962",1.55],["path",["M",-13.0,35.0,"L",-3.0,35.0],"","#086962",1.55],["path",["M",9.0,35.0,"L",19.0,35.0],"","#086962",1.55]],[["path",["M",-21.0,-10.0,"C",-44.0,-26.0,-43.0,9.0,-22.0,7.0],"","#222d3b",6],["path",["M",-21.0,-10.0,"C",-44.0,-26.0,-43.0,9.0,-22.0,7.0],"","#eab44c",2.7],["path",["M",-28.0,-15.0,"L",28.0,-15.0,"C",28.0,18.0,18.0,24.0,0.0,24.0,"C",-19.0,24.0,-28.0,16.0,-28.0,-15.0,"Z"],"#fffdf1","#222d3b",2],["oval",0,-15,28,3,"#ae3b23","#222d3b",2],["path",["M",-17.0,20.0,"L",17.0,20.0],"","#086962",2],["oval",0,25,31,3,"#eab44c","#222d3b",2]],[["path",["M",0.0,25.0,"L",8.0,-14.0,"L",21.0,-14.0,"L",28.0,25.0,"Z"],"#fffdf1","#222d3b",2],["path",["M",3.0,10.0,"L",24.0,0.0,"L",26.0,11.0,"L",1.0,21.0,"Z"],"#ae3b23","#222d3b",1.4],["box",6,-24,17,10,"#eab44c","#222d3b",2],["box",3,-15,23,4,"#086962","#222d3b",2],["path",["M",3.0,-24.0,"L",15.0,-35.0,"L",26.0,-24.0,"Z"],"#ae3b23","#222d3b",2],["path",["M",2.0,-22.0,"L",-2.7696342007354073,-20.769634200735407,"L",-3.9999999999999996,-16.0,"L",-5.230365799264592,-20.769634200735407,"L",-10.0,-22.0,"L",-5.230365799264593,-23.230365799264593,"L",-4.000000000000001,-28.0,"L",-2.769634200735408,-23.230365799264593,"Z"],"#eab44c","",2],["path",["M",-24.0,16.0,"L",-27.179756133823606,16.820243866176394,"L",-28.0,20.0,"L",-28.820243866176394,16.820243866176394,"L",-32.0,16.0,"L",-28.820243866176394,15.179756133823606,"L",-28.0,12.0,"L",-27.179756133823606,15.179756133823604,"Z"],"#ae3b23","",2],["path",["M",-29.0,26.0,"L",25.0,26.0],"","#222d3b",2],["path",["M",-36.0,32.0,"L",-28.0,32.0],"","#086962",1.55],["path",["M",-15.0,32.0,"L",-7.0,32.0],"","#086962",1.55],["path",["M",7.0,32.0,"L",15.0,32.0],"","#086962",1.55],["path",["M",26.0,32.0,"L",34.0,32.0],"","#086962",1.55],["path",["M",-13.0,37.0,"L",-3.0,37.0],"","#086962",1.55],["path",["M",9.0,37.0,"L",19.0,37.0],"","#086962",1.55]],[["oval",0,0,34,34,"#ae3b23","#222d3b",2],["oval",0,0,30,30,"#fff5d9","#222d3b",2],["save",0,0,1,0.0],["path",["M",0.0,-29.0,"L",0.0,-23.0],"","#222d3b",2],["restore"],["save",0,0,1,0.5235987755982988],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,1.0471975511965976],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,1.5707963267948966],["path",["M",0.0,-29.0,"L",0.0,-23.0],"","#222d3b",2],["restore"],["save",0,0,1,2.0943951023931953],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,2.6179938779914944],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,3.141592653589793],["path",["M",0.0,-29.0,"L",0.0,-23.0],"","#222d3b",2],["restore"],["save",0,0,1,3.665191429188092],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,4.1887902047863905],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,4.71238898038469],["path",["M",0.0,-29.0,"L",0.0,-23.0],"","#222d3b",2],["restore"],["save",0,0,1,5.235987755982989],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,5.759586531581287],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"]],[["path",["M",0.0,-10.0,"L",10.0,-15.0,"C",11.0,-27.0,25.0,-29.0,30.0,-16.0,"L",39.0,-8.0,"L",43.0,-18.0,"L",47.0,-17.0,"L",44.0,0.0,"C",40.0,15.0,16.0,10.0,12.0,1.0,"L",9.0,-8.0,"Z"],"#ae3b23","#222d3b",2],["path",["M",12.0,-13.0,"C",19.0,-21.0,28.0,-13.0,30.0,0.0,"C",20.0,8.0,13.0,-2.0,12.0,-13.0,"Z"],"#fff5d9","#222d3b",1.45],["path",["M",25.0,-5.0,"L",38.0,0.0,"L",43.0,-4.0,"L",36.0,-10.0,"L",27.0,-12.0,"Z"],"#eab44c","#222d3b",1.5],["path",["M",0.0,-10.0,"L",12.0,-15.0,"L",12.0,-9.0,"Z"],"#eab44c","#222d3b",2],["oval",18,-18,2.6,2.6,"#222d3b","",2],["oval",17.5,-19,0.8,0.8,"#fffdf1","",2],["path",["M",23.0,7.0,"L",22.0,14.0],"","#222d3b",2],["path",["M",20.0,14.0,"L",25.0,14.0],"","#222d3b",2],["path",["M",30.0,8.0,"L",30.0,15.0],"","#222d3b",2],["path",["M",28.0,15.0,"L",33.0,15.0],"","#222d3b",2],["path",["M",0.0,-10.0,"L",0.0,-3.0],"","#222d3b",2],["path",["M",-17.0,1.0,"L",-22.564573234191307,2.4354267658086917,"L",-24.0,8.0,"L",-25.435426765808693,2.4354267658086917,"L",-31.0,1.0000000000000009,"L",-25.435426765808693,-0.4354267658086912,"L",-24.0,-6.0,"L",-22.564573234191307,-0.43542676580869166,"Z"],"#eab44c","",2],["path",["M",-11.0,-20.0,"L",-14.974695167279506,-18.974695167279506,"L",-16.0,-15.0,"L",-17.025304832720494,-18.974695167279506,"L",-21.0,-20.0,"L",-17.025304832720494,-21.025304832720494,"L",-16.0,-25.0,"L",-14.974695167279506,-21.025304832720494,"Z"],"#ae3b23","",2]]],"glass":[[["path",["M",-5.0,4.0,"C",-6.0,-6.0,14.0,-6.0,9.0,-18.0,"C",3.0,-31.0,-18.0,-14.0,-17.0,-27.0,"C",-17.0,-32.0,-12.0,-34.0,-8.0,-30.0],"","#494751",2.8],["path",["M",4.0,4.0,"C",8.0,-2.0,22.0,-8.0,19.0,-22.0,"C",17.0,-32.0,10.0,-34.0,6.0,-33.0],"","#494751",2.4]],[["oval",0,12,17,17,"","#494751",2.4],["path",["M",-17.0,12.0,"L",17.0,12.0],"","#494751",2.4],["path",["M",-12.020815280171309,-0.02081528017130907,"L",12.020815280171309,24.02081528017131],"","#494751",2.4],["path",["M",-1.0409497792752501e-15,-5.0,"L",1.0409497792752501e-15,29.0],"","#494751",2.4],["path",["M",12.020815280171307,-0.02081528017130907,"L",-12.020815280171307,24.02081528017131],"","#494751",2.4],["oval",0,12,3.57,3.57,"","#494751",2.016]],[["path",["M",-28.0,-8.0,"L",-27.0,-32.0,"L",-7.0,-12.0,"Z"],"","#494751",2.75],["path",["M",9.0,-12.0,"L",24.0,-33.0,"L",28.0,-8.0,"Z"],"","#494751",2.75]],[["oval",-18,3,4,4,"","#494751",2.35],["oval",-9,-8,5,5,"","#494751",2.35],["oval",2,6,7,7,"","#494751",2.35],["oval",13,-7,4,4,"","#494751",2.35],["oval",18,11,3,3,"","#494751",2.35]],[["path",["M",10.0,-22.0,"C",34.0,-34.0,43.0,1.0,11.0,6.0,"C",27.0,-3.0,29.0,-16.0,10.0,-22.0,"Z"],"","#494751",2.55]],[["path",["M",-21.0,-12.0,"L",0.0,0.0,"L",-7.0,15.0],"","#494751",3.3],["oval",0,0,2.6,2.6,"","#494751",1.8]],[["oval",0,14,17,17,"","#494751",2.5],["oval",0,14,12.8,12.8,"","#494751",1.6],["path",["M",4.0,10.0,"L",0.0,7.0,"L",0.0,21.0,"M",-4.0,21.0,"L",4.0,21.0],"","#494751",2.6]]],"street":[[["path",["M",-32.0,33.0,"L",32.0,33.0],"","#222d3b",2],["oval",-13,25,7.7,7.7,"#ae3b23","#222d3b",2],["oval",-13,25,3.2,3.2,"#eab44c","#222d3b",1.3],["oval",8,25,7.7,7.7,"#ae3b23","#222d3b",2],["oval",8,25,3.2,3.2,"#eab44c","#222d3b",1.3],["oval",23,25,7.7,7.7,"#ae3b23","#222d3b",2],["oval",23,25,3.2,3.2,"#eab44c","#222d3b",1.3],["box",-30,-8,19,27,"#086962","#222d3b",2],["box",-27,-4,12,11,"#eab44c","#222d3b",2],["box",-33,-11,25,5,"#ae3b23","#222d3b",2],["box",-10,9,35,12,"#086962","#222d3b",2],["box",-3,3,8,7,"#ae3b23","#222d3b",2],["box",-6,2,14,3,"#eab44c","#222d3b",2],["oval",25,14,5,8,"#ae3b23","#222d3b",2],["oval",28,14,2.8,2.8,"#eab44c","#222d3b",2],["path",["M",-23.0,23.0,"L",23.0,26.0],"","#eab44c",2]],[["oval",0,0,34,34,"#ae3b23","#222d3b",2],["oval",0,0,30,30,"#fff5d9","#222d3b",2],["save",0,0,1,0.0],["path",["M",0.0,-29.0,"L",0.0,-23.0],"","#222d3b",2],["restore"],["save",0,0,1,0.5235987755982988],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,1.0471975511965976],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,1.5707963267948966],["path",["M",0.0,-29.0,"L",0.0,-23.0],"","#222d3b",2],["restore"],["save",0,0,1,2.0943951023931953],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,2.6179938779914944],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,3.141592653589793],["path",["M",0.0,-29.0,"L",0.0,-23.0],"","#222d3b",2],["restore"],["save",0,0,1,3.665191429188092],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,4.1887902047863905],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,4.71238898038469],["path",["M",0.0,-29.0,"L",0.0,-23.0],"","#222d3b",2],["restore"],["save",0,0,1,5.235987755982989],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"],["save",0,0,1,5.759586531581287],["path",["M",0.0,-29.0,"L",0.0,-26.0],"","#222d3b",2],["restore"]],[["path",["M",-32.0,-22.0,"L",11.0,-22.0,"L",8.0,9.0,"C",6.0,16.0,-26.0,16.0,-28.0,9.0,"Z"],"#ae3b23","#222d3b",2],["oval",-10.5,-22,21.5,3,"#eab44c","#222d3b",2],["path",["M",0.0,-5.0,"L",-8.744329368014913,-2.7443293680149132,"L",-11.0,6.0,"L",-13.255670631985087,-2.7443293680149132,"L",-22.0,-4.999999999999998,"L",-13.255670631985087,-7.255670631985087,"L",-11.000000000000002,-16.0,"L",-8.744329368014913,-7.255670631985087,"Z"],"#fff5d9","",2],["path",["M",-27.0,6.0,"L",7.0,6.0],"","#eab44c",1.5],["oval",-9,18,30,3,"#086962","#222d3b",2]],[["box",-18,9,36,19,"#086962","#222d3b",2],["path",["M",-16.0,13.0,"L",16.0,11.0],"","#c4dfcf",1.7],["path",["M",-16.0,17.0,"L",16.0,15.0],"","#c4dfcf",1.7],["path",["M",-16.0,21.0,"L",16.0,19.0],"","#c4dfcf",1.7],["path",["M",-16.0,25.0,"L",16.0,23.0],"","#c4dfcf",1.7],["box",-22,5,44,5,"#eab44c","#222d3b",2],["box",-22,27,44,5,"#eab44c","#222d3b",2],["path",["M",2.0,32.0,"L",18.0,0.0],"","#222d3b",2.6],["oval",17,1,1.6,1.6,"#fffdf1","#222d3b",1],["path",["M",-20.0,-7.0,"L",-24.769634200735407,-5.769634200735407,"L",-26.0,-1.0,"L",-27.230365799264593,-5.769634200735407,"L",-32.0,-6.999999999999999,"L",-27.230365799264593,-8.230365799264593,"L",-26.0,-13.0,"L",-24.769634200735407,-8.230365799264593,"Z"],"#eab44c","",2],["path",["M",34.0,-4.0,"L",30.820243866176394,-3.179756133823605,"L",30.0,0.0,"L",29.179756133823606,-3.179756133823605,"L",26.0,-3.9999999999999996,"L",29.179756133823606,-4.820243866176395,"L",30.0,-8.0,"L",30.820243866176394,-4.820243866176395,"Z"],"#ae3b23","",2]],[["path",["M",-34.0,18.0,"L",34.0,18.0,"L",29.0,24.0,"C",26.0,34.0,-22.0,34.0,-28.0,26.0,"Z"],"#086962","#222d3b",2],["box",-36,17,72,5,"#fffdf1","#222d3b",2],["path",["M",-30.0,17.0,"L",-30.0,-14.0,"C",-30.0,-26.0,-15.0,-26.0,-15.0,-17.0],"","#222d3b",4],["path",["M",-30.0,15.0,"L",-30.0,-14.0,"C",-30.0,-26.0,-15.0,-26.0,-15.0,-17.0],"","#eab44c",1.7],["path",["M",-32.0,-6.0,"L",-24.0,-6.0],"","#222d3b",2],["path",["M",26.0,-22.0,"L",20.435426765808693,-20.564573234191307,"L",19.0,-15.0,"L",17.564573234191307,-20.564573234191307,"L",12.0,-22.0,"L",17.564573234191307,-23.435426765808693,"L",19.0,-29.0,"L",20.435426765808693,-23.435426765808693,"Z"],"#eab44c","",2],["path",["M",35.0,0.0,"L",31.820243866176394,0.8202438661763951,"L",31.0,4.0,"L",30.179756133823606,0.8202438661763951,"L",27.0,4.898587196589413e-16,"L",30.179756133823606,-0.820243866176395,"L",31.0,-4.0,"L",31.820243866176394,-0.8202438661763952,"Z"],"#ae3b23","",2]],[["path",["M",-39.0,0.0,"L",-32.0,15.0,"L",-20.0,22.0,"L",25.0,22.0,"L",38.0,0.0,"Z"],"#ae3b23","#222d3b",2],["box",-26,-17,52,17,"#fffdf1","#222d3b",2],["box",-32,-20,62,4,"#086962","#222d3b",2],["box",-21,-12,7,9,"#086962","#222d3b",1.5],["box",-10,-12,7,9,"#086962","#222d3b",1.5],["box",1,-12,7,9,"#086962","#222d3b",1.5],["box",12,-12,7,9,"#086962","#222d3b",1.5],["box",-19,-32,10,12,"#ae3b23","#222d3b",2],["box",-20,-33,12,4,"#222d3b","#222d3b",2],["box",7,-32,10,12,"#ae3b23","#222d3b",2],["box",6,-33,12,4,"#222d3b","#222d3b",2],["oval",0,12,18.8,18.8,"#fff5d9","#ae3b23",1],["path",["M",-36.0,30.0,"L",-28.0,30.0],"","#086962",1.55],["path",["M",-15.0,30.0,"L",-7.0,30.0],"","#086962",1.55],["path",["M",7.0,30.0,"L",15.0,30.0],"","#086962",1.55],["path",["M",26.0,30.0,"L",34.0,30.0],"","#086962",1.55],["path",["M",-13.0,35.0,"L",-3.0,35.0],"","#086962",1.55],["path",["M",9.0,35.0,"L",19.0,35.0],"","#086962",1.55]],[["path",["M",0.0,25.0,"L",8.0,-14.0,"L",21.0,-14.0,"L",28.0,25.0,"Z"],"#fffdf1","#222d3b",2],["path",["M",3.0,10.0,"L",24.0,0.0,"L",26.0,11.0,"L",1.0,21.0,"Z"],"#ae3b23","#222d3b",1.4],["box",6,-24,17,10,"#eab44c","#222d3b",2],["box",3,-15,23,4,"#086962","#222d3b",2],["path",["M",3.0,-24.0,"L",15.0,-35.0,"L",26.0,-24.0,"Z"],"#ae3b23","#222d3b",2],["path",["M",2.0,-22.0,"L",-2.7696342007354073,-20.769634200735407,"L",-3.9999999999999996,-16.0,"L",-5.230365799264592,-20.769634200735407,"L",-10.0,-22.0,"L",-5.230365799264593,-23.230365799264593,"L",-4.000000000000001,-28.0,"L",-2.769634200735408,-23.230365799264593,"Z"],"#eab44c","",2],["path",["M",-24.0,16.0,"L",-27.179756133823606,16.820243866176394,"L",-28.0,20.0,"L",-28.820243866176394,16.820243866176394,"L",-32.0,16.0,"L",-28.820243866176394,15.179756133823606,"L",-28.0,12.0,"L",-27.179756133823606,15.179756133823604,"Z"],"#ae3b23","",2],["path",["M",-29.0,26.0,"L",25.0,26.0],"","#222d3b",2],["path",["M",-36.0,32.0,"L",-28.0,32.0],"","#086962",1.55],["path",["M",-15.0,32.0,"L",-7.0,32.0],"","#086962",1.55],["path",["M",7.0,32.0,"L",15.0,32.0],"","#086962",1.55],["path",["M",26.0,32.0,"L",34.0,32.0],"","#086962",1.55],["path",["M",-13.0,37.0,"L",-3.0,37.0],"","#086962",1.55],["path",["M",9.0,37.0,"L",19.0,37.0],"","#086962",1.55]]]}
+// The crease is fixed in the table. Always lift the shorter end.
+const W=1340,H=936,stripLeft=61,pitch=174,stripRight=W-stripLeft
+const streetTop=613,streetBottom=837,streetY=719,engraving=3.78,topY=272,fromX=287,toX=W-fromX
+const X=h=>stripLeft+pitch*(h-.5)
+const midpoint=(a,b)=>(a+b)/2
+const fraction=x=>Math.floor(x)+(x%1?'½':'')
+function paper(a,b,t){
+ const hinge=X(midpoint(a,b)),side=hinge<=W/2?-1:1
+ const edge=side<0?stripLeft:stripRight
+ const cs=Math.cos(t*Math.PI),sn=Math.sin(t*Math.PI)
+ // Parallel projection onto an oblique desk. Heights displace towards the head of the page.
+ function project(x,y){
+  const arm=x-hinge
+  return arm*side<=0?[x,y]:[hinge+cs*arm,y-.27*sn*Math.abs(arm)]
+ }
+ return {hinge,side,edge,cs,sn,project,far:project(edge,streetY)[0],rubX:hinge-side*Math.abs(X(a)-hinge)}
+}
+function newPost(){return {book:Array(7).fill(null),i:0,page:blank(4,1)}}
+function blank(a,b){
+ return {a,b,f:0,pressure:0,delivered:false,lines:[],points:0}
+}
+function turnTo(s,i){
+ if(!Number.isInteger(i)||i<0||i>7)return
+ s.i=i
+ if(i<7&&s.book[i]){
+  const saved=s.book[i]
+  s.page={...blank(saved.a,saved.b),delivered:true,lines:saved.lines.slice(),pressure:1,points:saved.points}
+ }else s.page=i<7?blank(route[i],route[i+1]):blank(1,7)
+}
+function completed(s){return s.book.filter(Boolean).length}
+function goNext(s){
+ for(let k=1;k<=7;k++){
+  let j=(s.i+k)%7
+  if(!s.book[j]){turnTo(s,j);return}
+ }
+ turnTo(s,7)
+}
+function editable(p){return p.f===0&&!p.pressure&&!p.delivered}
+function addPath(p,shape){
+ if(!editable(p)||p.points>=8192||p.lines.length>=192)return false
+ if(shape==='etching'&&p.lines.includes(shape))return false
+ p.lines.push(shape)
+ p.points+=Array.isArray(shape)?1:0
+ return true
+}
+function unpick(p){
+ if(!editable(p))return
+ const q=p.lines.pop()
+ if(Array.isArray(q))p.points-=q.length/2
+}
+function tracePoint(p,stroke,x,y){
+ if(!editable(p)||p.points>=8192||stroke!==p.lines.at(-1))return
+ if(Math.hypot(x-stroke.at(-2),y-stroke.at(-1))<.5)return
+ stroke.push(x,y);p.points++
+}
+function hingeAt(s,t){
+ const p=s.page
+ if(p.delivered||!p.lines.length||!Number.isFinite(t))return
+ p.f=Math.max(0,Math.min(1,t))
+ if(!p.f&&p.pressure>=1){
+  p.delivered=true
+  if(s.i<7)s.book[s.i]={a:p.a,b:p.b,lines:p.lines.slice(),points:p.points}
+ }else if(p.f<1&&p.pressure<1)p.pressure=0
+}
+function pressAt(p,amount){
+ if(p.delivered||p.f!==1)return
+ p.pressure=Math.min(1,p.pressure+Math.max(0,amount))
+}
+function phase(p){
+ if(p.delivered)return 'open'
+ if(!p.lines.length)return 'empty'
+ if(p.pressure===1)return 'lift'
+ if(p.f===1)return 'rub'
+ return 'fold'
+}
+function carbon(s){
+ return s.i===7
+  ?['A parcel of your own','You','A neighbour','Choose two houses and draw in the left circle. The pencil travels backwards. Try a face or a little map of an island.','The two pictures look at one another across a crease. Which one will you keep?','Draw on the left, or let the wren make a star.','Your mark has been turned over.']
+  :letters[s.i]
+}
+function heading(s){
+ const p=s.page,t=carbon(s)
+ return p.delivered?[t[0],t[4],t[6]]:[t[0],t[3],t[5]]
+}
+function buttonText(p){
+ return {empty:'Trace for me',fold:'Fold the street',rub:'Make a rubbing',lift:'Open the letter',open:'Next delivery'}[phase(p)]
+}
+function pointOf(s){
+ let p=s.page
+ return 'From '+names[p.a-1]+' at '+p.a+' to '+names[p.b-1]+' at '+p.b+'. Fold at '+fraction(midpoint(p.a,p.b))+'.'
+}
+function promptFor(s){
+ let p=s.page
+ switch(phase(p)){
+  case 'empty':return s.i===7?'Draw on the left or borrow a star.':'Draw over the dots on the left or choose Trace for me.'
+  case 'fold':return p.f?'Finish the fold or slide back to change the drawing.':'The wren has marked the halfway point.'
+  case 'rub':return 'Rub the large penny or use the button. '+Math.round(p.pressure*100)+'% pressed.'
+  case 'lift':return 'The paper has taken the mark. Open it gently.'
+  case 'open':return 'Keep a picture, or take another strip.'
+ }
+}
+
+// The same little plates are printed in the book and on each strip of paper.
+const milk='#fffae4',cream='#ffebbc',paperRed='#ad4126',green='#07645c',type='#233042',pencil='#52454a',corn='#ffc553'
+function printBlock(ops,dotted=false,mark=''){
+ for(const [op,...a]of ops){
+  if(op==='save'){C.save();C.translate(a[0],a[1]);C.rotate(a[3]);C.scale(a[2],a[2]);continue}
+  if(op==='restore'){C.restore();continue}
+  let [f,k,w]=a.splice(-3)
+  if(dotted){C.setLineDash([.58,4.28]);k='#907662';w=2.13}
+  else if(mark){k=mark;w+=.35}
+  if(op==='box'){C.beginPath();C.rect(...a);finish(f,k,w)}
+  if(op==='oval')oval(...a,f,k,w)
+  if(op==='path')path(a[0].join(' '),f,k,w)
+ }
+ if(dotted)C.setLineDash([])
+}
+function powder(x,y,w,h,n){
+ for(let j=0;j<n;j++){
+  const a=rnd(x,x+w),b=rnd(y,y+h)
+  box(a,b,rnd(.46,2.2),rnd(.5,1.25),j%2?'#301f2023':'#fffcda46')
+ }
+}
+function marks(i,parts,color){
+ for(let item of parts){
+  if(item==='etching')printBlock(pictures.glass[i],false,color)
+  else if(item==='star'){
+   let q=[]
+   for(let j=0;j<=10;j++){
+    const a=j*PI/5-PI/2,d=j%2?11:30
+    q.push(d*cos(a),d*sin(a))
+   }
+   line(q,color,2.8);rim(0,0,5,color,2.3)
+  }else if(item.length===2)disc(...item,1.52,color)
+  else line(item,color,3.04)
+ }
+}
+function proof(i,parts,moved,amount=1){
+ C.save()
+ C.beginPath();C.arc(0,0,46.5,0,T);C.clip()
+ if(moved){
+  C.scale(-1,1)
+  C.globalAlpha=amount*.14
+  group(.57,-.35,()=>marks(i,parts,'#534440'))
+  C.globalAlpha=amount*.8
+ }
+ marks(i,parts,pencil)
+ C.restore()
+}
+function imageAt(i,p,x,y,scale,to,arrived,guide=true){
+ group(x,y,()=>{
+  if(i<7){
+   printBlock(to?pictures.receive[i]:pictures.send[i])
+   if(!to&&guide&&!p.lines.includes('etching'))printBlock(pictures.glass[i],true)
+  }
+  if(!to||arrived)proof(i,p.lines,to)
+ },scale)
+}
+function ornaments(x,y,d=1,k=1,c=cream){
+ group(x,y,()=>{
+  C.scale(d,1)
+  path('M0 1 C25 1 43 -31 62 -9 C71 4 52 11 50 -1 C49 -6 55 -7 55 -3 M38 -11 Q60 -2 77 -4 L123 -4',null,c,2.46)
+  for(let j=0;j<3;j++){
+   const p=83+j*12
+   path('M'+p+' -4 q-1 -12 11 -12 q0 12 -11 12 M'+p+' -4 q-1 12 11 13 q0 -13 -11 -13',c)
+  }
+  star(136,-4,10,c,.88)
+ },k)
+}
+function frame(x,y,w,h,stroke=green,d=2){C.strokeStyle=stroke;C.lineWidth=d;C.strokeRect(x,y,w,h)}
+function drop(dx,dy,blur,f){
+ C.save();C.shadowColor='#26112673';C.shadowOffsetX=dx;C.shadowOffsetY=dy;C.shadowBlur=blur;f();C.restore()
+}
+function medalBase(x,y,tone){
+ drop(0,10,22,()=>disc(x,y,217,pine))
+ disc(x,y,218,gold(x-206,x+206),type,3)
+ for(let j=0;j<72;j++)group(x,y,()=>disc(0,214,4,gilt,tone,1.2),1,T*j/72)
+ disc(x,y,205,tone,type,3)
+ rim(x,y,201,cream,1.5)
+ disc(x,y,185,milk,type,3)
+ rim(x,y,181,brass,1)
+ for(let j=0;j<96;j++)group(x,y,()=>{
+  if(j%8)edge(0,191,0,197,cream,1.48)
+  else star(0,194,6,corn,.94)
+ },1,j*T/96)
+}
+function pence(x,y,k=1,rub=0){
+ group(x,y,()=>{
+  disc(0,0,99,hgrad(-66,83,'#733222','#eb9442','#ffd080','#c05a2b','#873721'),pine,2.2)
+  disc(0,0,91,'#ad4626',ink,1.5)
+  for(let j=0;j<64;j++)group(0,0,()=>disc(0,94,1.9,acid),1,j*T/64)
+  disc(0,0,83,vgrad(-83,75,'#894523','#eb9442','#fdc261'),gilt,1.4)
+  for(let d of [-1,1])group(0,0,()=>{
+   C.scale(d,1)
+   path('M0 67C69 60 80 -16 31 -61',null,pine,2)
+   for(let j=0;j<10;j++)group(0,0,()=>{
+    group(0,-63,()=>oval(0,-1,4,11,corn,pine,1.2),1,.61)
+   },1,.63+j*.224)
+  })
+  word('1',-6,29,98,pine)
+  word('1',-7,27,98,cream)
+  word('d',26,-10,34,pine,'italic')
+  edge(19,-4,37,-4,pine,2)
+  star(0,50,13,pine)
+  if(rub){
+   C.beginPath();C.arc(0,0,105,-PI/2,T*rub-PI/2)
+   C.lineWidth=5;C.strokeStyle=green;C.stroke()
+  }
+ },k)
+}
+function holes(x,y,w,h){
+ for(let j=1;j<12;j++){
+  let ix=x+j*w/12,iy=y+j*h/12
+  for(let p of [x,x+w])disc(p,iy,4.82,type)
+  for(let p of [y,y+h])disc(ix,p,4.82,type)
+ }
+}
+function stamp(x,y,k=1,angle=0){
+ group(x,y,()=>{
+  drop(2,5,9,()=>box(-97,-106,194,212,milk))
+  holes(-97,-106,194,212)
+  box(-83,-93,166,186,paperRed)
+  frame(-78,-88,156,176,cream,2.1)
+  for(let u of [-1,1])for(let v of [-1,1])star(u*69,v*75,7,cream,.94)
+  word('P E N N Y',0,-60,24,milk,'bold',124)
+  word('P O S T',0,77,24,milk,'bold',124)
+  pence(0,0,.56)
+ },k,angle)
+}
+function smallSail(x,y,k,dir){
+ group(x,y,()=>{
+  C.scale(dir,1)
+  poly([-44,-10,49,-10,27,0,-33,0],night)
+  poly([-40,-9,42,-9,36,-6,-36,-6],corn)
+  edge(0,-11,0,-87,type,3)
+  poly([-2,-84,-42,-15,-2,-15],milk,type,1.3)
+  poly([4,-76,36,-16,4,-16],rose,type,1.3)
+  for(let j=0;j<9;j++)edge(-30+4*j,j*5+3,30-2*j,j*5+3,(j%2?'#fff5d583':'#32233552'),2.35)
+ },k)
+}
+function shore(){
+ seed=82763
+ box(0,0,W,H,green)
+ box(22,22,W-44,H-44,vgrad(24,643,'#59948f','#95c2aa','#fbe1a7','#ffb766','#f17644'))
+ halo(680,271,420,'#fff6bb99')
+ disc(670,256,151,'#ffecaa')
+ for(let j=0;j<90;j++)group(670,256,()=>edge(0,156,0,157+rnd(15,95),'#fff5c465',1.6),1,j*T/90)
+ for(let j=0;j<75;j++){
+  const x=rnd(40,1300),y=rnd(63,293),w=rnd(16,104)
+  edge(x-w,y,x+w,y,'#ffffd94f',rnd(1,3.3))
+ }
+ for(let j=0;j<16;j++){
+  const x=rnd(523,828),y=rnd(65,168)
+  group(x,y,()=>path('M-13 0 Q-6 -5 0 2 Q7 -3 14 0',null,type,2.1),rnd(.36,.89),rnd(-.4,.4))
+ }
+ for(let j=0;j<2;j++){
+  let q=[25,532]
+  for(let x=25;x<1324;x+=15)q.push(x,300+j*78+58*cos(.008*x+j*.78)+rnd(-9,11))
+  poly([...q,1317,552,24,552],j?'#56605c':'#896054')
+ }
+ for(let j=0;j<49;j++){
+  const x=34+26*j,w=rnd(21,47),y=rnd(373,453),c=pick([rose,acid,'#fcf0bc',petrol,mahogany,milk])
+  box(x,y,w,517-y,c)
+  poly([x-3,y,x+w/2,y-rnd(17,34),x+w+3,y],pick([pine,paperRed,night,green]))
+  for(let k=0;k<3;k++)for(let m=0;m<2;m++)box(x+5+m*w*.46,y+9+k*19,6,9,rnd()>.27?type:gilt)
+ }
+ box(22,497,W-44,H-520,vgrad(497,785,'#338788','#104458','#09243b'))
+ for(let j=0;j<1663;j++){
+  let x=rnd(26,W-60),y=rnd(498,884)
+  edge(x,y,min(x+rnd(6,72),W-26),y,rnd()>.46?'#fdf9bd55':'#0e164135',rnd(.5,2.7))
+ }
+ for(let j=0;j<75;j++){
+  let x=rnd(600,739),y=rnd(498,618)
+  edge(x,y,x+rnd(7,43),y,'#ffcf7380',rnd(1,4))
+ }
+ smallSail(564,550,.59,-1);smallSail(807,518,.88,1)
+ powder(25,25,W-50,H-50,24274)
+ for(let m of [9,19,28]){
+  frame(m,m,W-2*m,H-2*m,m===19?type:corn,m===19?11:2.2)
+ }
+ for(let x of [20,W-20])for(let y of [20,H-20]){disc(x,y,13,type,corn,2);star(x,y,9,corn,.9)}
+ medalBase(fromX,topY,paperRed)
+ medalBase(toX,topY,green)
+ stamp(670,277,1.05,-.095)
+ tile(547,395,246,41,16,type,gilt,1.8)
+ word('ONE PENNY   ·   PAID',670,422,18,cream,'bold',222)
+}
+const background=baked(shore,W,H,1.4)
+
+function streetFace(s,back,transform){
+ const p=s.page
+ const w=stripRight-stripLeft,h=streetBottom-streetTop
+ box(stripLeft,streetTop,w,h,back?'#f4e1ba':'#fff5d9')
+ frame(stripLeft+6,streetTop+6,w-12,h-12,back?brass:paperRed,2.1)
+ frame(stripLeft+10,streetTop+10,w-20,h-20,green,.85)
+ if(back){
+  for(let j=-3;j<41;j++){
+   const x=stripLeft+j*34
+   edge(x,streetTop,x+208,streetBottom,'#e9cc9e',1)
+  }
+  const x=transform.side===Math.sign(X(p.a)-transform.hinge)?X(p.a):X(p.b)
+  group(x,streetY,()=>{
+   C.scale(-1,1)
+   disc(0,0,72,cream,green,2)
+   pence(0,0,.62,p.pressure)
+   word('PRESS HERE',0,96,19,paperRed,'bold',156)
+  })
+  return
+ }
+ for(let j=1;j<=7;j++){
+  const x=X(j),a=j===p.a,b=j===p.b,active=a||b
+  let tone=a?paperRed:b?green:type
+  if(j>1)edge(x-pitch/2,streetTop+14,x-pitch/2,streetBottom-14,'#7b4f3180',1.3)
+  disc(x,streetY,active?66:56,active?milk:cream,tone,active?4:1.45)
+  if(active){
+   rim(x,streetY,61,brass,1.33)
+   imageAt(s.i,p,x,streetY,1.16,b,p.pressure===1)
+   tile(x-49,streetTop+16,98,26,7,tone)
+   word(a?'FROM':'TO',x,streetTop+36,19,milk)
+  }
+  else {
+   group(x,streetY,()=>printBlock(pictures.street[j-1]),1.1)
+   star(x,streetTop+28,10,brass,.87)
+  }
+  word(j+'  '+names[j-1],x,streetBottom-22,27,tone,'bold',148)
+ }
+}
+function leaf(s,t,reverse){
+ const {hinge,side,cs,sn,far}=t
+ C.save()
+ C.beginPath()
+ C.rect(reverse?(side<0?stripLeft:hinge):(side<0?hinge:stripLeft),streetTop,reverse?abs(t.edge-hinge):abs(hinge-(side<0?stripRight:stripLeft)),streetBottom-streetTop)
+ C.clip();streetFace(s,reverse&&cs<0,t);C.restore()
+}
+function foldStreet(s){
+ const p=s.page,t=paper(p.a,p.b,p.f)
+ const {hinge,side,cs,sn,far}=t
+ const y=streetTop,h=streetBottom-y,dY=-.27*abs(t.edge-hinge)*sn
+ drop(1,8,15,()=>box(min(hinge,side<0?stripRight:stripLeft),y,abs((side<0?stripRight:stripLeft)-hinge),h,'#714129'))
+ leaf(s,t,false)
+ if(abs(cs)>.00001){
+  C.save()
+  drop(0,7+sn*14,8+13*sn,()=>poly([hinge,y,far,y+dY,far,y+dY+h,hinge,y+h],milk))
+  C.translate(hinge,0);C.transform(cs,-.27*side*sn,0,1,0,0);C.translate(-hinge,0)
+  leaf(s,t,true)
+  C.globalAlpha=sin(p.f*PI)*.26
+  box(min(hinge,t.edge),y,abs(t.edge-hinge),h,cs<0?pine:gilt)
+  C.restore()
+ }
+ C.save();C.setLineDash([7,7])
+ edge(hinge,y,hinge,y+h,'#812815ad',2.4)
+ C.restore()
+ for(let d of [-1,1]){
+  let q=d<0?y:y+h
+  poly([hinge-11,q,hinge+11,q,hinge,q-16*d],paperRed,ink,1.14)
+ }
+ for(let j=2;j<=14;j++){
+  const x=X(j*.5),active=x===hinge
+  if(active)tile(x-41,857,82,51,18,corn,pine,2)
+  if(j%2===0||active)word(fraction(j*.5),x,893,31,active?type:cream,'bold')
+  else star(x,881,8,corn,1)
+ }
+ edge(hinge-72,streetTop-4,hinge+72,streetTop-4,ink,7.7)
+ edge(hinge-72,streetTop-6,hinge+72,streetTop-6,gilt,3)
+ wren(hinge,streetTop-8,.79,p.b>p.a?1:-1,p.f,sn*.65,null,p.pressure*.31)
+}
+function view(s){
+ const p=s.page
+ C.drawImage(background,0,0,W,H)
+ for(const to of [false,true]){
+  const x=to?toX:fromX,house=to?p.b:p.a,tone=to?green:paperRed
+  const shown=to&&p.pressure===1&&p.f<.95
+  imageAt(s.i,p,x,topY,engraving,to,shown)
+  if(to&&p.f===1){
+   disc(x,topY,173,vgrad(topY-146,topY+147,'#ffeabaff','#eed7a4fa'))
+   pence(x,topY,1.43,p.pressure)
+  }
+  tile(x-174,466,348,53,14,tone,corn,2.85)
+  word((to?'To':'From')+'  '+house+'   ·   '+names[house-1],x,502,31,milk,'bold',307)
+ }
+ foldStreet(s)
+}
+function render(s){
+ C=screen
+ C.setTransform(scene.width/W,0,0,scene.height/H,0,0);C.lineJoin='round';C.lineCap='round'
+ view(s)
+}
+function renderPoint(e){
+ let r=scene.getBoundingClientRect()
+ return [(e.clientX-r.x)*W/r.width,(e.clientY-r.y)*H/r.height]
+}
+function inside(x,y,u,v,r){return hypot(x-u,y-v)<r}
+
+// An album can be read without ever saving a picture.
+const panes=[[303,724],[750,724],[1197,724],[303,1200],[303,1675],[750,1675],[1197,1675]]
+const posts=[
+ ['The following morning','At breakfast there was a small brown book under the table. No one has admitted to making it. The binding is sewn with a thread that smells faintly of coal.'],
+ ['A quiet carriage','I took the guard a second length of thread. He pulled it all the way along the train and hung up the sleeping man’s socks.'],
+ ['Sunday service','I have been on the island twice since it went for its walk. The captain puts it back on the chart in a slightly different place each Sunday.'],
+ ['A word from the cat','He said he was quite aware that I was a bird. I said I was quite aware that he was a cat. We sat on the warm tiles until the towels were dry.'],
+ ['Five little windows','I looked through the smallest one. It was the kitchen at the String Works. A little brown bird on the sill was looking through the smallest one.'],
+ ['Low tide','When the tide went out I found the reflection of the moon caught on a nail in the pier. It had been there long enough to grow barnacles.'],
+ ['The extra ten minutes','Mr Orr saved the ten minutes in a little paper bag. If you are late for a train, ask for them. Tell him I sent you.'],
+ ['In the accounts','Here is what it cost to send the sea. One penny, returned. A little of the pencil. Seven journeys on foot, if you count very small feet.']
+]
+function reverseStamp(s,j){
+ return baked(()=>{
+  const p=s.book[j],tone=j%2?green:paperRed
+  surround(1500,2060)
+  box(111,116,1278,1828,tone)
+  frame(135,140,1230,1780,cream,7)
+  frame(152,157,1196,1746,corn,2)
+  for(let d of [-1,1])for(let i=0;i<23;i++)disc(750+d*638,167+i*78,19,'#fff2cd')
+  for(let d of [-1,1])for(let i=0;i<16;i++)disc(170+i*77,1030+d*913,19,'#fff2cd')
+  for(const d of [-1,1]){
+   ornaments(750+d*168,306,d,2.35,corn)
+   ornaments(750+d*161,1766,d,2.35,corn)
+  }
+  word('1d',750,358,147,cream,'bold',267)
+  word('T H E     P E N N Y     P O S T',750,487,61,milk,'bold',1078)
+  disc(750,1024,490,gold(260,1240),type,9)
+  disc(750,1024,469,cream,type,7)
+  rim(750,1024,455,brass,4)
+  rim(750,1024,438,paperRed,2.48)
+  imageAt(j,p,750,1024,9.24,true,true)
+  word(letters[j][0],750,1647,102,milk,'bold',1087)
+  word((j+1)+'  /  7',750,1788,65,cream,'italic',287)
+  word(names[p.a-1]+'   to   '+names[p.b-1]+'     ·     Fold at '+fraction(midpoint(p.a,p.b)),750,1876,46,cream,'bold',974)
+ },1500,2060,1.44)
+}
+// An impression for one envelope and a sheet of the seven arrivals.
+function surround(w,h){
+ seed=77523
+ box(0,0,w,h,'#fff2cd')
+ powder(6,6,w-12,h-12,31267)
+ for(let i of [21,28,41])frame(i,i,w-2*i,h-2*i,i===28?paperRed:green,i===21?4.7:1.86)
+ for(let x of [41,w-41])for(let y of [41,h-41]){
+  disc(x,y,21,type,brass,3)
+  star(x,y,16,corn,.91)
+ }
+}
+function single(s){
+ const p=s.page
+ return baked(()=>{
+  surround(1480,1250)
+  word('A Penny to Send the Sea',740,133,74,green,'bold',1206)
+  group(70,175,()=>view(s))
+  frame(70,175,W,H,type,3.1)
+  word(carbon(s)[0],740,1192,55,paperRed,'italic',825)
+  for(const d of [-1,1])ornaments(740+d*428,1177,d,1.37,green)
+ },1480,1250,1.4)
+}
+function ledger(s){
+ return baked(()=>{
+  surround(1500,2060)
+  stamp(750,165,.79,.08)
+  word('A Penny to Send the Sea',750,362,86,green,'bold',1288)
+  word('S T I L L P O I N T    ·    T H E    W R E N ’ S    P O S T    O F F I C E',750,421,31,type,'bold',1320)
+  for(const d of [-1,1]){
+   ornaments(750+d*162,176,d,2.81,paperRed)
+   edge(750+d*21,469,750+d*631,469,brass,3)
+  }
+  star(750,469,16,paperRed,.88)
+  function pane(j,x,y){
+   group(x,y,()=>{
+    box(-196,-201,392,400,milk)
+    for(let d of [-1,1])for(let i=-7;i<=7;i++){
+     disc(196*d,i*26,7,'#fff2cd')
+     disc(i*26,199*d,7,'#fff2cd')
+    }
+    frame(-180,-185,360,367,green,3.8)
+    frame(-174,-179,348,355,paperRed,1.5)
+    if(j===7){
+     disc(0,-24,131,green,paperRed,3);rim(0,-24,122,corn,2)
+     wren(4,40,1.44,-1)
+     word('The postmistress',0,141,34,green,'bold',321)
+     return
+    }
+    const p=s.book[j]
+    const tone=j%2?paperRed:green
+    word(p.a+' to '+p.b+'   ·   Fold at '+fraction(midpoint(p.a,p.b)),0,-136,28,tone,'italic')
+    disc(0,-7,116,cream,tone,2.94)
+    imageAt(j,p,0,-7,2.11,true,true)
+    word((j+1)+'  '+letters[j][0],0,152,30,type,'bold',318)
+   })
+  }
+  panes.forEach(([x,y],j)=>pane(j,x,y));pane(7,750,1200)
+  group(1197,1200,()=>{
+   pence(0,-34,1.36)
+   for(let i=0;i<6;i++){
+    C.save();C.globalAlpha=.72
+    path('M-179 '+(45+i*12)+' q40 14 89 0 t89 0 t89 0 t89 0',null,green,3.5)
+    C.restore()
+   }
+   word('PAID IN FULL',0,160,31,paperRed)
+  },1,-.18)
+  edge(124,1925,1376,1925,brass,2)
+  word('Every journey leaves a little of the pencil behind.',750,1985,44,green,'italic',1246)
+ },1500,2060,1.44)
+}
+
+const by=id=>document.getElementById(id)
+const media=matchMedia('(prefers-reduced-motion: reduce)')
+const set=(id,v)=>{if(by(id).textContent!==String(v))by(id).textContent=String(v)}
+const story=newPost()
+let active=null,motion=!media.matches,changed=false,drawing=null,after=null
+function caption(){
+ const p=story.page
+ set('how',Math.round(p.f*100)+'%')
+ by('fold').value=Math.round(p.f*100)
+ const desc=p.f===1?'Folded shut':p.f?'Folded '+by('how').textContent+' percent':'Unfolded'
+ by('fold').setAttribute('aria-valuetext',desc)
+}
+function put(){
+ const s=story,p=s.page,other=s.i===7,where=phase(p),done=completed(s)
+ const [title,text,viewpoint]=heading(s),job=carbon(s)
+ set('piece',title);set('passage',text)
+ set('counter',other?'The extra envelope':p.delivered?'Received by '+job[2]:'Letter '+(s.i+1)+' of seven')
+ set('count',done+' of 7 delivered')
+ set('hint',editable(p)&&(p.lines.length>=192||p.points>=8192)?'This circle is full. Fold, or undo a stroke to draw again.':active?(active.kind==='rub'?'The mark is coming through.':'The street turns on its crease.'):promptFor(s))
+ set('address',pointOf(s))
+ set('motion',motion?'Motion on':'Motion off')
+ by('motion').setAttribute('aria-pressed',String(motion))
+ by('choice').hidden=!other
+ for(let key of ['a','b']){
+  let sel=by(key)
+  sel.value=p[key]
+  sel.disabled=!!active||!editable(p)
+  for(let opt of sel.options)opt.disabled=Number(opt.value)===p[key==='a'?'b':'a']
+ }
+ const drawingAllowed=editable(p)&&!active
+ by('plate').classList.toggle('work',drawingAllowed||where==='rub')
+ scene.setAttribute('aria-label',pointOf(s)+' '+viewpoint+' '+(p.delivered?text:promptFor(s)))
+ let next=other?'Another blank letter':done===7?'Write your own':'Next delivery'
+ set('action',active?'Pause':p.delivered?next:other&&where==='empty'?'Borrow a star':buttonText(p))
+ by('undo').disabled=!p.lines.length
+ by('edit').hidden=!drawingAllowed||!p.lines.length
+ by('repeat').hidden=!p.delivered
+ set('repeat',other?'Change the drawing':'Try this one again')
+ set('assist',other?'Borrow a star':'Trace for me')
+ by('assist').disabled=p.lines.includes(other?'star':'etching')
+ by('hand').hidden=p.delivered||!p.lines.length
+ by('fold').disabled=active?.kind==='rub'
+ by('show').hidden=done!==7
+ by('treasure').hidden=done!==7||!p.delivered||other
+ caption()
+ for(let j=0;j<8;j++){
+  const b=by('row').children[j]
+  b.setAttribute('aria-current',String(s.i===j))
+  b.classList.toggle('posted',!!s.book[j])
+  b.setAttribute('aria-label',j===7?'An extra letter':(j+1)+'. '+letters[j][0]+(s.book[j]?', delivered':''))
+ }
+ render(s)
+}
+function release(){
+ const id=drawing?.id
+ drawing=null
+ if(id!==undefined&&scene.hasPointerCapture(id))scene.releasePointerCapture(id)
+}
+function stop(){
+ release()
+ if(active)cancelAnimationFrame(active.frame)
+ active=null
+}
+function pause(){stop();put()}
+function animate(kind,end){
+ const p=story.page
+ const start=kind==='rub'?p.pressure:p.f
+ const a={kind,when:performance.now(),duration:(kind==='rub'?940:1260)*abs(end-start)}
+ active=a
+ function tick(now){
+  if(active!==a)return
+  const u=motion&&a.duration?clamp((now-a.when)/a.duration,0,1):1
+  const v=u===1?end:start+(end-start)*u*u*(3-2*u)
+  if(kind==='rub')pressAt(p,v-p.pressure)
+  else hingeAt(story,v)
+  if(u===1){active=null;put();return}
+  caption();render(story)
+  a.frame=requestAnimationFrame(tick)
+ }
+ put();tick(a.when)
+}
+function helpPencil(){
+ const p=story.page
+ addPath(p,story.i===7?'star':'etching')
+ put()
+}
+function focusAction(){by('action').focus({preventScroll:true})}
+function action(){
+ if(active){pause();return}
+ release()
+ switch(phase(story.page)){
+  case 'empty':helpPencil();break
+  case 'fold':animate('fold',1);break
+  case 'rub':animate('rub',1);break
+  case 'lift':animate('fold',0);break
+  case 'open':
+   if(story.i===7)leave(()=>turnTo(story,7))
+   else{goNext(story);put()}
+ }
+}
+function leave(go){
+ const p=story.page
+ pause()
+ if(p.lines.length&&(!p.delivered||story.i===7)){
+  after=go;set('warn','This drawing will be cleared. Keep a picture first if you like.')
+  by('confirm').showModal()
+ }else{go();put();focusAction()}
+}
+by('yes').onclick=()=>{const op=after;after=null;by('confirm').close();op?.();put();focusAction()}
+by('cancel').onclick=()=>by('confirm').close()
+by('confirm').addEventListener('close',()=>{after=null})
+by('repeat').onclick=()=>{
+ const p=story.page
+ pause()
+ after=()=>{
+  if(story.i<7)story.book[story.i]=null
+  story.page=blank(p.a,p.b)
+ }
+ set('warn','This clears the impression from this letter. The other deliveries stay where they are.')
+ by('confirm').showModal()
+}
+by('action').onclick=action
+by('assist').onclick=()=>{helpPencil();focusAction()}
+by('undo').onclick=()=>{unpick(story.page);put();if(!story.page.lines.length)focusAction()}
+by('fold').oninput=e=>{stop();hingeAt(story,+e.target.value/100);put();if(story.page.delivered)focusAction()}
+for(let j=0;j<8;j++){
+ const b=document.createElement('button')
+ b.textContent=j===7?'✦':j+1
+ b.onclick=()=>{if(story.i!==j)leave(()=>turnTo(story,j))}
+ by('row').append(b)
+}
+for(let k of ['a','b']){
+ names.forEach((name,j)=>by(k).add(new Option((j+1)+' · '+name,j+1)))
+ by(k).onchange=e=>{
+  const p=story.page,n=+e.target.value
+  if(editable(p)&&n!==p[k==='a'?'b':'a'])p[k]=n
+  put()
+ }
+}
+function tool(x,y){
+ if(active)return ''
+ const p=story.page
+ if(editable(p)&&inside(x,y,fromX,topY,46.5*engraving))return 'pencil'
+ if(phase(p)==='rub'){
+  const t=paper(p.a,p.b,1)
+  if(inside(x,y,toX,topY,169)||inside(x,y,t.rubX,streetY,74))return 'rub'
+ }
+ return ''
+}
+function localMark(x,y){return [(x-fromX)/engraving,(y-topY)/engraving]}
+scene.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||drawing||active)return
+ const [x,y]=renderPoint(e),kind=tool(x,y)
+ if(!kind)return
+ const p=story.page,stroke=localMark(x,y)
+ if(kind==='pencil'&&!addPath(p,stroke))return
+ drawing={kind,id:e.pointerId,x,y,stroke}
+ scene.setPointerCapture(e.pointerId)
+ render(story)
+})
+scene.addEventListener('pointermove',e=>{
+ const [x,y]=renderPoint(e),d=drawing,p=story.page
+ if(!d){
+  scene.style.cursor=({pencil:'crosshair',rub:'grab'})[tool(x,y)]||'default'
+  return
+ }
+ if(d.id!==e.pointerId)return
+ if(d.kind==='pencil'){
+  const [a,b]=localMark(x,y)
+  const u=max(1,hypot(a,b)/46.45)
+  tracePoint(p,d.stroke,a/u,b/u)
+ }else if(tool(x,y)==='rub'){
+  pressAt(p,min(88,hypot(x-d.x,y-d.y))/530)
+  if(p.pressure===1){pause();return}
+  set('hint',promptFor(story))
+ }
+ d.x=x;d.y=y;render(story)
+})
+for(let ev of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(ev,e=>{
+ if(e.pointerId===drawing?.id){release();put()}
+})
+function setMotion(on){
+ motion=on
+ if(!motion&&active)stop()
+ put()
+}
+media.addEventListener('change',()=>{if(!changed)setMotion(!media.matches)})
+by('motion').onclick=()=>{changed=true;setMotion(!motion)}
+function save(all){
+ pause()
+ const a=document.createElement('a')
+ a.download=all?'The penny post.png':'Penny post - '+carbon(story)[0]+'.png'
+ a.href=(all?ledger(story):single(story)).toDataURL('image/png')
+ a.click()
+}
+by('keep').onclick=()=>save(false)
+by('sheet').onclick=()=>{if(completed(story)===7)save(true)}
+let chosen=-1
+function albumAt(j){
+ const page=j===-1?ledger(story):reverseStamp(story,j)
+ chosen=j
+ by('all').hidden=by('gift').hidden=j===-1
+ const [title,body]=posts[j+1]
+ set('bookTitle',title);set('postscript',body)
+ page.setAttribute('role','img')
+ page.setAttribute('aria-label',j===-1?'Seven stamps around the postmistress and a penny.':letters[j][6]+' '+title)
+ for(let k=0;k<7;k++)by('pick').children[k].setAttribute('aria-pressed',String(j===k))
+ page.onclick=e=>{
+  if(chosen!==-1){albumAt(-1);return}
+  const r=page.getBoundingClientRect(),x=(e.clientX-r.x)*1500/r.width,y=(e.clientY-r.y)*2060/r.height
+  const i=panes.findIndex(([a,b])=>abs(x-a)<199&&abs(y-b)<202)
+  if(i>=0)albumAt(i)
+ }
+ by('mount').replaceChildren(page)
+}
+for(let j=0;j<7;j++){
+ const b=document.createElement('button')
+ b.textContent=j+1;b.onclick=()=>albumAt(chosen===j?-1:j)
+ b.setAttribute('aria-label',letters[j][0]);by('pick').appendChild(b)
+}
+by('all').onclick=()=>albumAt(-1)
+by('gift').onclick=()=>{
+ if(chosen<0)return
+ const a=document.createElement('a')
+ a.download='The penny post - stamp '+(chosen+1)+'.png'
+ a.href=by('mount').firstChild.toDataURL('image/png');a.click()
+}
+by('show').onclick=by('treasure').onclick=()=>{
+ if(completed(story)!==7)return
+ pause();albumAt(-1);by('album').showModal();by('album').scrollTop=0
+}
+by('return').onclick=by('shut').onclick=()=>by('album').close()
+by('album').onclose=()=>{by('mount').replaceChildren();chosen=-1}
+by('help').onclick=()=>{pause();by('guide').showModal()}
+by('close').onclick=by('resume').onclick=()=>by('guide').close()
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+window.addEventListener('pagehide',pause)
+put()
+
+</script>
+</html>

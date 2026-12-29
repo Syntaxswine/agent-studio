@@ -1,0 +1,1001 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>The Second Town · Stillpoint</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#16313e;--red:#8a302e;--brass:#b67335;--line:#bb895e;--page:#ffefc5}
+body{margin:0;color:var(--ink);font:1.07rem/1.44 Georgia,serif;background:radial-gradient(ellipse at 52% 31%,#fffae7,#f2d6a3);min-height:100vh}
+main{width:min(95%,1480px);margin:auto;padding:clamp(16px,2vw,36px) 0}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font-size:clamp(2.1rem,3.2vw,3.32rem);line-height:1.12}
+h2{font-size:clamp(1.72rem,2.2vw,2.44rem);line-height:1.19;font-style:italic;margin:.29em 0 .42em}
+p{margin:.7em 0;text-wrap:pretty}
+h3{font-size:1.4rem;color:var(--red)}
+.label,button,#now,#count,label{font:550 .91rem/1.44 'Segoe UI',sans-serif}
+.label{font-size:.76rem;color:var(--red);letter-spacing:.18em;text-transform:uppercase}
+nav,header,footer,.track{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:3px double var(--line)}
+footer{padding-top:15px;border-top:3px double var(--line)}
+.open{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,25vw,362px);gap:clamp(16px,2.75vw,43px);margin:22px 0;align-items:center}
+canvas{display:block;width:100%;background:#163441;box-shadow:0 6px 20px #47170940;touch-action:pan-y;cursor:grab;border-radius:4px;outline:1px solid #eab46f;outline-offset:-5px}
+canvas:active{cursor:grabbing}
+#now{text-align:center;margin-top:14px;min-height:1.55em;color:var(--red)}
+button{min-height:43px;color:var(--ink);padding:.62em 1.16em;border:1px solid var(--line);border-radius:26px;background:#fff9e140;cursor:pointer}
+button[aria-pressed=true],button:hover:enabled{background:var(--ink);color:var(--page);border-color:var(--ink)}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #0082a0;outline-offset:2px}
+.strong,#swap{width:100%;margin-top:10px}
+.strong{background:var(--red);border-color:var(--red);color:white;font:1.16rem Georgia,serif;min-height:49px}
+#clue{border:none;border-radius:8px;margin:0 auto;padding:.2em .65em;min-height:38px;display:block}
+#guidance,.row{margin-top:10px}
+#guidance{padding:13px 0 0;border-top:1px solid #a2673d77}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+label{display:block}
+output{font-weight:400;float:right;color:var(--red)}
+input{width:100%;margin:0;min-width:0;min-height:39px;cursor:pointer;accent-color:var(--red);vertical-align:middle}
+.track{flex-wrap:nowrap;margin:.3em 0 .74em}
+.track button{width:45px;height:44px;flex-shrink:0;font:1.6rem/1 Georgia;padding:0}
+dialog{padding:clamp(20px,3vw,43px);color:var(--ink);max-width:min(630px,94vw);background:#fff2cc;max-height:90dvh;border:2px solid var(--line);outline:1px solid var(--line);outline-offset:-8px}
+dialog::backdrop{background:#09202fd9}
+form{float:right;margin:0 0 .3em .6em}
+@media(max-width:900px){
+ main{width:min(95%,770px)}
+ .open{display:block;margin:14px 0}
+ article{margin:14px auto;width:min(96%,500px)}
+ #now{margin-top:10px}
+ header,footer{justify-content:center}
+ header{text-align:center}
+ #count{order:3;width:100%;text-align:center}
+ h1{font-size:1.9rem}
+ nav{justify-content:center}
+ article p{margin:.46em 0}
+}
+@media(max-width:560px){
+ button,.track,label,#now,#count{font-size:.84rem}
+ button{padding:.59em .67em}
+ nav,footer{gap:6px}
+ body{font-size:1.01rem}
+ header{gap:9px;padding-bottom:9px}
+ .label{font-size:.69rem}
+ #now{min-height:auto}
+ .open{margin-top:11px}
+ #guidance{padding-top:8px}
+}
+</style>
+<main>
+<header>
+ <div><div class="label">Stillpoint X  &nbsp;·&nbsp; Paper theatre</div><h1>The Second Town</h1></div>
+ <nav aria-label="Theatre"><button id="peek" aria-pressed="true">Look through</button><button id="plan" aria-pressed="false">Fold &amp; turn</button><button id="how" aria-haspopup="dialog">Directions</button></nav>
+</header>
+<div class="open">
+ <section aria-label="Paper theatre">
+  <canvas id="plate" width="1680" height="1020" role="img" aria-describedby="now"></canvas>
+
+  <div id="now" aria-live="polite"></div>
+ </section>
+ <article>
+  <div id="sight">
+   <div class="label" id="speaker"></div>
+   <h2 id="place"></h2>
+   <p id="line"></p>
+   <div id="guidance">
+    <label for="eye">Slide your eye <output for="eye" id="where"></output></label>
+    <div class="track"><button aria-label="Move left" id="west">‹</button><input id="eye" type="range" min="-49" max="49" step="1"><button aria-label="Move right" id="east">›</button></div>
+    <label for="distance">Step back <output for="distance" id="away"></output></label>
+    <input id="distance" type="range" min="220" max="335" step="1">
+    <button id="clue" aria-pressed="false">Show bearings</button>
+   </div>
+   <button id="send" class="strong">Send a signal</button>
+   <button id="swap">Look from the pier</button>
+  </div>
+  <div id="table" hidden>
+   <div class="label">On the worktable</div><h2 id="work"></h2>
+   <p id="note"></p>
+   <label for="fold">Raise the cards</label>
+   <input id="fold" type="range" min="0" max="100" step="1">
+   <label for="lift">Move the roof</label>
+   <input id="lift" type="range" min="0" max="100" step="1">
+   <div class="row">
+    <label for="yaw">Turn</label>
+    <label for="angle">Tilt</label>
+    <input id="yaw" type="range" min="-180" max="180" step="1">
+    <input id="angle" type="range" min="-8" max="89" step="1">
+   </div>
+   <label for="scale">Magnify</label><input id="scale" type="range" min="60" max="210">
+   <button id="return" class="strong">Look through</button>
+  </div>
+ </article>
+</div>
+<footer>
+ <nav aria-label="Picture"><button id="photo">Keep this view</button><button id="pair" disabled>Keep the pair</button></nav>
+ <span id="count"></span>
+ <button id="start">Start over</button>
+</footer>
+</main>
+<dialog id="manual" aria-labelledby="title">
+ <form method="dialog"><button>Close</button></form>
+ <div class="label">From either end</div>
+ <h2 id="title">The missing half minute</h2>
+ <p>While the keeper was cleaning the bell, half a minute fell out. It takes exactly that long to carry a lantern across the pier. We could each make good use of it.</p>
+ <h3>Two sights</h3>
+ <p>Drag the picture sideways until each light lies between its own two brass stars. Look above the water, then check the reflection. Send a signal when both lights line up. Look from the other end to find the reply.</p>
+ <p>Drag the picture or use Left and Right. Hold Shift with an arrow for a longer move. Tab to a slider for finer control. If the two sights will not agree, try a different distance. Show bearings will help.</p>
+ <h3>On the worktable</h3>
+ <p>Choose Fold &amp; turn. Slide Raise the cards all the way to the left to lay out the loose parts. Slide it back to assemble them. Move the roof to carry the picture from one end to the other. Drag the picture to turn the model. Look through settles the roof over the nearer of its two stops and takes you to the opposite end.</p>
+ <p>The paper kit comes separately in A4 and Letter sizes. The model shows the same faces and holes. Distances refer to full-size paper, regardless of the size of this screen.</p>
+ <h3>For the mantelpiece</h3>
+ <p>Keep this view saves a PNG. Signal successfully at both ends to keep a pair, one picture from each end of the crossing. Start over clears your signals. Nothing is sent away. The theatre forgets its place when you close it.</p>
+</dialog>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+function grist(w,h,n){
+ for(let j=0;j<n;j++)box(rnd(0,w),rnd(0,h),rnd(.5,3.4),rnd(.6,2.3),j%2?'#ffdf9827':'#190b241f')
+}
+function motif(i,x,y,k=1,a=0){
+ group(x,y,()=>{
+  switch(i){
+   case 0:
+    oval(0,4,34,21,'#d17331',coal,3)
+    path('M-31 3Q-28 -30 19 -15Q37 -10 31 8Q4 15 -31 3Z',gold,coal,2.3)
+    for(let j=-2;j<=2;j++)path('M'+[10*j,-14+1.6*j*j]+'q-6 7 -4 13',null,white,3.3)
+    break
+   case 1:
+    dot(0,19,7,gold,coal,3);dot(0,-25,6,gold,coal,3)
+    path('M-28 18Q-15 8 -17 -7C-16 -31 16 -31 17 -7Q16 9 28 18Z',gold,coal,3)
+    path('M-11 4Q-11 -9 -7 -13',null,white,3.2)
+    rule(-22,12,22,12,rust,3)
+    break
+   case 2:
+    path('M2 -16Q1 -29 13 -33',null,coal,3)
+    path('M2 -24Q-1 -36 -22 -30Q-15 -19 2 -24','#5a9c5a',coal,2)
+    path('M-2 -20Q9 -22 12 -5C46 31 -34 43 -17 3Q-10 -3 -10 -11Q-9 -18 -2 -20Z','#d4cd49',coal,3)
+    path('M-5 -9Q-13 5 -11 11',null,white,4)
+    dot(3,17,2,rust);dot(10,12,1,rust)
+    break
+   case 3:
+    path('M-37 0Q-14 -30 17 -3L35 -18L32 0L35 19L15 5Q-13 28 -37 0Z','#8dd4d4',coal,3)
+    path('M-13 -12Q-4 0 -14 11 M-2 -5Q6 0 -1 5',null,blueInk,3)
+    dot(-22,-2,3.5,coal);rule(15,-2,27,1,white,2)
+    break
+   case 4:
+    path('M0 29Q-24 20 -17 -4L-9 6Q-12 -15 6 -33Q3 -16 16 -5Q28 18 0 29Z','#fa6833',coal,3)
+    path('M1 24Q-13 19 1 -7Q14 12 1 24Z',white)
+    break
+   case 5:
+    for(let j=0;j<3;j++)group(0,0,()=>star(0,0,32,j?gold:white,.56),1,j*U/12)
+    dot(0,0,8,white,maroon,2);break
+  }
+ },k,a)
+}
+const blueInk='#166282'
+function stud(x,y,r,i=-1,lit=true){
+ dot(x+3,y+6,r+1,'#0f193e61')
+ dot(x,y,r,gild(y-r,y+r),coal,3.4)
+ dot(x,y,r*.88,null,white,1.3)
+ dot(x,y,r*.74,lit?lamps[i]?.hue||pine:navy,coal,2)
+ for(let j=0;j<12;j++)dot(x+r*.823*cos(j*T/12),y+r*.823*sin(j*T/12),r*.033,maroon)
+ if(i>=0)motif(i,x,y,.018*r)
+ else for(let j of [-1,1])dot(x+r*j*.31,y,r*.11,gold,coal,1.75)
+}
+function sprig(x,y,r,c,a){
+ group(x,y,()=>{
+  path('M0 0Q8 -50 68 -52Q58 -5 0 0Z',c)
+  rule(1,-2,48,-38,navy,2.2)
+ },r,a)
+}
+
+// Six buttonholes, exactly the spacing used on the paper coat.
+function child(ids,pattern=false){
+ group(425,0,()=>{
+  for(let d of [-1,1]){
+   group(0,0,()=>{
+    C.scale(d,1)
+    tile(37,924,67,199,14,'#405570',coal,7)
+    for(let j=0;j<4;j++)rule(44,1031+j*19,98,1031+j*19,ivory,7)
+    path('M27 1101Q93 1118 113 1098Q109 1124 153 1133Q181 1135 176 1172Q121 1187 27 1176Z',maroon,coal,7)
+    rule(34,1161,172,1161,gold,6)
+    for(let j=0;j<3;j++)rule(103+j*8,1119+j*5,91+j*10,1128+j*6,ivory,4)
+   })
+  }
+  // The knitted cap, escaping hair, and scarf.
+  path('M-132 411Q-174 344 -171 229C-182 -18 199 18 158 235Q182 375 100 416Z','#5f302e',coal,8)
+  for(let j of [-1,1]){
+   for(let a=0;a<4;a++)oval(j*(139-4*a),327+43*a,34,38,'#73392f',coal,5)
+   path('M'+[134*j,459]+'l'+[-48*j,-31]+'l'+[77*j,-27]+'l'+[-25*j,68]+'Z',gold,nightInk,4)
+   oval(j*130,244,25,35,'#c9764d',coal,5)
+  }
+  path('M-135 170Q-144 343 -26 346Q93 368 125 272L126 171Z','#efb374',coal,6)
+  path('M-139 253L-146 142L130 129L132 218Q107 194 68 165Q24 228 -99 215Q-52 199 -49 185Q-109 220 -139 253Z','#632e26',coal,5)
+  for(let d of [-1,1]){
+   oval(d*63,249,14,19,navy);dot(d*63+4,242,5,white)
+   path('M'+[d*48,226]+'q'+[d*22,-15]+' '+[d*34,-3],null,maroon,5)
+   oval(d*79,283,28,13,'#d9674b')
+   for(let j=0;j<4;j++)dot(d*(89-j*11),272+6*sin(j*3.7),2.35,maroon)
+  }
+  path('M8 265Q-13 282 9 278M-19 304Q2 321 26 300',null,wineRed,5)
+  group(0,134,()=>{
+   path('M-165 20Q-136 -90 -24 -95C102 -96 160 -39 166 25Z',redSilk,coal,6)
+   for(let j=-4;j<=4;j++)path('M-19 -91 Q'+[j*24,-101]+' '+[j*36,14],null,maroon,3.3)
+   tile(-185,5,369,49,21,fire,coal,6)
+   for(let i=-10;i<=10;i++)rule(i*16,14,i*16+3,42,'#ffbe63',5)
+   dot(-31,-98,31,gold,navy,5)
+  },1,-.102)
+  for(let d of [-1,1])group(0,0,()=>{
+   C.scale(d,1)
+   path('M269 691Q318 694 321 750Q323 801 286 797Q255 801 250 753Q207 728 222 714Z',fire,coal,8)
+   path('M155 401Q238 424 256 517L317 692L222 736L128 539Z',blueInk,coal,8)
+   path('M212 693L312 657L324 699L222 735Z',pine,coal,6)
+   rule(231,710,308,682,gold,5)
+  })
+  path('M-143 410L-57 350L63 350L158 405L219 971Q0 1047 -222 971Z',vgrad(370,989,'#216277','#1d495c','#183655'),coal,9)
+  for(let d of [-1,1])group(0,0,()=>{
+   C.scale(d,1)
+   path('M77 726L166 695L174 818Q133 862 83 835Z',pine,navy,5)
+   rule(77,743,166,716,creamStone,5)
+   sprig(105,807,.67,celadon,-.53)
+   star(139,780,17,gold)
+  })
+  C.setLineDash([12,9])
+  path('M-202 957Q-4 1022 196 957M-53 426L-53 991M53 426L53 991',null,creamStone,3)
+  C.setLineDash([])
+  path('M-120 323Q-20 393 113 322L148 393Q5 461 -146 400Z',maroon,coal,7)
+  path('M-132 330Q-32 376 88 340L131 324L155 375Q-4 422 -154 377Z',fire,coal,5)
+  path('M-148 379Q-175 555 -75 627L-61 545Q-126 482 -79 390Z',fire,coal,6)
+  for(let j=0;j<5;j++)rule(-82+j*6,611-j*13,-53+j*4,633-j*14,gold,5)
+  path('M-136 349Q2 397 129 342M-122 415Q-154 535 -72 593',null,gold,6)
+  for(let j=0;j<6;j++){
+   const y=474+84*j
+   if(ids[j]!==undefined)stud(0,y,37,ids[j])
+   else{
+    dot(0,y,36,null,creamStone,2.5)
+    tile(-21,y-5,42,10,4,creamStone)
+    if(pattern)print(j+1,0,y+24,18,white)
+   }
+  }
+ })
+}
+
+// Painted elevations. The harbour is drawn twice from the same banks.
+const nightInk=coal,wineRed=maroon,redSilk='#ff8060'
+const ochre='#d98b3a',moss='#427067',milk='#ffefb5',violet='#584477',deep='#0b1d32'
+const palettes=[
+ ['#193553','#73678b','#ea8863','#ffd187'],
+ ['#12234c','#465b82','#ed9464','#ffdb93'],
+ ['#142549','#385974','#c57779','#fdbc84'],
+ ['#081932','#243b64','#835879','#ffc07f']
+]
+const lagoon=['#154461','#173f59','#0e4151','#14334e']
+function moon(x,y,r){
+ halo(x,y,r*2.2,'#f8eaad59')
+ group(x,y,()=>{
+  path('M6 -63C-79 -37 -46 82 58 22C20 107 -70 54 -63 -7Q-57 -59 6 -63Z',milk)
+  star(29,-19,12,milk)
+ },r/64,-.12)
+}
+
+// On the landing the little passenger from IX is seen from across the gap.
+function stageHouse(x,y,k,tint=maroon){
+ group(x,y,()=>{
+  tile(-133,-267,266,276,7,tint,coal,5)
+  for(let i=0;i<15;i++)rule(-127,-i*17,127,-i*17,'#0f151d52',2)
+  tile(52,-363,28,106,2,maroon,coal,5)
+  tile(47,-367,38,12,3,creamStone,coal,4)
+  poly([-157,-260,0,-399,157,-260],nightInk,coal,5)
+  line([-157,-258,0,-396,154,-258],ivory,6)
+  dot(0,-308,26,milk,gold,3)
+  rule(-27,-308,27,-308,coal,5);rule(0,-334,0,-282,coal,5)
+  for(let j=-1;j<=1;j++)for(let n=0;n<2;n++){
+   const a=j*76,b=-189+n*116
+   if(!j&&n)continue
+   halo(a,b,133,'#ffbd4466')
+   tile(a-26,b-42,52,84,9,vgrad(b-42,b+46,milk,gold),navy,6)
+   rule(a-26,b-12,a+26,b-12,navy,4);rule(a,b-40,a,b+40,navy,4)
+   tile(a-34,b+40,67,9,2,deep,ivory,2)
+  }
+  tile(-33,-124,66,132,12,pine,deep,6)
+  tile(-20,-110,40,44,4,ivory,coal,3);dot(21,-41,6,gold)
+ },k)
+}
+function cat(x,y,k){
+ group(x,y,()=>{
+  path('M-33 -39C-96 -105 -136 -62 -129 -116 Q-157 -46 -95 -51 Q-66 -42 -43 -13Z',navy,deep,6)
+  path('M-42 -7Q-68 -83 0 -105Q48 -82 49 -13Q37 1 -42 -7Z',navy,deep,5)
+  path('M-38 -73L-46 -151L-20 -127Q-1 -133 12 -126L37 -155L45 -96Q39 -70 0 -67Q-23 -69 -38 -73Z',coal)
+  for(let d of [-1,1]){
+   oval(d*17,-107,9,7,gold);oval(d*16,-107,2,7,coal)
+   for(let j=0;j<3;j++)rule(d*12,-100+5*j,d*59,-85-14*j,ivory,1.5)
+  }
+  path('M-11 -92Q0 -75 16 -89L0 -49Z',milk)
+  rule(-19,-69,25,-69,fire,8)
+ },k)
+}
+
+// Millimetres. Heights on a printed piece increase down the page.
+// The drop straddles the far frame. Its picture hangs 1 mm inside.
+const width=176,high=100,span=160,sight=256
+const dropRange=span-1
+const edge=[[-51,20,102,60]]
+const bays=[[-56,13,35,74],[-10,13,20,74],[48,13,8,74]]
+const backBays=bays.map(([x,y,w,h])=>[-x-w,y,w,h])
+const cut={boat:edge,pier:edge,fire:bays,sky:backBays}
+const stages=[
+ {name:'From the boat',side:'boat',fore:'fire',far:'town',lit:['bell','flame'],aim:-20,near:34,away:-46},
+ {name:'From the pier',side:'pier',fore:'sky',far:'ferry',lit:['star','moon'],aim:-26,near:-34,away:54}
+]
+function projectX(x,z,b,d=sight){return b+(x-b)*d/(d+z)}
+function atGate(x,b,d=sight){return b+(x-b)*(d+span/2)/(d+dropRange)}
+function atScreen(x,b,d=sight){return b+(x-b)*(d+dropRange)/(d+span/2)}
+for(const q of stages){
+ q.child=atScreen(0,q.aim)
+ q.lights=[q.away,q.near]
+ q.marks=[projectX(q.away,dropRange,q.aim),projectX(q.near,span/2,q.aim)]
+}
+function observe(i,b,d=sight){
+ const q=stages[i]
+ const gap=atGate(q.child,b,d)
+ const mark=q.lights.map((u,j)=>projectX(u,j?span/2:dropRange,b,d))
+ const slip=mark.map((u,j)=>u-q.marks[j])
+ const clear=slip.map(v=>Math.abs(v)<=2)
+ return {gap,mark,slip,clear,aligned:clear.every(Boolean)}
+}
+const paths=['boat','pier','fire','sky','town','ferry']
+if(typeof module!=='undefined')module.exports={paths,cut,stages,observe,projectX,atGate,atScreen,sight,span,high,width}
+
+const U=T,lamps=[{hue:rust},{hue:pine},{hue:pine},{hue:blueInk},{hue:maroon},{hue:violet}]
+const creamStone='#f3bf75',rosewood='#5f2734',spruce='#124851',sunset='#ffd383',lake='#306171'
+const verso='#f8e4bc'
+function letters(t,x,y,size,c,style='',w=156){
+ group(x,y,()=>print(t,0,0,size*16,c,style,w*16),1/16)
+}
+function bead(x,y,r,c=gold){
+ dot(x,y,r,c,navy,.25);dot(x-r*.28,y-r*.25,r*.32,white)
+}
+function father(){
+ // The cap has nine ribs. The last one always wants to stick out.
+ path('M-13 13Q-12 7 -7 6L6 6Q14 7 14 13V24H-13Z',blueInk,coal,.7)
+ path('M-10 8L-7 5L0 9L8 5L11 8L0 15Z',navy,coal,.6)
+ for(let j=-1;j<=1;j++)rule(-4,15+3*j,4,15+3*j,white,.7)
+ for(let d of [-1,1])dot(d*6.1,1,1.55,'#ef9773',coal,.58)
+ path('M-6 -4Q0 -8 6 -4L6 3Q6 9 0 10Q-6 9 -6 3Z','#dd9260',coal,.75)
+ path('M-6 -.2Q-6 2.4 -4 3.5Q-2 1 0 1.7Q3 1.3 4 3.5Q6 2 6 -.2L6 5Q4 10 0 10Q-5 9 -6 4Z','#693832',navy,.45)
+ for(let d of [-1,1]){
+  oval(2.8*d,-.65,.58,.83,navy)
+  oval(4.3*d,1.55,1.25,.71,'#c95440')
+  rule(3.75*d,-2.45,2.04*d,-2.67,maroon,.46)
+ }
+ path('M-1 0Q-1.5 1.6 .8 1.4',null,maroon,.37)
+ path('M-2 4.3Q0 5.95 2 4.3',null,white,.46)
+ path('M-7 -4Q-7 -12 0 -11Q7 -11 7 -4Z',spruce,navy,.58)
+ for(let i=-4;i<=4;i++)rule(i,-10.15,i*1.55,-5,celadon,.44)
+ tile(-7.56,-6,15,3.4,.96,blueInk,navy,.54)
+ rule(-6,-3.65,6,-3.65,white,.25)
+ dot(.3,-4.5,1.1,navy,gold,.27)
+ star(.3,-4.5,.9,white)
+}
+function bust(which,x,y,k){
+ group(x,y,()=>{
+  if(which==='child')group(-425*.046,-9.65,()=>child([1,4]),.046)
+  else if(which==='cat')cat(.8,8,.102)
+  else father()
+ },k)
+}
+function curls(x,y,s,a){
+ group(x,y,()=>{
+  path('M-8 4C-6 -4 3 -8 8 -5Q1 -4 -1 2T-8 4',gold,navy,.2)
+  path('M-6 3Q-1 -1 3 -3',null,maroon,.37)
+  dot(-6,-3,1,celadon)
+ },s,a)
+}
+function frameArt(q){
+ const sea=q.side==='boat'
+ const c=sea?spruce:rosewood
+ box(-88,0,176,100,vgrad(0,100,c,deep,c))
+ // Stipple and fine brass rules on the outer edge.
+ for(let x=-85;x<=85;x+=2)for(let y=3;y<=97;y+=2)if(abs(x)>54)dot(x,y,.17,'#ffe09d41')
+ for(let r of [2,3.3])tile(-88+r,r,176-2*r,100-2*r,1.5,null,r===2?gold:ivory,r===2?.56:.18)
+ for(let r of [1.3,2,3])tile(-51-r,20-r,102+2*r,60+2*r,.9,null,r===2?ochre:gold,r===2?.72:.24)
+ for(let d of [-1,1]){
+  for(let e of [-1,1]){
+   bead(d*83,50+e*45,1.3)
+   group(69*d,50+e*27,()=>{
+    C.scale(d,e)
+    for(let j=-1;j<=1;j++)curls(7*j,-2+3*abs(j),.68,1.99+j*.96)
+    star(0,-4,2.6,milk)
+    for(let i=-2;i<=2;i++)dot(5*i,8+abs(i)*1.2,.46,ivory)
+    rule(-9,13,9,13,gold,.43)
+   })
+  }
+  const x=d*69
+  dot(x,50,14.6,navy,gold,.5)
+  for(let j=0;j<40;j++)dot(x+13.4*cos(j*U/40),50+13.4*sin(j*U/40),.44,gold)
+  dot(x,50,12,sea?'#b7683a':'#36687c',ivory,.43)
+  circlip(x,50,11.8,()=>{
+   if(d<0)bust(sea?'father':'child',x,50,.96)
+   else if(!sea)bust('cat',x,50,1.21)
+   else{
+    for(let j=0;j<8;j++)group(x,50,()=>rule(0,-10.6,0,10.6,ivory,.25),1,j*PI/8)
+    group(x,50,()=>{poly([0,-10,2.8,0,0,10,-2.8,0],ivory,navy,.31)
+     poly([0,-10,2.8,0,-2.8,0],fire,navy,.26);bead(0,0,1.3)
+    },1,.45)
+   }
+  })
+  for(let e of [-1,1])rule(d*43,50+e*40,d*74,50+e*40,gold,.25)
+  star(d*39,10,2.65,milk)
+ }
+ letters(sea?'The Second Town':'The Other Shore',0,12.7,7.7,white,'italic',68)
+ letters(sea?'I waited for the red of her cap.':'I waited for the blue of his.',0,93,4.36,white,'italic',68)
+ for(let x of q.marks)for(let y of [17.32,82.68]){
+  dot(x,y,2.39,navy,gold,.39)
+  star(x,y,2.21,milk,.78)
+  rule(x,y<50?y-5.2:y+5.2,x,y<50?y-2.55:y+2.55,gold,.44)
+ }
+}
+function jewel(id,x,y,r){
+ group(x,y,()=>{
+  const hue=[gold,'#95f7fa',gold,gold,'#ff8d5f','#ffd083',ivory][id]
+  halo(0,0,19,hue+'b4')
+  for(let j=0;j<20;j++)group(0,0,()=>rule(0,8.7,0,j%2?10.2:11.6,milk,.27),1,j*T/20)
+  dot(0,0,8.5,deep,navy,.69)
+  dot(0,0,8.25,deep,gold,.36)
+  dot(0,0,6.82,id>4?'#283452':milk,hue,.46)
+  for(let j=0;j<20;j++)dot(7.55*cos(j*PI/10),7.55*sin(j*PI/10),.27,white)
+  if(id===6)moon(-.55,0,5.1)
+  else motif(id,0,0,.165)
+ },r/8.5)
+}
+function reflected(draw){
+ const strip=paper(()=>{C.translate(88,0);draw()},176,50,11)
+ C.drawImage(strip,-88,0,176,50)
+ box(-88,50,176,50,deep)
+ for(let j=0;j<225;j++){
+  const t=j/225,l=sin(j*1.83)+.5*cos(j*.664)+.25*sin(j*2.8)
+  const dx=l*(.035+t*.87)
+  const y=clamp(1-t+sin(1.43*j)*t*.014,0,.994)
+  C.globalAlpha=.96-t*.32
+  C.drawImage(strip,0,Math.floor(y*strip.height),strip.width,2.5,-89+dx,50+t*50,178,.254)
+ }
+ C.globalAlpha=1
+ box(-88,50,176,50,vgrad(50,100,'#00648610','#00345947'))
+ rule(-88,50,88,50,ivory,.58)
+ for(let i=0;i<220;i++){
+  const x=rnd(-88,88),y=rnd(51,100)
+  rule(x,y,x+rnd(.5,5),y,i%2?'#ffeab953':'#5583969c',rnd(.04,.24))
+ }
+}
+function gate(q){
+ const fireSide=q.fore==='fire',x=q.near,d=fireSide?1:-1
+ reflected(()=>{
+  box(-88,0,176,50,vgrad(0,50,deep,fireSide?'#8e5040':'#514475',deep))
+  for(let j=-18;j<=18;j++)rule(j*5,0,j*5,50,'#070b2161',.3)
+  for(let j=0;j<92;j++)star(rnd(-88,88),rnd(1,45),rnd(.13,.89),ivory)
+  group(0,0,()=>{
+   C.scale(d,1)
+   tile(11.7,1,34.5,52,2,fireSide?rosewood:spruce,navy,.53)
+   for(let j=1;j<=8;j++)rule(12,j*6,46,j*6,'#0a1d345e',.32)
+   for(let j=0;j<6;j++)rule(17.5+j,2,17.5+j,49,'#ffffff19',.31)
+   for(let j=1;j<=4;j++)tile(15,6+j*8,6,5,.66,j%2?ivory:lake,navy,.59)
+   for(let j=0;j<3;j++)rule(-21,41+j*2,-10,39+j*2,creamStone,1.1)
+   dot(-15.6,22,3.8,navy,ivory,.39);star(-15.6,22,3.1,gold)
+   tile(29,38,11,14,2,navy,creamStone,.44)
+   rule(34.5,38,34.5,50,sunset,.45)
+  })
+  rule(x,0,x,44,navy,.88)
+  jewel(fireSide?4:5,x,29,8.5)
+  for(let i=0;i<2;i++)group(71*(i?1:-1),30,()=>{
+   for(let j=0;j<5;j++)curls(0,-10+j*6,.76,-j*PI+.25)
+  })
+ })
+ for(let [u,y,w,h]of cut[q.fore]){
+  for(let dd of [1,1.72])tile(u-dd,y-dd,w+2*dd,h+2*dd,.55,null,gold,.28)
+ }
+}
+function manInBoat(x){
+ group(x,0,()=>{
+  tile(-17,26,34,18,1,pine,deep,.79)
+  tile(-15,28,30,15,1,sunset,navy,.6)
+  for(let i of [-1,1])rule(i*9,28,i*9,43,navy,1)
+  path('M-23 26L-16 23H15L22 26Z',maroon,navy,.7)
+  box(-5,17,8,7,navy);tile(-6,15,10,3,.3,rust,coal,.6)
+  halo(-1,16,10,'#ffbc417c');star(-1,16,4,white)
+  bust('father',0,35,.78)
+  path('M-33 39Q0 44 36 39L27 51H-21Z',rosewood,navy,.79)
+  path('M-33 40Q-2 44 36 40',null,ivory,.99)
+  for(let j=-2;j<=2;j++)dot(j*8,45.7,1.39,gold,navy,.52)
+ })
+}
+function vista(q){
+ const evening=q.far==='town'
+ reflected(()=>{
+  box(-88,0,176,50,vgrad(0,50,...palettes[evening?0:3]))
+  for(let i=0;i<137;i++)star(rnd(-86,86),rnd(0,36),rnd(.14,.86),white)
+  for(let j=0;j<3;j++){
+   const a=[-88,50]
+   for(let u=-88;u<=88;u++)a.push(u,34+3*j+3*sin(u*.16+j)+1.8*sin(u*.33-j))
+   poly([...a,88,50],['#724765','#544467',deep][j])
+  }
+  if(evening){
+   moon(59,10,7)
+   for(let j=-5;j<=5;j++){
+    const k=.048+.018*cos(j*3)
+    stageHouse(j*17,50,k,[maroon,pine,'#a6503c',violet][(j+8)%4])
+   }
+   const x=q.child
+   tile(x-12,22,24,31,1,pine,navy,.55)
+   path('M'+[x-14,23]+'l14 -11 14 11Z',rosewood,navy,.57)
+   dot(x,19,2.4,gold,navy,.48)
+   tile(x-8.6,23,17.2,26,3,sunset,navy,.57)
+   bust('child',x,32,.906)
+   tile(x-11,40,22,2,.4,ivory,maroon,.48)
+   for(let j=0;j<3;j++)rule(x-9,44+j*2,x+9,44+j*2,navy,.5)
+   box(-88,47,176,3,deep)
+   rule(q.away,22,q.away,50,deep,2)
+   jewel(1,q.away,22,9.95)
+  }else{
+   manInBoat(q.child)
+   for(let x of [-60,39,78])group(x,50,()=>{
+    rule(0,0,0,-19,navy,.69)
+    poly([-1,-18,-10,-4,-1,-4],ivory,navy,.52)
+    poly([1,-13,7,-4,1,-4],rust,navy,.42)
+    path('M-12 -3L10 -3L8 1H-8Z',navy)
+   })
+   jewel(6,q.away,22,10)
+  }
+ })
+}
+function baseBoard(){
+ box(-88,0,176,188,ivory)
+ for(let y of [0,80,94,174])box(-88,y,176,14,'#b08048')
+ for(let [y,d]of [[80,-1],[108,1]])group(0,y,()=>{
+  box(-88,0,176,66,vgrad(0,66,pine,deep))
+  for(let j=0;j<250;j++){
+   const x=rnd(-88,88),y=rnd(0,66)
+   rule(x,y,x+rnd(1,12),y,j%3?'#cff6e34d':'#ffda953b',.23)
+  }
+  for(let i=-3;i<=3;i++){
+   for(let j=0;j<12;j++)star(i*24+sin(j*.92)*2,4+j*5,rnd(.3,1.1),ivory)
+   group(i*24,33,()=>{
+    dot(0,0,7,navy,creamStone,.38)
+    if(!i)star(0,0,6.2,white)
+    else motif(i<0?i+3:i+2,0,0,.14)
+   })
+  }
+  for(let j of [2.3,63.7])rule(-88,j,88,j,gold,.35)
+ },1,d===1?0:PI)
+ for(let [y,t] of [[7,'P I E R'],[87,'S K Y'],[101,'F I R E'],[181,'B O A T']]){
+  for(let r of [1,1.7])tile(-88+r,y-7+r,176-2*r,14-2*r,.5,null,white,.26)
+  letters(t,0,y+1.15,3.7,white)
+ }
+}
+function panel(id,k){
+ seed=7311
+ const h=({floor:188,sill:14,foot:14,ridge:2})[id]||100
+ return paper(()=>{
+  C.translate(88,0)
+  if(id==='floor')baseBoard()
+  else if(h<100){
+   box(-88,0,176,h,id==='foot'?rosewood:pine)
+   for(let j=0;j<2;j++)rule(-88,j?h-.7:.7,88,j?h-.7:.7,gold,.48)
+   if(h>3)for(let j=-9;j<=9;j++){
+    star(j*9.1,h/2,j%3?1.61:3.5,j%3?creamStone:white)
+   }
+  }else{
+   for(let q of stages){
+    if(q.side===id)frameArt(q)
+    if(q.fore===id)gate(q)
+    if(q.far===id)vista(q)
+   }
+   for(let a of cut[id]||[])C.clearRect(...a)
+  }
+ },176,h,k)
+}
+
+// A little cut-card renderer. Camera rays meet the actual paper rectangles.
+const V=(x=0,y=0,z=0)=>[x,y,z]
+const add=(a,b)=>a.map((v,i)=>v+b[i])
+const minus=(a,b)=>a.map((v,i)=>v-b[i])
+const mul=(a,s)=>a.map(v=>v*s)
+const inner=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+function cubic(t,lo=0,hi=1){
+ const u=clamp((t-lo)/(hi-lo),0,1)
+ return u*u*(3-2*u)
+}
+function layout(fold,lift){
+ const planes=[]
+ const card=(id,p,r,v,w=176,h=100)=>planes.push({id,p,u:mul(r,w),v:mul(v,h)})
+ const flat=(id,x,y,z,d,h)=>card(id,V(x-88*d,y,z),V(d),V(0,0,-d),176,h)
+ const wall=(id,x,y,z,d,a)=>card(id,V(x-88*d,y,z),V(d),V(0,-sin(a),-d*cos(a)))
+ flat('floor',0,-.32,174,1,188)
+ const first=cubic(fold,0,.33)*PI/2
+ const second=cubic(fold,.11,.42)*PI/2
+ const third=cubic(fold,.26,.65)*PI/2
+ const settle=1-cubic(fold,.42,.68)
+ const hoist=116*(cubic(fold,.44,.65)-cubic(fold,.81,1)+cubic(lift,0,.24)-cubic(lift,.76,1))
+ const cap=span+168*(1-cubic(fold,.62,.83))-span*cubic(lift,.24,.76)
+ for(let d of [1,-1]){
+  // The two sides of the gate start flat, with the ink on the outside.
+  const leaf=d===1?'fire':'sky'
+  wall(leaf,0,100*sin(first),80-d*.15,d,first)
+  flat('sill',0,0,80-d*(.15+100*cos(first)),d,14)
+  const x=-d*settle*193,z=d===1?0:span
+  wall(d===1?'boat':'pier',x,100*sin(second),z+100*d*cos(second),d,second)
+  flat('foot',x,0,z,d,14)
+  wall(d===1?'town':'ferry',0,hoist+100*sin(third)+.45,cap-d,d,third)
+ }
+ flat('ridge',0,hoist+100*sin(third)+.46,cap+1,1,2)
+ return planes
+}
+function camera(s,w,h){
+ if(s.eye){
+  const d=s.reverse?-1:1
+  const k=Math.min(w/184,h/108)
+  return {eye:V(d*s.b,50,d===1?-s.distance:span+s.distance),right:V(d),up:V(0,1),ahead:V(0,0,d),lens:s.distance*k,cx:w/2+s.b*k,cy:h*.5}
+ }
+ const t=s.yaw*PI/180,a=s.angle*PI/180
+ const right=V(cos(t),0,sin(t)),ahead=V(-sin(t)*cos(a),-sin(a),cos(t)*cos(a)),up=cross(ahead,right)
+ const wide=1-cubic(s.fold,.48,.9)
+ const high=cubic(s.lift,0,.22)-cubic(s.lift,.78,1)
+ const centre=V(0,45+high*42,80+wide*97)
+ const range=560+674*wide+94*high
+ const lens=Math.min(w*1.36,h*2.06)*s.zoom
+ return {eye:minus(centre,mul(ahead,range)),ahead,right,up,lens,cx:w/2,cy:h*.5}
+}
+const inks=new Map()
+function texture(id){
+ if(inks.has(id))return inks.get(id)
+ let img=panel(id,10)
+ const tex=[]
+ for(let i=0;i<4;i++){
+  const a=img.getContext('2d').getImageData(0,0,img.width,img.height)
+  tex.push({data:new Uint32Array(a.data.buffer),w:a.width,h:a.height})
+  if(i===3)break
+  const small=surface(1,img.width/2,img.height/2)
+  small.drawImage(img,0,0,small.canvas.width,small.canvas.height)
+  img=small.canvas
+ }
+ inks.set(id,tex)
+ return tex
+}
+function projectTo(c,pt){
+ const v=minus(pt,c.eye),k=c.lens/inner(v,c.ahead)
+ return [c.cx+inner(v,c.right)*k,c.cy-inner(v,c.up)*k]
+}
+function mixPixel(a,b,f){
+ const j=256-f
+ const rb=(((a&0xff00ff)*j+(b&0xff00ff)*f)>>>8)&0xff00ff
+ const g=(((a&0xff00)*j+(b&0xff00)*f)>>>8)&0xff00
+ return 0xff000000|rb|g
+}
+function render(s,w,h,mask=false){
+ const planes=layout(s.fold,s.lift)
+ const c=camera(s,w,h)
+ if(!s.eye){
+  let extent=1
+  for(const {p,u,v} of planes)for(let point of [p,add(p,u),add(p,v),add(add(p,u),v)]){
+   const [x,y]=projectTo(c,point)
+   extent=max(extent,abs(x-w/2)/(w*.47*s.zoom),abs(y-h/2)/(h*.455*s.zoom))
+  }
+  c.lens/=extent
+ }
+ const im=new ImageData(w,h),out=new Uint32Array(im.data.buffer)
+ const depth=new Float32Array(w*h);depth.fill(Infinity)
+ const ids=mask?new Uint8Array(w*h):null
+ const rx=mul(c.right,1/c.lens),ry=mul(c.up,-1/c.lens)
+ const origin=add(add(c.ahead,mul(rx,.5-c.cx)),mul(ry,.5-c.cy))
+ for(let i=0;i<planes.length;i++){
+  const {id,p,u,v}=planes[i]
+  const corners=[p,add(p,u),add(p,v),add(add(p,u),v)].map(corner=>projectTo(c,corner))
+  const xs=corners.map(m=>m[0]),ys=corners.map(m=>m[1])
+  const left=max(0,Math.floor(min(...xs))),right=min(w,Math.ceil(max(...xs)))
+  const top=max(0,Math.floor(min(...ys))),bottom=min(h,Math.ceil(max(...ys)))
+  if(left>=right||top>=bottom)continue
+  const n=cross(u,v),d=minus(c.eye,p),base=-inner(n,d)
+  const mm=inner(minus(add(p,mul(add(u,v),.5)),c.eye),c.ahead)/c.lens
+  const tex=texture(id)[clamp(Math.round(Math.log2(9*mm)),0,3)]
+  if(abs(base)<1e-7)continue
+  const back=base>0
+  const ax=mul(u,tex.w/inner(u,u)),ay=mul(v,tex.h/inner(v,v))
+  const b0=inner(d,ax),b1=inner(d,ay)
+  const sx=inner(rx,ax),sy=inner(rx,ay),sz=inner(rx,n)
+  for(let y=top;y<bottom;y++){
+   const ray=add(add(origin,mul(rx,left)),mul(ry,y))
+   let dx=inner(ray,ax),dy=inner(ray,ay),dz=inner(ray,n)
+   for(let x=left,j=y*w+left;x<right;x++,j++,dx+=sx,dy+=sy,dz+=sz){
+    const z=base/dz
+    if(z<=0||z>=depth[j])continue
+    const a=b0+dx*z,b=b1+dy*z
+    if(a<0||a>=tex.w||b<0||b>=tex.h)continue
+    const tx=min(tex.w-2,a|0),ty=min(tex.h-2,b|0),o=ty*tex.w+tx
+    const aa=tex.data[o]
+    if((aa>>>24)<128)continue
+    let color=aa
+    if(!back){
+     const fx=min(256,(a-tx)*256)|0,fy=min(256,(b-ty)*256)|0
+     const r=tex.data[o+1],ll=tex.data[o+tex.w],lr=tex.data[o+tex.w+1]
+     const t=mixPixel(aa,r,fx),bt=mixPixel(ll,lr,fx)
+     color=mixPixel(t,bt,fy)
+    }
+    depth[j]=z
+    out[j]=back?0xffbddef1:color
+    if(ids)ids[j]=i+1
+   }
+  }
+ }
+ return {im,c,planes,ids}
+}
+function theatre(s,canvas,fast=false){
+ const w=canvas.width,h=canvas.height,k=fast?.5:1
+ const ctx=canvas.getContext('2d')
+ ctx.save();ctx.scale(w/1680,h/1020)
+ const old=C;C=ctx
+ try{
+  box(0,0,1680,1020,vgrad(0,1020,'#102433','#1a4350','#122a39'))
+  for(let j=0;j<136;j++)rule(0,10*j,1680,10*j,'#fbc38608',1)
+  if(!s.eye){
+   const a=ctx.createRadialGradient(0,0,0,0,0,1)
+   a.addColorStop(0,'#000a');a.addColorStop(.74,'#0005');a.addColorStop(1,'#0000')
+   group(843,669,()=>{C.scale(695,274);dot(0,0,1,a)})
+  }
+ }finally{C=old;ctx.restore()}
+ const {im}=render(s,Math.round(w*k),Math.round(h*k))
+ const extra=surface(1,im.width,im.height)
+ extra.putImageData(im,0,0)
+ ctx.drawImage(extra.canvas,0,0,w,h)
+}
+
+const el=id=>document.getElementById(id)
+const initial=()=>({fold:1,lift:0,reverse:false,b:47,distance:sight,yaw:33,angle:28,zoom:1,eye:true,hint:false})
+let desk=initial(),found=[null,null],point=null,wait=0,mist=false
+const lines=[
+ ['The bell keeper dropped half a minute. I need just that long to bring the boat about. Line up the bell and the flame between their stars.','There she is, in the upstairs window. She is holding the minute very still, between finger and thumb.'],
+ ['I can hear the boat before I see it. Bring the star and the moon between their little stars on the frame.','There he is. I let go of the minute. He has time to tie up, and I have time to run.']
+]
+const outcome=()=>Number(desk.reverse)
+const here=()=>observe(outcome(),desk.b,desk.distance)
+function hint(s){
+ const id=Number(s.reverse)
+ let result=[],closest=Infinity
+ for(let b=-49;b<=49;b++){
+  const a=observe(id,b,s.distance)
+  let error=max(...a.slip.map(v=>abs(v)))
+  if(error<closest){closest=error;result=[b]}
+ }
+ if(closest>2)return s.distance>sight?'Come closer to the frame.':'Step a little farther back.'
+ return result[0]<s.b?'Slide to the left.':'Slide to the right.'
+}
+function cue(){
+ const s=desk,id=outcome(),q=stages[id]
+ if(!s.eye){
+  const a=s.fold
+  if(a<.24)return ['Up the middle','The middle gate is one long piece folded in half. The feet point out like the legs of a gull.']
+  if(a<.54)return ['Two ends','Each person has a window. The pictures go on the outside. The little feet fold towards you.']
+  if(a<1)return ['A travelling roof','The roof carries both towns. Fold it with the pictures outside. Lower it over the far end.']
+  if(s.lift>0&&s.lift<1)return ['Halfway over','Lift the roof clear and carry it across without turning it round. Now walk to the other end.']
+  return ['Turn it round','Drag to look from the side or above. Slide the first control left to lay out the pieces. Move the roof to change ends.']
+ }
+ if(mist)return ['Not quite','The light has slipped to one side. Keep the waterline at eye level. Bring both lights between their brass stars.']
+ return [q.name,lines[id][found[id]&&here().aligned?1:0]]
+}
+const numeric=['fold','lift','yaw','angle','scale','eye','distance']
+function update(){
+ const s=desk,[title,words]=cue(),i=outcome(),count=found.filter(Boolean).length
+ function say(id,v){if(el(id).textContent!==v)el(id).textContent=v}
+ el('sight').hidden=!s.eye;el('table').hidden=s.eye
+ el('peek').setAttribute('aria-pressed',s.eye);el('plan').setAttribute('aria-pressed',!s.eye)
+ el('clue').setAttribute('aria-pressed',s.hint)
+ el('pair').disabled=count!==2
+ say('count',count===2?'Two signals. The half minute is safe.':count?'One signal. Look from the other end.':'No signals yet')
+ const values={fold:s.fold*100,lift:s.lift*100,yaw:s.yaw,angle:s.angle,scale:s.zoom*100,eye:s.b,distance:s.distance}
+ for(let n of numeric)el(n).value=Math.round(values[n])
+ el('distance').setAttribute('aria-valuetext',s.distance+' mm')
+ el('lift').disabled=s.fold<1
+ if(s.eye){
+  const q=stages[i],a=here()
+  say('speaker',i?'The child':'Father')
+  say('place',title);say('line',words)
+  say('where',s.b===0?'Middle':abs(s.b)+' mm '+(s.b<0?'left':'right'))
+  say('away',s.distance+' mm')
+  el('eye').setAttribute('aria-valuetext',el('where').textContent)
+  el('west').disabled=s.b===-49;el('east').disabled=s.b===49
+  say('swap',i?'Look from the boat':'Look from the pier')
+  say('send',a.aligned&&found[i]?'Signal again':'Send a signal')
+  say('clue',s.hint?'Hide bearings':'Show bearings')
+  const msg=q.lit.map((name,j)=>name.charAt(0).toUpperCase()+name.slice(1)+(a.clear[j]?' in line':a.slip[j]<0?' left of its stars':' right of its stars')).join('   ·   ')
+  say('now',a.aligned?(found[i]?'A signal in reply.':'Both lights in line. Send a signal.'):msg+(s.hint?'   ·   '+hint(s):''))
+  scene.setAttribute('aria-label',q.name+'. Two lights reflected in the water between the brass sights. '+(a.aligned?(i?'Father looks out from a little boat.':'A girl in a red hat is waiting at a window.'):''))
+ }else{
+  say('work',title);say('note',words)
+  say('now',s.fold<1?'Raise the cards to move the roof.':s.lift===0?'The town faces the boat.':s.lift===1?'The boat faces the pier.':'The roof carries the two scenes.')
+  scene.setAttribute('aria-label','A folding theatre. '+title+'. '+words)
+ }
+}
+function bearings(s,canvas){
+ const ctx=canvas.getContext('2d'),old=C
+ try{
+  C=ctx
+  const k=min(canvas.width/184,canvas.height/108)
+  group(canvas.width*.5,canvas.height*.5,()=>{
+   const q=stages[Number(s.reverse)],a=observe(Number(s.reverse),s.b,s.distance)
+   q.marks.forEach((x,j)=>{
+    if(s.hint){
+     C.setLineDash([1.05,1.05])
+     rule(x,-30,x,30,navy,.72);rule(x,-30,x,30,milk,.37)
+     C.setLineDash([])
+    }
+    if(a.clear[j])for(let d of [-1,1]){
+     halo(x,d*32.7,6,'#ffe2819e')
+     dot(x,d*32.7,2.89,null,white,.39)
+    }
+   })
+  },k)
+ }finally{C=old}
+}
+function paint(s,canvas=scene,fast=false){
+ theatre(s,canvas,fast)
+ if(s.eye)bearings(s,canvas)
+}
+function fresh(){
+ cancelAnimationFrame(wait);wait=0
+ update();paint(desk)
+}
+function track(){
+ mist=false;update()
+ if(!wait)wait=requestAnimationFrame(()=>{paint(desk,scene,true);wait=0})
+}
+function put(v){desk.b=clamp(Math.round(v),-49,49);mist=false}
+for(let n of numeric){
+ el(n).oninput=e=>{
+  const v=+e.target.value
+  if(n==='eye')put(v)
+  else if(n==='scale')desk.zoom=v/100
+  else if(n==='fold'||n==='lift'){
+   desk[n]=v/100
+   if(n==='fold'&&v<100)desk.lift=0
+  }else desk[n]=v
+  track()
+ }
+ el(n).onchange=fresh
+}
+function chooseSide(i,keep=false){
+ if(!keep||i!==outcome()){desk.b=47;desk.distance=sight}
+ desk.eye=true;desk.fold=1;desk.lift=i;desk.reverse=!!i
+ mist=false;fresh()
+}
+function returnTo(){chooseSide(+(desk.lift>=.5),true)}
+el('peek').onclick=el('return').onclick=returnTo
+el('swap').onclick=()=>chooseSide(1-outcome())
+el('plan').onclick=()=>{
+ if(desk.eye){desk.yaw=desk.reverse?-143:33;desk.angle=28;desk.zoom=1}
+ desk.eye=false;mist=false;fresh()
+}
+el('how').onclick=()=>el('manual').showModal()
+el('clue').onclick=()=>{desk.hint=!desk.hint;fresh()}
+el('start').onclick=()=>{desk=initial();found=[null,null];mist=false;fresh()}
+el('send').onclick=()=>{
+ mist=!here().aligned
+ if(mist)desk.hint=true
+ else{found[outcome()]={...desk,hint:false};desk.hint=false}
+ fresh()
+}
+el('east').onclick=()=>{put(desk.b+4);fresh()}
+el('west').onclick=()=>{put(desk.b-4);fresh()}
+function turn(t){return ((Math.round(t)+5400+180)%360)-180}
+scene.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary)return
+ point={id:e.pointerId,x:e.clientX,y:e.clientY,old:{...desk}}
+ scene.setPointerCapture(e.pointerId)
+}
+scene.onpointermove=e=>{
+ if(!point||point.id!==e.pointerId)return
+ const a=point.old,dx=(e.clientX-point.x)/scene.clientWidth,dy=(e.clientY-point.y)/scene.clientHeight
+ if(desk.eye)put(a.b+dx*158)
+ else {desk.yaw=turn(a.yaw-dx*270);desk.angle=clamp(Math.round(a.angle+dy*119),-8,89)}
+ track()
+}
+scene.onlostpointercapture=()=>{point=null;fresh()}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='INPUT'||el('manual').open)return
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ const side=e.key==='ArrowLeft'?-1:1
+ if(desk.eye)put(desk.b+side*(e.shiftKey?10:2))
+ else desk.yaw=turn(desk.yaw+side*(e.shiftKey?25:5))
+ fresh()
+})
+function proofCard(frames){
+ return paper(()=>{
+  const size=frames.length
+  box(0,0,1200,size*815+140,verso)
+  tile(16,16,1168,size*815+108,19,null,rosewood,3.6)
+  tile(23,23,1154,size*815+94,14,null,ochre,1.8)
+  print(size===2?'The missing half minute':'The Second Town',600,86,54,maroon,'italic')
+  frames.forEach((s,i)=>{
+   const a=paper(()=>{},1680,1020,1)
+   paint(s,a)
+   const y=120+815*i
+   C.drawImage(a,55,y,1090,662)
+   const line=s.eye?lines[Number(s.reverse)][observe(Number(s.reverse),s.b,s.distance).aligned?1:0]:'Turn the theatre round. The pictures go on the outside.'
+   let row='',j=0;C.font='28px Georgia,serif'
+   for(let word of line.split(' ')){
+    if(C.measureText(row+' '+word).width>1050){print(row,600,y+712+j*36,28,navy);row='';j++}
+    row+=row?' '+word:word
+   }
+   print(row,600,y+712+j*36,28,navy)
+   star(600,y+782,14,ochre)
+  })
+ },1200,frames.length*815+140,1.4)
+}
+function keep(set,name){
+ const a=document.createElement('a')
+ a.href=proofCard(set).toDataURL()
+ a.download=name+'.png';a.click()
+}
+el('photo').onclick=()=>keep([desk],'The Second Town')
+el('pair').onclick=()=>{if(found.every(Boolean))keep(found,'The missing half minute')}
+fresh()
+</script></html>

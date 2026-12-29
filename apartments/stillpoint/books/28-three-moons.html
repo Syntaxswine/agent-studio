@@ -1,0 +1,2040 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>Three Moons · Stillpoint XXVIII</title><style>:root{--ink:#24223b;--slate:#483564;--cream:#fff1d0;--paper:#fff8e6;--red:#8b283c;--line:#ba9968;--gold:#ffda7a;--mint:#a2ead0}
+*{box-sizing:border-box}html{scroll-padding-top:1em}
+body{margin:0;color:var(--ink);font:18px/1.43 Georgia,serif;min-height:100vh;background:linear-gradient(90deg,#dfc1974a,transparent 27%,transparent 74%,#dfc19745),radial-gradient(ellipse at 64% 8%,#fff9e6,#f6e7c7)}
+header,main{width:min(94%,1310px);margin:auto}
+header,nav,.row,.rail{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+header{justify-content:space-between;padding:18px 0 13px;border-bottom:4px double var(--line)}
+button,nav,.logo,.small,label,output,footer,.eyebrow,.rail,input,select{font:500 15px/1.4 system-ui,sans-serif}
+.logo,footer,.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.17em}
+.logo b,footer b,.eyebrow{color:var(--red)}
+a,summary{color:var(--slate);text-decoration:none}
+a:hover,summary:hover{text-decoration:underline}
+nav{gap:24px}
+button,input,select{border:1px solid #ae8c5a;border-radius:7px;padding:.45em .9em;background:var(--paper);color:var(--ink);max-width:100%;min-height:40px}
+button,summary,select,input[type=range]{cursor:pointer;touch-action:manipulation}
+button:hover:enabled,.heavy,button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{cursor:default;opacity:.54}
+:focus-visible{outline:3px solid #dc5a2b;outline-offset:2px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,5vw,74px);font-weight:500;letter-spacing:-.047em;line-height:1.13;margin-top:.3em}
+h2{font-weight:500;font-size:clamp(30px,3vw,46px);letter-spacing:-.03em;line-height:1.16}
+h3{font-size:25px;margin-top:.6em;font-weight:500;color:var(--red)}
+.lead{font:italic clamp(18px,2vw,24px)/1.4 Georgia,serif;color:#6f392d;margin:4px 0 22px}
+p{margin-top:.65em;max-width:73ch;text-wrap:pretty}
+canvas{display:block;width:100%;height:auto}
+#plate,#model,#proof{border-radius:12px;box-shadow:0 5px 12px #30112721}
+#plate{touch-action:pan-y;cursor:grab}
+#plate.drag{cursor:grabbing}
+canvas{display:block;width:100%;height:auto}
+.frame,#machine,#chart{border-radius:12px;box-shadow:0 4px 11px #19233431}
+.columns,.twins,.audience{display:grid;gap:clamp(22px,3.4vw,56px);grid-template-columns:minmax(0,1.69fr) minmax(342px,1fr)}
+.twins{grid-template-columns:1fr 1fr;margin:1em 0}
+.paper{grid-template-columns:1.08fr .92fr}
+#plate{touch-action:pinch-zoom}
+#last{max-width:920px;margin:24px auto}#pass{margin-top:1em}#again{margin-top:10px}
+#pass,#milk,#sideBySide canvas,#pattern canvas{border-radius:10px;box-shadow:0 3px 13px #291d3640}
+.tools,.bar,.name,.shortcuts,#copies,#answers,#paperClocks{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+#copies,#answers,#paperClocks{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#copies button,#answers button,#paperClocks button,.stage button{padding-inline:6px}
+.tools button,.bar input{flex:1 1 auto}
+.tools a{padding:.5em;font-size:16px}
+#peep button{flex-basis:13%}
+.bar{margin-top:1px;flex-wrap:nowrap}
+.bar button{font-size:19px;line-height:1;width:42px;padding:0}
+.bar input{padding:0;min-width:0}
+.name{justify-content:space-between}
+#coral,#coral input{color:#912737;accent-color:#ac3041}
+#jade,#jade input{color:#116462;accent-color:#197972}
+label,output{font-weight:700}
+output,table,#sources{font-variant-numeric:tabular-nums}
+#meter{margin-top:13px;border:1px solid #433149;border-radius:8px;background:#2a203d;color:var(--cream);padding:.57em .8em;font-variant-numeric:tabular-nums}
+.shelf,footer{border-top:4px double var(--line);margin-top:clamp(28px,4vw,60px);padding-top:clamp(24px,3vw,42px)}
+.eyebrow{display:block;margin-bottom:10px}
+details{margin-top:15px;padding:.6em .9em;background:#fffbef80;border-radius:10px;border:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+#reading,#sources,#tickets,#pairLabel{margin-bottom:12px}
+#drawer{padding:1em;margin:0}
+#drawer>summary{font-size:clamp(22px,2.9vw,35px);font-weight:400}
+.shortcuts{margin:0}
+.shortcuts input{width:69px}
+.shortcuts button{margin-left:auto}
+table{width:100%;margin:.8em auto;text-align:center;border-collapse:collapse;font-size:19px}
+th{font:600 15px/1.3 system-ui,sans-serif;color:var(--red);padding:.5em 0}
+td{border-top:1px solid #bca27a;padding:4px}
+td button{width:52px;padding:.4em}
+tbody tr.chosen{background:#f0cb7d66}
+#pairLabel{margin-top:0}
+#keepMap,#openTable,.audience,#show,#sources,#tickets{margin-top:14px}
+#show{margin-top:0}
+#chart{cursor:crosshair}
+#stars button{flex-basis:22%}
+#where,#receipt{color:var(--red)}
+#reply{min-height:4em}
+footer{text-align:center;padding-bottom:36px}
+@media(max-width:920px){
+ body{font-size:17px}
+ .columns,.audience{grid-template-columns:1fr}
+ main,header{width:min(670px,93%)}
+ .twins{grid-template-columns:1fr}
+ .tools,.name{margin-top:11px}
+}
+@media(max-width:520px){
+ nav{width:100%;justify-content:space-between;gap:5px}
+ button{min-height:44px;padding:.48em .65em}
+ .logo,footer,.eyebrow{font-size:12px}
+ .shortcuts button{width:100%}
+ .shortcuts{justify-content:space-between}
+ .small,button,nav,th{font-size:14px}
+ #drawer{padding:10px}
+ .tools{gap:5px}
+ #stars button{flex-basis:42%}
+ #peep button{flex-basis:22%}
+ th:last-child{width:31%}
+ td{font-size:17px;overflow-wrap:anywhere}
+ #reply{min-height:0}
+}
+</style>
+<body id="top">
+<header><a class="logo" href="#top">Stillpoint <b>✦</b> Book XXVIII</a><nav aria-label="At the lantern"><a href="#counter">Six clocks</a><a href="#glass">Milk</a><a href="#turns">All turns</a><a href="#desk">Paper</a></nav></header>
+<main><h1>Three Moons</h1>
+<p class="lead">The cat sat on the end of the minute. The ticket boy took the other end round to meet it.</p>
+<div class="columns">
+<section aria-label="The lantern">
+<div id="lantern">
+<canvas id="plate" width="1980" height="1473" role="img" aria-label="Clockwork theatre above the sea. Three perforated discs turn under a fixed pointer."></canvas>
+</div>
+<div class="tools"><button id="open" aria-pressed="true">Spread the holes</button><button id="stack" aria-pressed="false">Stack the discs</button><button id="save">Keep the view</button></div>
+<p id="picture" class="small">The holes sit on separate tracks here. Follow each ray from the centre out. In the stack they sit on the same circle.</p>
+</section>
+<section>
+<h2>The lantern keeper</h2>
+<p>Each clock punched twelve holes around a minute. Take three copies of the <em>same</em> clock. Hold the brass one still. Turn the others to let the light through.</p>
+<div id="copies" role="group" aria-label="Demonstration clock"></div>
+<div class="knob" id="coral"><div class="name"><label for="a">Coral</label><output id="posA" for="a"></output></div>
+<div class="bar"><button id="a0" aria-label="One notch less on Coral">−</button><input id="a" type="range" min="0" max="59" step="1" value="4"><button id="a1" aria-label="One notch more on Coral">+</button></div></div>
+<div class="knob" id="jade"><div class="name"><label for="b">Jade</label><output id="posB" for="b"></output></div>
+<div class="bar"><button id="b0" aria-label="One notch less on Jade">−</button><input id="b" type="range" min="0" max="59" step="1" value="17"><button id="b1" aria-label="One notch more on Jade">+</button></div></div>
+<div class="tools stage"><button id="two" aria-pressed="true">Two moons</button><button id="three" aria-pressed="false">Add Jade</button><button id="sweep">One turn</button></div>
+<div id="meter" role="status" aria-atomic="true"></div>
+<p class="small">Drag a coloured rim or use the sliders. Each number counts notches backwards from zero. Adjusting Jade brings it into the light. One turn moves the last disc you touched.</p>
+<details id="detail"><summary>Look through one hole</summary>
+<p>Pick a hole in the fixed brass disc. Find out which punches sit above it at the two turns you’ve set.</p>
+<div id="peep" class="tools"></div>
+<p id="reading"></p>
+<button id="release">Clear pointer</button>
+</details>
+</section>
+</div>
+
+<section id="counter" class="shelf">
+<span class="eyebrow">The six minutes &nbsp; / &nbsp; A puzzle</span>
+<h2>Two counts before the ferry leaves</h2>
+<p>Behind frosted glass someone is using one of the six clocks. You get two numbers. First, how many lights pass through brass and Coral together? Then, with Coral left in place, how many still get through Jade?</p>
+<p><strong>Find two turns that give every clock a different pair of numbers.</strong> The table tries both readings on each clock. Try changing a turn here. Tap a letter to inspect its holes. You can also set both turns to zero to see all the lights at once.</p>
+<div class="twins">
+<div>
+<div class="shortcuts"><label for="setA">Coral</label><input id="setA" type="number" min="0" max="59" value="4"><label for="setB">Jade</label><input id="setB" type="number" min="0" max="59" value="17"><button id="mix">Try another</button></div>
+<table><thead><tr><th>Clock</th><th>Two</th><th>Three</th><th>Same pair as</th></tr></thead><tbody id="score"></tbody></table>
+<p id="verdict" role="status"></p>
+</div>
+<div>
+<h3 id="pairLabel"></h3>
+<div id="sideBySide" role="img" aria-label="Two and three discs for the chosen demonstration clock"></div>
+<div class="tools"><button id="keep">Keep both readings</button><a href="#glass">Go to the saucers ↓</a></div>
+</div></div>
+<details><summary>Where the twelve holes came from</summary>
+<p>Mr Reed’s camera punched one square of paper for every click. The ribbon had 61 squares, one for each whole second from 0 through 60. The boy wound it into a circle with 60 positions. The two punches at 0 and 60 became a single hole at the seam.</p>
+<p>Here are the six possible minutes from <i>Four Empty Places</i>. These are their fixed hole positions in seconds, running clockwise.</p>
+<div id="sources" class="small"></div>
+<p>To check a ray at position 44 with a turn of 16, add 16 to 44 and wrap at 60. That gives 0. So the seam of the turned disc is over position 44. On the real stack all holes have to overlap. Darkness is a reading too.</p>
+</details>
+</section>
+
+<section id="glass" class="shelf">
+<span class="eyebrow">From the other side of the glass</span>
+<h2>The saucers of milk</h2>
+<p>The cat serves a star for every light that gets through. You can count the stars. You can’t see where the light came through the card.</p>
+<p>Choose your turns above. Ask for a secret clock. Use the two counts to pick <strong>every clock that could have made them</strong>. You might need more than one letter.</p>
+<div class="audience">
+<canvas id="milk" width="1980" height="1107" role="img" aria-label="Two saucers waiting for their stars"></canvas>
+<div>
+<div id="serving" class="tools"><button id="serve" class="heavy">Ask for a secret clock</button><button id="glassPrint">Keep the saucers</button></div>
+<p class="small" id="receipt" aria-live="polite"></p>
+<button id="again">Use these turns in the table</button>
+<div id="answers" role="group" aria-label="Which clocks fit the saucers?"></div>
+<div class="tools"><button id="judge">Check my letters</button><button id="show">Show the table</button></div>
+<p id="reply" role="status"></p>
+</div>
+</div>
+<div id="last" hidden>
+<h3>The last ferry</h3>
+<p id="haloNote"></p>
+<canvas id="pass" width="1980" height="1107" role="img"></canvas>
+<div class="tools"><button id="cross">Sail once more</button><button id="postcard">Keep the last ferry</button></div>
+</div>
+<details id="secretTable"><summary>The six possibilities for this serving</summary><div class="small" id="tickets">Ask for a secret clock first.</div></details>
+</section>
+
+<section id="turns" class="shelf">
+<details id="drawer">
+<summary>The book of turns · every solution inside</summary>
+<p>Each little square is one setting of Coral and Jade. The colour counts different pairs of answers across the six clocks. A star means all six clocks can be told apart. Tap a square to try it. The arrow keys move one notch when the chart has focus.</p>
+<div class="twins">
+<div><canvas id="chart" width="1980" height="1872" aria-label="Sixty by sixty table of turns with coral across and jade down" tabindex="0"></canvas></div>
+<div><h3>Try a star</h3><div id="stars" class="tools"></div>
+<p id="where" class="small" role="status"></p>
+<p id="why"></p>
+<p>Two identical moons can’t tell a clock from its reflection. For every line of sight between two holes, the reflected clock has a line of sight in the opposite order. Even sixty different two-disc counts won’t break that tie.</p>
+<p>Eleven and twelve are tempting first turns. Both divide the clocks into the same three pairs. At eleven, B and E are already dark. No third moon can put their light back.</p>
+<button id="openTable">Back to the counts</button> <button id="keepMap">Keep the chart</button></div>
+</div>
+</details>
+</section>
+
+<section id="desk" class="shelf">
+<div class="columns paper">
+<div><h2>One pin through the minute</h2>
+<p>Pick a clock. Take its three moons on a single sheet and print on opaque card, portrait, fit to page. Use the same scale for all three.</p>
+<div id="paperClocks" role="group" aria-label="Paper clock"></div>
+<div class="tools"><button id="sheet" class="heavy">Keep the lantern sheet</button></div>
+<p>Cut the outer circles. Open the twelve little white holes around each disc. Keep the rims intact. Put the largest at the back and the smallest in front, printed sides facing you. Fasten the crosses with one loose split pin.</p>
+<p>Keep the largest disc’s zero at the top. Turn Coral backwards until your first number is at the top. Keep Jade at zero, duplicating the back card. Count the openings against a bright window. Now turn Jade to the second number, leaving Coral still. Count again.</p>
+<p>For two players, the person behind the curtain chooses which sheet to use. Share the two counts and nothing else until the other player has named all the clocks still possible.</p>
+</div>
+<div id="pattern"></div>
+</div>
+</section>
+<footer>Stillpoint <b>✦</b> XXVIII &nbsp; · &nbsp; A private theatre &nbsp; · &nbsp; No saved game &nbsp; · &nbsp; <a href="#top">Back to the lantern</a></footer>
+</main><script>// A minute of sea. A surface without currents drawn on it.
+const Glass=(()=>{
+ const {PI,abs,sqrt,min,max,sin,cos,atan2,hypot}=Math
+ const k=PI/6,h=.35,s=.6,maps=[-1,0,1]
+ const top=(x,t)=>h*cos(k*(x-t))
+ const u=(m,x,t)=>s*cos(k*(m*x-t))
+ function at(m,x,t){
+  const v=u(m,x,t)
+  return {x,z:top(x,t),u:v,w:(1-v)*k*h*sin(k*(x-t))}
+ }
+ // Integrate theta = k(t - mx) by the tangent half-angle formula.
+ // Slip through a whole wavelength each fifteen seconds, then take
+ // the argument on a single half-circle. No step size or history.
+ function boat(m,t){
+  let x
+  if(m===0)x=s/k*sin(k*t)
+  else{
+   const laps=Math.floor(t/15),a=PI*((t-15*laps)/15),b=m*s
+   const angle=2*atan2(sqrt(1-b)*sin(a),sqrt(1+b)*cos(a))
+   x=m*(t-12*laps-angle/k)
+  }
+  return {...at(m,x,t),slope:-h*k*sin(k*(x-t))}
+ }
+ const sign=v=>abs(v)<1e-10?0:Math.sign(v)
+ const names=['West buoy','The ladder','East buoy']
+ const where=m=>names[m+1]
+ const word=v=>['West','Still','East'][sign(v)+1]
+ const direction=(m,p,t)=>sign(u(m,p,t))
+ function view(p,t){
+  const turns=maps.map(m=>direction(m,p,t))
+  const speeds=maps.map(m=>u(m,p,t))
+  const clear=new Set(turns).size===3
+  const margin=clear?Math.min(...speeds.map(Math.abs).filter(v=>v>1e-10)):0
+  return {turns,speeds,clear,margin}
+ }
+ function possible(secret,p,t){
+  const sight=direction(secret,p,t)
+  return maps.filter(m=>direction(m,p,t)===sight)
+ }
+ function four(p){
+  const samples=maps.map(m=>[0,3,6,9].map(t=>u(m,p,t)))
+  let gap=2
+  for(let i=0;i<2;i++)for(let j=i+1;j<=2;j++){
+   const error=samples[i].map((x,n)=>x-samples[j][n])
+   gap=min(gap,hypot(...error)/2)
+  }
+  return {gap,samples}
+ }
+ function chart(){
+  const cells=Array.from({length:144},(_,n)=>{
+   const p=n%12,t=Math.floor(n/12)
+   return {p,t,...view(p,t)}
+  })
+  const clear=cells.filter(r=>r.clear)
+  const maxSingle=max(...clear.map(a=>a.margin))
+  const sites=Array.from({length:12},(_,p)=>({p,...four(p)}))
+  const maxFour=max(...sites.map(a=>a.gap))
+  return {cells,clear,maxSingle,sites,maxFour}
+ }
+ // Truth table for the two found log slips and the final watch.
+ const equal=(a,b)=>a.length===b.length&&b.every(m=>a.includes(m))
+ function check(m,p,t,choices,planning=false){
+  const survivors=possible(m,p,t),split=view(p,t).clear
+  if(planning&&!split)return 'repeat'
+  if(equal(choices,survivors))return 'match'
+  if(choices.some(a=>!survivors.includes(a)))return 'extra'
+  return 'missing'
+ }
+ return {k,h,s,maps,top,u,at,boat,sign,word,where,direction,view,possible,four,chart,equal,check}
+})()
+if(typeof module!=='undefined')module.exports=Glass
+
+// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+const ink='#142740',blue='#244574',deeps='#102744',berry='#8e293a',tomato='#ed4835',poppy='#ff6441',sand='#fff0c9',peach='#ffbc85',yellow='#ffcf55',malt='#b76239',ocean='#146780',wave='#139599',green='#177575',mint='#95deca',aqua='#c4f0d4',light='#fff7de',cedar='#77383b'
+const lens=(x,y,r)=>{halo(x,y,r*3,'#ffdf8252');star(x,y,r,light);dot(x,y,r*.09,white)}
+const clipBox=(x,y,w,h,f,r=0)=>{C.save();tile(x,y,w,h,r,null);C.clip();f();C.restore()}
+function brass(x,r){return hgrad(x,x+r,cedar,gold,ivory,malt,berry)}
+
+function gull(x,y,k,a){
+ group(x,y,()=>{
+  path('M-38 -6Q-19 -15 -1 -1Q19 -17 39 -9Q17 -8 0 7Q-19 -7 -38 -6',light,ink,1.8)
+ },k,a)
+}
+function pierLight(x,y,k){
+ group(x,y,()=>{
+  path('M-78 19Q-61 -12 -31 -7Q-9 -35 57 0L78 19Z',ink)
+  poly([-24,0,-12,-107,12,-107,24,0],white,ink,4)
+  for(let i=0;i<3;i++)poly([-22+3*i,-10-i*33,-20+3*i,-26-33*i,17-3*i,-38-33*i,19-3*i,-23-33*i],tomato)
+  for(let j=0;j<3;j++)tile(-4,-88+j*35,8,12,2,ink)
+  tile(-16,-136,32,32,1,yellow,ink,5)
+  rule(-21,-107,21,-107,ink,7)
+  poly([-26,-137,0,-159,26,-137],tomato,ink,4)
+  rule(0,-157,0,-171,ink,4)
+  lens(0,-121,23)
+ },k)
+}
+
+const night='#191c35',wine='#542343',plum='#38284f',red='#d03544',cinnabar='#ff5037',lime='#d3edbb',butter='#ffe692',cyan='#8ff2d8'
+
+function cat(x,y,k,t=0,look=0,blink=false){
+ group(x,y,()=>{
+  const brown='#d65d2e'
+  const angle=.5*sin(t*3)
+  const tail='M26 -10Q65 -6 52 -43Q'+(36+angle*18)+' -75 '+(56+angle*20)+' -81'
+  path(tail,null,night,19);path(tail,null,brown,12)
+  dot(56+angle*20,-81,6,light)
+  oval(5,-27,34,33,brown,night,4)
+  oval(-2,-23,17,26,ivory)
+  for(let a of [0,10,20])poly([30,-44+a,14,-41+a,34,-37+a],rust)
+  group(-10,-69,()=>{
+   path('M-33 -3L-38 -41L-10 -26Q1 -29 12 -24L34 -39L31 -3Q41 24 1 31Q-40 31 -33 -3Z',poppy,night,4)
+   poly([-31,-13,-33,-33,-15,-21],berry)
+   poly([14,-19,29,-32,25,-13],berry)
+   for(let i of [-1,0,1])poly([i*9-4,-23,i*8,-9,i*9+4,-23],rust)
+   oval(0,13,21,13,white)
+   for(let i of [-1,1]){
+    if(blink)rule(i*10,-1,i*22,-2,night,3)
+    else{
+     oval(i*15,-2,9,10,light,night,2)
+     oval(i*15+look*4,0,4,7,night)
+     dot(i*15+look*4+1,-2,1.8,white)
+    }
+    for(let u of [0,1,2])rule(i*16,10+u*4,i*48,3+u*11,night,1.5)
+    path('M0 13q'+(i*7)+' 9 '+(i*10)+' 0',null,ink,2)
+   }
+   poly([-6,7,6,7,0,13],night)
+  },1,.075*look)
+  for(let i of [-17,7])oval(i,-5,12,8,white,ink,3)
+ },k)
+}
+
+function littleBoat(x,y,k,tilt){
+ group(x,y,()=>{
+  // The underside cuts a narrow channel in the reflected light.
+  oval(3,2,171,8,'#0b203899')
+  path('M-243 -124L-8 -90L239 -124L162 -9L-157 -9Z',malt,night,5)
+  poly([-171,-97,-15,-256,158,-83],vgrad(-250,-35,light,sand,peach),night,5)
+  poly([-15,-256,158,-83,20,-52],peach,cedar,2)
+  line([-15,-256,-40,-93],pink,1.8)
+  line([-103,-147,-26,-222,-38,-161],white,4)
+  for(let i=0;i<5;i++)rule(8+i*20,-191+i*18,14+i*20,-159+i*18,ivory,3)
+  print('K i t',-34,-111,21,berry,'italic')
+  poly([-243,-124,22,-73,-157,-9],ivory,night,5)
+  poly([-243,-124,-157,-9,159,-9,239,-124,-7,-71],vgrad(-119,2,light,white,sand),night,5)
+  line([-145,-15,-7,-71,138,-18],peach,2)
+  for(let y of [-32,-23])rule(-162,y,163,y,ocean,5)
+  for(let i=-3;i<=3;i++){
+   const x=i*46,y=-53-Math.abs(i)*4
+   halo(x,y,32,'#ffcb3b88')
+   tile(x-12,y-10,24,20,3,yellow,ink,3)
+   rule(x-7,y-6,x+6,y-6,white,2)
+  }
+  line([-170,-10,-110,-6,-41,-10,24,-5,82,-10,159,-6,207,-14],cyan,6)
+  path('M-179 -1Q-139 3 -84 -2Q-33 4 11 0L131 4',null,white,3)
+ },k,tilt)
+}
+
+// Three cameras, one escapement. All geometry in true metres and seconds.
+const Thread=(()=>{
+ const {min,max,abs,hypot,PI,sqrt}=Math
+ const voyages=[-1,0,1],names=['West','Ladder','East'],letters='WLE'
+ const at=(i,t)=>Glass.boat(i-1,t)
+ const d=(p,q)=>hypot(q.x-p.x,q.z-p.z)
+ const uniform=n=>Array.from({length:n+1},(_,j)=>60*j/n)
+ const normal=uniform(12)
+ function nameorder(values){
+  let a=[0,1,2].sort((i,j)=>values[j]-values[i])
+  return a.map(i=>letters[i]).join('')
+ }
+ const sum=a=>a.reduce((x,y)=>x+y,0)
+ const tray=Array.from({length:61},(_,j)=>voyages.map((_,i)=>at(i,j)))
+ function works(t){return t.length===13&&t[0]===0&&t[12]===60&&t.every((v,i)=>Number.isInteger(v)&&(i===0||t[i-1]<v))}
+ function measure(t){
+  if(!works(t))throw RangeError('Thirteen distinct seconds including 0 and 60')
+  const pieces=voyages.map((m,k)=>t.slice(1).map((s,i)=>d(tray[t[i]][k],tray[s][k])))
+  const lengths=pieces.map(sum)
+  return {t:t.slice(),pieces,lengths,total:sum(lengths),order:nameorder(lengths)}
+ }
+ // The three threads together. Work backward from the last shutter,
+ // keeping the earliest following second when totals tie numerically.
+ function reel(){
+  const score=Array.from({length:61},(_,a)=>tray.map(pt=>sum(pt.map((p,i)=>d(tray[a][i],p)))))
+  let table=[]
+  table[60]={value:0,t:[60],ties:1}
+  for(let left=1;left<=12;left++){
+   const older=table
+   table=[]
+   for(let a=0;a<=60-left;a++){
+    let best
+    for(let b=a+1;b<=60;b++)if(older[b]){
+     const value=score[a][b]+older[b].value
+     if(!best||value>best.value+1e-10)best={value,t:[a,...older[b].t],ties:older[b].ties}
+     else if(abs(value-best.value)<1e-10)best.ties+=older[b].ties
+    }
+    table[a]=best
+   }
+  }
+  return table[0]
+ }
+ function swaps(t){
+  let out=[]
+  for(let j=1;j<=11;j++)for(let s=t[j-1]+1;s<t[j+1];s++){
+   if(s===t[j])continue
+   let u=t.slice();u[j]=s
+   out.push({...measure(u),j,s,from:t[j]})
+  }
+  return out.sort((u,v)=>v.total-u.total)
+ }
+ // Integration is used only for the model comparison and replay.
+ // Store Simpson integrals at 1/120 s. Add one tiny residual span.
+ function velocity(i,t){const {u,w}=at(i,t);return hypot(u,w)}
+ function arc(i,a,b){
+  return (b-a)/6*(velocity(i,a)+4*velocity(i,(a+b)/2)+velocity(i,b))
+ }
+ const ledger=voyages.map((m,i)=>{
+  const a=[0]
+  for(let k=1;k<=7200;k++)a.push(a[k-1]+arc(i,(k-1)/120,k/120))
+  return a
+ })
+ function paid(i,t){
+  let k=Math.floor(t*120)
+  return ledger[i][k]+arc(i,k/120,t)
+ }
+ const parts=ledger.map(a=>a[7200]),order=nameorder(parts)
+ const full=reel(),best=measure(full.t)
+ const matches=swaps(full.t).filter(q=>q.order===order)
+ // Price only schedules that can keep at least as much thread as the
+ // best one-pin repair. Any better answer must be among these leaves.
+ function shortlist(){
+  const costs=tray.map(start=>tray.map(end=>sum(start.map((q,i)=>d(q,end[i])))))
+  const upper=[Array(61).fill(-Infinity)]
+  upper[0][60]=0
+  for(let k=1;k<=12;k++)upper.push(costs.map((row,a)=>{
+   let v=-Infinity
+   for(let b=a+1;b<=60;b++)v=max(v,row[b]+upper[k-1][b])
+   return v
+  }))
+  const all=[]
+  function walk(t,v){
+   const a=t.at(-1),left=13-t.length
+   if(left===0){all.push(measure(t));return}
+   for(let b=a+1;b<=61-left;b++){
+    const next=v+costs[a][b]
+    if(next+upper[left-1][b]>=matches[0].total-1e-8)walk(t.concat(b),next)
+   }
+  }
+  walk([0],0)
+  const right=all.filter(q=>q.order===order)
+  const top=max(...right.map(q=>q.total))
+  return {count:all.length,right:right.length,top,clocks:right.filter(q=>q.total>top-1e-8)}
+ }
+ function moving(w,j,x){
+  const t=w.t.slice()
+  t[j]=x
+  const pieces=w.pieces.map((r,i)=>{
+   const a=r.slice(),middle=at(i,x)
+   a[j-1]=d(at(i,t[j-1]),middle)
+   a[j]=d(middle,at(i,t[j+1]))
+   return a
+  })
+  const lengths=pieces.map(sum)
+  return {t,pieces,lengths,total:sum(lengths),order:nameorder(lengths)}
+ }
+ function moves(t){return t.filter((n,i)=>n!==full.t[i]).length}
+ function repair(t){return moves(t)===1&&measure(t).order===order}
+ // Given a fixed set of nominal positions, a registration radius (mm)
+ // and acceleration ceiling, enclose the distance of every path that fits.
+ const A=.61
+ function certify(t,r=.4){
+  if(!(Number.isFinite(r)&&r>=0&&t.length>1&&t[0]===0&&t.at(-1)===60&&t.every((v,i)=>i===0||v>t[i-1])))throw RangeError('Bad sheet')
+  const spans=voyages.map((m,i)=>{
+   let lower=0,upper=0,thread=0,a=at(i,0)
+   for(let j=1;j<t.length;j++){
+    const b=at(i,t[j]),chord=d(a,b),h=t[j]-t[j-1]
+    lower+=max(0,chord-r/500)
+    upper+=hypot(chord+r/500,A*h*h/sqrt(12))
+    thread+=chord
+    a=b
+   }
+   return {lower,upper,thread}
+  })
+  const gaps=[spans[0].lower-spans[2].upper,spans[2].lower-spans[1].upper]
+  const margin=min(...gaps)
+  return {r,n:t.length,spans,gaps,margin,ok:margin>1e-9}
+ }
+ function ruler(intervals,r){
+  if(!Number.isInteger(intervals)||intervals<1||intervals>600)throw RangeError('Clock')
+  return certify(uniform(intervals),r)
+ }
+ return {at,d,names,letters,uniform,normal,works,measure,reel,swaps,velocity,paid,parts,order,full,best,matches,shortlist,moving,moves,repair,certify,ruler,A}
+})()
+if(typeof module!=='undefined')module.exports=Thread
+
+const W=1320,H=982,U=T,$=id=>document.getElementById(id)
+const oak='#72332a',coalwood='#311d24',burnt='#aa4930',seaglass='#0d4445',baize='#0a3437',pool='#0a232b',fittings='#efba64',wax='#fff2d5'
+const warp=['#ff6248','#ffcd48','#6cedd0'],writing=['#a02927','#88420f','#116460']
+const number=(v,n=3)=>v.toFixed(n)
+const signMetres=(v,n=3)=>(v<-.5/10**n?'−':v>.5/10**n?'+':'')+abs(v).toFixed(n)
+function type(t,x,y,px,c,bold=false,w=1250){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic';C.font=(bold?'bold ':'')+px+'px Arial,sans-serif'
+ C.fillText(String(t),x,y,w)
+}
+function metal(x,r){return hgrad(x-r,x+r,'#61312a','#ffd57d','#b77934',white,'#f5b94e','#753b2c')}
+function screw(x,y,r,a=.71){
+ group(x,y,()=>{
+  dot(0,1,r+3,coalwood)
+  dot(0,0,r,metal(0,r),gold,1.2)
+  rule(-.64*r,0,.64*r,0,coalwood,.27*r)
+ },1,a)
+}
+function rim(w,h){
+ tile(6,6,w-12,h-12,16,null,coalwood,14)
+ tile(13,13,w-26,h-26,12,null,gold,2)
+ for(let x of [30,w-30])for(let y of [29,h-29])screw(x,y,8)
+}
+function wood(w,h){
+ seed=127943
+ box(0,0,w,h,vgrad(0,h,'#55262a','#9e4231',oak,'#9c5130','#5b2726'))
+ for(let i=0;i<h*1.5;i++){
+  const x=rnd(-200,w),y=rnd(0,h)
+  rule(x,y,x+rnd(10,546),y,pick(['#31061432','#ffce8d25','#38161252']),rnd(.6,3))
+ }
+}
+function nameplate(x,y,w,h,txt,px,col=coalwood){
+ group(x,y,()=>{
+  tile(-w/2,-h/2+3,w,h,9,coalwood,coalwood,5)
+  tile(-w/2,-h/2,w,h,9,metal(0,w),coalwood,3)
+  tile(-w/2+6,-h/2+6,w-12,h-12,6,ivory,oak,1.7)
+  print(txt,0,.34*px,px,col,'italic',w-53)
+  for(let a of [-1,1])screw(a*(w/2-20),0,4)
+ })
+}
+function butterfly(x,y,k,angle=0){
+ group(x,y,()=>{
+  for(let i of [-1,1])group(0,0,()=>{
+   if(i<0)C.scale(-1,1)
+   path('M-1 -7Q22 -40 41 -39C63 -35 49 -4 27 -1Q51 7 34 27Q12 35 1 12Z',tomato,night,4)
+   path('M2 -4L40 -31Q45 -12 29 -9L8 1L30 18Q17 24 3 6',gold,ink,2)
+   dot(31,-22,6,night,white,1)
+   dot(22,12,5,celadon,night,2)
+   path('M2 -9Q6 -30 17 -29',null,ivory,2)
+  })
+  oval(0,0,5,21,coalwood,ink,2)
+ },k,angle)
+}
+function spool(x,y,k,i,len){
+ group(x,y,()=>{
+  const thread=warp[i],r=74
+  dot(1,6,93,coalwood)
+  dot(0,0,90,metal(0,90),night,4)
+  dot(0,0,81,ink,oak,3)
+  for(let z=80;z>=53;z-=3)dot(0,0,z,null,thread,2.3)
+  group(0,0,()=>{
+   dot(0,0,72,null,'#6e2a287d',5)
+   dot(0,0,70,null,ivory,2)
+   for(let j=0;j<7;j++)group(0,0,()=>{
+    path('M-8 0Q0 -38 -12 -68L12 -68Q0 -50 8 0Z',gild(-66,0),coalwood,2)
+    dot(0,-64,4,j===0?white:oak)
+   },1,j*U/7)
+   dot(0,-69,10,white,ink,2)
+   star(0,-69,12,red)
+   dot(0,0,36,metal(0,30),night,3)
+   dot(0,0,27,thread,oak,4)
+   dot(0,0,14,navy)
+   screw(0,0,8,.16)
+  },1,(len%1)*U)
+ },k)
+}
+function plinth(w,h){
+ box(0,0,w,h,ivory)
+ tile(13,13,w-26,h-26,9,wax,coalwood,4)
+ tile(21,21,w-42,h-42,7,null,burnt,2)
+ for(let x of [40,w-40])for(let y of [44,h-44])star(x,y,14,oak)
+}
+function crossed(x,y,k){
+ group(x,y,()=>{
+  for(let s of [-1,1])group(0,0,()=>{
+   rule(0,-27,0,27,ink,6);dot(0,-27,8,white,ink,2)
+  },1,s*.7)
+  dot(0,0,7,gold,ink,2)
+ },k)
+}
+
+// The first clock made the contents of Kit's box. No winning-score
+// or chronological prior is consulted by the restorer.
+const Tin=(()=>{
+ const {measure,at,d}=Thread
+ const names=['Iris','Gull','Hare','Lamp','Rose','Bee','Anchor','Oak','Moon','Star','Fish','Iris']
+ const deal=[3,7,2,10,5,11,8,1,9,0,6,4]
+ const clock=[0,4,9,13,17,21,27,33,40,44,50,56,60]
+ const seq=n=>Array.from({length:n},(_,i)=>i)
+ const matrix=seq(61).map(a=>seq(61).map(b=>[0,1,2].map(i=>d(at(i,a),at(i,b)))))
+ const lengths=t=>t.slice(1).map((b,i)=>matrix[t[i]][b])
+ const original=lengths(clock)
+ const rounded=(v,step)=>Math.round(v/step)
+ const mills=[.01,.1,.5,1]
+ function sort(tray,col,box){
+  if(!(box.mask&(1<<col)))return tray.slice()
+  return tray.slice().sort((i,j)=>Number(box.values[i][col])-Number(box.values[j][col]))
+ }
+ function mix(tray,rand=Math.random){
+  const a=tray.slice()
+  for(let i=a.length-1;i>0;--i){
+   const j=Math.floor((i+1)*rand());[a[i],a[j]]=[a[j],a[i]]
+  }
+  return a
+ }
+ function open(mask=7,step=.5){
+  if(!Number.isInteger(mask)||mask<0||mask>7||!mills.includes(step))throw RangeError('Lens')
+  const read=l=>l.map((v,i)=>mask&(1<<i)?rounded(v,step):null)
+  const tag=l=>read(l).join(',')
+  const labels=original.map(tag),distinct=[...new Set(labels)]
+  const index=labels.map(l=>distinct.indexOf(l))
+  const values=original.map(l=>read(l).map(k=>k==null?'–':(k*step).toFixed(step===.01?2:step===1?0:1)))
+  const code=matrix.map(row=>row.map(l=>distinct.indexOf(tag(l))))
+  const groups=distinct.map((_,i)=>seq(12).filter(j=>index[j]===i))
+  const initial=groups.map(g=>g.length)
+  const weight=initial.map((_,j)=>initial.slice(0,j).reduce((a,b)=>a*(1+b),1))
+  const encode=bag=>bag.reduce((a,b,i)=>a+b*weight[i],0)
+  const memo=new Map()
+  // A first step chooses a later second. It consumes a type, not a
+  // particular physical card. Swapping two indistinguishable cards costs 0.
+  function solve(a,left,bag,key){
+   if(!left)return +(a===60)
+   const addr=61*key+a
+   if(memo.has(addr))return memo.get(addr)
+   let n=0
+   for(let b=a+1;b<=61-left;b++){
+    const i=code[a][b]
+    if(i<0||!bag[i])continue
+    bag[i]--
+    n+=solve(b,left-1,bag,key-weight[i])
+    bag[i]++
+   }
+   memo.set(addr,n)
+   return n
+  }
+  function follow(ids=[]){
+   if(new Set(ids).size!==ids.length||ids.some(i=>!Number.isInteger(i)||i<0||i>=12))throw RangeError('Cards')
+   const prefix=ids.map(j=>index[j]),bag=initial.slice(),cache=[]
+   // All paths before the end of a fixed prefix have the same bag at
+   // a given depth. After it, the suffix table is shared across all rows.
+   function tree(a,k,key){
+    if(k>=prefix.length)return solve(a,12-k,bag,key)
+    const addr=61*k+a
+    if(cache[addr]!==undefined)return cache[addr]
+    let n=0
+    const i=prefix[k]
+    bag[i]--
+    for(let b=a+1;b<=49+k;b++)if(code[a][b]===i)n+=tree(b,k+1,key-weight[i])
+    bag[i]++
+    return cache[addr]=n
+   }
+   const root=encode(initial),count=tree(0,0,root)
+   function nth(rank){
+    if(!Number.isSafeInteger(rank)||rank<0||rank>=count)throw RangeError('Clock')
+    const t=[0],row=[],avail=seq(12).filter(i=>!ids.includes(i))
+    let key=root
+    try{
+     for(let k=0;k<12;k++){
+      const a=t[k]
+      for(let b=a+1;b<=49+k;b++){
+       const j=code[a][b]
+       if(j<0||!bag[j]||(k<prefix.length&&j!==prefix[k]))continue
+       bag[j]--
+       const rest=tree(b,k+1,key-weight[j])
+       if(rank<rest){
+        t.push(b);key-=weight[j]
+        row.push(k<prefix.length?ids[k]:avail.splice(avail.findIndex(v=>index[v]===j),1)[0])
+        break
+       }
+       rank-=rest;bag[j]++
+      }
+     }
+    }finally{for(let id of row)bag[index[id]]++}
+    return {t,row}
+   }
+   function rankOf(t){
+    if(!Thread.works(t))throw RangeError('Whole seconds')
+    let rank=0,key=root
+    const restore=[]
+    try{
+     for(let k=0;k<12;k++){
+      const a=t[k]
+      for(let b=a+1;b<=t[k+1];b++){
+       const j=code[a][b]
+       if(j<0||!bag[j]||(k<prefix.length&&j!==prefix[k]))continue
+       bag[j]--
+       if(b===t[k+1]){
+        key-=weight[j];restore.push(j)
+       }else{
+        rank+=tree(b,k+1,key-weight[j]);bag[j]++
+       }
+      }
+      if(restore.length!==k+1)return -1
+     }
+     return rank
+    }finally{for(let j of restore)bag[j]++}
+   }
+   function options(){
+    const tried=new Map()
+    return seq(12).map(j=>{
+     if(ids.includes(j))return null
+     if(!tried.has(index[j]))tried.set(index[j],follow([...ids,j]).count)
+     return tried.get(index[j])
+    })
+   }
+   return {count,nth,rankOf,options}
+  }
+  return {mask,step,values,index,groups,follow,code}
+ }
+ const hand=open(),first=hand.follow()
+ const four=seq(first.count).map(i=>first.nth(i))
+ const windows=names.map((_,j)=>{
+  const set=new Set()
+  for(const {row,t} of four)row.forEach((v,i)=>{if(hand.index[v]===hand.index[j])set.add(t[i]+'–'+t[i+1])})
+  return [...set].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b))
+ })
+ function partitions(stamps){
+  const classes=new Map()
+  four.forEach(({t},i)=>{
+   const key=stamps.map(j=>t[j]).join('/')
+   if(!classes.has(key))classes.set(key,[])
+   classes.get(key).push(i)
+  })
+  return [...classes.values()]
+ }
+ return {matrix,original,names,clock,open,hand,deal,mix,sort,seq,mills,first,four,windows,partitions}
+})()
+if(typeof module!=='undefined')module.exports=Tin
+
+// Each shank has a miniature under glass. Deliberately no serial number.
+const glaze=['#45437a','#175579','#8e4231','#1d4b50','#8e2542','#393958','#164c73','#31634e','#4d3771','#8e3a32','#215969']
+const flax=['#df412d','#f29e1b','#108ab4'],strand=['#8e242d','#80411e','#104364']
+const cord=['West','Ladder','East'],lace=['Red','Gold','Blue']
+const initials=['W','L','E']
+function jewel(id,x,y,r,angle=0){
+ const i=id%11,g=glaze[i]
+ group(x,y,()=>{
+  dot(0,4,49,'#51162383')
+  dot(0,0,48,metal(0,43),coalwood,2.5)
+  dot(0,0,40,g,oak,2)
+  dot(0,0,37,null,ivory,1)
+  for(let j=0;j<24;j++)dot(44*cos(j*U/24),44*sin(j*U/24),1.35,coalwood)
+  C.save()
+  C.lineWidth=2
+  switch(i){
+   case 0:
+    path('M1 30Q-17 9 -22 13Q-3 11 1 30M0 30Q18 0 24 7Q6 11 0 30',mint)
+    rule(0,24,0,-5,mint,3)
+    path('M-6 1Q-18 -12 0 -29Q17 -11 6 1L26 -15Q26 12 10 7Q12 22 0 7Q-14 19 -11 5Q-24 11 -27 -14Z',sand,pink,2)
+    oval(0,0,5,9,gold);break
+   case 1:
+    path('M-31 -7Q-21 -18 -5 -5L4 4Q9 -19 29 -21Q16 -14 17 3L28 4L15 8Q7 18 -10 15L-25 22L-21 11L-30 7L-9 8Q-15 -5 -31 -7Z',white)
+    dot(12,5,2.3,navy)
+    path('M-15 25Q-8 19 0 24Q9 29 21 20',null,mint,2.4);break
+   case 2:
+    path('M-2 -3L-21 -3L-23 -9Q-20 -17 -13 -16L-18 -29Q-8 -27 -7 -17Q-5 -29 9 -28L-1 -12L21 -8Q35 4 18 15L24 24L12 24L6 15L-8 12L-19 24L-25 18Z',ivory)
+    dot(23,-6,7,white);dot(-15,-10,2,coalwood)
+    path('M10 7Q1 -5 16 -5',null,oak,2);break
+   case 3:
+    oval(0,-18,8,10,null,ivory,3)
+    path('M-15 18L-11 -11H11L15 18Z',ivory,gold,3)
+    for(let v of [-13,20])tile(-19,v-3,38,7,3,peach,oak,1.6)
+    path('M0 15Q-10 9 2 -4Q11 13 0 15',fire)
+    for(let s of [-1,1])for(let a of [-.55,0,.55])rule(s*19,1+10*a,s*28,1+19*a,white,2.5);break
+   case 4:
+    for(let j=0;j<5;j++)group(0,0,()=>{oval(0,-14,13,14,pink,ivory,2)},1,j*U/5)
+    dot(0,0,17,tomato,berry,1.5)
+    path('M-5 -12Q-18 1 -5 10Q7 17 12 3Q11 -10 0 -7Q-11 -3 -2 4Q6 6 4 0',null,ivory,2.5);break
+   case 5:
+    for(let s of [-1,1]){
+     rule(0,-9,10*s,-24,gold,2)
+     dot(s*10,-24,3.6,white)
+     group(s*15,-2,()=>oval(0,0,8,17,aqua,white,2),1,-s*.84)
+    }
+    oval(0,7,10,18,gold,peach,2);dot(0,-9,8,coal,white,2)
+    for(let z of [4,13])rule(-9,z,9,z,navy,5)
+    poly([-4,23,0,31,4,23],gold);break
+   case 6:
+    dot(0,-21,7,null,ivory,4);rule(0,-13,0,23,white,5)
+    rule(-14,-8,14,-8,sand,5)
+    path('M-22 5Q-20 16 0 22Q19 16 22 5',null,white,5)
+    for(let s of [-1,1])poly([s*24,-1,s*12,9,s*26,13],ivory)
+    path('M-8 -13Q10 -6 8 2Q4 7 -5 8Q-14 11 -3 18',null,gold,2);break
+   case 7:
+    path('M-8 1Q-25 9 -28 -4Q-19 -1 -22 -10Q-21 -21 -10 -18Q-8 -29 3 -29Q16 -24 8 -15L-3 -3',mint,ivory,1.5)
+    rule(1,-21,-18,18,white,2)
+    group(8,7,()=>{
+     path('M-13 -7Q-18 10 0 22Q16 10 13 -7Z',ivory)
+     tile(-17,-13,34,12,5,gold,oak,2)
+     for(let i=-10;i<=10;i+=6)rule(i,-11,i-4,-4,oak,1.3)
+     path('M2 -11Q6 -24 -6 -24',null,gold,3)
+    },1,-.45);break
+   case 8:
+    path('M11 -26C-36 -32 -40 21 -5 27Q15 32 27 12C-7 21 -14 -19 11 -26Z',sand)
+    star(16,-8,12,gold);star(26,-1,5,mint);star(4,-3,4,peach);break
+   case 9:
+    for(let j=0;j<8;j++)group(0,0,()=>poly([0,-32,7,-6,0,3,-7,-6],j%2?gold:light),1,j*U/8)
+    dot(0,0,7,tomato,oak,2);break
+   case 10:
+    path('M-29 -13L-15 -5Q12 -25 28 1Q13 23 -15 5L-29 14Q-25 0 -29 -13',aqua,ivory,2)
+    dot(15,0,3,coalwood)
+    for(let j of [-7,0,7])group(j,1,()=>path('M0 -9Q-7 -4 0 8',null,ocean,2),1)
+    dot(15,-21,4,null,sand,2);dot(4,-26,2,white);break
+  }
+  C.restore()
+  path('M-33 -12Q-24 -34 1 -35',null,'#fff6c594',3)
+ },r/48,angle)
+}
+function winder(x,y,i,v){
+ group(x,y,()=>{
+  const k=v==='–'?null:i
+  tile(-33,-26,66,54,7,gild(-25,26),oak,2)
+  tile(-31,-22,62,45,4,k==null?'#8a7869':strand[i],coalwood,1.8)
+  if(k!=null){
+   const b=flax[i],a=strand[i],thread=hgrad(-31,31,a,b,b,ivory,b,b,a)
+   for(let u=-19;u<=19;u+=4){
+    rule(-30,u,30,u-.8,a,4)
+    rule(-30,u,30,u-1.4,thread,3)
+   }
+   for(let u=-11;u<11;u+=4){
+    rule(-29,u+9,29,u-9,a,3.5)
+    rule(-29,u+8,29,u-10,thread,2.3)
+   }
+  }else for(let j=-1;j<=1;j++)rule(-8,9*j,8,9*j,wax,2)
+  tile(-36,34,72,34,6,'#fffae5','#c08d58',1.5)
+  type(v,0,61,29,k==null?coalwood:strand[i],true,67)
+ })
+}
+// The card can show notes on the lower half in place of the threads.
+function bobbin(id,values,notes=false,empty=0){
+ const name=Tin.names[id],i=id%11
+ if(empty){
+  tile(7,5,286,200,19,'#06282772','#76988a',1.5)
+  C.globalAlpha=.52
+  jewel(id,150,79,38)
+  type('ON THE STRING',150,146,17,sand,true)
+  print(name,150,177,22,mint,'italic')
+  return
+ }
+ const punch='M24 6H276Q293 6 293 23V85C265 91 265 145 293 151V189Q293 205 276 205H24Q7 205 7 189V151C35 145 35 91 7 85V23Q7 6 24 6Z'
+ path(punch,vgrad(5,205,'#ffeecc','#fffae0','#ffefcc','#ecc388'),oak,3)
+ clipBox(19,14,262,65,()=>{
+  seed=24411
+  for(let j=0;j<300;j++)dot(rnd(16,280),rnd(6,75),rnd(.5,1.2),'#a4653724')
+ })
+ rule(69,15,273,15,gold,2.4);rule(69,20,272,20,oak,1)
+ for(let k of [-1,1]){const x=170+95*k;star(x,45,10,burnt);dot(x+10*k,45,2,burnt)}
+ jewel(id,47,46,35,-.12)
+ print(name,169,58,39,glaze[i],'bold italic',147)
+ rule(91,69,271,69,oak,1.5)
+ if(notes){
+  const a=Tin.windows[id],u=a.length
+  type('POSSIBLE SECONDS',150,102,17,baize,true)
+  for(let j=0;j<u;j++){
+   const x=u===1?150:93+114*(j%2),y=u<4?157:141+40*Math.floor(j/2)
+   type(a[j],x,y,31,glaze[i],true,100)
+  }
+ }else for(let k=0;k<3;k++)winder(66+84*k,116,k,values[k])
+ for(let x of [22,278])dot(x,187,6,oak,gold,3)
+}
+function piece(id,values,notes=false,empty=false,scale=1.5){
+ return paper(()=>bobbin(id,values,notes,empty),300,212,scale)
+}
+function savePaper(fn,w,h,k,title){
+ const a=document.createElement('a')
+ a.download=title+'.png';a.href=paper(fn,w,h,k).toDataURL();a.click()
+}
+
+// The six readings, from unpaired tags alone.
+const Stitch=(()=>{
+const B=Tin
+const bands=Tin.matrix.map(row=>row.map(c=>c.map(v=>Math.round(v*2))))
+const motifs=t=>t.slice(1).map((b,i)=>bands[t[i]][b])
+function cups(mask){
+ const colours=[0,1,2].filter(i=>mask&1<<i)
+ const pile=colours.map(i=>new Uint8Array(8))
+ for(const v of motifs(B.clock))colours.forEach((s,i)=>pile[i][v[s]]++)
+ const memo=new Map()
+ function walk(a,k,nth=-1){
+  if(!k)return nth===0?[60]:+(a===60)
+  const addr=a+' '+pile.map(g=>g.join('.')).join(':')
+  if(nth<0&&memo.has(addr))return memo.get(addr)
+  let n=0
+  for(let b=a+1;b<=61-k;b++){
+   const use=bands[a][b]
+   if(!colours.every((s,i)=>pile[i][use[s]]))continue
+   colours.forEach((s,i)=>pile[i][use[s]]--)
+   const w=walk(b,k-1)
+   const found=nth>=0&&nth<n+w?[a,...walk(b,k-1,nth-n)]:null
+   colours.forEach((s,i)=>pile[i][use[s]]++)
+   if(found)return found
+   n+=w
+  }
+  memo.set(addr,n);return n
+ }
+ const count=walk(0,12)
+ function at(n){
+  if(!Number.isInteger(n)||n<0||n>=count)throw RangeError('Clock')
+  return walk(0,12,n)
+ }
+ return {count,at}
+}
+const cup=cups(7)
+const six=B.seq(cup.count).map(cup.at)
+const bag=(t,mask=7)=>motifs(t).map(v=>v.filter((_,i)=>mask&1<<i).join('')).sort()
+function subtract(a,b){
+ const spare=b.slice(),out=[]
+ for(let v of a){
+  const j=spare.indexOf(v)
+  if(j===-1)out.push(v);else spare.splice(j,1)
+ }
+ return out
+}
+
+// Gold and blue stay with the picture. Give the names back by comparing
+// triples. "Iris" can be used at either end of the minute.
+const original=motifs(B.clock)
+const draw=original.map(a=>a.join(''))
+const ids=v=>v.join('')==='232'?2:v.join('')==='343'?8:draw.indexOf(v.join(''))
+const clocks=six.map((t,i)=>{
+ const cards=motifs(t)
+ const row=cards.map(ids)
+ const swapped=+!!subtract(bag(t),bag(B.clock)).length
+ const ends=[2,8].map(id=>cards[row.indexOf(id)])
+ return {i,t,letter:'ABCDEF'[i],swapped,cards,row,ends}
+})
+const loose=[0,1,2].map(i=>original.map(v=>v[i]).sort((a,b)=>a-b))
+const tags=loose.map(a=>[...new Set(a)])
+const bySide=[0,1].map(j=>clocks.filter(c=>c.swapped===j))
+function asks(){
+ const all=[]
+ for(let i=0;i<2;i++)for(let j=i+1;j<3;j++)
+ for(let a of tags[i])for(let b of tags[j])all.push([[i,a],[j,b]])
+ return all
+}
+function knot(c,pick){
+ if(pick.length!==2||pick[0][0]===pick[1][0])return null
+ return c.cards.some(card=>pick.every(([i,x])=>card[i]===x))
+}
+function divide(plates,pick){
+ const pool=new Map()
+ const readings=clocks.map(c=>{
+  const mark=knot(c,pick),values=plates.map(j=>c.t[j])
+  const key=JSON.stringify([mark,values])
+  if(!pool.has(key))pool.set(key,[])
+  const bin=pool.get(key);bin.push(c.i)
+  return {mark,values,bin}
+ })
+ const sets=Array.from(pool.values())
+ return {readings,sets,solved:sets.length===clocks.length}
+}
+return {cups,six,clocks,loose,tags,bySide,asks,knot,divide,subtract,motifs,bag,bands}
+})()
+if(typeof module!=='undefined')module.exports=Stitch
+
+// Whole, punched and unknown paper. Positions are clock + start, never orientations.
+const Light=(()=>{
+const S=Stitch
+const seq=Tin.seq
+const tapes=S.six.map(t=>seq(61).map(j=>t.includes(j)?'#':'.').join(''))
+function scraps(n){
+ if(!Number.isInteger(n)||n<1||n>61)throw RangeError('Scrap')
+ return tapes.flatMap((t,i)=>seq(62-n).map(a=>({i,a,id:'ABCDEF'[i]+a,b:t.slice(a,a+n)})))
+}
+function lookup(n){
+ const all=new Map()
+ for(let w of scraps(n)){
+  if(!all.has(w.b))all.set(w.b,[])
+  all.get(w.b).push(w)
+ }
+ return all
+}
+function turn(b){return Array.from(b).reverse().join('')}
+function fits(b,v){return b.length===v.length&&[...b].every((s,i)=>s==='?'||s===v[i])}
+function read(pattern,arrow=true){
+ if(!/^[#.?]+$/.test(pattern))throw RangeError('Paper')
+ return scraps(pattern.length).filter(q=>fits(pattern,q.b)||!arrow&&fits(turn(pattern),q.b))
+}
+function letIn(pattern,i,value){
+ return pattern.slice(0,i)+value+pattern.slice(i+1)
+}
+
+const seedMark='??????#???#',actual='......#...#',alphabet='ABCDEF'
+function opposite(w){
+ const i=5-w.i,a=61-w.b.length-w.a
+ return {i,a,id:alphabet[i]+a,b:turn(w.b)}
+}
+const street=read(seedMark)
+function clean(free){
+ let s=seedMark
+ if(new Set(free).size!==free.length||free.length>4)throw RangeError('Four drops')
+ for(let j of free){
+  if(!Number.isInteger(j)||s[j]!=='?')throw RangeError('Under the salt')
+  s=letIn(s,j,actual[j])
+ }
+ return s
+}
+function placements(s,arrow=true){
+ return read(s,arrow).map(w=>({...w,forward:fits(s,w.b),back:!arrow&&fits(turn(s),w.b)}))
+}
+function harbour(free,arrow=true){
+ const s=clean(free)
+ const lit=street.map(w=>fits(s,w.b))
+ const homes=street.flatMap((w,j)=>lit[j]?[{...w,j,back:false}]:[])
+ const below=arrow?[]:homes.map(w=>({...opposite(w),j:w.j,back:true}))
+ return {s,arrow,lit,homes,below,all:homes.concat(below)}
+}
+function evidence(n){
+ const map=lookup(n),size=6*(62-n)
+ const singles=seq(6).map(()=>0)
+ let ties=0,longest=0
+ for(let g of map.values()){
+  if(g.length===1)singles[g[0].i]++
+  else ties++
+  longest=Math.max(longest,g.length)
+ }
+ return {n,size,singles,unique:singles.reduce((n,a)=>n+a,0),distinct:map.size,ties,longest}
+}
+const atlas=seq(61).map(i=>evidence(i+1))
+function sample(i,a,n,arrow=true,lightOnly=false){
+ if(!(Number.isInteger(i)&&Number.isInteger(a)&&Number.isInteger(n)&&i>=0&&i<6&&a>=0&&n>0&&a+n<=61))throw RangeError('Minute')
+ const b=tapes[i].slice(a,a+n)
+ const pattern=lightOnly?b.replaceAll('.','?'):b
+ const matches=placements(pattern,arrow)
+ return {i,a,n,b,pattern,lightOnly,arrow,matches,stats:atlas[n-1]}
+}
+function houseMatch(place,s){
+ const w=street[place.j]
+ const mismatch=seq(11).filter(k=>s[k]!=='?'&&s[k]!==w.b[k])
+ return {b:w.b,mismatch,t:seq(11).map(k=>place.a+(place.back?10-k:k))}
+}
+return {seq,tapes,read,turn,letIn,lookup,fits,street,actual,seedMark,clean,harbour,opposite,houseMatch,placements,atlas,sample}
+})()
+if(typeof module!=='undefined')module.exports=Light
+
+// Three Moons. The first two punches become one at the seam.
+const Orbit=(()=>{
+const {tapes}=Light
+const range=n=>Array.from({length:n},(_,i)=>i)
+const rings=tapes.map(t=>t.slice(0,60))
+const mod=s=>((s%60)+60)%60
+// Each upper circle moves BACKWARDS by the indicated number of notches.
+// Its old punch at t+d is now under the light at t.
+function lamps(i,...d){
+ return range(60).filter(t=>[0,...d].every(k=>rings[i][mod(t+k)]==='#'))
+}
+const count=(...d)=>range(6).map(i=>lamps(i,...d).length)
+const clusters=(...answers)=>new Set(range(6).map(i=>answers.map(row=>row[i]).join('/'))).size
+function pairs(){
+ return range(60).filter(a=>clusters(count(a))===3)
+}
+function three(){
+ return range(60).flatMap(a=>range(60).filter(b=>clusters(count(a),count(a,b))===6).map(b=>[a,b]))
+}
+const letters='ABCDEF',names=letters.split('')
+const cuts=rings.map(t=>range(60).filter(j=>t[j]==='#'))
+function record(a,b){
+ if(![a,b].every(v=>Number.isInteger(v)&&v>=0&&v<60))throw RangeError('Use a whole notch from 0 to 59')
+ const rows=names.map((letter,i)=>{
+  const two=lamps(i,a),all=lamps(i,a,b)
+  return {letter,i,two,all,pair:[two.length,all.length]}
+ })
+ const same=(r,s)=>r.pair.join()===s.pair.join()
+ const set=key=>new Set(rows.map(row=>row[key].length)).size
+ const groups=[],done=new Set()
+ for(let r of rows){
+  r.tied=rows.filter(s=>same(r,s)).map(q=>q.letter)
+  r.mates=rows.filter(s=>r.two.length===s.two.length).map(q=>q.letter)
+  if(!done.has(r.letter))groups.push(r.tied)
+  r.tied.forEach(l=>done.add(l))
+ }
+ return {a,b,rows,groups,distinct:groups.length,p:set('two'),q:set('all'),ok:groups.length===6}
+}
+function grid(){
+ // Cache all six placements of each second dial before measuring the third.
+ const scores=[],v=range(7).map(()=>0)
+ for(let a=0;a<60;a++){
+  const fixed=count(a)
+  scores.push(range(60).map(b=>{
+   const n=clusters(fixed,count(a,b));v[n]++;return n
+  }))
+ }
+ return {scores,hist:v}
+}
+function inspect(i,a,b,t){
+ return [0,a,b].map(shift=>{
+  const old=mod(t+shift)
+  return {punch:rings[i][old]==='#',old}
+ })
+}
+function pocket(i,shifts){
+ return cuts[i].map(t=>({t,marks:shifts.map(s=>rings[i][mod(t+s)]==='#')}))
+}
+return {rings,cuts,letters,names,mod,lamps,count,clusters,pairs,three,range,record,grid,inspect,pocket}
+})()
+if(typeof module!=='undefined')module.exports=Orbit
+
+// The new theatre is the inside of a watch. Everything is hand drawn.
+const ultramarine='#212451',indigo='#121836',carbon='#0d142c',aubergine='#3a204b',iris='#704273'
+const silver='#abe0e3',cobalt='#31579d',saffron='#ffbe44',claret='#972739',verm='#ff6347',mermaid='#12616b'
+const biscuit='#fce7ac',milk='#fff9e3',iceBlue='#88fbf2',bulb='#fffef4'
+const dye=[['#9b4f30','#c08844','#492535'],[claret,'#d04236','#551939'],['#0d4f69','#198586','#10344d']]
+const rimNames=['Still','Coral','Jade']
+const clockTitle=i=>'Clock  '+Orbit.names[i]
+function clothOfNight(w,h){
+ box(0,0,w,h,vgrad(0,h,'#171438','#383268','#564174','#281d42','#121935'))
+ seed=75103
+ for(let k=0;k<792;k++){
+  const x=rnd(4,w),y=rnd(10,h),r=rnd(.6,2.1)
+  if(k%11)dot(x,y,r,k%3?'#ffdd8797':'#80ccc1a2')
+  else star(x,y,r*5,k%2?gold:milk)
+ }
+ for(let j=-380;j<w;j+=52)rule(j,h,j+397,0,'#0e174137',.85)
+}
+function swirl(x,y,k,a=0){
+ group(x,y,()=>{
+  path('M-125 18Q-160 -13 -132 -37Q-111 -54 -93 -32Q-84 -7 -104 -15Q-112 -21 -106 -27M-143 12Q-84 48 -45 3C-20 -27 6 -5 0 5C-12 25 -38 9 -37 -11C-34 -61 54 -68 53 -17C45 18 8 0 24 -15M-96 29Q10 65 65 -3Q88 -38 132 -14',null,gold,3)
+  path('M-83 20Q-87 -11 -54 -20Q-53 7 -83 20M64 0Q95 4 97 20Q76 25 64 0M55 -37Q71 -70 96 -58Q81 -26 55 -37',mint,carbon,1.8)
+  star(119,-12,22,ivory);dot(-105,-25,5,peach)
+ },k,a)
+}
+function moon(x,y,k,shade=0){
+ group(x,y,()=>{
+  if(shade<0)C.scale(-1,1)
+  halo(0,0,171,'#ffe88046')
+  dot(0,0,101,metal(0,90),aubergine,3)
+  dot(0,0,96,vgrad(-100,97,'#fffecc','#ffdc82','#f78c54'),oak,2.8)
+  dot(0,0,89,null,ivory,1.8)
+  if(shade){
+   path('M3 -95Q-32 -90 -24 -58Q-22 -39 -13 -31Q-18 -18 -11 -12L-4 0Q14 13 -8 16L-2 26Q0 32 -5 35Q-1 39 -6 43C-17 52 7 78 43 83A94 94 0 0 0 3 -95Z',ultramarine,aubergine,2.7)
+   path('M-72 -26Q-40 -49 -26 -26M-38 -7Q-42 0 -69 -11',null,oak,4)
+   path('M-25 33Q-14 30 -6 35Q-14 43 -25 33',red,oak,2)
+   oval(-58,15,15,8,'#ef624866')
+   star(49,-21,23,light);star(14,-45,9,mint);star(32,37,18,gold)
+  }else{
+   for(let s of [-1,1])group(s*42,-12,()=>{
+    C.scale(s,1)
+    path('M-23 -18Q-7 -31 21 -23M-20 6Q-2 18 18 3L24 0',null,oak,3.6)
+    for(let i=0;i<3;i++)rule(4+7*i,8-i*2,10+8*i,15-2*i,oak,2.3)
+    oval(4,28,20,11,'#ed483562')
+   })
+   path('M-1 -16Q-14 9 -12 12Q-10 19 6 13',null,burnt,2.6)
+   path('M-23 34Q-8 28 1 31Q10 27 23 34Q0 55 -23 34',tomato,oak,2.2)
+   path('M-18 34Q0 38 17 34',null,oak,1.5)
+   star(0,-52,19,white);star(0,66,7,light)
+  }
+ },k)
+}
+function moth(x,y,k,a,spread=1){
+ group(x,y,()=>{
+  for(let s of [-1,1])group(0,0,()=>{
+   C.scale(s*spread,1)
+   path('M-2 -8C29 -55 68 -57 77 -44Q83 -31 62 -5L42 8C62 24 48 48 27 42Q12 64 11 87Q-1 46 4 13Z',vgrad(-51,88,ivory,mint,green),carbon,3)
+   path('M2 -8Q35 -42 66 -40Q52 -24 31 -6Q48 -6 50 -10',null,teapotBlue,2)
+   line([3,5,73,-39],teapotBlue,2)
+   path('M9 13Q12 36 39 35Q23 50 11 64Q13 45 9 13',ivory)
+   dot(44,-18,11,butter,oak,2);dot(46,-18,7,iris);dot(44,-21,3,milk)
+   dot(27,22,10,teapotBlue,oak,1.6);star(27,22,8,white)
+   path('M1 -12Q9 -46 24 -48Q19 -27 1 -12',peach,coalwood,1.6)
+  })
+  oval(0,7,7,25,ivory,coalwood,2);dot(0,-13,9,gold,coalwood,2)
+ },k,a)
+}
+const teapotBlue='#247083'
+function midnight(x,y,r,t=0){
+ group(x,y,()=>{
+  circlip(0,0,230,()=>{
+   box(-240,-240,480,480,vgrad(-222,214,'#231d44','#3c3973','#ca5368','#ffb360','#222343'))
+   seed=5815
+   for(let j=0;j<86;j++)star(rnd(-227,227),rnd(-233,39),rnd(1,7),j%2?milk:gold)
+   moon(0,-106,.83)
+   for(let s of [-1,1])moon(s*138,-43,.44,s)
+   for(let j=0;j<20;j++){
+    const u=rnd(-232,189)+7*sin(t*.23+j),v=rnd(-62,66)
+    rule(u,v,u+rnd(8,94),v,'#ffb67b59',rnd(1,5))
+   }
+   path('M-255 67L-191 36L-159 47L-116 27L-39 55L-1 44L75 59L155 25L172 32L215 6L247 21V85H-255Z',iris)
+   path('M-240 42L-198 30L-164 58L-128 47L-95 67L0 75L112 66L167 43L200 65L249 14V100H-240Z',ultramarine)
+   pierLight(126,62,.41)
+   box(-240,77,480,155,vgrad(77,230,'#c86254','#594275','#1a416e','#0d2147'))
+   for(let j=0;j<205;j++){
+    const u=rnd(-238,220)+3*sin(t+j),v=rnd(78,231),l=rnd(5,37)
+    rule(u,v,u+l,v,abs(u+6)<rnd(13,51)?'#ffe89fa8':j%2?'#ffe5b15c':'#27163766',rnd(1.1,3))
+   }
+   group(-29+23*sin(t*.46),133+3*sin(t*1.8),()=>littleBoat(0,0,.31,0),1,.04*cos(t))
+   for(let j=0;j<3;j++)gull(-101+j*32,29+7*cos(t+j),.27,.1*sin(j+t))
+   path('M-261 87Q-179 101 -139 162L-124 156Q-58 198 -12 234L-249 259Z',carbon)
+   path('M241 72Q212 114 164 128L158 139L116 149L24 236L244 248Z',carbon)
+  })
+  dot(0,0,230,null,carbon,6)
+  dot(0,0,235,null,gold,3)
+ },r/230)
+}
+function cabinet(w,h,t=0){
+ clothOfNight(w,h)
+ tile(22,21,w-44,h-42,16,null,gold,3)
+ for(let s of [-1,1])group(w/2+s*504,h/2,()=>{
+  C.scale(s,1)
+  for(let i of [-1,1]){
+   group(0,i*365,()=>{
+    C.scale(1,i)
+    swirl(-12,17,.94,.56)
+    swirl(-5,59,.56,.64)
+    star(78,-63,19,ivory)
+    star(-182,65,26,white)
+   })
+  }
+  for(let j of [-1,1])moth(7,j*225,.78,-j*.55,.9+.09*sin(t*1.8+j))
+ })
+ rim(w,h)
+}
+
+// Index 0 stands at twelve o'clock, seconds increasing clockwise.
+// A positive shift moves that disc anticlockwise. All radii in board units.
+const one=U/60,hub={x:660,y:491},aperture=222
+const orbits=[393,331,269]
+const where=(t,r)=>[r*sin(one*t),-r*cos(one*t)]
+const phaseOf=(v)=>Math.round(Orbit.mod(v))%60
+const readAt=(i,a,b,depth)=>depth===2?Orbit.lamps(i,a):Orbit.lamps(i,a,b)
+function markRim(radius,k,rot,active){
+ group(0,0,()=>{
+  const base=dye[k]
+  dot(0,0,radius+18,base[0],carbon,3)
+  dot(0,0,radius+17,null,active?light:gold,2)
+  for(let j=0;j<60;j++){
+   group(0,0,()=>{
+    const y=-radius
+    const size=j===0?20:17
+    rule(0,y+16,0,y+24,j%5===0?light:ivory,j%5?1.25:2.5)
+    if(j===0){tile(-12,y-13,24,26,4,ivory,carbon,1)}
+    if(j%5===0||j===phaseOf(rot))type(j,0,y+5,size,j===0?coalwood:white,true,28)
+    else dot(0,y,2,ivory)
+   },1,j*one)
+  }
+ },1,-rot*one)
+}
+function track(i,k,shift,check,bright){
+ const r=orbits[k]-34
+ for(let n=0;n<60;n++){
+  const active=Orbit.rings[i][n]==='#',u=n-shift
+  const [x,y]=where(u,r)
+  const through=bright.includes(u<0?u+60:u)
+  if(!active)dot(x,y,2.4,'#fff4c372')
+  else{
+   dot(x+.5,y+.7,14,carbon,gold,1.7)
+   dot(x,y,9,through?milk:dye[k][2],through?peachgold2:dye[k][1],3)
+   if(through){
+    halo(x,y,28,'#ffb02789');star(x,y,15,bulb)
+   }
+  }
+ }
+ if(check>=0){
+  const [x,y]=where(check,r)
+  dot(x,y,17,null,iceBlue,2.8)
+ }
+}
+const peachgold2='#ffb74a'
+function plateInk(i,k,z,exposed){
+ const R=orbits[k]-20
+ const base=dye[k]
+ const disk=new Path2D();disk.arc(0,0,R,0,U)
+ for(let n of Orbit.cuts[i]){
+  const [x,y]=where(n-z,aperture)
+  disk.moveTo(x+10,y);disk.arc(x,y,10,0,U)
+ }
+ C.save();C.clip(disk,'evenodd')
+ box(-R,-R,2*R,2*R,vgrad(-R,R,base[1],base[0],base[2]))
+ dot(0,0,R-6,null,peach,1.4)
+ for(let n of Orbit.cuts[i]){
+  const [x,y]=where(n-z,aperture)
+  dot(x,y,11.8,null,carbon,3.7)
+  dot(x,y,14.1,null,peachgold2,1.7)
+ }
+ if(exposed){
+  for(let n=0;n<60;n++){
+   const [x,y]=where(n-z,aperture)
+   if(Orbit.rings[i][n]==='.')dot(x,y,2,'#ffefb35c')
+   const [u,v]=where(n-z,193)
+   if(n%5===0)star(u,v,7,ivory)
+  }
+ }
+ C.restore()
+}
+function face(i,a,b,depth,mode,pick=-1,t=0,active=1){
+ const shift=[0,a,b],still=shift.slice(0,depth).every(Number.isInteger)
+ const bright=still?readAt(i,a,b,depth):[]
+ dot(2,6,456,carbon,coalwood,9)
+ dot(0,0,455,gild(-456,454),carbon,5)
+ dot(0,0,441,ultramarine,oak,3)
+ dot(0,0,425,null,ivory,2.5)
+ for(let j=0;j<60;j++){
+  const [x,y]=where(j,434)
+  dot(x,y,3.3,gold)
+  if(j%5===0)screw(x,y,6,j*.63)
+ }
+ if(mode==='stack')dot(0,0,248,bulb)
+ for(let k=0;k<depth;k++){
+  const r=orbits[k]
+  if(mode==='open'){
+   markRim(r,k,shift[k],active===k)
+   dot(0,0,r-15,null,carbon,1.8)
+   track(i,k,shift[k],pick,bright)
+  }else{
+   // The labelled annulus must not fill the perforations of the
+   // lower discs. Protect the entire light path before painting it.
+   C.save()
+   C.beginPath();C.arc(0,0,r+23,0,U);C.arc(0,0,r-28,0,U,true);C.clip('evenodd')
+   markRim(r,k,shift[k],active===k)
+   C.restore()
+   plateInk(i,k,shift[k],k===depth-1)
+  }
+ }
+ const size=mode==='open'?(depth===2?261:199):174
+ if(mode==='open'){
+  dot(0,0,size+12,vgrad(-size,size,carbon,iris,carbon),carbon,3)
+  for(let n of bright){
+   for(let k=1;k<depth;k++){
+    const r=orbits[k]
+    for(const [r0,r1] of [[r-34,r-13],[r+13,r+28]]){
+     const [x,y]=where(n,r0),[u,v]=where(n,r1)
+     rule(x,y,u,v,'#ffbf5099',9);rule(x,y,u,v,light,2.8)
+    }
+   }
+  }
+ }
+ midnight(0,0,size,t)
+ dot(0,0,18,metal(0,18),coalwood,2)
+ screw(0,0,10,.63)
+ if(mode==='stack'){
+  for(let n of bright){
+   const [x,y]=where(n,aperture)
+   halo(x,y,29,'#ffbd33d2')
+   star(x,y,19,bulb)
+  }
+  if(pick>=0){
+   const [x,y]=where(pick,aperture);dot(x,y,17,null,iceBlue,3)
+  }
+ }
+ // The fixed index bridges only the numbered portions of the rims.
+ poly([-15,-455,15,-455,0,-413],ivory,coalwood,2.5)
+ dot(0,-443,5,red,oak,1.5)
+ for(let j=0;j<depth;j++){
+  const v=orbits[j]
+  tile(-15,-v-14,30,28,4,null,milk,2)
+ }
+ return bright
+}
+function badge(x,label,main,tail){
+ group(x,hub.y,()=>{
+  tile(-84,-112,168,224,75,metal(0,84),carbon,5)
+  tile(-75,-103,150,206,72,carbon,oak,2)
+  dot(0,0,69,vgrad(-68,70,iris,ultramarine),gold,2)
+  type(label,0,-80,17,ivory,true,98)
+  print(main,0,27,83,light,'italic',108)
+  type(tail,0,91,15,ivory,true,89)
+ })
+}
+function turntable(i,a,b,depth,mode,pick=-1,t=0,active=1){
+ cabinet(W,H,t)
+ let bright
+ group(hub.x,hub.y,()=>{bright=face(i,a,b,depth,mode,pick,t,active)})
+ badge(117,'CLOCK',Orbit.names[i],'1 MIN')
+ const stop=Number.isInteger(a)&&(depth===2||Number.isInteger(b))
+ badge(1203,depth===2?'TWO':'THREE',stop?bright.length:'–',stop&&bright.length===1?'LIGHT':'LIGHTS')
+ return bright
+}
+
+// From this side of the glass there are only TWO NUMBERS. An attendant
+// serves one star per opening. Neither the hole positions nor the clock
+// identity enter this picture. The tableware is the ticket boy's invention.
+const sideHeight=738
+function pendant(x,y,n,t){
+ group(x,y,()=>{
+  path('M-32 -144L-27 -82H27L32 -144Z',metal(0,31),carbon,4)
+  oval(0,-42,66,68,vgrad(-91,25,ultramarine,carbon),coalwood,5)
+  for(let j=-3;j<=3;j++){
+   const a=j*18
+   path('M'+a+' 0Q'+(a*1.1)+' -60 '+(j*5)+' -106',null,gold,3)
+  }
+  for(let i=0;i<3;i++)tile(-88-i*9,-49+i*17,176+18*i,20,8,gild(-51+i*17,-28+i*17),coalwood,3)
+  oval(0,3,107,27,carbon,coalwood,4)
+  oval(0,4,99,22,n?ivory:iris,malt,2)
+  if(n){
+   oval(0,5,84,16,bulb)
+   halo(0,13,121,'#ffe0548b')
+  }else oval(0,4,85,17,indigo)
+ },1,.024*sin(t*.75+x))
+}
+function seats(n){
+ if(!n)return []
+ if(n===1)return [[0,0]]
+ if(n<5)return Orbit.range(n).map(i=>[(i-(n-1)/2)*76,0])
+ if(n<=8)return Orbit.range(n).map(i=>[140*cos(U*i/n),54*sin(U*i/n)])
+ return Orbit.range(n).map(i=>[160*cos(U*i/n),68*sin(U*i/n)])
+}
+function saucer(x,y,n,k,t){
+ group(x,y,()=>{
+  const c=dye[k],tint=k===1?peach:iceBlue
+  oval(6,63,290,117,'#0a112085')
+  oval(0,89,155,51,light,c[2],5)
+  path('M-275 2C-264 188 263 188 275 2Z',hgrad(-269,269,c[2],c[0],c[1],c[0],c[2]),carbon,6)
+  for(let j=0;j<20;j++){
+   const a=.12+j*2.9/19,u=243*cos(a),v=28+102*sin(a)
+   star(u,v,7,tint)
+  }
+  oval(0,0,277,117,c[1],carbon,5)
+  oval(0,0,268,111,null,ivory,3)
+  for(let j=0;j<32;j++)oval(256*cos(j*U/32),104*sin(j*U/32),j%2?4:7,3.5,tint)
+  oval(0,0,238,94,vgrad(-90,96,'#4b4577',light,white),gold,3)
+  oval(0,3,228,84,vgrad(-77,90,'#9497c3','#e8dcd7','#fff4cc'),carbon,3)
+  path('M-211 16Q-189 66 -46 73M149 52L178 41',null,bulb,5)
+  if(n===null){
+   print('?',0,22,68,ultramarine,'italic')
+  }else{
+   for(const [j,[u,v]] of seats(n).entries()){
+    const q=(t*.9+j*.53)%1,r=9+q*26
+    group(u,v,()=>{
+     oval(0,3,r+15,r*.49+6,null,'#fff8d6cc',2)
+     oval(0,4,r,r*.5,null,'#956c78a0',1.5)
+     halo(0,-2,42,'#ffbf23da')
+     star(0,-1,31,oak,1)
+     star(0,-1,27,saffron,1)
+     star(0,-1,22,bulb,1)
+     dot(0,-1,7,bulb)
+    })
+   }
+  }
+ })
+}
+function stage(pair=[null,null],a=0,b=0,t=0){
+ clothOfNight(W,sideHeight)
+ box(33,406,1254,297,vgrad(394,700,'#713342','#431c34','#221831'))
+ for(let j=0;j<6;j++)rule(29,410+j*51,1291,410+j*51,'#9c4252',1.7)
+ // The minute passes behind two layers of theatre curtains.
+ for(let k of [0,1])group(k?W:0,0,()=>{
+  if(k)C.scale(-1,1)
+  path('M0 0L257 0Q207 173 80 263Q125 310 93 519L0 601Z',hgrad(0,232,'#7c2144',tomato,maroon,'#732339','#cf3943',tomato),carbon,6)
+  for(let a=0;a<4;a++){
+   const v=19+a*57
+   path('M'+v+' 16Q'+v+' 169 '+(a*13+27)+' 254L'+(a*18+21)+' 465',null,'#ffae7257',4.4)
+  }
+  path('M0 256Q43 284 91 252',null,coalwood,21)
+  path('M0 256Q43 284 91 252',null,gold,13)
+  jewel(k?8:2,92,255,29)
+  rule(92,279,92,341,gold,5)
+  path('M92 327L72 366Q92 388 112 366Z',gild(331,374),oak,2)
+  poly([7,4,60,0,60,50,8,73],maroon)
+ })
+ moon(660,145,.91,-1)
+ for(let i of [0,1]){
+  const x=350+620*i,n=pair[i]
+  pendant(x,118,n,t)
+  if(n){
+   poly([x-78,124,x+78,124,x+218,464,x-218,464],vgrad(128,464,'#ffe07c3a','#fff1a32b','#fff4cc68'))
+   for(let [j,[u,v]] of seats(n).entries()){
+    const top=u*.37
+    rule(x+top,125,x+u,464+v,'#f7d67145',12)
+    rule(x+top,125,x+u,464+v,'#fff6a0c7',3.6)
+    const age=(t*1.2+j*.177)%1
+    star(x+top+age*(u-top),125+age*(339+v),9,white)
+   }
+  }
+  nameplate(x,246,244,63,i?'Three moons':'Two moons',31)
+ }
+ oval(676,448,118,20,carbon)
+ cat(668,444,1.52,t,cos(t*.84),t%4>3.8)
+ for(let i of [0,1]){
+  const x=350+620*i,n=pair[i]
+  saucer(x,464,n,i+1,t)
+  const word=n===null?'Not yet read':n===0?'Dark   ·   0':n+(n===1?' light':' lights')
+  nameplate(x,656,304,62,word,37)
+ }
+ tile(547,614,226,82,12,aubergine,gold,1.7)
+ type('TURNS',660,644,17,ivory,true)
+ print(a+'   /   '+b,660,676,29,ivory,'italic')
+ tile(24,24,W-48,sideHeight-48,15,null,peachgold2,2)
+ rim(W,sideHeight)
+}
+
+// A backcloth after the player has named all the clocks that fit.
+// The lights in all three haloes refer to the same fixed brass positions.
+function passage(i,a,b,f=1){
+ const t=10*f,sets=[Orbit.cuts[i],Orbit.lamps(i,a),Orbit.lamps(i,a,b)]
+ const X=[276,660,1044],Y=[226,189,226],R=[136,135,136]
+ clothOfNight(W,sideHeight)
+ box(0,128,W,370,vgrad(128,473,'#56337800','#ac4a78','#ff9967','#ffde91'))
+ seed=479
+ for(let j=0;j<40;j++){
+  const x=rnd(-54,1250),y=rnd(224,430)
+  rule(x,y,x+rnd(9,263),y,j%3?'#ffcf802b':'#ff999543',rnd(2,8))
+ }
+ path('M0 346L210 385L310 364L434 408L588 370L636 390L786 354L899 396L979 368L1150 408L1320 372V490H0Z',iris)
+ path('M0 354L232 415L322 389L453 423L498 400L696 446L815 395L948 422L1113 380L1231 413L1320 367V490H0Z',aubergine)
+ path('M0 381L174 422L317 433L386 418L540 459L753 464L834 426L940 439L1126 406L1320 425V490H0Z',indigo)
+ for(let j=0;j<3;j++){
+  const x=X[j],y=Y[j],r=R[j]
+  dot(x,y,r+16,'#15173375',gold,2)
+  dot(x,y,r-21,'#282155ce',ivory,2)
+  moon(x,y,.95,[1,0,-1][j])
+  for(let k=0;k<60;k++){
+   const [u,v]=where(k,r)
+   const on=sets[j].includes(k)
+   if(on){
+    halo(x+u,y+v,27,'#ffbf32d8')
+    star(x+u,y+v,14+sin(t*1.2+j+k),light);dot(x+u,y+v,3,white)
+   }else dot(x+u,y+v,1.7,'#fff3d6a8')
+  }
+  poly([x-6,y-r-28,x+6,y-r-28,x,y-r-15],gold)
+ }
+ for(let x of [492,816])for(let j=0;j<3;j++)gull(x+j*29-6*t,349-9*j+4*sin(t+j),.32,.18*sin(j+t))
+ pierLight(1151,448,.48)
+ box(0,460,W,278,vgrad(460,736,'#af4561','#3a3670','#111836','#12142e'))
+ for(let j=0;j<487;j++){
+  const x=rnd(0,W),y=rnd(462,728),z=(y-456)/257
+  const near=X.some(u=>abs(u-x)<rnd(10,21+78*z))
+  const l=rnd(12,43),u=x+sin(t*1.4+j)*7
+  rule(u-l/2,y,u+l/2,y,near?'#ffe7a59b':j%3?'#10172f87':'#fffdf449',rnd(.6,4))
+ }
+ const cx=160+793*f,cy=571+4*sin(2*t)
+ for(let j=0;j<9;j++){
+  const w=10+12*j,x=cx-80-j*15
+  rule(x-w,cy+j*5,x+w,cy+j*5,'#fffdec70',2)
+ }
+ oval(cx,cy+3,196,15,'#13142d88')
+ group(cx,cy,()=>{
+  // The cat sits in the bow. The ticket in the prow is the secret letter.
+  cat(98,-58,.93,t,-.84,Math.abs(t-6)<.075)
+  littleBoat(0,0,.79,0)
+  dot(74,-40,23,claret,ivory,2)
+  print(Orbit.names[i],74,-29,32,white,'italic')
+ },1,.025*cos(t*2))
+ for(let d of [-1,1])group(d<0?0:W,0,()=>{
+  C.scale(-d,1)
+  path('M0 0H175Q117 203 57 260Q95 437 74 567L0 706Z',hgrad(0,102,maroon,tomato,claret,verm,maroon),carbon,7)
+  path('M17 0Q47 109 32 253Q58 404 27 515M93 0Q84 121 56 186',null,'#ffd18355',5)
+  rule(20,254,65,254,gold,13)
+  jewel(2,68,254,19)
+  path('M0 518Q81 521 108 579L124 569Q189 611 234 742H0Z',indigo)
+  moth(109,640,.67,d*.45,.78+.18*sin(t))
+ })
+ tile(233,636,854,70,27,carbon,gold,2)
+ print('Clock '+Orbit.names[i]+'    ·    Still  0    /    Coral '+a+'    /    Jade '+b,660,682,32,light,'italic')
+ tile(23,23,W-46,sideHeight-46,11,null,gold,2)
+ rim(W,sideHeight)
+ return sets
+}
+
+// The three rims step down in size. Hole paths have one common radius.
+// Numbers run CLOCKWISE, so the figure at the top reads a backward shift.
+const pageSize={w:1240,h:1754},stock={
+ radii:[288,253,218],centres:[[333,476],[921,476],[342,1072]],path:181,hole:5.75
+}
+function paperMark(i,k){
+ const r=stock.radii[k],col=dye[k]
+ dot(0,0,r,col[0],carbon,2)
+ dot(0,0,r-3,null,ivory,1.5)
+ dot(0,0,r-30,carbon,gold,2)
+ for(let j=0;j<60;j++)group(0,0,()=>{
+  const y=-r+16
+  if(!j)tile(-10,y-10,20,21,3,saffron,carbon,1)
+  type(j,0,y+5,14,!j?carbon:milk,true,19)
+  rule(0,y+9,0,y+14,j%5?ivory:milk,j%5?1.2:2)
+ },1,j*one)
+ for(let t of Orbit.cuts[i]){
+  const [x,y]=where(t,stock.path)
+  dot(x,y,stock.hole+1.6,oak,gold,1)
+  dot(x,y,stock.hole,bulb)
+  dot(x,y,.85,oak)
+ }
+ dot(0,0,151,null,ivory,1.6)
+ for(let j=0;j<36;j++){
+  const [x,y]=where(j*60/36,146)
+  dot(x,y,j%3?1.7:3,mint)
+ }
+ moon(0,-82,.43,k===0?0:k===1?1:-1)
+ for(let d of [-1,1])moth(d*88,-6,.43,d*.66)
+ type('CLOCK   '+Orbit.names[i],0,68,19,white,true)
+ print(rimNames[k],0,103,29,ivory,'italic')
+ type(['I','II','III'][k],0,-14,14,ivory,true)
+ // The pin at the centre must not serve as a thirteenth aperture.
+ dot(0,0,8,white,oak,1.4);rule(0,-5,0,5,oak,1.5);rule(-5,0,5,0,oak,1.5)
+}
+function folded(i){
+ const {w,h}=pageSize
+ box(0,0,w,h,'#fff9e9')
+ print('Three Moons',620,86,62,carbon,'italic')
+ type('STILLPOINT   /   XXVIII        ·        CLOCK  '+Orbit.names[i]+'        ·        THE LANTERN SHEET',620,132,20,oak,true)
+ stock.centres.forEach(([x,y],k)=>group(x,y,()=>paperMark(i,k)))
+ for(let s of [-1,1])moth(620+s*487,80,.67,s*.3)
+ // Keep the fixed index in line with the twelve o'clock radius.
+ poly([333,179,321,155,345,155],claret)
+ print('One common pin',886,892,42,claret,'italic')
+ const lines=[
+  'Cut three circles to the outside edges.',
+  'Open the twelve white holes on each.',
+  'Stack Still, Coral, Jade. Faces up.',
+  'Pin the three crosses. Keep Still at 0.',
+  'At the top, read each coloured rim.',
+  'Turn Coral backwards to your number.',
+  'Leave Jade at 0. Count the lights.',
+  'Keep Coral still. Set Jade and count again.'
+ ]
+ lines.forEach((v,j)=>print(v,890,962+j*42,26,carbon,'',530))
+ rule(108,1362,1132,1362,oak,2)
+ print('A star must pass through every sheet.',620,1439,41,claret,'italic')
+ type('FIXED     /     CORAL     /     JADE',620,1504,20,carbon,true)
+ for(let j=0;j<2;j++){
+  const x=350+540*j
+  tile(x-243,1544,486,89,9,sand,carbon,2)
+  type(j?'THREE MOONS':'TWO MOONS',x-118,1597,19,oak,true)
+  for(let k=0;k<3;k++){
+   const u=x+18+79*k
+   rule(u-29,1607,u+29,1607,dye[k][0],2)
+   if(k===0||(!j&&k===2))type('0',u,1595,29,carbon,true)
+  }
+ }
+ print('Share only the two counts. Darkness counts as zero.',620,1701,29,carbon,'italic')
+}
+function mapXY(a,b){return [188+15*a,164+15*b]}
+function almanac(grid,a,b,showBest=true){
+ const w=1320,h=1248
+ plinth(w,h)
+ print('The book of turns',660,82,48,carbon,'italic')
+ type('NUMBER OF DIFFERENT PAIRS OF ANSWERS AMONG THE SIX CLOCKS',660,119,18,oak,true)
+ const colours=[null,'#ede0b8','#b8cbb4','#488885','#31557a','#6d3051',claret]
+ for(let j=0;j<60;j++){
+  const [x,y]=mapXY(j,j)
+  if(j%5===0){
+   type(j,x,148,16,claret,true);type(j,155,y+6,16,mermaid,true)
+  }
+  if(j===0){
+   type('CORAL   →',1171,153,19,claret,true)
+   type('JADE   ↓',105,189,19,mermaid,true)
+  }
+  for(let k=0;k<60;k++){
+   const [u,v]=mapXY(j,k),n=grid.scores[j][k]
+   box(u-7.5,v-7.5,15,15,colours[n])
+   if(n===6&&showBest)star(u,v,7,white)
+   if(j%5===0)rule(u-7,v-7,u-7,v+7,'#0f143333',.8)
+   if(k%5===0)rule(u-7,v-7,u+7,v-7,'#0f143333',.8)
+  }
+ }
+ const [x,y]=mapXY(a,b)
+ tile(x-10,y-10,20,20,2,null,carbon,5)
+ tile(x-10,y-10,20,20,2,null,saffron,2.2)
+ type('PAIRS',1178,381,18,carbon,true)
+ for(let j=1;j<=6;j++){
+  const y=368+j*59
+  tile(1139,y-20,78,42,3,colours[j],carbon,1.3)
+  type(j,1178,y+9,26,j<3?carbon:light,true)
+ }
+ print('Coral '+a+'     ·     Jade '+b+'     ·     '+grid.scores[a][b]+(grid.scores[a][b]===1?' distinct pair':' distinct pairs'),660,1126,35,carbon,'italic')
+ type('STARS MARK ALL '+grid.hist[6]+' WAYS TO TELL THE SIX CLOCKS APART',660,1181,21,oak,true)
+}
+function reportCard(i,a,b){
+ const r=Orbit.record(a,b).rows[i]
+ plinth(1320,986)
+ print('Three Moons',660,86,52,carbon,'italic')
+ type('STILLPOINT   /   XXVIII        ·        CLOCK  '+r.letter,660,129,19,oak,true)
+ for(let j=0;j<2;j++){
+  const x=355+610*j,counts=j?r.all:r.two
+  group(x,463,()=>face(i,a,b,j+2,'stack'),.62)
+  print((j?'Three':'Two')+' moons   ·   '+counts.length+(counts.length===1?' light':' lights'),x,805,36,carbon,'italic')
+  type(counts.length?'At  '+counts.join(' · '):'DARK',x,852,22,mermaid,true,584)
+ }
+ print('Coral '+a+'     /     Jade '+b+'     /     clocks still possible    '+r.tied.join('   '),660,925,30,oak,'italic')
+}
+
+// Run in this window only. Nothing about the player or the clock is retained.
+;(()=>{
+ const {names,mod,range,record,cuts}=Orbit
+ let i=0,a=4,b=17,depth=2,mode='open',pick=-1,active=1,printIndex=0
+ let drag=null,flight=0,grid=null,deal=null,t=0
+ const say=(id,v)=>$(id).textContent=v
+ const board=(id,draw)=>{
+  const old=C;C=$(id).getContext('2d')
+  try{C.setTransform(1.5,0,0,1.5,0,0);C.lineJoin=C.lineCap='round';draw()}finally{C=old}
+ }
+ function button(parent,id,label,fn){
+  const n=document.createElement('button')
+  n.id=id;n.textContent=label;n.onclick=fn;parent.append(n);return n
+ }
+ const pressed=(id,is)=>$(id).setAttribute('aria-pressed',String(is))
+ const labels=['Still','Coral','Jade']
+ const caption=()=> 'Coral '+a+' · Jade '+b
+ const lights=l=>l+(l===1?' light':' lights')
+ const pairText=r=>r.pair.map(lights).join(' then ')
+ const join=list=>list.join(' · ')
+ function beam(){
+  board('plate',()=>turntable(i,a,b,depth,mode,pick,t,active))
+ }
+ function peep(){
+  const view=pick<0?[]:Orbit.inspect(i,a,b,pick)
+  for(let v of cuts[i])pressed('hole'+v,v===pick)
+  $('release').disabled=pick===-1
+  let hint='Pale blue circles will follow your hole.'
+  if(view.length){
+   const visible=view.slice(0,depth)
+   hint=visible.map((r,j)=>labels[j]+' '+r.old+' '+(r.punch?'open':'closed')).join('   ·   ')+'. '+
+     (visible.every(v=>v.punch)?'A light gets through.':'Dark.')+(depth===2?' Jade is off.':'')
+  }
+  say('reading',hint)
+ }
+ function chooseClock(j){
+  stop();i=j;pick=-1
+  $('peep').replaceChildren()
+  for(let v of cuts[i])button($('peep'),'hole'+v,v,()=>{stop();pick=v;peep();beam()})
+  if($('detail').open)pick=cuts[i][0]
+  refresh()
+ }
+ function paintChart(){
+  if(!$('drawer').open)return
+  if(!grid){
+   grid=Orbit.grid()
+   grid.scores.forEach((col,x)=>col.forEach((n,y)=>{
+    if(n===6)button($('stars'),'star'+x+'-'+y,x+' / '+y,()=>setBoth(x,y))
+   }))
+  }
+  board('chart',()=>almanac(grid,a,b))
+  const n=grid.scores[a][b],w=grid.scores[a].filter(x=>x===6).length
+  say('where',caption()+' · '+n+(n===1?' distinct pair':' distinct pairs')+' out of six.')
+  say('why',w?'At this first turn, '+w+' settings of Jade separate all six clocks.':'With Coral at '+a+', even the best setting of Jade leaves a tie. You can get '+Math.max(...grid.scores[a])+' different pairs at most.')
+  for(const n of $('stars').children)pressed(n.id,n.id==='star'+a+'-'+b)
+ }
+ function showScore(rec){
+  for(let r of rec.rows){
+   const row=$('row'+r.letter)
+   row.classList.toggle('chosen',i===r.i)
+   pressed('inspect'+r.letter,i===r.i)
+   row.cells[1].textContent=r.pair[0]
+   row.cells[2].textContent=r.pair[1]
+   row.cells[3].textContent=join(r.tied.filter(l=>l!==r.letter))||'—'
+  }
+  say('verdict',rec.ok?'Six distinct pairs. Any clock can be named with these turns.':rec.distinct===1?'One pair for all six clocks.':rec.distinct+' different pairs. Still tied in '+rec.groups.filter(v=>v.length>1).map(join).join(' and ')+'.')
+  say('pairLabel','Clock '+names[i]+'   /   '+caption())
+  $('sideBySide').replaceChildren(paper(()=>reportCard(i,a,b),1320,986,1))
+  $('sideBySide').setAttribute('aria-label',pairText(rec.rows[i])+' for clock '+names[i]+' at '+caption())
+ }
+ function refresh(tick=false){
+  const rec=record(a,b),r=rec.rows[i]
+  for(let j=0;j<6;j++)pressed('clock'+names[j],j===i)
+  for(let k of ['open','stack'])pressed(k,k===mode)
+  pressed('two',depth===2);pressed('three',depth===3)
+  for(let k of ['a','b']){
+   const v=k==='a'?a:b
+   $(k).value=v;$('set'+k.toUpperCase()).value=v
+   say('pos'+k.toUpperCase(),v+(k==='b'&&depth===2?' · waiting':''))
+  }
+  say('picture',mode==='open'?'Follow a ray from the centre out. The tracks are spread apart so you can see the holes.':'Now the holes are on the same circle. Light gets through only when all the holes line up.')
+  const meter='Clock '+r.letter+' · '+(depth===2?lights(r.two.length):pairText(r))
+  say('meter',meter)
+  scene.setAttribute('aria-label',depth+' discs. '+meter+'. Light at '+(join(depth===2?r.two:r.all)||'no positions')+'.')
+  beam();peep()
+  if(!tick){
+   showScore(rec);paintChart()
+   if(!deal)drawDeal()
+  }
+ }
+ function stop(){
+  if(!flight)return
+  cancelAnimationFrame(flight);flight=0
+  say('sweep','One turn');$('meter').setAttribute('aria-live','polite')
+  refresh()
+ }
+ function setBoth(x,y){stop();a=x;b=y;depth=3;active=2;refresh()}
+ function turn(k,v){
+  stop();active=k
+  if(k===1)a=mod(v)
+  else{depth=3;b=mod(v)}
+  refresh()
+ }
+ function sweep(){
+  if(flight){stop();return}
+  const target=active,start=target===1?a:b
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  let last=-1,began=performance.now()
+  $('meter').setAttribute('aria-live','off')
+  say('sweep','Pause')
+  function tick(now){
+   const n=Math.min(60,Math.max(0,Math.floor((now-began)/(reduced?165:115))))
+   if(n!==last){
+    last=n
+    if(target===1)a=mod(start+n);else b=mod(start+n)
+    t=n/8;refresh(true)
+   }
+   if(n===60){t=0;stop()}else flight=requestAnimationFrame(tick)
+  }
+  flight=requestAnimationFrame(tick)
+ }
+ const position=(canvas,e,h)=>{
+  const r=canvas.getBoundingClientRect()
+  return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*h/r.height]
+ }
+ const polar=e=>{
+  const [x,y]=position(scene,e,H)
+  return [Math.atan2(x-hub.x,hub.y-y),Math.hypot(x-hub.x,y-hub.y)]
+ }
+ scene.onpointerdown=e=>{
+  if(drag||e.button!==0)return
+  const [angle,r]=polar(e)
+  if(r>366||r<(depth===2?267:198))return
+  stop();active=depth===3&&r<296?2:1
+  drag={angle,start:active===1?a:b,id:e.pointerId}
+  scene.setPointerCapture(e.pointerId);scene.classList.add('drag');beam()
+ }
+ scene.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  const [angle,r]=polar(e)
+  if(r<80)return
+  const n=phaseOf(drag.start-(angle-drag.angle)/one)
+  if(n===(active===1?a:b))return
+  if(active===1)a=n;else b=n
+  refresh(true)
+ }
+ scene.onlostpointercapture=e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  drag=null;scene.classList.remove('drag');refresh()
+ }
+ for(let [j,k] of ['a','b'].entries()){
+  $(k).oninput=()=>turn(j+1,+$(k).value)
+  for(let s of [0,1])$(k+s).onclick=()=>turn(j+1,+$(k).value+(s?1:-1))
+  const f=$('set'+k.toUpperCase())
+  f.onchange=()=>{
+   if(!f.value||!f.validity.valid){f.value=j?b:a;return}
+   setBoth(j?a:+f.value,j?+f.value:b)
+  }
+  f.onkeydown=e=>{if(e.key==='Enter')f.blur()}
+ }
+ $('mix').onclick=()=>setBoth(Math.floor(60*Math.random()),Math.floor(60*Math.random()))
+ $('release').onclick=()=>{pick=-1;peep();beam()}
+ $('detail').ontoggle=()=>{
+  stop()
+  pick=$('detail').open?cuts[i][0]:-1;peep();beam()
+ }
+ for(let k of ['open','stack'])$(k).onclick=()=>{stop();mode=k;refresh()}
+ $('two').onclick=()=>{stop();depth=2;active=1;refresh()}
+ $('three').onclick=()=>{stop();depth=3;active=2;refresh()}
+ $('sweep').onclick=sweep
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ document.addEventListener('focusin',e=>{if(e.target!==$('sweep'))stop()})
+ window.addEventListener('scroll',()=>{
+  const r=scene.getBoundingClientRect();if(flight&&(r.bottom<0||r.top>innerHeight))stop()
+ },{passive:true})
+ $('drawer').ontoggle=paintChart
+ $('chart').onclick=e=>{
+  const [x,y]=position($('chart'),e,1248),u=Math.round((x-188)/15),v=Math.round((y-164)/15)
+  if(u>=0&&u<60&&v>=0&&v<60)setBoth(u,v)
+ }
+ $('chart').onkeydown=e=>{
+  const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key]
+  if(d){e.preventDefault();setBoth(mod(a+d[0]),mod(b+d[1]))}
+ }
+ $('openTable').onclick=()=>{$('counter').scrollIntoView();$('setA').focus({preventScroll:true})}
+ // A serving keeps its own pair of turns even while the player experiments.
+ let trip=0
+ const selected=new Set()
+ function land(){
+  if(trip)cancelAnimationFrame(trip)
+  trip=0;say('cross','Sail once more')
+  if(deal&&!$('last').hidden)board('pass',()=>passage(deal.row.i,deal.a,deal.b))
+ }
+ function sail(){
+  const begin=performance.now()
+  say('cross','Arrive now')
+  function move(now){
+   const f=Math.max(0,(now-begin)/8000)
+   if(f>=1)return land()
+   board('pass',()=>passage(deal.row.i,deal.a,deal.b,f))
+   trip=requestAnimationFrame(move)
+  }
+  trip=requestAnimationFrame(move)
+ }
+ function curtain(){
+  const r=deal.row
+  const s='On the left, all twelve holes of clock '+r.letter+'. In the middle, '+(r.two.length?'light at '+join(r.two):'darkness')+' after Coral. On the right, '+(r.all.length?'light at '+join(r.all):'darkness')+' with Jade. Read each sky clockwise from the top.'
+  say('haloNote',s)
+  $('pass').setAttribute('aria-label','The cat sails home under three moons. '+s)
+  $('last').hidden=false
+  land()
+  $('last').scrollIntoView({block:'nearest'})
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)sail()
+ }
+ $('cross').onclick=()=>trip?land():sail()
+ $('postcard').onclick=()=>savePaper(()=>passage(deal.row.i,deal.a,deal.b),W,sideHeight,2,'Last ferry - '+deal.row.letter+' - '+deal.a+' and '+deal.b)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&trip)land()})
+
+ function letters(){
+  for(let l of names){
+   pressed('guess'+l,selected.has(l));$('guess'+l).disabled=!deal
+  }
+  $('judge').disabled=!deal||!selected.size
+  for(let id of ['again','glassPrint','show'])$(id).disabled=!deal
+  if(!$('last').hidden){$('last').hidden=true;land()}
+  say('reply','')
+ }
+ function drawDeal(){
+  board('milk',()=>stage(deal?.row.pair,deal?.a??a,deal?.b??b))
+  let s=deal?'Served at Coral '+deal.a+' and Jade '+deal.b+'. '+pairText(deal.row)+'.':'Next serving at '+caption()+'.'
+  say('receipt',s);$('milk').setAttribute('aria-label',s)
+ }
+ $('serve').onclick=()=>{
+  stop()
+  const rec=record(a,b),row=rec.rows[Math.floor(Math.random()*6)]
+  $('last').hidden=true;land()
+  deal={a,b,row}
+  selected.clear();letters();drawDeal()
+  say('serve','Ask for another clock')
+  $('secretTable').open=false
+  const t=$('tickets');t.replaceChildren()
+  for(let r of rec.rows){
+   const line=document.createElement('p')
+   line.textContent=r.letter+'   /   '+pairText(r)+'.'
+   t.append(line)
+  }
+ }
+ $('again').onclick=()=>{setBoth(deal.a,deal.b);$('openTable').click()}
+ $('show').onclick=()=>{$('secretTable').open=true;$('secretTable').scrollIntoView({block:'nearest'})}
+ $('judge').onclick=()=>{
+  const r=deal.row
+  if([...selected].some(l=>!r.tied.includes(l))){
+   say('reply','At least one of your clocks gives different counts. Try those turns again.');return
+  }
+  if(selected.size<r.tied.length){
+   say('reply','Those letters fit. There is still a clock you haven’t named.');return
+  }
+  curtain()
+  say('reply',selected.size===1?'Only '+r.letter+' fits. The cat lifts the curtain. You can see the last ferry.':
+   'Exactly '+join(r.tied)+' fit. The cat chose '+r.letter+'. Nothing on the saucers could tell you which.')
+ }
+ function sheet(j){
+  printIndex=j
+  for(let l of names)pressed('paper'+l,names[j]===l)
+  const preview=paper(()=>folded(j),pageSize.w,pageSize.h,1)
+  preview.setAttribute('aria-label','Three cut-out discs for clock '+names[j]);preview.setAttribute('role','img')
+  $('pattern').replaceChildren(preview)
+ }
+ for(let [j,l] of names.entries()){
+  button($('copies'),'clock'+l,l,()=>chooseClock(j))
+  const tr=$('score').insertRow();tr.id='row'+l
+  button(tr.insertCell(),'inspect'+l,l,()=>chooseClock(j))
+  for(let y of [1,2,3])tr.insertCell()
+  const src=document.createElement('p')
+  src.textContent=l+'   /   '+join(cuts[j])
+  $('sources').append(src)
+  button($('answers'),'guess'+l,l,()=>{
+   if(selected.has(l))selected.delete(l);else selected.add(l)
+   letters()
+  })
+  button($('paperClocks'),'paper'+l,l,()=>sheet(j))
+ }
+ $('save').onclick=()=>{
+  stop()
+  savePaper(()=>turntable(i,a,b,depth,mode,pick,t,active),W,H,2,'Three Moons - '+names[i]+' - '+a+(depth===3?' and '+b:''))
+ }
+ $('sheet').onclick=()=>savePaper(()=>folded(printIndex),pageSize.w,pageSize.h,2,'Lantern sheet - '+names[printIndex])
+ $('keep').onclick=()=>savePaper(()=>reportCard(i,a,b),1320,986,2,'Two readings - '+names[i]+' - '+a+' and '+b)
+ $('glassPrint').onclick=()=>savePaper(()=>stage(deal.row.pair,deal.a,deal.b),W,sideHeight,2,'The saucers - '+deal.a+' and '+deal.b)
+ $('keepMap').onclick=()=>savePaper(()=>almanac(grid,a,b),1320,1248,2,'The book of turns - '+a+' and '+b)
+ letters();sheet(0);chooseClock(0)
+})()
+</script></body></html>

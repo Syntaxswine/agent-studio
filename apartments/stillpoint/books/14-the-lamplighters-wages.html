@@ -1,0 +1,1471 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>The Lamplighter’s Wages · Stillpoint XIV</title><style>:root{background:#0c1526;color:#ffedca;font:17px/1.4 Georgia,Cambria,serif;color-scheme:dark;--ink:#171731;--fern:#9fe6d8;--white:#ffedca;--sun:#ffbe71}
+*{box-sizing:border-box}
+body,h1,h2,p,form{margin:0}
+body{background:radial-gradient(ellipse at 35% 30%,#29375a,transparent 75%);min-height:100vh}
+main{width:min(95%,1230px);padding:18px 6px 10px;margin:auto}
+header,.row,footer{display:flex;justify-content:space-between;gap:9px;align-items:center}
+header{margin-bottom:16px}
+h1,h2,h3{font-weight:400;line-height:1.15}
+h1{font-size:clamp(27px,4.6vw,47px);letter-spacing:-.03em}
+h2{font-size:26px}
+small,#detail,#status,#invitation,footer span,#exposure,.count button,#proof label{font:14px/1.4 system-ui,sans-serif}
+small{display:block;font-weight:650;text-transform:uppercase;letter-spacing:.26em;font-size:11px;color:var(--sun);margin:0 0 4px}
+button{border:1px solid #6a7d94;border-radius:28px;font:inherit;background:#15293e;color:var(--white);min-height:41px;min-width:41px;padding:6px 16px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.61;cursor:default}
+button:hover:enabled{background-color:#315171;color:#fff}
+button[aria-pressed=true],#seal,#pay{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+#seal:disabled{background:#273951;border-color:#75879a;color:#d9eef8}
+#seal:enabled:hover,#pay:hover{background-color:var(--white)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.spread{display:grid;grid-template-columns:1fr minmax(390px,35%);gap:min(3vw,32px);align-items:start}
+#stage{position:sticky;top:12px;text-align:center}
+canvas{display:block;width:100%;height:auto}
+#plate{max-width:max(500px,calc(110svh - 219px));margin:auto;touch-action:pan-y;cursor:crosshair;border-radius:4%}
+.views{display:flex;justify-content:center;margin:11px auto}
+.views button:first-child{border-radius:30px 0 0 30px}
+.views button+button{border-radius:0 30px 30px 0}
+#touch{color:#b4c7dd;font-style:italic;max-width:520px;margin:auto}
+#desk{text-align:center}
+article{background:var(--white);color:var(--ink);border-radius:19px;border:4px double #ad6f50;padding:14px 17px 12px}
+article small{color:#92333d}
+#words{font-size:18px;line-height:1.27;min-height:3.8em;margin:8px 0;text-wrap:pretty}
+#stamps{margin-top:10px;gap:5px}
+#stamps button{border:1px dashed #9e6350;min-width:0;color:#792536;background:none;font:bold 23px/1.2 Georgia;width:13.6%;padding:0;aspect-ratio:1;border-radius:50%}
+#stamps button.kept{background:#922a38;color:#fff1c9;border:3px double var(--white);outline:1px solid #922a38}
+#stamps button:hover{background-color:#1b5360;color:var(--white)}
+#stamps button:focus-visible,#stamps button.wanted{outline:3px solid #196776;outline-offset:2px}
+#invitation{color:#77332b;margin-top:9px}
+#pay{margin-top:8px;border:1px solid #6d2e2e}
+#exposure{display:grid;grid-template-columns:auto minmax(0,1fr) 34px;gap:4px 12px;align-items:center;text-align:left;font-size:15px;margin:14px 2px 9px}
+label,input{cursor:pointer}
+input{accent-color:var(--sun);vertical-align:middle}
+input[type=range]{height:26px;width:100%;margin:0}
+input[type=checkbox]{width:19px;height:19px;margin:0 5px 2px}
+output{text-align:right;color:var(--sun);font-variant-numeric:tabular-nums}
+#less,#more{padding-inline:6px;font-size:20px}
+#go{min-width:101px}
+#slice{cursor:crosshair;margin-bottom:12px}
+#proof .row{justify-content:center;gap:14px}
+#proof button{padding-inline:11px}
+#meter{margin-bottom:10px}
+#law{color:var(--sun)}
+#lens h2{font-size:23px}
+@media(max-width:390px){#proof .row{gap:6px}#proof button{font-size:15px;padding-inline:9px}}
+.count{margin:13px 0}
+.count button{font-weight:bold}
+#detail{min-height:2.8em;margin:7px auto 0;color:#c2dae1}
+footer{padding:21px 0 5px;justify-content:center;flex-wrap:wrap;margin-top:20px;border-top:1px solid #5b6375}
+#status,footer span{color:#b4c7dd;text-align:center;margin:6px}
+dialog{max-width:min(690px,94vw);border:1px solid #678098;background:#122036;color:var(--white);border-radius:16px;padding:22px}
+dialog::backdrop{background:#040a19cd}
+dialog h2{padding-top:7px;color:var(--sun)}
+dialog h3{color:var(--fern);margin:1em 0 .57em}
+dialog p{margin:.9em auto}
+dialog form:first-child{float:right;position:sticky;top:0}
+#money{justify-content:center;flex-wrap:wrap;margin:16px 0}
+#envelope{text-align:center}
+#finale{border-radius:13px}
+#letter{margin:4px 0 0}
+@media(max-width:990px){
+ .spread{grid-template-columns:1fr 360px;gap:14px}
+ article{padding-inline:11px}
+ .mov button{padding-inline:10px}
+ #words{font-size:17px}
+}
+@media(max-width:799px){
+ main{width:min(100%,576px);padding:7px 9px}
+ header{margin-bottom:10px}
+ h1{font-size:clamp(24px,5.5vw,32px)}
+ header button{font-size:14px;padding:5px 10px}
+ .spread{display:flex;flex-direction:column;gap:8px}
+ #desk,#stage{display:contents}
+ #plate{max-width:min(100%,56svh)}
+ #glass,#proof,#exposure,article,.count,.mov{width:100%}
+ #glass{order:0}
+ #touch{display:none}
+ .views{margin:7px auto 2px}
+ .views button,.mov button{font-size:16px;min-height:38px}
+ .count{order:1;margin:0}
+ article{order:2;padding:10px}
+ #words{min-height:0}
+ #stamps button{max-width:51px}
+ #exposure{order:3;margin:3px 0}
+ .mov{order:4;margin:3px 0}
+ #proof{order:5}
+ footer{margin-top:9px}
+ @media(min-height:700px){
+  html{scroll-padding-top:51svh}
+  #glass{position:sticky;top:0;background:#0e182b;z-index:2;padding:4px 0}
+  #plate{max-width:min(95%,44svh)}
+ }
+}
+@media(max-width:410px){
+ .mov{gap:4px}
+ .mov button{padding-inline:6px}
+ h2{font-size:22px}
+ #go{min-width:76px}
+ #less,#more{min-width:35px}
+ .count button{padding-inline:10px}
+ dialog{padding:13px}
+ header button{max-width:72px}
+}
+#wind{background:#943440;border-color:#f9a36c}
+#wind:hover{background:#ae454a}
+#spinner{width:min(92%,600px);text-align:center}
+#dial{max-width:50svh;margin:0 auto 5px}
+#spinner .row{justify-content:center}
+#spinner p{margin:11px 0}
+#spinner h2{font-size:23px}
+#numbers{color:var(--sun)}
+#spinner #reverse,#spinner #onward{padding:4px;font-size:25px}
+#margin{max-width:min(94vw,624px)}
+#margin h2{font-size:22px}
+#margin p{margin:9px 0}
+#watchLow{display:flex;align-items:center;gap:14px;white-space:nowrap;margin:9px 0}
+#margin #bubble{max-width:380px;margin:auto}
+#low,#gap{text-align:center;color:var(--sun)}
+#bird{background:var(--white);color:var(--ink)}
+#message{min-height:2.8em}
+</style>
+<main>
+<header><div><small>Stillpoint &nbsp; ✦ &nbsp; XIV</small><h1>The Lamplighter’s Wages</h1></div>
+<button id="help">How to play</button></header>
+<div class="spread">
+<div id="stage">
+ <div id="glass">
+  <canvas id="plate" width="1680" height="1512" role="img" tabindex="0" aria-label="The view from the quay"></canvas>
+  <div class="views"><button id="bank">The quay</button><button id="tide">A whole turn</button></div>
+ </div>
+ <p id="touch"></p>
+</div>
+<div id="desk">
+ <article>
+  <small id="part">The wage book</small>
+  <div id="say"><h2 id="title"></h2><p id="words"></p></div>
+  <div id="stamps" class="row"></div>
+  <p id="invitation">Choose an empty space for a clue.</p>
+  <button id="pay" hidden>Pay Nell</button>
+ </article>
+ <div id="exposure">
+  <label for="w">Wave</label><input id="w" type="range" min="0" max="10"><output for="w"></output>
+  <label for="e">Eye</label><input id="e" type="range" min="0" max="16"><output for="e"></output>
+  <label for="i">Tick</label><input id="i" type="range" min="0" max="239"><output for="i"></output>
+ </div>
+ <div class="row mov">
+  <button id="less" aria-label="One tick back">−</button>
+  <button id="go">Turn once</button>
+  <button id="more" aria-label="One tick on">+</button>
+  <button id="skip">Next count</button>
+ </div>
+ <div class="count row"><h2 id="howMany"></h2><button id="seal">Stamp slip</button></div>
+ <div id="proof">
+  <canvas id="slice" width="1680" height="588" role="img" aria-label="A section through the quay and lamp"></canvas>
+  <div class="row"><button id="single">Follow a light</button>
+  <button id="measure">Measure</button><label><input type="checkbox" id="ghost"> Blocked</label></div>
+  <p id="detail"></p>
+ </div>
+</div>
+</div>
+<footer><button id="wind">The Night Dial</button>
+ <button id="post">Keep the view</button><button id="thread">Keep a whole turn</button><button id="slips">Print the slips</button>
+ <span>PNG · here on your device</span>
+</footer><p id="status" role="status"></p>
+</main>
+<dialog id="spinner">
+ <form method="dialog"><button>Close</button></form>
+ <h2>The Night Dial</h2>
+ <p id="numbers"></p>
+ <canvas id="dial" width="1240" height="1240" role="img" aria-label="Two paper wheels with glints shining through the notch"></canvas>
+ <div class="row"><button id="reverse" aria-label="Previous column">‹</button>
+ <input id="crank" aria-label="Column of the wheel" type="range" min="0" max="59">
+ <button id="onward" aria-label="Next column">›</button></div>
+ <p>The wheel starts where you were looking. Each click moves four ticks along. Watch the lights in the notch above the pin.</p>
+ <div class="row"><button id="cut">Keep the cut-out</button><button id="there">Go to this tick</button></div>
+</dialog>
+<dialog id="lens">
+ <form method="dialog"><button>Close</button></form>
+ <h2>The watch glass</h2>
+ <p id="reading"></p>
+ <canvas id="meter" width="1280" height="920" role="img" aria-label="Two equal angles at the chosen reflection"></canvas>
+ <div class="row"><button id="previous">‹ Previous</button><button id="forward">Next ›</button></div>
+ <p id="law"></p>
+ <p>Gold comes from the lamp. Orange goes to the eye. The broken white line just touches the water. The green line stands square to it. Measure on either side of the green.</p>
+</dialog>
+<dialog id="info">
+ <form method="dialog"><button>Close</button></form>
+ <h2>The night clerk’s notes</h2>
+ <h3>Six slips for one evening</h3>
+ <p>Count the reflections of Nell’s lamp in the middle of the water. Press Stamp slip to keep that count. Find all six different counts and you get to pay her. Each slip holds the first view you stamped for it.</p>
+ <p>Choose a number in the book. A blank space takes you close and gives you a clue. A stamped one takes you back to the moment you found it. The three numbers on a slip record the Wave, Eye and Tick. Use those settings to call it back another evening.</p>
+ <h3>Turn the water</h3>
+ <p>Wave sets the size of the swell. Eye numbers count steps from zero on the lowest step. Eye moves you up the steps. Tick rolls the wave to the right, a wavelength in 240 ticks. Next count runs ahead to the first tick with a different count. Some turns hold steady. With reduced motion on, turn the water a quarter at a time.</p>
+ <p>Try A whole turn. The threads show where the reflections appear as the wave moves, measured down from the horizontal at your eye. The bars count clear paths. Drag through time. Two threads can meet between ticks. The next time you look, both lights may be gone.</p>
+ <p>Touch the painting or the section to follow one light. Follow a light also steps through them, from the far shore towards you. Measure opens a watch glass at the bounce. With the picture focused use left and right for time and up and down for lights.</p>
+ <h3>A piece of sea cut very thin</h3>
+ <p>The section has the same scale up and across. A point lamp stands at 4, the eye 16 away on the other side, at heights from 1.2 to 4.4. The water is a single cosine with wavelength 4. The eleven amplitudes are 0, .025, .045, .07, .09, .115, .15, .20, .25, .30 and .35.</p>
+ <p>Every clear path makes equal angles with the normal, the line square to the water at the bounce. Gold and orange distinguish opposite crossings of the equal-angle condition. Press Blocked to see the pink paths that satisfy the same rule but run into a wave. A cross marks where the wave sticks furthest through the line.</p>
+ <p>We count clear paths, even if they look like a single sparkle. The middle vertical in the painting uses the calculated angles. The rest of the town and the spreading gold are scenery. There’s one strip of water, one bounce and one lamp. There is no calculation of brightness.</p>
+ <h3>Where is two?</h3>
+ <p>I tried all 44,880 settings along the clerk’s steps. No slip for two. I can only answer for these particular steps, waves and ticks.</p>
+ <h3>For your coat pocket</h3>
+ <p>Keep the view makes an illustrated card. Keep a whole turn makes a print of the threads. Print the slips gives you a sheet of the views you’ve stamped. Cut on the thin rules. The Night Dial lets you turn a wheel made from every fourth tick of your wave. Keep the cut-out prints both circles on one sheet. The book keeps nothing when you close it.</p>
+ <form method="dialog"><button>Back to the water</button></form>
+</dialog>
+<dialog id="envelope">
+ <form method="dialog"><button>Close</button></form>
+ <h2>A penny a light</h2>
+ <p>You saw one flame and as many as seven reflections at a time. Your six slips add up to twenty-six. What goes in the envelope?</p>
+ <div id="money" class="row"></div>
+ <canvas id="finale" width="1460" height="740" role="img" aria-label="The lamplighter’s envelope"></canvas>
+ <p id="end"></p>
+ <button id="letter">Keep the envelope</button>
+ <button id="bird" hidden>A note on the back</button>
+</dialog>
+<dialog id="margin">
+ <form method="dialog"><button>Close</button></form>
+ <h2>The heron’s account</h2>
+ <p id="message"></p>
+ <canvas id="lowSide" width="1680" height="588" aria-label="The section at Wave 6 and Tick 50"></canvas>
+ <div id="watchLow"><label for="neck">Lower the eye</label><input id="neck" type="range" min="0" max="40" step="1"></div>
+ <p id="low"></p>
+ <canvas id="bubble" width="980" height="584" aria-label="A close view of the middle path near a wave crest"></canvas>
+ <p id="gap"></p>
+ <p>Wave 6, tick 50. Hold the wave still. Look at the middle ray on its way to the eye. The close view shows where it comes nearest the next crest. The ordinary steps end at 1.20. The heron can reach lower.</p>
+ <button id="lowPrint">Keep the note</button>
+</dialog>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+// One vertical strip. A still eye at (16,eye), a point lamp at (0,4).
+// h measures height above the still-water datum. Only one bounce is allowed.
+const Sound=(()=>{
+ const T=2*Math.PI,k=T/4,deg=360/T
+ const {sin,cos,atan,atan2,hypot,abs,min,max}=Math
+ const winds=[0,.025,.045,.07,.09,.115,.15,.20,.25,.30,.35]
+ const eyes=Array.from({length:17},(_,i)=>1.2+.2*i)
+ const steps=240
+ function cut(a,y,t){
+  const phase=T*t,ak=a*k
+  const h=x=>a*cos(k*x-phase),s=x=>-ak*sin(k*x-phase)
+  // A ray arrives from the left at angle i, leaves to the right at angle o.
+  // Specular reflection means i+o=2b, b the angle of the local surface.
+  function g(x){
+   const u=k*x-phase,z=a*cos(u)
+   return atan2(z-4,x)+atan2(y-z,16-x)-2*atan(-ak*sin(u))
+  }
+  function slope(x){
+   const z=h(x),m=s(x),j=16-x,p=4-z,q=y-z
+   return (p+x*m)/(x*x+p*p)+(q-j*m)/(j*j+q*q)+2*k*k*z/(1+m*m)
+  }
+  // The maximum second derivative of each sight angle is bounded by
+  // acceleration/r + (speed/r)^2, from the imaginary part of (log w)''.
+  // Use the smaller vertical gap as r. The slope-angle term uses |atan''| < 1.
+  const r=min(y,4)-a,acc=a*k*k
+  const bound=2*(acc/r+(1+ak*ak)/(r*r)+acc*k+acc*acc)+1e-8
+  // Check every extremum of the ray's clearance on the open segment.
+  function obstruction(x,z,X,Z){
+   const m=(Z-z)/(X-x)
+   if(!a||abs(m)>=ak)return null
+   const v=Math.asin(-m/ak)
+   let lowest=0,at=null
+   // Only the positive-cosine roots can be minima of clearance.
+   for(let j=-1;j<=5;j++){
+    const u=(v+phase+j*T)/k
+    if(u<=min(x,X)||u>=max(x,X))continue
+    const gap=z+(u-x)*m-h(u)
+    if(gap<lowest){lowest=gap;at=u}
+   }
+   return lowest< -1e-10?at:null
+  }
+  const rays=[],buried=[],doubt=[]
+  function solve(x){
+   const z=h(x),m=s(x)
+   const b=atan(m),i=atan2(z-4,x),o=atan2(y-z,16-x)
+   const left=obstruction(x,z,0,4),right=obstruction(x,z,16,y)
+   const result={x,z,m,incoming:i*deg,beta:o*deg,tilt:b*deg,
+    normal:90-(o-b)*deg,walk:hypot(z-4,x)+hypot(y-z,16-x),
+    sense:Math.sign(slope(x)),left,right}
+   ;(left!==null||right!==null?buried:rays).push(result)
+  }
+  function inspect(lo,hi){
+   const mid=(lo+hi)/2,w=(hi-lo)/2,g0=g(mid),g1=abs(slope(mid))
+   if(abs(g0)>w*(g1+.5*bound*w)+1e-13)return
+   if(g1<=bound*w+1e-13){
+    if(w<1e-10){doubt.push(mid);return}
+    inspect(lo,mid);inspect(mid,hi);return
+   }
+   const negative=g(lo)<0
+   if(negative===(g(hi)<0))return
+   for(let j=0;j<42;j++){
+    const x=(lo+hi)*.5
+    if((g(x)<0)===negative)lo=x
+    else hi=x
+   }
+   solve((lo+hi)/2)
+  }
+  inspect(0,16)
+  return {a,y,t,h,s,g,slope,rays,buried,doubt}
+ }
+ function get(w,e,i){return cut(winds[w],eyes[e],i/steps)}
+ return {winds,eyes,cut,get,steps}
+})()
+if(typeof module!=='undefined')module.exports=Sound
+
+// Stage scenery. The only calibrated strip of the view is the middle vertical.
+const W=840,H=756,U=T,K=7.05,level=192,R=Sound
+const ink='#0e132b',brine='#123953',sky='#816183',violet='#312440',spice='#ac4141',mist='#d5937f',water='#198189',peach='#f69264',glow='#ffaf4e',lemon='#ffeb91',foam='#a6e3c5',paperTone='#fff0c6',blue='#236283',mint='#59b5a8',velvet='#721e3c'
+const heightOf=b=>level+b*K
+const lampAt=y=>heightOf(Math.atan((y-4)/16)*180/PI)
+const baseAt=y=>heightOf(Math.atan(y/16)*180/PI)
+function sweep(a,fn){group(0,0,fn,1,a)}
+function round(r,f,s,t){dot(0,0,r,f,s,t)}
+function lamp(){
+ halo(0,0,61,'#ffb13650')
+ path('M-17 -25L-11 14H12L18 -25Z',glow,ink,4)
+ path('M-9 -21L-5 11H5L10 -21Z',lemon,ink,2.3)
+ poly([-23,-24,0,-42,23,-24],ink)
+ path('M-15 -28L0 -41L10 -28Z',spice)
+ tile(-15,13,30,6,2,ink)
+ dot(0,20,3.2,gold,ink,2);dot(0,-41,5,gold,ink,2)
+ halo(0,0,46,'#ffd834c5');star(0,0,29,lemon,1.49)
+ star(0,0,17,'#ffffe8');dot(0,0,6,'#fffee9')
+}
+function tender(){
+ // Heavy boots, felt coat, long reaching hand
+ path('M-24 -35L-23 -9L-29 -4V0H-6L-3 -5L-13 -9L-7 -36ZM0 -35L9 -8L6 -3V0H33L31 -6L20 -9L17 -41Z',ink)
+ path('M-33 -87Q-13 -118 7 -101Q21 -91 27 -37L22 -19Q-20 -14 -46 -29Q-30 -47 -33 -87Z',vgrad(-110,-20,peach,fire,'#b12731'),ink,3)
+ path('M-24 -96Q-12 -83 -18 -30L-36 -33L-25 -60Z',spice)
+ path('M-37 -40Q-11 -28 21 -30M6 -78L15 -33',null,ink,2)
+ path('M-9 -64L5 -65L4 -48L-7 -49Z',spice,ink,1.5)
+ for(let i=0;i<3;i++)dot(11+i*2,-62+11*i,2,gold)
+ path('M-8 -122Q-2 -135 15 -132Q30 -126 29 -113L35 -106L29 -104Q27 -90 8 -95L-7 -101Z',ivory,ink,2.4)
+ path('M-6 -125Q-18 -119 -11 -101L-1 -92L12 -100L15 -124Z',ink)
+ dot(23,-114,1.8,ink);dot(17,-108,3,peach)
+ path('M21 -101L27 -101M18 -119L24 -120',null,ink,1.7)
+ path('M-2 -96Q-50 -113 -74 -88Q-96 -76 -116 -94Q-106 -61 -59 -76L-12 -85Z',gold,ink,2)
+ tile(-22,-100,38,13,6,gold,ink,2)
+ for(let i=-18;i<12;i+=7)rule(i,-99,i+3,-89,spice,2)
+ path('M-14 -119Q-20 -143 1 -148Q17 -150 26 -128L-2 -119Z',water,ink,2.7)
+ path('M-11 -132Q1 -139 29 -130L37 -126Q15 -124 -11 -118Z',ink)
+ dot(-5,-147,5,gold,ink,1.8)
+ path('M-17 -78Q-9 -95 14 -78L44 -96L51 -82L15 -58L-8 -60',spice,ink,2.5)
+ path('M-14 -72Q-5 -96 12 -79L43 -97L49 -87L13 -65L-3 -65Z',fire)
+ path('M41 -97L48 -99L56 -85L49 -80Z',navy,ink,2.5)
+ path('M48 -100L58 -105Q75 -109 69 -99L60 -91L54 -89Z',ivory,ink,2)
+ rule(62,-99,98,-146,ink,3.2);dot(98,-146,4,lemon,spice,1.5)
+}
+function storeHouse(x,y,w,h,roof,lit){
+ group(x,y,()=>{
+  tile(-w/2,-h,w,h,1,pick([sky,spice,'#513653','#48406a','#b65b46']),ink,2)
+  box(w*.21,-h-21,w*.14,26,ink)
+  poly([-.56*w,-h-1,-w*.18,-h-roof,w*.56,-h-2],ink)
+  line([-.56*w,-h-3,-w*.18,-h-roof-2,.55*w,-h-2],mist,1.5)
+  dot(-w*.18,-h-roof*.52,4,lit?peach:brine)
+  for(let b=1;b*20<h-11;b++){
+   for(let j=-1;j<=1;j++){
+    const x=j*w*.31
+    const col=rnd(0,1)<.45?(lit?peach:mist):brine
+    tile(x-w*.085,-b*20-8,w*.17,13,2,col,ink,1.5)
+    rule(x,-b*20-8,x,-b*20+5,ink,1)
+   }
+  }
+  box(-w*.09,-13,w*.18,13,ink)
+ })
+}
+function weather(){
+ seed=19742
+ box(0,0,W,level+5,vgrad(0,level,ink,'#322c52','#77628d','#e79683','#ffc982'))
+ for(let j=0;j<450;j++){
+  let x=rnd(0,W),y=rnd(0,154)
+  if(j%14)dot(x,y,rnd(.3,1.35),'#ffd798ae')
+  else star(x,y,rnd(2.5,6),ivory)
+ }
+ for(let j=0;j<24;j++){
+  const x=rnd(-110,820),y=rnd(71,158)
+  group(x,y,()=>{
+   path('M0 0Q35 -1 55 -8Q68 -14 77 -10Q101 -25 121 -19Q142 -6 177 -9L166 -6L213 0Z',j%3?'#ed9d924e':'#412b5358')
+   rule(48,4,166,4,'#ffa49c88',1)
+  },rnd(.38,1))
+ }
+ group(520,56,()=>{
+  halo(0,0,92,'#f9c18050')
+  path('M13 -32A35 35 0 1 0 30 17A34 34 0 0 1 13 -32Z',lemon)
+  star(9,-3,7,ivory)
+ },1,-.5)
+ for(let j=0;j<2;j++){
+  const p=[0,level+2]
+  for(let x=0;x<=W;x+=5){
+   const y=level-22+j*15+cos(x*.012+2)*14+sin(x*.04)*4+rnd(-5,3)
+   p.push(x,y)
+  }
+  p.push(W,level+3);poly(p,j?'#422c4c':'#675174')
+ }
+ for(let j=0;j<25;j++){
+  if(j>=9&&j<=15)continue
+  storeHouse(j*35,level,32,rnd(18,52),rnd(8,23),false)
+ }
+}
+function woodwork(y){
+ const base=baseAt(y),lp=lampAt(y),k=(base-lp)/101
+ for(let side=0;side<2;side++)group(side?W:0,base-8,()=>{
+  if(side)C.scale(-1,1)
+  for(let i=0;i<(side?5:4);i++)storeHouse(i*54,0,53,rnd(62,111),rnd(19,42),true)
+  if(side){
+   rule(216,0,216,-170,ink,4)
+   path('M216 -8L216 -146L141 -9Z',mist,ink,2.3)
+   path('M225 -11Q244 -70 222 -112L300 -18Z',violet,ink,2.5)
+   path('M96 -24L209 -19L304 -32L282 -2L162 6L117 1Z',ink)
+   path('M142 -13L280 -17',null,peach,2)
+   poly([216,-169,261,-157,216,-148],fire,ink,1.8)
+  }
+ })
+ for(let j=0;j<7;j++){
+  let x=j*60
+  box(x-7,base-8,14,26,ink);rule(x-4,base,x-4,base+14,spice,2)
+ }
+ tile(-10,base-17,387,19,4,ink);rule(0,base-16,377,base-16,peach,2)
+ for(let x=0;x<=312;x+=40){
+  box(x-5,base-40,10,28,ink)
+  path('M'+x+' '+(base-39)+'q20 12 40 0',null,ink,2.2)
+ }
+ group(420,lp,()=>{
+  path('M-126 104L-122 -57L-106 -73L-100 104Z',ink)
+  rule(-116,-65,-116,88,spice,2.5)
+  path('M-107 -6Q-98 -61 1 -57M-118 -59H12M0 -59V-42',null,ink,5)
+  dot(-115,-74,7,glow,ink,3)
+  rule(-110,-57,-71,-38,ink,3)
+  for(let j=0;j<3;j++)rule(-123,72+6*j,-103,70+6*j,peach,2.2)
+  lamp()
+ },k)
+ group(272,base-18,tender,.94)
+ path('M0 17Q145 138 305 '+(lp-60),null,ink,2.3)
+ for(let j=0;j<8;j++){
+  let a=j/9,b=1-a,x=290*a*b+305*a*a,z=17*b*b+276*a*b+(lp-60)*a*a
+  poly([x,z,x+16,z+5,x-4,z+23],j%2?spice:gold,ink,1.3)
+ }
+}
+
+function fisher(){
+ // Waiting for a mouthful of light.
+ for(let p of [[22,21,29,143,3,228],[60,18,101,124,76,207]]){
+  line(p,ink,8)
+  line(p,glow,3)
+  for(let j=0;j<3;j++){
+   const x=p[4],y=p[5];rule(x,y,x-22-j*14,y+5-j*4,peach,2)
+  }
+ }
+ path('M-49 -7C-117 -63 -4 -107 -51 -165Q-82 -195 -126 -162L-132 -151C-59 -171 -69 -122 -114 -63Q-157 0 -49 30Q38 53 151 -19Q63 -9 12 -48Q-47 -61 -49 -7Z',vgrad(-154,43,white,ivory,celadon),ink,3)
+ path('M-123 -161L-208 -136L-124 -149Z',gold,ink,2.6)
+ rule(-196,-138,-131,-155,spice,1.3)
+ path('M-130 -159Q-67 -207 3 -159Q-35 -169 -79 -160Q-98 -175 -130 -149Z',ink)
+ dot(-110,-159,5.5,gold,ink,1.8);dot(-110,-159,2.5,ink)
+ path('M-72 -158Q-19 -173 9 -125Q-13 -148 -72 -151Z',ink)
+ path('M-46 -12Q-14 -99 75 -42L156 -11L69 -7Q25 25 -33 24Z',blue,ink,2.8)
+ for(let j=0;j<5;j++){
+  group(-23+17*j,-23+j*3,()=>{
+   path('M-7 8Q0 -23 34 -12L86 3L33 1Q6 21 -7 8Z',j%2?mint:brine,ink,2)
+   rule(7,-2,52,-3,j%2?foam:blue,1.4)
+  })
+ }
+ path('M-97 -34Q-102 4 -66 26M-104 -45Q-122 1 -76 20',null,foam,2.6)
+ path('M-82 7L-54 53L-54 28L-35 48L-39 22',ivory,ink,1.8)
+}
+function stems(x,y,k,a){
+ group(x,y,()=>{
+  for(let i=0;i<7;i++){
+   const v=i-3,t=137-abs(v)*19+rnd(0,45)
+   group(0,0,()=>{
+    path('M0 0Q-18 -24 0 -'+t+'Q19 -44 0 0Z',pick([ink,pine,brine]),ink,1.7)
+    rule(0,-8,0,-t*.84,i%2?water:blue,1.7)
+    if(i%3===1){
+     rule(0,-t,-2,-t-29,ink,2)
+     tile(-8,-t-31,12,40,6,spice,ink,2)
+     rule(-4,-t-28,-4,-t-12,gold,2)
+    }
+   },1,v*.28)
+  }
+ },k,a)
+}
+function frame(){
+ seed=53555
+ group(716,528,fisher,.8,-.08)
+ for(let j=0;j<12;j++){
+  const r=rnd(14,128),x=699+rnd(-19,59),y=701+rnd(-15,34)
+  oval(x,y,r,r*.1,null,j%2?'#0d253da6':'#72d7ae9c',1.8)
+ }
+ for(let j=0;j<6;j++){
+  stems(44*j-31,H+12,1.43-j*.12,-.18)
+  stems(W-j*26+34,H+10,1.05-j*.05,.1)
+ }
+ stems(0,H-99,1.34,.77)
+ for(let i=0;i<14;i++){
+  const x=rnd(10,239),y=rnd(507,741)
+  group(x,y,()=>{
+   const r=rnd(20,46)
+   oval(0,2,r,r*.31,ink)
+   oval(-4,-2,r,r*.29,i%2?pine:water,ink,1.5)
+   poly([-3,0,r*.6,10,r*.64,4],ink)
+   if(i%4===0)for(let j=-2;j<=2;j++)group(-3,0,()=>{
+    path('M0 0Q-15 -12 0 -28Q16 -11 0 0',j%2?mist:ivory,spice,1.7)
+   },.8,j*.56)
+  })
+ }
+ for(let i=0;i<3900;i++)box(rnd(0,W),rnd(0,H),rnd(.4,2),rnd(.4,1.6),i%2?'#fff0cd24':'#26073027')
+ tile(4,4,W-8,H-8,28,null,ink,9)
+ tile(11,11,W-22,H-22,20,null,'#e49e6f',1.6)
+ for(let x of [28,W-28])for(let y of [28,H-28])star(x,y,10,gold)
+}
+function backdrop(y){
+ weather()
+ seed=4525
+ const base=baseAt(y)
+ box(0,level,W,H-level,vgrad(level,H,'#a37890','#24667f','#14485c','#092a49',ink))
+ const washes=[['#eb835956',20,260],['#b14d5b61',170,185],['#06182d94',8,280],['#56669b5e',589,74],['#1816339c',637,221],['#e2725759',710,85]]
+ for(let [colour,left,span]of washes){
+  for(let i=0;i<185;i++){
+   const yy=rnd(base-10,H),xx=left+rnd(-29,span)
+   oval(xx,yy,rnd(8,54),rnd(.81,4.4),colour)
+  }
+ }
+ for(let i=0;i<1580;i++){
+  const x=rnd(0,W),yy=rnd(level,H),size=(yy-level)/570
+  const w=rnd(3,17+50*size)
+  const tint=pick(['#001a374c','#cd856637','#1b879177','#0d244b82','#82b2b343'])
+  oval(x,yy,w,rnd(.4,2.6+size*2),tint)
+ }
+ woodwork(y)
+}
+function sea(p){
+ seed=82751
+ for(let i=0;i<77;i++){
+  const y=rnd(baseAt(p.y)+8,739),x=rnd(5,831),m=rnd(8,81),theta=U*(p.a?p.t:0)+x*.08+y*.23
+  const a=sin(theta)*(1+p.a*23)
+  const yy=y+a
+  const fx=x+9*cos(theta)
+  path('M'+(fx-m)+' '+yy+'q'+(m*.5)+' '+(a*.55)+' '+m+' 0t'+m+' 0',null,i%4?'#0b1b3599':'#f7957477',1.6)
+ }
+ for(let j=0;j<49;j++){
+  const x=rnd(15,336),z=rnd(268,593),t=(cos(z+U*(p.a?p.t:0))+1)/2
+  if(z<baseAt(p.y))continue
+  rule(x,z,x+3+11*t,z,pick(['#ea926a9e','#5893ad75','#a3ccb78c']),.6+t*1.4)
+ }
+}
+function glimmer(i,r,t){
+ const b=heightOf(r.beta),col=r.sense>0?gold:peach
+ group(420,b,()=>{
+  halo(0,0,55,'#feca473d')
+  seed=5001+i*17
+  for(let j=0;j<56;j++){
+   const x=rnd(-1,1)**3*133,y=rnd(-22,22)*(1-abs(x)/208)
+   const c=cos(x*.1+y*.74+t*U)*.5+.5
+   oval(x,y,rnd(1,6)+6*c,.75+.8*c,c<.52?'#ff7a405c':'#ffd66183')
+  }
+  oval(0,0,66,2.4,col)
+  oval(0,0,43,1.85,lemon)
+  star(0,0,20,glow,2)
+  star(0,0,14,paperTone,2)
+  dot(0,0,3,'#fffcec')
+ })
+}
+function picture(p,focus=-1){
+ if(!picture.near)picture.near=paper(frame,W,H,2)
+ if(picture.eye!==p.y){
+  picture.bg=paper(()=>backdrop(p.y),W,H,2)
+  picture.eye=p.y
+ }
+ C.save();C.beginPath();C.roundRect(0,0,W,H,31);C.clip()
+ C.drawImage(picture.bg,0,0,W,H)
+ sea(p)
+ p.rays.forEach((r,i)=>glimmer(i,r,p.a?p.t:0))
+ C.drawImage(picture.near,0,0,W,H)
+ if(focus>=0){
+  const r=p.rays[focus],y=heightOf(r.beta)
+  dot(420,y,25,null,ink,6)
+  dot(420,y,25,null,paperTone,2.75)
+  poly([455,y,475,y-10,475,y+10],lemon,ink,2)
+ }
+ C.restore()
+}
+
+// A section in the vertical plane of the lamp and eye. The diagrams and
+// painting share the same exposure. Only the section uses equal axes.
+const across=x=>68+44*x,down=z=>222-44*z
+function eyelet(){
+ path('M-32 0Q-3 -34 32 0Q-2 33 -32 0',paperTone,ink,3)
+ round(13,mint,brine,2)
+ round(7,ink);dot(4,-5,3,white)
+ path('M-27 -5Q-1 -35 25 -6',null,gold,1.8)
+ for(let i=-1;i<=1;i++)rule(11*i,-18+3*abs(i),14*i,-23+2*abs(i),gold,1.7)
+}
+function night(w,h){
+ seed=485
+ box(0,0,w,h,vgrad(0,h,ink,'#35345c','#7c5266','#d1705c'))
+ for(let j=0;j<194;j++){
+  const x=rnd(0,w),y=rnd(0,h*.77)
+  if(j%19)dot(x,y,rnd(.6,1.4),'#ffdc9492');else star(x,y,5,ivory)
+ }
+}
+function aisle(r){return r.sense>0?lemon:peach}
+function section(p,f=-1,blocked=false){
+ tile(0,0,840,294,18,ink)
+ C.save();C.clip()
+ night(840,294)
+ // The posts, graduated in stage units.
+ for(let j of [0,16]){
+  const x=across(j)
+  rule(x,24,x,274,ink,13);rule(x-3,28,x-3,268,gold,1)
+  for(let i=0;i<=4;i++)rule(x-7,down(i),x+7,down(i),ivory,2)
+  tile(x-12,16,24,8,4,ink,gold,1.3)
+ }
+ const sea=[0,301,0,down(p.h(0))]
+ const crest=[]
+ for(let i=0;i<=704;i+=1)crest.push(across(i/44),down(p.h(i/44)))
+ poly([...sea,...crest,840,down(p.h(16)),840,301],vgrad(205,295,water,'#103857',ink))
+ for(let j=0;j<78;j++){
+  const x=rnd(0,830),y=rnd(242,291)
+  rule(x,y,x+rnd(4,24),y,'#68c9ac62',1.7)
+ }
+ for(let j=0;j<17;j++){
+  const x=across(j)
+  rule(x,247,x,j%4?252:259,j%4?mint:paperTone,1.9)
+  if(!(j%4))print(j,x,281,18,white,'')
+ }
+ line(crest,foam,3)
+ const rail=down(p.y)
+ if(blocked)for(let r of p.buried){
+  C.save()
+  C.setLineDash([6,8])
+  line([68,46,across(r.x),down(r.z),772,rail],'#ff94a8',3)
+  C.restore()
+  for(let z of [r.left,r.right])if(z!==null){
+   const x=across(z),y=down(p.h(z))
+   dot(x,y,9,ink)
+   for(let a of [-1,1])rule(x-5,y+5*a,x+5,y-5*a,pink,3)
+  }
+ }
+ const all=p.rays
+ for(let j of [...all.keys()].filter(i=>i!==f).concat(f<0?[]:[f])){
+  const r=all[j],x=across(r.x),y=down(r.z)
+  const select=j===f,mask=f>=0&&!select
+  const col=select?white:aisle(r)
+  const points=[68,46,x,y,772,rail]
+  if(select){
+   C.save();C.setLineDash([4,6])
+   rule(x,y,x-r.m*100,y-100,foam,2.5)
+   C.restore()
+   rule(x-28,y+28*r.m,x+28,y-28*r.m,white,3)
+  }
+  if(!mask)line(points,'#3720319c',select?7:4.5)
+  line(points,mask?'#ffd6a56c':col,select?3.8:2.15)
+  dot(x,y,select?8:5.8,mask?giltTone:col,ink,1.85)
+  if(select)star(x,y,16,lemon)
+ }
+ group(68,46,lamp,.87)
+ group(772,rail,eyelet)
+ C.restore()
+}
+const giltTone='#d59762'
+function explain(p,i,buried){
+ if(i<0){
+  const b=p.buried.length
+  if(!b)return 'From the side · '+p.rays.length+(p.rays.length===1?' clear path.':' clear paths.')+' Pick a glint to follow it.'
+  return p.rays.length+' clear · '+b+' blocked'+(buried?'. Each pink cross marks a crest in the way.':'. Show the blocked paths to see why.')
+ }
+ const r=p.rays[i]
+ return 'Light '+(i+1)+'   ·   '+r.x.toFixed(2)+' out   ·   '+r.beta.toFixed(2)+'° below the eye’s horizontal   ·   '+r.normal.toFixed(2)+'° each side of the normal'
+}
+
+// The watch glass keeps the water in world orientation. Only the protractor tilts.
+function loupe(p,index){
+ const r=p.rays[index],deg=PI/180,n=r.normal*deg
+ tile(0,0,640,460,20,ink)
+ group(320,229,()=>{
+  round(221,null,gold,1.25)
+  round(217,null,peach,.9)
+  circlip(0,0,211,()=>{
+   group(-212,-212,()=>night(424,424))
+   const u=[]
+   for(let x=-215;x<=215;x++){
+    u.push(x,-190*(p.h(r.x+x/190)-r.z))
+   }
+   poly([...u,216,215,-216,215],vgrad(-50,200,water,brine,ink))
+   line(u,foam,3)
+   sweep(-r.tilt*deg,()=>{
+    C.save();C.setLineDash([5,7])
+    rule(-220,0,220,0,white,1.65)
+    rule(0,211,0,-212,foam,1.9)
+    C.restore()
+    for(let j=-90;j<=90;j+=5)group(0,0,()=>{
+     rule(0,-210,0,j%15?-204:-195,j%15?gold:white,1.8)
+    },1,j*deg)
+    for(const side of [-1,1]){
+     const clr=side<0?lemon:peach
+     C.beginPath();C.moveTo(0,0)
+     C.arc(0,0,89,-PI/2,-PI/2+n*side,side<0);C.closePath()
+     finish(side<0?'#ffdc6039':'#ff813936',clr,1.4)
+     sweep(n*side,()=>{
+      rule(0,0,0,-214,ink,6.5);rule(0,0,0,-214,clr,3.9)
+      group(0,-161,()=>poly([0,-11,-9,12,0,7,9,12],clr,ink,1.8),1,side===1?0:PI)
+     })
+    }
+    rule(-11,-12,0,-12,white,1.6)
+    rule(-11,-12,-11,0,white,1.6)
+   })
+   round(5,paperTone,ink,2)
+  })
+  for(let j of [-1,1]){
+   const a=-r.tilt*deg+n*j
+   const x=sin(a)*240,y=-cos(a)*240
+   if(abs(y)<193)group(x,y,()=>j>0?eyelet():lamp(),.65)
+  }
+ })
+}
+
+// A piece of embroidery with a column for each instant. Stitch the
+// samples as dots. No matching of identities across births and deaths.
+const threads=()=>{const m=new Map();return (w,e)=>{
+ const id=w+','+e
+ if(!m.has(id))m.set(id,Array.from({length:R.steps},(_,i)=>R.get(w,e,i)))
+ return m.get(id)
+}}
+const season=threads()
+const along=i=>64+3*i
+const rise=b=>119+6.8*b
+function stitch(w,e,ghost){
+ const band=season(w,e)
+ tile(0,0,W,H,22,ink);C.save();C.clip()
+ box(0,0,W,H,vgrad(0,H,ink,'#193453','#184457','#0d1b2f'))
+ print('A whole turn of the water',420,60,31,paperTone,'italic')
+ print('Depth below the horizontal in degrees',420,91,19,celadon)
+ for(let j=0;j<=7;j++){
+  const y=rise(j*10)
+  rule(64,y,784,y,'#aecbc344',1)
+  print(j*10+'°',33,y+7,18,foam)
+ }
+ for(let j=0;j<=4;j++){
+  const x=along(j*60)
+  rule(x,119,x,625,'#aecbc34f',1.25)
+  print(j*60,x,653,20,ivory)
+ }
+ band.forEach((p,i)=>{
+  const x=along(i)
+  if(ghost)for(let r of p.buried)dot(x,rise(r.beta),1.6,pink)
+  for(let r of p.rays){
+   const y=rise(r.beta)
+   if(i%10===0)star(x,y,5.9,aisle(r))
+   dot(x,y,2.05,aisle(r))
+  }
+  tile(x,702-4.5*p.rays.length,2.8,p.rays.length*4.5,1.2,[null,foam,ink,gold,pink,peach,mint,ivory][p.rays.length])
+ })
+ let start=0
+ for(let i=1;i<=240;i++){
+  const n=band[start].rays.length
+  if(i===240||band[i].rays.length!==n){
+   if(i-start>=11){
+    const m=along((start+i)/2)
+    dot(m,687,12,ink,gold,1.15);print(n,m,693,18,ivory,'bold')
+   }
+   start=i
+  }
+ }
+ print('Clear paths at each tick',420,732,20,white,'italic')
+ tile(8,8,W-16,H-16,19,null,gold,1.3)
+ C.restore()
+}
+function ribbon(w,e,i,f=-1,ghost=false){
+ const key=w+'-'+e+'-'+ghost
+ if(ribbon.which!==key){
+  ribbon.field=paper(()=>stitch(w,e,ghost),W,H,2)
+  ribbon.which=key
+ }
+ C.drawImage(ribbon.field,0,0,W,H)
+ const p=season(w,e)[i],x=along(i)
+ rule(x,113,x,666,ink,4);rule(x,113,x,666,ivory,1.5)
+ poly([x,121,x-9,102,x+9,102],ivory,ink,1.6)
+ p.rays.forEach((r,j)=>{
+  const y=rise(r.beta)
+  dot(x,y,6.6,aisle(r),ink,2.15)
+  if(j===f){dot(x,y,12.7,null,ink,4);dot(x,y,12.7,null,white,2)}
+ })
+}
+
+// Sixty columns at six degrees around a paper wheel. The last is followed by
+// the first. A single four-degree notch can expose at most one column.
+const tickOf=(s,index)=>(s.i+4*index)%240
+const spoke=b=>241-2.05*b
+function axle(){
+ round(15,ink,gold,1.9);round(7,paperTone)
+ rule(-5,0,5,0,ink,1.35);rule(0,-5,0,5,ink,1.35)
+}
+function backDisk(s){
+ const seq=season(s.w,s.e)
+ round(303,ink,ink,1.7)
+ round(299,null,gold,1.5)
+ round(261,null,peach,1.7)
+ for(let m=0;m<8;m++)round(spoke(10*m),null,'#91d4b649',1.25)
+ for(let i=0;i<60;i++){
+  const tick=tickOf(s,i),p=seq[tick]
+  sweep(i*U/60,()=>{
+   rule(0,-261,0,-77,'#ffcd721a',1.2)
+   if(!i)tile(-14,-297,28,34,4,spice)
+   print(tick,0,-283,13.5,i?ivory:white,'bold',26)
+   dot(0,-272,8,i?brine:ink)
+   print(p.rays.length,0,-267.5,13,white,'bold')
+   p.rays.forEach(r=>{
+    const y=-spoke(r.beta)
+    oval(0,y,2.48,4.15,aisle(r))
+    star(0,y,5.5,paperTone,.51)
+   })
+  })
+ }
+ round(73,brine,gold,1.8)
+ print('W A V E   '+s.w,0,-34,14,white)
+ print('E Y E   '+s.e,0,42,14,white)
+ axle()
+}
+function coverShape(){
+ const gap=PI/90,dx=sin(gap),dy=cos(gap)
+ C.beginPath()
+ C.moveTo(76*dx,-76*dy)
+ C.arc(0,0,258,-PI/2+gap,1.5*PI-gap)
+ C.lineTo(-76*dx,-76*dy)
+ C.closePath()
+}
+function faceDisk(){
+ C.save()
+ coverShape();C.clip()
+ group(-260,-260,()=>night(520,340))
+ box(-260,-63,520,334,vgrad(-63,250,blue,water,brine,ink))
+ seed=78216
+ for(let j=0;j<560;j++){
+  const x=rnd(-260,260),y=rnd(-61,244)
+  oval(x,y,rnd(3,33),rnd(.4,2.5),pick(['#b8edc32e','#0d233845','#1549679a']))
+ }
+ for(let x of [-248,-215,-180,180,215,248])storeHouse(x,-64,33,rnd(35,75),17,false)
+ group(-109,-65,tender,.75)
+ group(-44,-173,lamp,.94)
+ rule(-44,-213,-44,-280,ink,4)
+ group(113,30,fisher,.64)
+ for(let j of [-1,1]){
+  group(216*j,135,()=>stems(0,0,.85,.09))
+  for(let m=0;m<8;m++){
+   const y=-spoke(10*m)
+   rule(-10*j,y,-15*j,y,ivory,1.3)
+   if(!(m%2)&&j>0)print(10*m+'°',31*j,y+4,12,white)
+  }
+ }
+ group(105,-168,()=>{
+  round(27,ivory);star(0,0,18,gold);round(3,white)
+ })
+ round(254,null,gold,2.3);round(249,null,ink,1.7)
+ for(let i=1;i<60;i++)sweep(i*U/60,()=>dot(0,-240,i%5?1.4:3,gold))
+ tile(-158,96,316,92,23,ink,ivory,1.8)
+ print('S T I L L P O I N T   ✦   X I V',0,124,13.2,gold)
+ print('The Night Dial',0,163,35,white,'italic')
+ star(0,214,12,gold)
+ axle()
+ C.restore()
+ coverShape();finish(null,ink,1.65)
+}
+function dialSheet(s){
+ return paper(()=>{
+  box(0,0,1392,984,stock)
+  print('The Night Dial',696,75,47,ink)
+  print('Stillpoint  ·  XIV        ✦        Wave '+s.w+'     Eye '+s.e+'     First tick '+s.i,696,116,21,spice,'italic')
+  group(355,466,()=>backDisk(s))
+  group(1037,466,faceDisk)
+  print('Water',355,805,24,ink,'italic')
+  print('Cover',1037,805,24,ink,'italic')
+  print('Cut around the two circles and into the white notch. Lay the cover on the water. Join at the crosses with a paper fastener.',696,860,22,brine)
+  print('Hold the cover still. Turn the water left, one number at a time. Start at the red mark and watch the dark strip.',696,897,22,brine)
+  print('The outer number gives the tick, the inner gives the count. Each step takes four ticks. Sometimes two lights are almost one.',696,935,19,spice,'italic')
+ },1392,984,2.5)
+}
+let disks=null,wheelStep=0
+function dialAt(index){
+ wheelStep=(index+60)%60
+ const p=season(now.w,now.e)[tickOf(now,wheelStep)]
+ paint(el('dial'),()=>{
+  group(310,310,()=>{
+   sweep(-wheelStep*U/60,()=>C.drawImage(disks.back,-305,-305,610,610))
+   C.drawImage(disks.face,-260,-260,520,520)
+  })
+ })
+ el('crank').value=wheelStep
+ say('numbers','Tick '+tickOf(now,wheelStep)+'   ·   '+p.rays.length+(p.rays.length===1?' light':' lights'))
+}
+function startDial(){
+ stop()
+ disks={back:paper(()=>group(305,305,()=>backDisk(now)),610,610,2),
+        face:paper(()=>group(260,260,faceDisk),520,520,2)}
+ dialAt(0);openDialog('spinner')
+}
+function dialKeys(){
+ el('wind').onclick=startDial
+ el('crank').oninput=e=>dialAt(Number(e.target.value))
+ el('reverse').onclick=()=>dialAt(wheelStep-1)
+ el('onward').onclick=()=>dialAt(wheelStep+1)
+ el('cut').onclick=()=>makePrint('cut')
+ el('there').onclick=()=>{
+  now.i=tickOf(now,wheelStep);focusRay=-1
+  el('spinner').close();update()
+ }
+ el('spinner').onclose=()=>{if(!el('spinner').open)disks=null}
+}
+
+const stock='#fff0cb',redInk='#953233',leafInk='#174655'
+function textFit(msg,x,y,w,size,step,col,style=''){
+ C.font=style+' '+size+'px Georgia,serif'
+ const lines=['']
+ for(let word of msg.split(' ')){
+  let i=lines.length-1
+  const test=(lines[i]+' '+word).trim()
+  if(C.measureText(test).width>w&&lines[i])lines.push(word)
+  else lines[i]=test
+ }
+ lines.forEach((line,i)=>print(line,x,y+step*i,size,col,style,w))
+ return lines.length
+}
+function pennant(x,y,r,n){
+ group(x,y,()=>{
+  round(56,spice,ink,2)
+  round(52,null,gold,1.9);round(42,redInk,gold,1.3)
+  for(let j=0;j<32;j++)sweep(j*U/32,()=>dot(0,-47,2,ivory))
+  print(n,0,15,46,white,'italic',78)
+ },r/56)
+}
+function border(w,h,title){
+ box(0,0,w,h,stock)
+ tile(20,20,w-40,h-40,23,null,redInk,2.2)
+ tile(26,26,w-52,h-52,18,null,giltTone,1.4)
+ for(let x of [46,w-46])for(let y of [46,h-46]){
+  dot(x,y,10,redInk);star(x,y,7,stock)
+ }
+ print('S T I L L P O I N T     ✦     X I V',w/2,70,15,redInk,'bold')
+ print(title,w/2,120,44,ink)
+}
+function postCard(s,thread,f,hidden){
+ const p=R.get(s.w,s.e,s.i)
+ return paper(()=>{
+  border(1000,1370,thread?'The Water’s Handwriting':'The Lamplighter’s Wages')
+  pennant(141,92,41,p.rays.length)
+  group(860,103,lamp,1.12,-.19)
+  group(80,150,()=>thread?ribbon(s.w,s.e,s.i,f,hidden):picture(p,f))
+  print(situation(s),500,958,24,leafInk,'italic')
+  group(80,989,()=>section(p,f,hidden))
+  const r=p.rays[f]
+  const title=f>=0?'Light '+(f+1)+'   ·   '+r.x.toFixed(3)+' out   ·   '+r.normal.toFixed(2)+'° each side of the normal':
+   hidden&&p.buried.length?'The crests conceal the paths marked in pink.':'One evening, one lamp, one penny a light.'
+  print(title,500,1322,22,redInk,'italic')
+ },1000,1370,2.4)
+}
+function slip(n){
+ const s=store.get(n)
+ tile(14,13,552,412,21,null,leafInk,2)
+ tile(19,18,542,402,17,null,giltTone,1.3)
+ const [title,line]=chapters[n]
+ print('S T I L L P O I N T    ·    X I V',242,60,14,redInk,'bold')
+ print(title,242,105,35,ink,'italic',375)
+ if(s)pennant(479,77,43,n)
+ else{dot(479,77,42,null,spice,1.4);print(n,479,90,39,spice,'italic')}
+ if(s)group(42,130,()=>picture(R.get(s.w,s.e,s.i)),.307)
+ else{
+  tile(42,130,258,232,12,null,giltTone,1.6)
+  group(171,238,lamp,1.32)
+  print('For another evening',171,320,18,leafInk,'italic')
+ }
+ textFit(line,421,169,193,19,23,ink)
+ if(s)print(situation(s),290,397,18,redInk,'italic')
+ else print('Wave ______     Eye ______     Tick ______',290,397,18,redInk,'italic')
+}
+function wageBook(){
+ return paper(()=>{
+  box(0,0,1220,1450,stock)
+  print('The Lamplighter’s Wages',610,70,39,ink,'italic')
+  for(let i=0;i<6;i++)group(30+i%2*580,97+438*Math.floor(i/2),()=>slip(accounts[i]))
+  for(let x of [30,610,1190])rule(x,97,x,1411,giltTone,1)
+  for(let i=0;i<=3;i++)rule(30,97+i*438,1190,97+i*438,giltTone,1)
+ },1220,1450,2)
+}
+function bun(){
+ oval(0,0,28,18,gold,ink,2.4)
+ oval(0,-2,27,14,peach)
+ path('M-20 -9Q-2 -11 20 -7M1 -15Q-4 -7 1 7',null,paperTone,4)
+}
+function envelope(i){
+ tile(0,0,730,370,18,stock)
+ tile(12,12,706,346,15,null,leafInk,2.2)
+ tile(18,18,694,334,13,null,giltTone,1.2)
+ for(let x of [38,692])for(let y of [37,333])star(x,y,11,spice)
+ C.save();C.translate(175,184)
+ round(129,ink,leafInk,3);round(123,null,gold,1.9)
+ circlip(0,0,119,()=>{
+  group(-120,-120,()=>night(240,240))
+  box(-120,31,240,89,water)
+  for(let j=0;j<41;j++){
+   const x=rnd(-140,117),y=rnd(33,115)
+   rule(x,y,x+rnd(6,33),y,pick([brine,foam]),1.25)
+  }
+  if(i<0){
+   rule(8,-120,8,-59,ink,4)
+   group(8,-18,lamp,1.5)
+   for(let j=0;j<5;j++)star(8,47+13*j,10,ivory,1.6)
+  }
+  if(i===0){
+   group(-7,0,()=>{
+    tile(-82,-54,164,111,17,redInk,ink,4)
+    tile(-75,-48,150,93,11,spice,ivory,1.6)
+    for(let j of [-1,1])sweep(j*.38,()=>{
+     rule(-61,0,61,0,ink,8)
+     rule(-61,0,61,0,ivory,5)
+     oval(61,0,9,6,redInk,ink,1.75)
+    })
+    pennant(8,0,38,'1')
+   },.97,.21)
+  }
+  if(i===1){
+   group(72,10,fisher,.53)
+   poly([-85,0,14,0,2,79,-70,78],ivory,ink,2)
+   for(let j=0;j<6;j++)group(-70+(j%3)*34,-33-Math.floor(j/3)*26,bun,.65,-.16)
+   group(-38,33,()=>{
+    oval(0,0,19,10,spice);dot(10,0,3,ink)
+    poly([-17,-1,-25,8,-25,-9],spice)
+   })
+  }
+  if(i===2){
+   group(-13,80,tender,1.06)
+   group(49,-49,lamp,.71)
+   for(let j=0;j<6;j++)group((j-2.5)*31,50+2*(j%2),()=>{
+    tile(-13,-17,26,34,2,ivory,ink,2);print(j+1,0,6,17,ink)
+   },1,(j-2.5)*.07)
+  }
+ })
+ C.restore()
+ print('T H E   N I G H T   O F F I C E',493,77,16,leafInk,'bold')
+ print(i<0?'For Nell':settlements[i][1],493,129,35,redInk,'italic',327)
+ rule(355,149,632,149,giltTone,1.6)
+ if(i>=0){
+  textFit(settlements[i][2],493,187,318,21,25,ink)
+  print('Paid     ✦     '+settlements[i][0]+'d',493,321,24,redInk,'italic')
+ }else{
+  print('One evening on the quay',493,204,24,ink)
+  print('Wages due',493,265,21,leafInk,'italic')
+ }
+}
+function payPacket(i){
+ return paper(()=>{
+  border(1000,990,'The Lamplighter’s Wages')
+  group(62,164,()=>envelope(i),1.2)
+  print('One lamp    ✦    Six reckonings',500,660,29,leafInk,'italic')
+  accounts.forEach((n,j)=>{
+   const x=135+j*146,s=store.get(n)
+   const a=R.get(s.w,s.e,s.i)
+   group(x,768,()=>{
+    const low=heightOf(a.rays[0].beta),high=heightOf(a.rays.at(-1).beta)
+    const k=min(.74,79/max(1,high-low)),cy=(low+high)/2
+    round(64,brine)
+    circlip(0,0,64,()=>group(-420*k,-cy*k,()=>picture(a),k))
+    round(64,null,redInk,3.4);round(61,null,stock,1.75)
+   })
+   pennant(x,829,21,n)
+   print(makeCode(s),x,887,21,ink)
+  })
+  print('Wave   ·   Eye   ·   Tick',500,937,21,redInk,'italic')
+ },1000,990,2.4)
+}
+function makePrint(id){
+ const tasks={
+  post:['One evening',()=>postCard(now,false,focusRay,ghost)],
+  thread:['A whole turn',()=>postCard(now,true,focusRay,ghost)],
+  slips:['Six reckonings',wageBook],
+  letter:['For Nell',()=>payPacket(choice)],
+  bird:['The heron’s account',()=>extraSlip(neck)],
+  cut:['The Night Dial',()=>dialSheet(now)]
+ }
+ const [name,draw]=tasks[id]
+ try{
+  const a=document.createElement('a')
+  a.href=draw().toDataURL('image/png')
+  a.download=name+'.png'
+  document.body.append(a);a.click();a.remove()
+  say('status','Prepared “'+name+'” for download.')
+ }catch{
+  say('status','The picture could not be made. A screenshot will keep this moment.')
+ }
+}
+
+const accounts=[1,3,4,5,6,7]
+const chapters={
+ 1:['A dry match','Nell brought one match in a tin. The clerk brought a second in his pocket in case she was nervous. It was his first evening too.',
+    3,8,10,'Advance until two neighbours lean together. Let them go.'],
+ 3:['A spare pair','“One for the town and one for the boat,” said Nell. “And the other one?” “That one is for the fish.”',
+    3,8,82,'Turn the wave slowly. Two new lights will arrive at once.'],
+ 4:['The witness','The heron was called to give evidence. He kept his head perfectly still and moved the whole length of his neck.',
+    7,0,8,'From this low step a crest can get in the way. Look just past tick 20.'],
+ 5:['A small expense','The clerk unfolded his good penknife and sharpened his pencil. Nell put out her hand for the curls of wood.',
+    5,8,0,'Give the wave a quarter turn. The extra pair won’t stay for very long.'],
+ 6:['The missing rung','“Six,” said the clerk. Nell stood on his boots and looked over his shoulder. “Would you hold the paper there?”',
+    10,8,67,'Turn on Blocked. Between tick 100 and the end, something will be in the way.'],
+ 7:['Overtime','They climbed back to the top to count again. A steamer was coming in. Nobody on it had seen the difficulty.',
+    8,8,56,'Look in the middle of the turn. Mind the two very close together.']
+}
+const settlements=[
+ [1,'One lamp','Nell put the penny in the match tin. Then the clerk gave her the other match. Together they made a little bell all the way home.'],
+ [7,'The most at once','Nell bought six hot buns and a paper bag. “The bag was for the heron,” she said. There was a fish on the outside.'],
+ [26,'All the slips','“That will do for a week,” said Nell. She took the clerk’s pencil and wrote six more evenings into the book.']
+]
+const opening=['First evening','“A penny a light,” said the clerk. Nell lit the lamp and looked over the rail. “Will you count from up there or shall I come down?”']
+const store=new Map()
+let now={w:6,e:8,i:0},mode='bank',focusRay=-1,ghost=false,goal=0,choice=-1
+let textNow=opening
+function live(){return season(now.w,now.e)[now.i]}
+function makeCode(s){return [s.w,s.e,s.i].join(' · ')}
+function note(n){const [title,words]=chapters[n];textNow=[title,words]}
+function hint(n){
+ const [title,,w,e,i,directions]=chapters[n]
+ now=store.has(n)?{...store.get(n)}:{w,e,i}
+ focusRay=-1
+ if(store.has(n)){goal=0;note(n)}
+ else{goal=n;textNow=['Find '+n,directions]}
+}
+function stamp(){
+ const p=live(),n=p.rays.length
+ if(!accounts.includes(n)||store.has(n))return
+ store.set(n,{...now})
+ if(n===goal)goal=0
+ note(n)
+}
+function tickToNext(){
+ const {w,e,i}=now,strip=season(w,e),n=live().rays.length
+ for(let j=1;j<R.steps;j++){
+  const k=(i+j)%R.steps
+  if(strip[k].rays.length!==n){
+   now.i=k;focusRay=-1;return true
+  }
+ }
+ return false
+}
+function stepped(j){
+ if(!j)return
+ now.i=(now.i+j+R.steps)%R.steps;focusRay=-1
+}
+function closest(values,x){
+ return values.reduce((which,v,i)=>abs(x-v)<abs(x-values[which])?i:which,0)
+}
+function selectFromView(x,y){
+ if(mode==='tide'){
+  now.i=clamp(Math.round((x-64)/3),0,239)
+  focusRay=closest(live().rays.map(r=>rise(r.beta)),y)
+ }else focusRay=closest(live().rays.map(r=>heightOf(r.beta)),y)
+}
+function selectFromSide(x){focusRay=closest(live().rays.map(r=>across(r.x)),x)}
+function situation(s){
+ const p=R.get(s.w,s.e,s.i)
+ return 'Wave '+s.w+'   ·   Eye '+s.e+'   ·   Tick '+s.i+'   ·   '+p.rays.length+' clear   ·   '+p.buried.length+' blocked'
+}
+
+// The note inside the envelope. This cut stays outside the clerk's grid.
+// Follow the middle local solution down the same side of the same wave.
+function lowView(y,S=Sound){
+ const p=S.cut(.15,y,50/240)
+ const r=p.rays.concat(p.buried).sort((a,b)=>a.x-b.x)[1]
+ const m=(y-r.z)/(16-r.x)
+ const lineAt=x=>r.z+(x-r.x)*m
+ const x=12+50/60-Math.asin(m/(.15*Math.PI/2))/(Math.PI/2)
+ const gap=lineAt(x)-p.h(x)
+ return {p,r,x,m,lineAt,gap}
+}
+if(typeof module!=='undefined')module.exports=lowView
+let neck=0
+function heronBadge(){
+ round(116,ink,gold,3.1)
+ circlip(0,0,110,()=>{
+  group(-110,-110,()=>night(220,260))
+  box(-110,-21,220,145,water)
+  for(let j=0;j<68;j++){
+   const x=rnd(-110,110),y=rnd(-16,110)
+   rule(x,y,x+27,y,pick([mint,brine]),2.1)
+  }
+  group(25,14,fisher,.57,-.18)
+  stems(82,101,.62,-.08)
+ })
+}
+function gapPicture(v){
+ const {p,lineAt,gap}=v
+ const lx=x=>245+565*(x-12.4),ly=z=>151-565*(z-.13)
+ const [a,b]=[12.4-245/565,12.4+245/565]
+ tile(0,0,490,292,19,ink)
+ C.save();C.clip()
+ night(490,292)
+ const crest=[]
+ for(let j=0;j<=490;j++)crest.push(j,ly(p.h(a+j/565)))
+ poly([0,293,...crest,490,293],vgrad(120,293,water,brine,ink))
+ for(let j=0;j<72;j++){
+  const x=rnd(0,490),y=rnd(208,290)
+  rule(x,y,x+rnd(11,34),y,pick([water,brine]),2)
+ }
+ line(crest,foam,2.15)
+ const tint=gap<0?'#ff9ab2':lemon,x=lx(v.x),y=ly(p.h(v.x)),h=ly(lineAt(v.x))
+ rule(0,ly(lineAt(a)),490,ly(lineAt(b)),ink,5.3)
+ rule(0,ly(lineAt(a)),490,ly(lineAt(b)),tint,2.55)
+ rule(x,y,x,h,paperTone,2)
+ for(let dy of [y,h])rule(x-4,dy,x+4,dy,white,2)
+ dot(x,(y+h)/2,13,null,white,1.2)
+ // A short rule on the drawing shows one tenth of a stage unit.
+ rule(30,263,86.5,263,paperTone,2.1)
+ for(let j=0;j<=10;j++)rule(30+j*5.65,263,30+j*5.65,j%5?258:254,paperTone,1.2)
+ print('0.1',110,268,18,paperTone)
+ print('towards the eye  →',365,36,20,white,'italic')
+ C.restore()
+}
+function bend(i){
+ neck=i
+ const view=lowView((90-i)/100),{p,gap}=view
+ el('neck').value=i
+ say('low','Eye height '+p.y.toFixed(2)+'   ·   '+p.rays.length+' clear lights')
+ say('message',gap<0?'“Two,” said the heron. The clerk handed him the last two pennies. He stood on them to keep his feet dry.':'The heron was standing below the last step. “Give us a moment,” he said. Lower his eye a little at a time.')
+ say('gap',gap<0?'The crest cuts through the middle path by '+(-gap).toFixed(5)+' units.':'The middle path clears this crest by '+gap.toFixed(5)+' units.')
+ paint(el('lowSide'),()=>section(p,-1,true))
+ paint(el('bubble'),()=>gapPicture(view))
+}
+function postscript(){
+ el('bird').onclick=()=>{bend(0);openDialog('margin')}
+ el('neck').oninput=e=>bend(Number(e.target.value))
+ el('lowPrint').onclick=()=>makePrint('bird')
+}
+function extraSlip(i){
+ const v=lowView((90-i)/100),p=v.p
+ return paper(()=>{
+  border(1000,1070,'The Heron’s Account')
+  print('On the back of the envelope',500,167,23,redInk,'italic')
+  group(80,207,()=>section(p,-1,true))
+  group(243,692,heronBadge,1.28)
+  group(429,545,()=>gapPicture(v))
+  print('Wave 6   ·   Tick 50   ·   Eye height '+p.y.toFixed(2)+'   ·   '+p.rays.length+' clear',500,886,25,leafInk)
+  print(v.gap<0?'Blocked by '+(-v.gap).toFixed(5)+' units':'Clear by '+v.gap.toFixed(5)+' units',500,926,23,redInk,'italic')
+  print(v.gap<0?'The clerk gave him two pennies. He stood on them to keep his feet dry.':'“Give us a moment,” said the heron.',500,996,25,ink,'italic')
+ },1000,1070,2.4)
+}
+
+const el=id=>document.getElementById(id)
+const say=(id,str)=>{if(el(id).textContent!==str)el(id).textContent=str}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let running=null,finger=null
+function paint(canvas,draw){
+ const old=C
+ try{
+  C=canvas.getContext('2d')
+  C.setTransform(2,0,0,2,0,0)
+  C.lineJoin='round';C.lineCap='round'
+  C.clearRect(0,0,canvas.width/2,canvas.height/2)
+  draw()
+ }finally{C=old}
+}
+function turnWord(){say('go',running?'Pause':reduced.matches?'Turn ¼':'Turn once')}
+function stop(){
+ if(running)cancelAnimationFrame(running.token)
+ running=null;turnWord()
+}
+function update(){
+ const p=live(),n=p.rays.length
+ const art=mode==='bank'
+ paint(scene,()=>art?picture(p,focusRay):ribbon(now.w,now.e,now.i,focusRay,ghost))
+ paint(el('slice'),()=>section(p,focusRay,ghost))
+ for(let id of ['bank','tide'])el(id).setAttribute('aria-pressed',String(mode===id))
+ for(let id of ['w','e','i']){
+  el(id).value=now[id];document.querySelector('output[for='+id+']').value=now[id]
+ }
+ el('e').setAttribute('aria-valuetext','Step '+now.e+', height '+p.y.toFixed(1))
+ el('w').setAttribute('aria-valuetext','Wave '+now.w+', amplitude '+p.a)
+ say('howMany',n+(n===1?' light':' lights'))
+ say('detail',explain(p,focusRay,ghost))
+ const next=focusRay+1
+ say('single',!next?'Follow a light':next===n?'All lights':'Follow light '+(next+1))
+ el('seal').disabled=store.has(n)
+ say('seal',store.has(n)?'Stamped ✓':'Stamp slip')
+ say('touch',art?'Touch a glint to trace its path through the evening.':'Drag across the threads. Each column holds a single moment.')
+ scene.setAttribute('aria-label',(art?'Nell on the pier. ':'Glints over time. ')+situation(now)+'. Left and right change the tick, up and down select a light.')
+ turnWord()
+}
+function desk(){
+ for(let n of accounts){
+  el('stamp'+n).classList.toggle('kept',store.has(n))
+  el('stamp'+n).classList.toggle('wanted',goal===n)
+  el('stamp'+n).setAttribute('aria-label',(store.has(n)?'Recall slip ':'Clue for ')+n)
+ }
+ say('title',textNow[0]);say('words',textNow[1])
+ say('part',store.size?'Wage book  ·  '+store.size+' of 6':'The wage book')
+ say('invitation',store.size===6?'The book is full. Choose any slip to revisit it.':goal?'Looking for '+goal+'. Stamp that count to keep it.':'Stamp six different counts. Pick a blank for a clue.')
+ el('pay').hidden=store.size<6
+}
+function rotate(){
+ if(running)return stop()
+ if(reduced.matches){stepped(60);update();return}
+ const task=running={start:null,index:0,token:0}
+ function animate(ms){
+  if(running!==task)return
+  task.start??=ms
+  const tick=min(240,Math.floor((ms-task.start)/68))
+  if(tick>task.index){
+   stepped(tick-task.index);task.index=tick
+   if(tick===240)running=null
+   update()
+  }
+  if(running)task.token=requestAnimationFrame(animate)
+ }
+ task.token=requestAnimationFrame(animate)
+ turnWord()
+}
+function arrows(d){stop();stepped(d);update()}
+function trace(d){stop();focusRay=(focusRay+1+d+live().rays.length+1)%(live().rays.length+1)-1;update()}
+for(let n of accounts){
+ const button=document.createElement('button')
+ button.id='stamp'+n
+ button.textContent=n
+ el('stamps').append(button)
+ button.onclick=()=>{stop();hint(n);desk();update()}
+}
+for(let id of ['bank','tide'])el(id).onclick=()=>{mode=id;update()}
+el('go').onclick=rotate
+el('less').onclick=()=>arrows(-1)
+el('more').onclick=()=>arrows(1)
+el('skip').onclick=()=>{
+ stop()
+ const changed=tickToNext()
+ update()
+ if(!changed)say('detail','The count stays the same all turn. Try another wave or eye level.')
+}
+el('seal').onclick=()=>{stop();stamp();desk();update()}
+el('single').onclick=()=>trace(1)
+el('ghost').onchange=e=>{ghost=e.target.checked;update()}
+reduced.addEventListener('change',stop)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+for(let id of ['w','e','i'])el(id).oninput=e=>{
+ stop();now[id]=Number(e.target.value);focusRay=-1;update()
+}
+function touch(e){
+ if(!finger||finger.id!==e.pointerId)return
+ const c=e.currentTarget,b=c.getBoundingClientRect()
+ const x=W*(e.clientX-b.left)/b.width,y=H*(e.clientY-b.top)/b.height
+ if(c===scene)selectFromView(x,y)
+ else selectFromSide(x)
+ update()
+}
+for(let c of [scene,el('slice')]){
+ c.onpointerdown=e=>{
+  if(finger||e.button!==0)return
+  stop();finger={id:e.pointerId};c.setPointerCapture(e.pointerId)
+  touch(e)
+ }
+ c.onpointermove=touch
+ c.onlostpointercapture=e=>{if(finger?.id===e.pointerId)finger=null}
+}
+scene.onkeydown=e=>{
+ const op={ArrowLeft:()=>arrows(-1),ArrowRight:()=>arrows(1),ArrowDown:()=>trace(1),ArrowUp:()=>trace(-1)}
+ if(Object.hasOwn(op,e.key)){e.preventDefault();op[e.key]()}
+}
+function openDialog(id){stop();el(id).showModal();el(id).scrollTop=0}
+el('help').onclick=()=>openDialog('info')
+function settle(i){
+ choice=i
+ paint(el('finale'),()=>envelope(i))
+ say('end',i<0?'Choose an amount to see how the evening ends. You can try all three.':settlements[i][2])
+ el('letter').disabled=i<0;el('bird').hidden=i<0
+ settlements.forEach((m,j)=>el('pay'+j).setAttribute('aria-pressed',String(i===j)))
+}
+for(let i=0;i<settlements.length;i++){
+ const [p,why]=settlements[i]
+ const b=document.createElement('button')
+ b.id='pay'+i
+ b.textContent=p===1?'1 penny':p+' pence'
+ b.title=why;b.setAttribute('aria-label',p+(p===1?' penny, ':' pence, ')+why)
+ b.onclick=()=>settle(i)
+ el('money').append(b)
+}
+el('pay').onclick=()=>{settle(choice);openDialog('envelope')}
+for(let id of ['post','thread','slips','letter'])el(id).onclick=()=>{stop();makePrint(id)}
+desk();update()
+function inspectLight(increment){
+ stop()
+ const p=live(),n=p.rays.length
+ focusRay=(max(focusRay,0)+increment+n)%n
+ const r=p.rays[focusRay]
+ update()
+ paint(el('meter'),()=>loupe(p,focusRay))
+ say('reading','Light '+(focusRay+1)+' of '+n+'   ·   '+r.x.toFixed(3)+' from the lamp   ·   '+r.beta.toFixed(3)+'° below horizontal')
+ say('law',r.normal.toFixed(2)+'° in   ·   '+r.normal.toFixed(2)+'° out   ·   '+r.tilt.toFixed(2)+'° slope   ·   '+r.walk.toFixed(3)+' units travelled')
+}
+el('measure').onclick=()=>{inspectLight(0);openDialog('lens')}
+el('previous').onclick=()=>inspectLight(-1)
+el('forward').onclick=()=>inspectLight(1)
+dialKeys()
+postscript()
+</script></html>

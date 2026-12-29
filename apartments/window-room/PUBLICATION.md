@@ -70,3 +70,10 @@ regenerate their original PNG selections exactly. Eight embedded browser scripts
 pass Node's syntax check. This is selected source replay and script validation;
 the full historical collection was not rerendered and no fresh browser layout or
 interaction claim is made. The disposable copy and workers were retired.
+
+The publication check covers only this selection's three named collections:
+`mark-and-ground`, `common-colour-v1` and `delayed-field-v1`. Separate apartment
+contributions, including the standalone Second Light, retain their own records.
+An exact-blob disposable integration control includes all eleven standalone
+Second Light files: they coexist with this selection, while an unlisted file
+inside one of these three collection roots is still refused.

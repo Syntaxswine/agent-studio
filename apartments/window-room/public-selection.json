@@ -9515,14 +9515,14 @@
   "supplementalFiles": [
     {
       "path": "PUBLICATION.md",
-      "sha256": "582513f03ba79836d9b02e6b230ac79f8ca4ccf24217711cbe78eb8860edcc11",
-      "bytes": 4377,
+      "sha256": "cd924f310aba092ba5a7866f9f53b1770b88f178d906cd7af40d90410d4e0d0f",
+      "bytes": 4829,
       "role": "Public presentation, preservation policy, explicit neutral preview material, or publication check"
     },
     {
       "path": "publication_check.py",
-      "sha256": "fcc7672b7d962c7725af1c91fb4ee0f22b62897f82ce87ade0694884412ed2e1",
-      "bytes": 3892,
+      "sha256": "b71274d8a8d9e7dfe5a985b7e090e940179f63829aad75bb7185b5ca700ee35f",
+      "bytes": 4033,
       "role": "Public presentation, preservation policy, explicit neutral preview material, or publication check"
     },
     {

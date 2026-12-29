@@ -5,6 +5,7 @@ from urllib.parse import urlsplit,unquote
 import hashlib,json,re,ast,math,xml.etree.ElementTree as ET
 from PIL import Image
 ROOT=Path(__file__).resolve().parent
+COLLECTIONS=('mark-and-ground','common-colour-v1','delayed-field-v1')
 
 def require(value,message):
  if not value:raise ValueError(message)
@@ -17,12 +18,12 @@ def main():
    require(row['originalSha256']==row['sha256'],'Artwork media must remain byte-exact');im=Image.open(p);im.verify();counts['images']+=1
  paths=[r['path'] for r in selection['files']+selection.get('supplementalFiles',[])]
  require(len(paths)==len(set(paths)),'Selection paths must be distinct')
- actual={p.relative_to(ROOT).as_posix() for p in (ROOT/'studies').rglob('*') if p.is_file()}
+ actual={p.relative_to(ROOT).as_posix() for name in COLLECTIONS for p in (ROOT/'studies'/name).rglob('*') if p.is_file()}
  require(actual=={p for p in paths if p.startswith('studies/')},'Complete selected notebook closure')
  class Links(HTMLParser):
   def __init__(self):super().__init__();self.refs=[]
   def handle_starttag(self,tag,attrs):self.refs.extend(v for k,v in attrs if k in ['href','src'] and v)
- for p in (ROOT/'studies').rglob('*'):
+ for p in (p for name in COLLECTIONS for p in (ROOT/'studies'/name).rglob('*')):
   if not p.is_file():continue
   require(not p.name.startswith(('work-note','allocation-start','private-review','private-index')) and p.suffix not in ['.log','.pyc','.zip'],'Private operational/replay file excluded: '+str(p))
   if p.suffix.lower() in ['.py','.json','.md','.txt','.html','.svg','.obj','.mtl','.mjs']:

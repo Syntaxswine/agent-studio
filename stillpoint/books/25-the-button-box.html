@@ -1,0 +1,1327 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>The Button Box · Stillpoint XXV</title><style>:root{--ink:#163935;--slate:#315758;--cream:#fff1d0;--paper:#fff8e6;--red:#92332a;--line:#ba9968;--gold:#ffda7a;--mint:#a2ead0}
+*{box-sizing:border-box}html{scroll-padding-top:1em}
+body{margin:0;color:var(--ink);font:18px/1.43 Georgia,serif;min-height:100vh;background:linear-gradient(90deg,#dfc1974a,transparent 27%,transparent 74%,#dfc19745),radial-gradient(ellipse at 64% 8%,#fff9e6,#f6e7c7)}
+header,main{width:min(94%,1310px);margin:auto}
+header,nav,.row,.rail{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+header{justify-content:space-between;padding:18px 0 13px;border-bottom:4px double var(--line)}
+button,nav,.logo,.small,label,output,footer,.eyebrow,.rail,input,select{font:500 15px/1.4 system-ui,sans-serif}
+.logo,footer,.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.17em}
+.logo b,footer b,.eyebrow{color:var(--red)}
+a,summary{color:var(--slate);text-decoration:none}
+a:hover,summary:hover{text-decoration:underline}
+nav{gap:24px}
+button,input,select{border:1px solid #ae8c5a;border-radius:7px;padding:.45em .9em;background:var(--paper);color:var(--ink);max-width:100%;min-height:40px}
+button,summary,select,input[type=range]{cursor:pointer;touch-action:manipulation}
+button:hover:enabled,.heavy,button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{cursor:default;opacity:.54}
+:focus-visible{outline:3px solid #dc5a2b;outline-offset:2px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,5vw,74px);font-weight:500;letter-spacing:-.047em;line-height:1.13;margin-top:.3em}
+h2{font-weight:500;font-size:clamp(30px,3vw,46px);letter-spacing:-.03em;line-height:1.16}
+h3{font-size:25px;margin-top:.6em;font-weight:500;color:var(--red)}
+.lead{font:italic clamp(18px,2vw,24px)/1.4 Georgia,serif;color:#6f392d;margin:4px 0 22px}
+p{margin-top:.65em;max-width:73ch;text-wrap:pretty}
+.two{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(370px,1fr);gap:clamp(22px,3.6vw,62px);align-items:start}
+.cabinet{background:repeating-linear-gradient(112deg,#ffffff03 0 2px,#00000005 2px 3px),radial-gradient(ellipse at 55% 33%,#255855,#0b3737 80%);border:7px solid #813b2c;border-radius:16px;padding:1.8%;color:var(--cream);box-shadow:inset 0 0 0 2px #f6ce7c,inset 0 0 0 5px #422327,inset 0 0 20px #001c26,0 3px 0 #49231d,0 9px 18px #4b251838}
+.rail{gap:.4em;padding:.45em}
+.rail button{font-size:14px;min-height:36px;padding:.4em .75em;background:#0f3433;color:var(--cream);border-color:#ad925c}
+.rail button:hover:enabled,.rail [aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.sort{margin-left:auto;color:var(--gold)}
+#legend{text-align:right;margin-left:auto;font-size:14px}
+#case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.4%;gap:clamp(2px,.65vw,12px)}
+#case button{padding:0;border:none;min-height:0;background:transparent;position:relative;filter:drop-shadow(1px 4px 1px #0a1920ab)}
+#case button:disabled{opacity:1;filter:none}
+#case button:not(:disabled):hover{transform:translateY(-3px);filter:drop-shadow(0 0 5px #fff8cd)}
+canvas{display:block;width:100%;height:auto}
+#case .good{outline:3px solid var(--gold);outline-offset:1px}
+#case .good:focus-visible{outline-color:#ff754a}
+#case .good:after{content:'✓';position:absolute;right:1%;top:0;background:var(--gold);color:var(--ink);font-weight:bold;border-radius:50%;width:1.55em;line-height:1.55}
+.string,#example{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.34rem;margin:1em 0}
+.slot{padding:0;background:#dabb7a26;border:1px dashed #b79365;display:flex;align-items:center;flex-direction:column;min-height:78px;justify-content:center;color:#825137;border-radius:9px;font:italic 19px Georgia}
+.slot canvas,.sample canvas{width:46px}
+.slot.live,.sample{background:#fffae9;color:var(--ink);border:1px solid #b79365;font:500 15px/1.4 Georgia}
+.slot.next{border:2px solid var(--red);color:var(--red)}
+.slot.live:hover{background:#ffe9b2;color:var(--ink)}
+.tools{justify-content:space-between;gap:.26rem}.tools button{flex:1;padding:.45em .2em;font-size:14px}
+#meter{border-top:2px solid var(--line);margin-top:1em;padding:.77em 0 .9em}
+#count{font:normal 34px/1 Georgia;display:inline-block;margin-right:.28em;font-variant-numeric:tabular-nums;color:var(--red)}
+#say{min-height:2.8em;margin-top:.55em}
+details{padding:.8em 0;border-top:1px solid var(--line)}
+details p{font-size:17px}
+details .row{margin:.7em 0}
+summary{font-weight:bold}
+.toggles button{flex:1;font-size:14px}
+.toggles [aria-pressed=true]:before{content:'✓  '}
+#show0[aria-pressed=true]{background:#942d21}
+#show1[aria-pressed=true]{background:#874414}
+#show2[aria-pressed=true]{background:#114a6e}
+.shelf{padding:2em 0 1.5em;border-top:4px double var(--line);margin-top:1.6em}
+.shelf h2{margin-right:auto}
+.guide{font-size:18px;margin-bottom:1.3em}
+#rank{width:9.7em;font-variant-numeric:tabular-nums;text-align:center}
+#example{grid-template-columns:repeat(12,minmax(0,1fr))}
+.sample{display:flex;align-items:center;flex-direction:column;gap:4px;border-radius:8px;padding:10px 0}
+.sample.chosen{background:#fae0a6}.sample b{font:600 14px system-ui}
+input[type=range]{padding:0;accent-color:var(--red);min-width:90px;flex:1;max-width:660px}
+#numbers{line-height:1.8}
+#bath h2{margin-top:.22em}#glassRack{max-width:1000px}
+#plates,.line{display:grid;grid-template-columns:2.2em repeat(13,minmax(0,1fr));gap:.28rem;margin:5px 0}
+#plates button,.line span,.initial{padding:7px 0;text-align:center;border-radius:6px;font:500 16px/1.5 system-ui}
+.initial{font-weight:700}
+#plates button{background:var(--ink);color:var(--cream);border-color:var(--ink);opacity:1}
+#plates button:hover:enabled,#plates button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:#915420}
+.line span{background:#fffae6;border-bottom:1px solid var(--line)}
+.line .lit{color:#7c2d27;background:#ffdb99;font-weight:bold}
+.line .match{background:#cce1c4}
+.line.dismiss{opacity:.5}
+#report{min-height:2em;color:#6c3320}
+.actions,figure,#sheet{margin-top:1.1em}
+figure{max-width:1130px}#plate{border-radius:12px}figcaption{margin-top:.7em}
+.actions{margin-bottom:1.1em}#sec{min-width:5em;font-variant-numeric:tabular-nums}
+footer{padding:2em 0;line-height:2}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:1080px){#example{grid-template-columns:repeat(6,minmax(0,1fr))}.two{gap:24px;grid-template-columns:minmax(0,1.48fr) minmax(335px,1fr)}.sort{display:none}.rail{justify-content:space-between}.rail button{padding:.4em .45em}}
+@media(max-width:860px){.two{grid-template-columns:1fr}.cabinet{max-width:685px;margin:auto;width:100%}main,header{max-width:685px}.side{display:flex;flex-direction:column}.side h2{order:0}.string{order:1}.tools{order:2}#meter{order:3}.side details{order:4}#rule{display:none}.lead{margin-bottom:10px}#case{gap:4px}.shelf{margin-top:.6em}.string{grid-template-columns:repeat(6,minmax(0,1fr));margin:.56em 0}.slot{min-height:62px;font-size:14px}.slot canvas{width:36px}.slot.live{font-size:14px}#mobileRule{display:block!important;font-size:16px;margin:0 0 12px}.rail{padding:5px 4px}#plates,.line{gap:3px}}
+@media(max-width:560px){body{font-size:17px}header{padding:12px 0}nav,nav a{font-size:14px;gap:10px}.logo{font-size:11px;letter-spacing:.09em}#legend{font-size:12px}.cabinet{padding:2.1%;border-width:4px}#case{padding:1% 0;gap:3px}.rail{gap:2px}.rail button{font-size:12px;padding:.35em}.sorter{font-size:11px!important}#case .good{outline-width:2px;outline-offset:0}#case .good:after{font-size:10px}#plates,.line{margin:3px 0;grid-template-columns:1.1em repeat(13,minmax(0,1fr));gap:2px}#plates button,.line span,.initial{font-size:13px;border-radius:3px}.sample canvas{width:37px}.sample,.sample b{font-size:13px}#example,.string{gap:3px}.row{gap:.35rem}#outof{order:5;width:100%}#rank{width:8.6em}.slot.live{font-size:13px}#print{font-size:13px;padding:.4em}.actions #play{padding:.4em}.actions #sec{min-width:3.6em;font-size:14px}}
+@media(max-width:365px){#example,.string{grid-template-columns:repeat(4,minmax(0,1fr))}.rail{justify-content:center}.rail button{padding:.35em .24em}}
+#wash{max-width:1020px;margin:1em 0}
+#proof{margin-bottom:.8em}
+</style>
+<body id="top">
+<header><a class="logo" href="#top">Stillpoint <b>✦</b> Book XXV</a><nav aria-label="At the counter"><a href="#clocks">Clocks</a><a href="#bath">Glass</a><a href="#paper">On paper</a></nav></header>
+<main>
+<h1>The Button Box</h1>
+<p class="lead">It came off the hook above her sewing table. Twelve cards fell out, carrying a minute of the sea.</p>
+<p id="mobileRule" hidden>Turn over for Kit&#8217;s seconds. Tap cards to join end to start from 0 to 60. Use each once.</p><div class="two">
+<section class="cabinet" aria-label="The loose cards">
+<div class="rail"><button id="notes" aria-pressed="false">Turn over</button><span class="sort">Sort by</span>
+<button class="sorter" id="sort0">West</button><button class="sorter" id="sort1">Ladder</button><button class="sorter" id="sort2">East</button><button id="mix">Shake</button></div>
+<div id="case"></div>
+<div class="rail"><button id="portrait">Keep this box</button><span class="small" id="legend"></span></div>
+</section>
+<section class="side">
+<h2>Thread the minute</h2>
+<p id="rule">Tap <b>Turn over</b> for Kit’s pencilled seconds. Pick a card starting at 0. Keep joining end to start until you reach 60. Use every card once.</p>
+<div class="string" id="string"></div>
+<div class="row tools"><button id="undo">Undo</button><button id="clear">Empty row</button><button id="aid" aria-pressed="false">Light a way</button></div>
+<div id="meter" role="status" aria-atomic="true"><strong id="count"></strong><span id="unit"></span><p class="small" id="say"></p></div>
+<details id="experiment"><summary>Try thinner evidence</summary>
+<p class="small">Cover any threads or change the ruler. Keep your row. The tally uses only exposed tags. Matching pictures and hidden colours carry no weight.</p>
+<div class="row toggles"><button id="show0" aria-pressed="true">West</button><button id="show1" aria-pressed="true">Ladder</button><button id="show2" aria-pressed="true">East</button></div>
+<div class="row"><label for="step">Nearest</label><select id="step"><option value="0.01">1 centimetre</option><option value="0.1">10 centimetres</option><option selected value="0.5">half metre</option><option value="1">metre</option></select></div>
+<button id="restore">Show all · half metre</button>
+</details>
+<details><summary>What’s being counted?</summary>
+<p>Three cameras followed three possible journeys of Kit’s paper boat, one boat per track. All three clicked together at 0, at 60 and at eleven other whole seconds in between. Each of the twelve gaps got a card.</p>
+<p>Kit stretched red, gold and blue thread straight between consecutive pictures of the same boat. Read West, Ladder, East from left to right in metres. One card carries all three lengths for the same gap. The windings are decorative.</p>
+<p>A clock is a list of thirteen increasing seconds. I try all such lists against the tags, including your chosen beginning. Identical tags can trade places freely and never multiply the tally. There is no requirement to use the most thread.</p>
+<p>Kit’s pencil gives a shortcut. She’s listed only intervals that survive in at least one complete clock with all three colours to the nearest half metre. They’re deductions, not marks from the old cameras. The two Irises are alike.</p>
+</details>
+</section>
+</div>
+<section id="clocks" class="shelf">
+<div class="row"><h2>Look through the clocks</h2><button id="take">Thread this one</button></div>
+<p class="guide">Look through the endings still possible, earliest first. A name under a pair of seconds is one way to assign the card. Two matching tags may share a job.</p>
+<div id="browse" class="row">
+<button id="back" aria-label="Previous clock">−</button>
+<label for="rank">Clock</label> <input type="text" id="rank" inputmode="numeric" value="1" size="5" autocomplete="off">
+<span id="outof" class="small"></span><button id="forward" aria-label="Next clock">+</button><button id="lucky">Surprise me</button>
+</div>
+<div id="example"></div>
+<details id="receipt"><summary>Read the ruler at one gap</summary>
+<div class="row"><label for="gap">Gap</label><input id="gap" type="range" min="1" max="12" step="1" value="1"><output id="when" for="gap"></output></div>
+<div id="numbers" class="small"></div>
+<p class="small">Positions are (across, up) in metres. Take the square root of the sum of the two squared changes. The lengths above are rounded for display. The tag uses the unrounded length with halves rounded up. A covered tag may hide a very different length.</p>
+</details>
+</section>
+<section id="bath" class="shelf">
+<span class="eyebrow">At Mr Reed’s window &nbsp; / &nbsp; The second puzzle</span>
+<h2>Just enough for two</h2>
+<p>“I can make the old time stamps come up,” said Mr Reed, squinting at the bottle. “One drop on each plate. Better choose them first.”</p>
+<p class="guide">Start again with the whole box, all three colours at half a metre. Four clocks fit. I’ve slipped one into a black envelope. Pick <b>two plate numbers</b> that always distinguish the four clocks. The numbers below them are seconds.</p>
+<div id="glassRack"><div id="plates" role="group" aria-label="Choose two photographic plates"></div><div id="times"></div></div>
+<p id="report" role="status" class="small"></p>
+<div class="row actions"><button id="drip" class="heavy">Use two drops</button><button id="again">New envelope</button></div>
+<div id="after" hidden>
+<h3 id="letter"></h3><p id="reply"></p>
+<div id="wash" role="img" aria-label="Two developed views of the West boat at the stamped seconds. A broken end of red knitting trails from a cuff at the corner of each image."></div>
+<button id="proof">Keep the two plates</button>
+</div>
+<figure>
+<canvas id="plate" width="1980" height="1140" role="img" aria-label="Four ribbons show Kit’s four possible clocks. At each camera click a button comes up on the string."></canvas>
+<figcaption class="small">One minute on four strings. The little boat follows the West track across the harbour. Each click starts a gap and brings up its button, until the final click at 60. Watch the Moon and the Star change places.</figcaption>
+</figure>
+<div class="row actions"><button id="play">Wind on</button><label class="sr" for="tock">Second</label><input type="range" id="tock" min="0" max="60" value="0" step=".1"><output id="sec" for="tock">0.0 s</output><button id="print">Photograph</button></div>
+<details><summary>Why isn’t a finer ruler enough?</summary>
+<p>Run any of the four clocks backwards from the far end of the minute. Each boat’s across coordinate reflects about the midpoint of its journey, while its height stays the same. The same lengths arrive in reverse order.</p>
+<p>Now look at seconds 40 and 50. Take the middle picture at 44 or 46. West and East have a little mirror at 45. The four positions of the Ladder boat make a rectangle. You get one side and one diagonal either way, in opposite orders. Moon and Star exchange places. Reverse that trick for seconds 10 to 20.</p>
+<p>Even perfectly measured loose threads would leave these four possibilities. A stamp belongs to a particular plate. That’s why Mr Reed’s two drops are worth more than a better ruler.</p>
+</details>
+</section>
+<section id="paper" class="shelf">
+<h2>For the kitchen table</h2>
+<p>Print one sheet, single sided. Fold back the answer strips. Cut out the twelve rectangles, keeping the pencilled seconds. Make a chain from 0 to 60, then try to find all four.</p>
+<p>For a second game, cut out the four clocks and their green cover. Choose two stars and cut out their dashed boxes. Ask a friend to put the cover over a secret clock, lining up the two dots. Can you always tell which clock they hid? Try with a different friend holding the cover.</p>
+<button id="sheet" class="heavy">Keep the paper game · PNG</button>
+</section>
+<footer>Stillpoint <b>✦</b> XXV &nbsp; · &nbsp; Private theatre &nbsp; · &nbsp; No saved game &nbsp; · &nbsp; <a href="#top">Back to the box</a></footer>
+</main><script>// A minute of sea. A surface without currents drawn on it.
+const Glass=(()=>{
+ const {PI,abs,sqrt,min,max,sin,cos,atan2,hypot}=Math
+ const k=PI/6,h=.35,s=.6,maps=[-1,0,1]
+ const top=(x,t)=>h*cos(k*(x-t))
+ const u=(m,x,t)=>s*cos(k*(m*x-t))
+ function at(m,x,t){
+  const v=u(m,x,t)
+  return {x,z:top(x,t),u:v,w:(1-v)*k*h*sin(k*(x-t))}
+ }
+ // Integrate theta = k(t - mx) by the tangent half-angle formula.
+ // Slip through a whole wavelength each fifteen seconds, then take
+ // the argument on a single half-circle. No step size or history.
+ function boat(m,t){
+  let x
+  if(m===0)x=s/k*sin(k*t)
+  else{
+   const laps=Math.floor(t/15),a=PI*((t-15*laps)/15),b=m*s
+   const angle=2*atan2(sqrt(1-b)*sin(a),sqrt(1+b)*cos(a))
+   x=m*(t-12*laps-angle/k)
+  }
+  return {...at(m,x,t),slope:-h*k*sin(k*(x-t))}
+ }
+ const sign=v=>abs(v)<1e-10?0:Math.sign(v)
+ const names=['West buoy','The ladder','East buoy']
+ const where=m=>names[m+1]
+ const word=v=>['West','Still','East'][sign(v)+1]
+ const direction=(m,p,t)=>sign(u(m,p,t))
+ function view(p,t){
+  const turns=maps.map(m=>direction(m,p,t))
+  const speeds=maps.map(m=>u(m,p,t))
+  const clear=new Set(turns).size===3
+  const margin=clear?Math.min(...speeds.map(Math.abs).filter(v=>v>1e-10)):0
+  return {turns,speeds,clear,margin}
+ }
+ function possible(secret,p,t){
+  const sight=direction(secret,p,t)
+  return maps.filter(m=>direction(m,p,t)===sight)
+ }
+ function four(p){
+  const samples=maps.map(m=>[0,3,6,9].map(t=>u(m,p,t)))
+  let gap=2
+  for(let i=0;i<2;i++)for(let j=i+1;j<=2;j++){
+   const error=samples[i].map((x,n)=>x-samples[j][n])
+   gap=min(gap,hypot(...error)/2)
+  }
+  return {gap,samples}
+ }
+ function chart(){
+  const cells=Array.from({length:144},(_,n)=>{
+   const p=n%12,t=Math.floor(n/12)
+   return {p,t,...view(p,t)}
+  })
+  const clear=cells.filter(r=>r.clear)
+  const maxSingle=max(...clear.map(a=>a.margin))
+  const sites=Array.from({length:12},(_,p)=>({p,...four(p)}))
+  const maxFour=max(...sites.map(a=>a.gap))
+  return {cells,clear,maxSingle,sites,maxFour}
+ }
+ // Truth table for the two found log slips and the final watch.
+ const equal=(a,b)=>a.length===b.length&&b.every(m=>a.includes(m))
+ function check(m,p,t,choices,planning=false){
+  const survivors=possible(m,p,t),split=view(p,t).clear
+  if(planning&&!split)return 'repeat'
+  if(equal(choices,survivors))return 'match'
+  if(choices.some(a=>!survivors.includes(a)))return 'extra'
+  return 'missing'
+ }
+ return {k,h,s,maps,top,u,at,boat,sign,word,where,direction,view,possible,four,chart,equal,check}
+})()
+if(typeof module!=='undefined')module.exports=Glass
+
+// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+const ink='#142740',blue='#244574',deeps='#102744',berry='#8e293a',tomato='#ed4835',poppy='#ff6441',sand='#fff0c9',peach='#ffbc85',yellow='#ffcf55',malt='#b76239',ocean='#146780',wave='#139599',green='#177575',mint='#95deca',aqua='#c4f0d4',light='#fff7de',cedar='#77383b'
+const lens=(x,y,r)=>{halo(x,y,r*3,'#ffdf8252');star(x,y,r,light);dot(x,y,r*.09,white)}
+const clipBox=(x,y,w,h,f,r=0)=>{C.save();tile(x,y,w,h,r,null);C.clip();f();C.restore()}
+function brass(x,r){return hgrad(x,x+r,cedar,gold,ivory,malt,berry)}
+
+function gull(x,y,k,a){
+ group(x,y,()=>{
+  path('M-38 -6Q-19 -15 -1 -1Q19 -17 39 -9Q17 -8 0 7Q-19 -7 -38 -6',light,ink,1.8)
+ },k,a)
+}
+function pierLight(x,y,k){
+ group(x,y,()=>{
+  path('M-78 19Q-61 -12 -31 -7Q-9 -35 57 0L78 19Z',ink)
+  poly([-24,0,-12,-107,12,-107,24,0],white,ink,4)
+  for(let i=0;i<3;i++)poly([-22+3*i,-10-i*33,-20+3*i,-26-33*i,17-3*i,-38-33*i,19-3*i,-23-33*i],tomato)
+  for(let j=0;j<3;j++)tile(-4,-88+j*35,8,12,2,ink)
+  tile(-16,-136,32,32,1,yellow,ink,5)
+  rule(-21,-107,21,-107,ink,7)
+  poly([-26,-137,0,-159,26,-137],tomato,ink,4)
+  rule(0,-157,0,-171,ink,4)
+  lens(0,-121,23)
+ },k)
+}
+
+const night='#191c35',wine='#542343',plum='#38284f',red='#d03544',cinnabar='#ff5037',lime='#d3edbb',butter='#ffe692',cyan='#8ff2d8'
+
+function cat(x,y,k,t=0,look=0,blink=false){
+ group(x,y,()=>{
+  const brown='#d65d2e'
+  const angle=.5*sin(t*3)
+  const tail='M26 -10Q65 -6 52 -43Q'+(36+angle*18)+' -75 '+(56+angle*20)+' -81'
+  path(tail,null,night,19);path(tail,null,brown,12)
+  dot(56+angle*20,-81,6,light)
+  oval(5,-27,34,33,brown,night,4)
+  oval(-2,-23,17,26,ivory)
+  for(let a of [0,10,20])poly([30,-44+a,14,-41+a,34,-37+a],rust)
+  group(-10,-69,()=>{
+   path('M-33 -3L-38 -41L-10 -26Q1 -29 12 -24L34 -39L31 -3Q41 24 1 31Q-40 31 -33 -3Z',poppy,night,4)
+   poly([-31,-13,-33,-33,-15,-21],berry)
+   poly([14,-19,29,-32,25,-13],berry)
+   for(let i of [-1,0,1])poly([i*9-4,-23,i*8,-9,i*9+4,-23],rust)
+   oval(0,13,21,13,white)
+   for(let i of [-1,1]){
+    if(blink)rule(i*10,-1,i*22,-2,night,3)
+    else{
+     oval(i*15,-2,9,10,light,night,2)
+     oval(i*15+look*4,0,4,7,night)
+     dot(i*15+look*4+1,-2,1.8,white)
+    }
+    for(let u of [0,1,2])rule(i*16,10+u*4,i*48,3+u*11,night,1.5)
+    path('M0 13q'+(i*7)+' 9 '+(i*10)+' 0',null,ink,2)
+   }
+   poly([-6,7,6,7,0,13],night)
+  },1,.075*look)
+  for(let i of [-17,7])oval(i,-5,12,8,white,ink,3)
+ },k)
+}
+
+function littleBoat(x,y,k,tilt){
+ group(x,y,()=>{
+  // The underside cuts a narrow channel in the reflected light.
+  oval(3,2,171,8,'#0b203899')
+  path('M-243 -124L-8 -90L239 -124L162 -9L-157 -9Z',malt,night,5)
+  poly([-171,-97,-15,-256,158,-83],vgrad(-250,-35,light,sand,peach),night,5)
+  poly([-15,-256,158,-83,20,-52],peach,cedar,2)
+  line([-15,-256,-40,-93],pink,1.8)
+  line([-103,-147,-26,-222,-38,-161],white,4)
+  for(let i=0;i<5;i++)rule(8+i*20,-191+i*18,14+i*20,-159+i*18,ivory,3)
+  print('K i t',-34,-111,21,berry,'italic')
+  poly([-243,-124,22,-73,-157,-9],ivory,night,5)
+  poly([-243,-124,-157,-9,159,-9,239,-124,-7,-71],vgrad(-119,2,light,white,sand),night,5)
+  line([-145,-15,-7,-71,138,-18],peach,2)
+  for(let y of [-32,-23])rule(-162,y,163,y,ocean,5)
+  for(let i=-3;i<=3;i++){
+   const x=i*46,y=-53-Math.abs(i)*4
+   halo(x,y,32,'#ffcb3b88')
+   tile(x-12,y-10,24,20,3,yellow,ink,3)
+   rule(x-7,y-6,x+6,y-6,white,2)
+  }
+  line([-170,-10,-110,-6,-41,-10,24,-5,82,-10,159,-6,207,-14],cyan,6)
+  path('M-179 -1Q-139 3 -84 -2Q-33 4 11 0L131 4',null,white,3)
+ },k,tilt)
+}
+
+// Three cameras, one escapement. All geometry in true metres and seconds.
+const Thread=(()=>{
+ const {min,max,abs,hypot,PI,sqrt}=Math
+ const voyages=[-1,0,1],names=['West','Ladder','East'],letters='WLE'
+ const at=(i,t)=>Glass.boat(i-1,t)
+ const d=(p,q)=>hypot(q.x-p.x,q.z-p.z)
+ const uniform=n=>Array.from({length:n+1},(_,j)=>60*j/n)
+ const normal=uniform(12)
+ function nameorder(values){
+  let a=[0,1,2].sort((i,j)=>values[j]-values[i])
+  return a.map(i=>letters[i]).join('')
+ }
+ const sum=a=>a.reduce((x,y)=>x+y,0)
+ const tray=Array.from({length:61},(_,j)=>voyages.map((_,i)=>at(i,j)))
+ function works(t){return t.length===13&&t[0]===0&&t[12]===60&&t.every((v,i)=>Number.isInteger(v)&&(i===0||t[i-1]<v))}
+ function measure(t){
+  if(!works(t))throw RangeError('Thirteen distinct seconds including 0 and 60')
+  const pieces=voyages.map((m,k)=>t.slice(1).map((s,i)=>d(tray[t[i]][k],tray[s][k])))
+  const lengths=pieces.map(sum)
+  return {t:t.slice(),pieces,lengths,total:sum(lengths),order:nameorder(lengths)}
+ }
+ // The three threads together. Work backward from the last shutter,
+ // keeping the earliest following second when totals tie numerically.
+ function reel(){
+  const score=Array.from({length:61},(_,a)=>tray.map(pt=>sum(pt.map((p,i)=>d(tray[a][i],p)))))
+  let table=[]
+  table[60]={value:0,t:[60],ties:1}
+  for(let left=1;left<=12;left++){
+   const older=table
+   table=[]
+   for(let a=0;a<=60-left;a++){
+    let best
+    for(let b=a+1;b<=60;b++)if(older[b]){
+     const value=score[a][b]+older[b].value
+     if(!best||value>best.value+1e-10)best={value,t:[a,...older[b].t],ties:older[b].ties}
+     else if(abs(value-best.value)<1e-10)best.ties+=older[b].ties
+    }
+    table[a]=best
+   }
+  }
+  return table[0]
+ }
+ function swaps(t){
+  let out=[]
+  for(let j=1;j<=11;j++)for(let s=t[j-1]+1;s<t[j+1];s++){
+   if(s===t[j])continue
+   let u=t.slice();u[j]=s
+   out.push({...measure(u),j,s,from:t[j]})
+  }
+  return out.sort((u,v)=>v.total-u.total)
+ }
+ // Integration is used only for the model comparison and replay.
+ // Store Simpson integrals at 1/120 s. Add one tiny residual span.
+ function velocity(i,t){const {u,w}=at(i,t);return hypot(u,w)}
+ function arc(i,a,b){
+  return (b-a)/6*(velocity(i,a)+4*velocity(i,(a+b)/2)+velocity(i,b))
+ }
+ const ledger=voyages.map((m,i)=>{
+  const a=[0]
+  for(let k=1;k<=7200;k++)a.push(a[k-1]+arc(i,(k-1)/120,k/120))
+  return a
+ })
+ function paid(i,t){
+  let k=Math.floor(t*120)
+  return ledger[i][k]+arc(i,k/120,t)
+ }
+ const parts=ledger.map(a=>a[7200]),order=nameorder(parts)
+ const full=reel(),best=measure(full.t)
+ const matches=swaps(full.t).filter(q=>q.order===order)
+ // Price only schedules that can keep at least as much thread as the
+ // best one-pin repair. Any better answer must be among these leaves.
+ function shortlist(){
+  const costs=tray.map(start=>tray.map(end=>sum(start.map((q,i)=>d(q,end[i])))))
+  const upper=[Array(61).fill(-Infinity)]
+  upper[0][60]=0
+  for(let k=1;k<=12;k++)upper.push(costs.map((row,a)=>{
+   let v=-Infinity
+   for(let b=a+1;b<=60;b++)v=max(v,row[b]+upper[k-1][b])
+   return v
+  }))
+  const all=[]
+  function walk(t,v){
+   const a=t.at(-1),left=13-t.length
+   if(left===0){all.push(measure(t));return}
+   for(let b=a+1;b<=61-left;b++){
+    const next=v+costs[a][b]
+    if(next+upper[left-1][b]>=matches[0].total-1e-8)walk(t.concat(b),next)
+   }
+  }
+  walk([0],0)
+  const right=all.filter(q=>q.order===order)
+  const top=max(...right.map(q=>q.total))
+  return {count:all.length,right:right.length,top,clocks:right.filter(q=>q.total>top-1e-8)}
+ }
+ function moving(w,j,x){
+  const t=w.t.slice()
+  t[j]=x
+  const pieces=w.pieces.map((r,i)=>{
+   const a=r.slice(),middle=at(i,x)
+   a[j-1]=d(at(i,t[j-1]),middle)
+   a[j]=d(middle,at(i,t[j+1]))
+   return a
+  })
+  const lengths=pieces.map(sum)
+  return {t,pieces,lengths,total:sum(lengths),order:nameorder(lengths)}
+ }
+ function moves(t){return t.filter((n,i)=>n!==full.t[i]).length}
+ function repair(t){return moves(t)===1&&measure(t).order===order}
+ // Given a fixed set of nominal positions, a registration radius (mm)
+ // and acceleration ceiling, enclose the distance of every path that fits.
+ const A=.61
+ function certify(t,r=.4){
+  if(!(Number.isFinite(r)&&r>=0&&t.length>1&&t[0]===0&&t.at(-1)===60&&t.every((v,i)=>i===0||v>t[i-1])))throw RangeError('Bad sheet')
+  const spans=voyages.map((m,i)=>{
+   let lower=0,upper=0,thread=0,a=at(i,0)
+   for(let j=1;j<t.length;j++){
+    const b=at(i,t[j]),chord=d(a,b),h=t[j]-t[j-1]
+    lower+=max(0,chord-r/500)
+    upper+=hypot(chord+r/500,A*h*h/sqrt(12))
+    thread+=chord
+    a=b
+   }
+   return {lower,upper,thread}
+  })
+  const gaps=[spans[0].lower-spans[2].upper,spans[2].lower-spans[1].upper]
+  const margin=min(...gaps)
+  return {r,n:t.length,spans,gaps,margin,ok:margin>1e-9}
+ }
+ function ruler(intervals,r){
+  if(!Number.isInteger(intervals)||intervals<1||intervals>600)throw RangeError('Clock')
+  return certify(uniform(intervals),r)
+ }
+ return {at,d,names,letters,uniform,normal,works,measure,reel,swaps,velocity,paid,parts,order,full,best,matches,shortlist,moving,moves,repair,certify,ruler,A}
+})()
+if(typeof module!=='undefined')module.exports=Thread
+
+const W=1320,H=982,U=T,$=id=>document.getElementById(id)
+const oak='#72332a',coalwood='#311d24',burnt='#aa4930',seaglass='#0d4445',baize='#0a3437',pool='#0a232b',fittings='#efba64',wax='#fff2d5'
+const warp=['#ff6248','#ffcd48','#6cedd0'],writing=['#a02927','#88420f','#116460']
+const number=(v,n=3)=>v.toFixed(n)
+const signMetres=(v,n=3)=>(v<-.5/10**n?'−':v>.5/10**n?'+':'')+abs(v).toFixed(n)
+function type(t,x,y,px,c,bold=false,w=1250){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic';C.font=(bold?'bold ':'')+px+'px Arial,sans-serif'
+ C.fillText(String(t),x,y,w)
+}
+function metal(x,r){return hgrad(x-r,x+r,'#61312a','#ffd57d','#b77934',white,'#f5b94e','#753b2c')}
+function screw(x,y,r,a=.71){
+ group(x,y,()=>{
+  dot(0,1,r+3,coalwood)
+  dot(0,0,r,metal(0,r),gold,1.2)
+  rule(-.64*r,0,.64*r,0,coalwood,.27*r)
+ },1,a)
+}
+function rim(w,h){
+ tile(6,6,w-12,h-12,16,null,coalwood,14)
+ tile(13,13,w-26,h-26,12,null,gold,2)
+ for(let x of [30,w-30])for(let y of [29,h-29])screw(x,y,8)
+}
+function wood(w,h){
+ seed=127943
+ box(0,0,w,h,vgrad(0,h,'#55262a','#9e4231',oak,'#9c5130','#5b2726'))
+ for(let i=0;i<h*1.5;i++){
+  const x=rnd(-200,w),y=rnd(0,h)
+  rule(x,y,x+rnd(10,546),y,pick(['#31061432','#ffce8d25','#38161252']),rnd(.6,3))
+ }
+}
+function nameplate(x,y,w,h,txt,px,col=coalwood){
+ group(x,y,()=>{
+  tile(-w/2,-h/2+3,w,h,9,coalwood,coalwood,5)
+  tile(-w/2,-h/2,w,h,9,metal(0,w),coalwood,3)
+  tile(-w/2+6,-h/2+6,w-12,h-12,6,ivory,oak,1.7)
+  print(txt,0,.34*px,px,col,'italic',w-53)
+  for(let a of [-1,1])screw(a*(w/2-20),0,4)
+ })
+}
+function butterfly(x,y,k,angle=0){
+ group(x,y,()=>{
+  for(let i of [-1,1])group(0,0,()=>{
+   if(i<0)C.scale(-1,1)
+   path('M-1 -7Q22 -40 41 -39C63 -35 49 -4 27 -1Q51 7 34 27Q12 35 1 12Z',tomato,night,4)
+   path('M2 -4L40 -31Q45 -12 29 -9L8 1L30 18Q17 24 3 6',gold,ink,2)
+   dot(31,-22,6,night,white,1)
+   dot(22,12,5,celadon,night,2)
+   path('M2 -9Q6 -30 17 -29',null,ivory,2)
+  })
+  oval(0,0,5,21,coalwood,ink,2)
+ },k,angle)
+}
+function spool(x,y,k,i,len){
+ group(x,y,()=>{
+  const thread=warp[i],r=74
+  dot(1,6,93,coalwood)
+  dot(0,0,90,metal(0,90),night,4)
+  dot(0,0,81,ink,oak,3)
+  for(let z=80;z>=53;z-=3)dot(0,0,z,null,thread,2.3)
+  group(0,0,()=>{
+   dot(0,0,72,null,'#6e2a287d',5)
+   dot(0,0,70,null,ivory,2)
+   for(let j=0;j<7;j++)group(0,0,()=>{
+    path('M-8 0Q0 -38 -12 -68L12 -68Q0 -50 8 0Z',gild(-66,0),coalwood,2)
+    dot(0,-64,4,j===0?white:oak)
+   },1,j*U/7)
+   dot(0,-69,10,white,ink,2)
+   star(0,-69,12,red)
+   dot(0,0,36,metal(0,30),night,3)
+   dot(0,0,27,thread,oak,4)
+   dot(0,0,14,navy)
+   screw(0,0,8,.16)
+  },1,(len%1)*U)
+ },k)
+}
+function plinth(w,h){
+ box(0,0,w,h,ivory)
+ tile(13,13,w-26,h-26,9,wax,coalwood,4)
+ tile(21,21,w-42,h-42,7,null,burnt,2)
+ for(let x of [40,w-40])for(let y of [44,h-44])star(x,y,14,oak)
+}
+function crossed(x,y,k){
+ group(x,y,()=>{
+  for(let s of [-1,1])group(0,0,()=>{
+   rule(0,-27,0,27,ink,6);dot(0,-27,8,white,ink,2)
+  },1,s*.7)
+  dot(0,0,7,gold,ink,2)
+ },k)
+}
+
+// The first clock made the contents of Kit's box. No winning-score
+// or chronological prior is consulted by the restorer.
+const Tin=(()=>{
+ const {measure,at,d}=Thread
+ const names=['Iris','Gull','Hare','Lamp','Rose','Bee','Anchor','Oak','Moon','Star','Fish','Iris']
+ const deal=[3,7,2,10,5,11,8,1,9,0,6,4]
+ const clock=[0,4,9,13,17,21,27,33,40,44,50,56,60]
+ const seq=n=>Array.from({length:n},(_,i)=>i)
+ const matrix=seq(61).map(a=>seq(61).map(b=>[0,1,2].map(i=>d(at(i,a),at(i,b)))))
+ const lengths=t=>t.slice(1).map((b,i)=>matrix[t[i]][b])
+ const original=lengths(clock)
+ const rounded=(v,step)=>Math.round(v/step)
+ const mills=[.01,.1,.5,1]
+ function sort(tray,col,box){
+  if(!(box.mask&(1<<col)))return tray.slice()
+  return tray.slice().sort((i,j)=>Number(box.values[i][col])-Number(box.values[j][col]))
+ }
+ function mix(tray,rand=Math.random){
+  const a=tray.slice()
+  for(let i=a.length-1;i>0;--i){
+   const j=Math.floor((i+1)*rand());[a[i],a[j]]=[a[j],a[i]]
+  }
+  return a
+ }
+ function open(mask=7,step=.5){
+  if(!Number.isInteger(mask)||mask<0||mask>7||!mills.includes(step))throw RangeError('Lens')
+  const read=l=>l.map((v,i)=>mask&(1<<i)?rounded(v,step):null)
+  const tag=l=>read(l).join(',')
+  const labels=original.map(tag),distinct=[...new Set(labels)]
+  const index=labels.map(l=>distinct.indexOf(l))
+  const values=original.map(l=>read(l).map(k=>k==null?'–':(k*step).toFixed(step===.01?2:step===1?0:1)))
+  const code=matrix.map(row=>row.map(l=>distinct.indexOf(tag(l))))
+  const groups=distinct.map((_,i)=>seq(12).filter(j=>index[j]===i))
+  const initial=groups.map(g=>g.length)
+  const weight=initial.map((_,j)=>initial.slice(0,j).reduce((a,b)=>a*(1+b),1))
+  const encode=bag=>bag.reduce((a,b,i)=>a+b*weight[i],0)
+  const memo=new Map()
+  // A first step chooses a later second. It consumes a type, not a
+  // particular physical card. Swapping two indistinguishable cards costs 0.
+  function solve(a,left,bag,key){
+   if(!left)return +(a===60)
+   const addr=61*key+a
+   if(memo.has(addr))return memo.get(addr)
+   let n=0
+   for(let b=a+1;b<=61-left;b++){
+    const i=code[a][b]
+    if(i<0||!bag[i])continue
+    bag[i]--
+    n+=solve(b,left-1,bag,key-weight[i])
+    bag[i]++
+   }
+   memo.set(addr,n)
+   return n
+  }
+  function follow(ids=[]){
+   if(new Set(ids).size!==ids.length||ids.some(i=>!Number.isInteger(i)||i<0||i>=12))throw RangeError('Cards')
+   const prefix=ids.map(j=>index[j]),bag=initial.slice(),cache=[]
+   // All paths before the end of a fixed prefix have the same bag at
+   // a given depth. After it, the suffix table is shared across all rows.
+   function tree(a,k,key){
+    if(k>=prefix.length)return solve(a,12-k,bag,key)
+    const addr=61*k+a
+    if(cache[addr]!==undefined)return cache[addr]
+    let n=0
+    const i=prefix[k]
+    bag[i]--
+    for(let b=a+1;b<=49+k;b++)if(code[a][b]===i)n+=tree(b,k+1,key-weight[i])
+    bag[i]++
+    return cache[addr]=n
+   }
+   const root=encode(initial),count=tree(0,0,root)
+   function nth(rank){
+    if(!Number.isSafeInteger(rank)||rank<0||rank>=count)throw RangeError('Clock')
+    const t=[0],row=[],avail=seq(12).filter(i=>!ids.includes(i))
+    let key=root
+    try{
+     for(let k=0;k<12;k++){
+      const a=t[k]
+      for(let b=a+1;b<=49+k;b++){
+       const j=code[a][b]
+       if(j<0||!bag[j]||(k<prefix.length&&j!==prefix[k]))continue
+       bag[j]--
+       const rest=tree(b,k+1,key-weight[j])
+       if(rank<rest){
+        t.push(b);key-=weight[j]
+        row.push(k<prefix.length?ids[k]:avail.splice(avail.findIndex(v=>index[v]===j),1)[0])
+        break
+       }
+       rank-=rest;bag[j]++
+      }
+     }
+    }finally{for(let id of row)bag[index[id]]++}
+    return {t,row}
+   }
+   function rankOf(t){
+    if(!Thread.works(t))throw RangeError('Whole seconds')
+    let rank=0,key=root
+    const restore=[]
+    try{
+     for(let k=0;k<12;k++){
+      const a=t[k]
+      for(let b=a+1;b<=t[k+1];b++){
+       const j=code[a][b]
+       if(j<0||!bag[j]||(k<prefix.length&&j!==prefix[k]))continue
+       bag[j]--
+       if(b===t[k+1]){
+        key-=weight[j];restore.push(j)
+       }else{
+        rank+=tree(b,k+1,key-weight[j]);bag[j]++
+       }
+      }
+      if(restore.length!==k+1)return -1
+     }
+     return rank
+    }finally{for(let j of restore)bag[j]++}
+   }
+   function options(){
+    const tried=new Map()
+    return seq(12).map(j=>{
+     if(ids.includes(j))return null
+     if(!tried.has(index[j]))tried.set(index[j],follow([...ids,j]).count)
+     return tried.get(index[j])
+    })
+   }
+   return {count,nth,rankOf,options}
+  }
+  return {mask,step,values,index,groups,follow,code}
+ }
+ const hand=open(),first=hand.follow()
+ const four=seq(first.count).map(i=>first.nth(i))
+ const windows=names.map((_,j)=>{
+  const set=new Set()
+  for(const {row,t} of four)row.forEach((v,i)=>{if(hand.index[v]===hand.index[j])set.add(t[i]+'–'+t[i+1])})
+  return [...set].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b))
+ })
+ function partitions(stamps){
+  const classes=new Map()
+  four.forEach(({t},i)=>{
+   const key=stamps.map(j=>t[j]).join('/')
+   if(!classes.has(key))classes.set(key,[])
+   classes.get(key).push(i)
+  })
+  return [...classes.values()]
+ }
+ return {matrix,original,names,clock,open,hand,deal,mix,sort,seq,mills,first,four,windows,partitions}
+})()
+if(typeof module!=='undefined')module.exports=Tin
+
+// Each shank has a miniature under glass. Deliberately no serial number.
+const glaze=['#45437a','#175579','#8e4231','#1d4b50','#8e2542','#393958','#164c73','#31634e','#4d3771','#8e3a32','#215969']
+const flax=['#df412d','#f29e1b','#108ab4'],strand=['#8e242d','#80411e','#104364']
+const cord=['West','Ladder','East'],lace=['Red','Gold','Blue']
+const initials=['W','L','E']
+function jewel(id,x,y,r,angle=0){
+ const i=id%11,g=glaze[i]
+ group(x,y,()=>{
+  dot(0,4,49,'#51162383')
+  dot(0,0,48,metal(0,43),coalwood,2.5)
+  dot(0,0,40,g,oak,2)
+  dot(0,0,37,null,ivory,1)
+  for(let j=0;j<24;j++)dot(44*cos(j*U/24),44*sin(j*U/24),1.35,coalwood)
+  C.save()
+  C.lineWidth=2
+  switch(i){
+   case 0:
+    path('M1 30Q-17 9 -22 13Q-3 11 1 30M0 30Q18 0 24 7Q6 11 0 30',mint)
+    rule(0,24,0,-5,mint,3)
+    path('M-6 1Q-18 -12 0 -29Q17 -11 6 1L26 -15Q26 12 10 7Q12 22 0 7Q-14 19 -11 5Q-24 11 -27 -14Z',sand,pink,2)
+    oval(0,0,5,9,gold);break
+   case 1:
+    path('M-31 -7Q-21 -18 -5 -5L4 4Q9 -19 29 -21Q16 -14 17 3L28 4L15 8Q7 18 -10 15L-25 22L-21 11L-30 7L-9 8Q-15 -5 -31 -7Z',white)
+    dot(12,5,2.3,navy)
+    path('M-15 25Q-8 19 0 24Q9 29 21 20',null,mint,2.4);break
+   case 2:
+    path('M-2 -3L-21 -3L-23 -9Q-20 -17 -13 -16L-18 -29Q-8 -27 -7 -17Q-5 -29 9 -28L-1 -12L21 -8Q35 4 18 15L24 24L12 24L6 15L-8 12L-19 24L-25 18Z',ivory)
+    dot(23,-6,7,white);dot(-15,-10,2,coalwood)
+    path('M10 7Q1 -5 16 -5',null,oak,2);break
+   case 3:
+    oval(0,-18,8,10,null,ivory,3)
+    path('M-15 18L-11 -11H11L15 18Z',ivory,gold,3)
+    for(let v of [-13,20])tile(-19,v-3,38,7,3,peach,oak,1.6)
+    path('M0 15Q-10 9 2 -4Q11 13 0 15',fire)
+    for(let s of [-1,1])for(let a of [-.55,0,.55])rule(s*19,1+10*a,s*28,1+19*a,white,2.5);break
+   case 4:
+    for(let j=0;j<5;j++)group(0,0,()=>{oval(0,-14,13,14,pink,ivory,2)},1,j*U/5)
+    dot(0,0,17,tomato,berry,1.5)
+    path('M-5 -12Q-18 1 -5 10Q7 17 12 3Q11 -10 0 -7Q-11 -3 -2 4Q6 6 4 0',null,ivory,2.5);break
+   case 5:
+    for(let s of [-1,1]){
+     rule(0,-9,10*s,-24,gold,2)
+     dot(s*10,-24,3.6,white)
+     group(s*15,-2,()=>oval(0,0,8,17,aqua,white,2),1,-s*.84)
+    }
+    oval(0,7,10,18,gold,peach,2);dot(0,-9,8,coal,white,2)
+    for(let z of [4,13])rule(-9,z,9,z,navy,5)
+    poly([-4,23,0,31,4,23],gold);break
+   case 6:
+    dot(0,-21,7,null,ivory,4);rule(0,-13,0,23,white,5)
+    rule(-14,-8,14,-8,sand,5)
+    path('M-22 5Q-20 16 0 22Q19 16 22 5',null,white,5)
+    for(let s of [-1,1])poly([s*24,-1,s*12,9,s*26,13],ivory)
+    path('M-8 -13Q10 -6 8 2Q4 7 -5 8Q-14 11 -3 18',null,gold,2);break
+   case 7:
+    path('M-8 1Q-25 9 -28 -4Q-19 -1 -22 -10Q-21 -21 -10 -18Q-8 -29 3 -29Q16 -24 8 -15L-3 -3',mint,ivory,1.5)
+    rule(1,-21,-18,18,white,2)
+    group(8,7,()=>{
+     path('M-13 -7Q-18 10 0 22Q16 10 13 -7Z',ivory)
+     tile(-17,-13,34,12,5,gold,oak,2)
+     for(let i=-10;i<=10;i+=6)rule(i,-11,i-4,-4,oak,1.3)
+     path('M2 -11Q6 -24 -6 -24',null,gold,3)
+    },1,-.45);break
+   case 8:
+    path('M11 -26C-36 -32 -40 21 -5 27Q15 32 27 12C-7 21 -14 -19 11 -26Z',sand)
+    star(16,-8,12,gold);star(26,-1,5,mint);star(4,-3,4,peach);break
+   case 9:
+    for(let j=0;j<8;j++)group(0,0,()=>poly([0,-32,7,-6,0,3,-7,-6],j%2?gold:light),1,j*U/8)
+    dot(0,0,7,tomato,oak,2);break
+   case 10:
+    path('M-29 -13L-15 -5Q12 -25 28 1Q13 23 -15 5L-29 14Q-25 0 -29 -13',aqua,ivory,2)
+    dot(15,0,3,coalwood)
+    for(let j of [-7,0,7])group(j,1,()=>path('M0 -9Q-7 -4 0 8',null,ocean,2),1)
+    dot(15,-21,4,null,sand,2);dot(4,-26,2,white);break
+  }
+  C.restore()
+  path('M-33 -12Q-24 -34 1 -35',null,'#fff6c594',3)
+ },r/48,angle)
+}
+function winder(x,y,i,v){
+ group(x,y,()=>{
+  const k=v==='–'?null:i
+  tile(-33,-26,66,54,7,gild(-25,26),oak,2)
+  tile(-31,-22,62,45,4,k==null?'#8a7869':strand[i],coalwood,1.8)
+  if(k!=null){
+   const b=flax[i],a=strand[i],thread=hgrad(-31,31,a,b,b,ivory,b,b,a)
+   for(let u=-19;u<=19;u+=4){
+    rule(-30,u,30,u-.8,a,4)
+    rule(-30,u,30,u-1.4,thread,3)
+   }
+   for(let u=-11;u<11;u+=4){
+    rule(-29,u+9,29,u-9,a,3.5)
+    rule(-29,u+8,29,u-10,thread,2.3)
+   }
+  }else for(let j=-1;j<=1;j++)rule(-8,9*j,8,9*j,wax,2)
+  tile(-36,34,72,34,6,'#fffae5','#c08d58',1.5)
+  type(v,0,61,29,k==null?coalwood:strand[i],true,67)
+ })
+}
+// The card can show notes on the lower half in place of the threads.
+function bobbin(id,values,notes=false,empty=0){
+ const name=Tin.names[id],i=id%11
+ if(empty){
+  tile(7,5,286,200,19,'#06282772','#76988a',1.5)
+  C.globalAlpha=.52
+  jewel(id,150,79,38)
+  type('ON THE STRING',150,146,17,sand,true)
+  print(name,150,177,22,mint,'italic')
+  return
+ }
+ const punch='M24 6H276Q293 6 293 23V85C265 91 265 145 293 151V189Q293 205 276 205H24Q7 205 7 189V151C35 145 35 91 7 85V23Q7 6 24 6Z'
+ path(punch,vgrad(5,205,'#ffeecc','#fffae0','#ffefcc','#ecc388'),oak,3)
+ clipBox(19,14,262,65,()=>{
+  seed=24411
+  for(let j=0;j<300;j++)dot(rnd(16,280),rnd(6,75),rnd(.5,1.2),'#a4653724')
+ })
+ rule(69,15,273,15,gold,2.4);rule(69,20,272,20,oak,1)
+ for(let k of [-1,1]){const x=170+95*k;star(x,45,10,burnt);dot(x+10*k,45,2,burnt)}
+ jewel(id,47,46,35,-.12)
+ print(name,169,58,39,glaze[i],'bold italic',147)
+ rule(91,69,271,69,oak,1.5)
+ if(notes){
+  const a=Tin.windows[id],u=a.length
+  type('POSSIBLE SECONDS',150,102,17,baize,true)
+  for(let j=0;j<u;j++){
+   const x=u===1?150:93+114*(j%2),y=u<4?157:141+40*Math.floor(j/2)
+   type(a[j],x,y,31,glaze[i],true,100)
+  }
+ }else for(let k=0;k<3;k++)winder(66+84*k,116,k,values[k])
+ for(let x of [22,278])dot(x,187,6,oak,gold,3)
+}
+function piece(id,values,notes=false,empty=false,scale=1.5){
+ return paper(()=>bobbin(id,values,notes,empty),300,212,scale)
+}
+function savePaper(fn,w,h,k,title){
+ const a=document.createElement('a')
+ a.download=title+'.png';a.href=paper(fn,w,h,k).toDataURL();a.click()
+}
+
+// One sheet, one scale. Each paper strip has exactly the same footprint.
+// Windows live above the numbers, in the numbering of the plates (1..13).
+const folio={w:1240,h:1754,cell:84,x:116,y:1250,pitch:90}
+function strip(j){
+ const {x,y,cell,pitch}=folio,blind=j===4,top=y+j*pitch
+ box(60,top,1120,pitch,blind?baize:'#fff9e9')
+ for(let i=0;i<13;i++){
+  const cx=x+cell*i
+  if(blind){
+   type(i+1,cx,top+26,21,wax,true)
+   box(cx-32,top+34,64,46,wax)
+   C.save();C.setLineDash([4,3])
+   C.strokeStyle=maroon;C.lineWidth=1.7;C.strokeRect(cx-32,top+34,64,46)
+   C.restore()
+   star(cx,top+57,14,'#b69568')
+  }else{
+   type(i+1,cx,top+26,20,oak)
+   type(Tin.four[j].t[i],cx,top+68,30,baize,true)
+   if(i)rule(cx-cell/2,top+16,cx-cell/2,top+75,'#decda6',1.6)
+  }
+ }
+ for(let cx of [68,1172])dot(cx,top+15,4,blind?ivory:oak)
+}
+function dashed(x,y,u,v){
+ C.save();C.setLineDash([5,5]);rule(x,y,u,v,coalwood,1.4);C.restore()
+}
+function supper(){
+ box(0,0,1240,1754,'#fffdf5')
+ print('The Button Box',620,69,53,baize,'bold italic')
+ butterfly(228,60,.74,-.12);butterfly(1012,60,.74,.12)
+ type('STILLPOINT    ·    XXV      /      WEST  ·  LADDER  ·  EAST      /      METRES TO THE NEAREST HALF',620,106,18,oak,true)
+ for(let j=0;j<12;j++){
+  const id=Tin.deal[j],x=80+j%3*360,y=130+Math.floor(j/3)*248
+  group(x+34,y+1,()=>bobbin(id,Tin.hand.values[id]),.975)
+  type(Tin.windows[id].join('    /    '),x+180,y+231,21,baize,true,332)
+ }
+ for(let j=0;j<=4;j++)dashed(80,130+j*248,1160,130+j*248)
+ for(let j=0;j<=3;j++)dashed(80+j*360,130,80+j*360,1122)
+ print('Cut twelve rectangles. Keep the seconds below each picture.',620,1161,29,maroon,'italic')
+ print('Choose one interval per card. Join end to start, 0 to 60. How many different clocks can you make?',620,1193,24,ink,'',1120)
+ type('FOLD THE ANSWERS UNDER FIRST     •     FOUR CLOCKS & A COVER     •     CUT OUT JUST TWO STARS',620,1232,17,oak,true)
+ for(let j=0;j<5;j++)strip(j)
+ for(let j=0;j<=5;j++)dashed(60,1250+90*j,1180,1250+90*j)
+ for(let x of [60,1180])dashed(x,1250,x,1700)
+ print('Align the two dots at the top. Can you always name the hidden clock?',620,1733,23,baize,'italic')
+}
+function boxPortrait(){
+ const w=1320,h=1424
+ wood(w,h);rim(w,h)
+ tile(42,44,w-84,h-88,14,coalwood,ivory,3)
+ tile(57,59,w-114,h-118,8,vgrad(0,h,pine,baize,'#114546',pool),gold,2)
+ seed=18455
+ for(let j=0;j<17000;j++){
+  const x=rnd(66,w-69),y=rnd(69,h-70)
+  rule(x,y,x+rnd(1,6),y+1,j%2?'#002a3445':'#9bedd724',1)
+ }
+ nameplate(660,145,579,99,'Kit’s Button Box',64)
+ butterfly(244,144,1.22,-.19)
+ cat(1056,202,1.08,0,-.6)
+ for(let j=0;j<12;j++){
+  const id=order[j],x=107+379*(j%3),y=235+255*Math.floor(j/3)
+  group(x+173,y+120,()=>{
+   tile(-164,-105,333,228,20,'#04132ea1')
+   group(-168,-119,()=>bobbin(id,lensBox.values[id],notes),1.12)
+   const n=row.indexOf(id)
+   if(n>=0)group(145,-87,()=>{
+    dot(4,5,32,coalwood);dot(0,0,32,metal(0,30),gold,3);dot(0,0,27,maroon,oak,1.5)
+    type(n+1,0,11,31,white,true)
+   })
+  },1,.03*sin(j*22.9+.5))
+ }
+ print(notes?'Kit’s pencilled seconds    ·    all four clocks':('West    ·    Ladder    ·    East         /         nearest '+lensBox.step+' m'),660,1319,34,sand,'italic')
+ for(let x of [311,1009]){
+  tile(x-41,1354,82,63,6,metal(0,1054),coalwood,4)
+  tile(x-34,1378,68,18,6,gild(1378,1396),oak,2)
+  for(let d of [-1,1])screw(x+d*23,1368,5)
+ }
+}
+
+// A small automaton. Across the upper proscenium the West figure
+// can travel backwards. The shadow on the velvet only tells the time.
+function harbourWindow(t){
+ box(0,0,1320,329,vgrad(20,222,'#172848','#665187','#e66c63','#ffc974','#ffdfa2'))
+ seed=4917
+ for(let i=0;i<116;i++){
+  const x=rnd(0,1320),y=rnd(15,159)
+  star(x,y,rnd(1,5)*(1+.4*cos(x+t*.9)),sand)
+ }
+ const sun=363
+ halo(sun,100,172,'#ffb43d8a')
+ dot(sun,112,54,light,ivory,2)
+ for(let i=0;i<21;i++){
+  const x=rnd(0,1200),y=rnd(84,181)
+  rule(x,y,x+rnd(10,207),y,'#ffc29d69',rnd(1,7))
+ }
+ for(let i=0;i<7;i++){
+  const x=60+(i*231+5*t)%1340
+  gull(x,126+21*sin(i*41+t*.3),.26+.2*(i%3),.16*sin(t*.6+i))
+ }
+ box(0,191,1320,138,vgrad(191,321,'#d85350','#424377',ocean,'#0c3546'))
+ for(let i=0;i<342;i++){
+  const x=rnd(0,1320),y=rnd(191,302)
+  rule(x,y,x+rnd(4,58),y,abs(x-sun)<(y-164)*.69?'#ffeb99aa':pick(['#ffbdaf59','#97ead964','#150f4e4f']),rnd(.8,3))
+ }
+ for(let i=0;i<24;i++){
+  const x=805+i*23,y=rnd(159,193)
+  box(x,y,28,201-y,plum)
+  poly([x-2,y,x+14,y-rnd(12,26),x+30,y],night)
+  for(let k=0;k<2;k++)tile(x+4+11*k,y+6,6,9,1,pick([gold,cyan,wine]))
+ }
+ rule(792,201,1306,201,night,6)
+ pierLight(136,199,.88);halo(136,93,82,'#ffe46b59')
+ const x0=1092,k=72,Y=z=>264-k*z,X=x=>x0+x*k
+ const pts=[]
+ for(let j=-10;j<=1330;j+=5)pts.push(j,Y(Glass.at(-1,(j-x0)/k,t).z))
+ poly([...pts,1330,336,-10,336],vgrad(220,335,'#4ababa','#117786','#14506a',deeps))
+ line(pts,mint,3.5)
+ line(pts.map((v,i)=>i%2?v+6:v),ocean,3)
+ line(pts.map((v,i)=>i%2?v+14:v),'#a9ffd757',1.7)
+ const boat=Glass.boat(-1,t)
+ const x=X(boat.x),y=Y(boat.z)
+ const a=Math.atan(.35*PI/6*sin(PI/6*(boat.x-t)))
+ group(x,y,()=>{
+  littleBoat(0,2,.45,0)
+  cat(40,-43,.37,t,-.4,t%8>7.7)
+ },1,a)
+ star(x,y,8,light)
+}
+function theatre(t){
+ const frameX=s=>126+18*s,lighted=opened?groupsNow().find(g=>g.includes(secret)):[]
+ wood(1320,760)
+ tile(27,26,1266,708,18,baize,coalwood,9)
+ clipBox(32,32,1256,294,()=>harbourWindow(t),9)
+ rule(32,327,1288,327,coalwood,13)
+ rule(32,325,1288,325,gold,4)
+ nameplate(660,59,290,48,'The little minute',27)
+ tile(38,341,1244,383,9,vgrad(340,730,'#1b5852','#093538','#162f38'),gold,1.8)
+ const trackX=frameX(t)
+ for(let j=0;j<4;j++){
+  const {t:times,row:ids}=Tin.four[j],y=410+89*j
+  const bright=lighted.includes(j)
+  if(bright)tile(42,y-45,1236,79,11,'#8cdfb533',mint,1.2)
+  dot(80,y,22,bright?ivory:coalwood,bright?gold:peach,2)
+  print(labels[j],80,y+9,29,bright?oak:ivory,'italic bold')
+  rule(126,y+3,1206,y+3,coalwood,6)
+  rule(126,y,1206,y,'#e69c68',4)
+  rule(126,y,trackX,y,light,4)
+  for(let k=0;k<=12;k++){
+   const a=times[k],x=frameX(a),marked=stamps.includes(k)
+   const end=times[k+1]
+   dot(x,y,marked?9:5,marked?yellow:peach,coalwood,2)
+   type(a,x,y-14,marked?25:17,marked?yellow:mint,marked)
+   if(k===12)continue
+   let age=t-a,q=clamp(age*1.6,0,1)
+   const u=frameX((end+a)/2)
+   if(age<0){
+    dot(u,y,21,baize,'#6dac99',1.5)
+    star(u,y,9,'#589b94')
+   }else{
+    if(t<end)halo(u,y,51,'#ffe86790')
+    jewel(ids[k],u,y-14*sin(q*PI),29*(.34+.66*q),.41*sin(age*4)*Math.exp(-1.15*age))
+   }
+  }
+  screw(1248,y,9,t*PI/15)
+ }
+ tile(trackX-3,345,6,376,3,'#ffedbba6')
+ poly([trackX-8,345,trackX+8,345,trackX,358],gold,oak,1.5)
+ nameplate(1123,59,195,48,t.toFixed(1)+' s',27)
+ tile(27,26,1266,708,18,null,ivory,2);rim(1320,760)
+}
+function project(){
+ C=screen
+ C.setTransform(1.5,0,0,1.5,0,0);C.lineJoin='round';C.lineCap='round'
+ theatre(sec)
+ $('tock').value=sec;$('sec').value=sec.toFixed(1)+' s'
+}
+
+// The two developed plates carry only the evidence the player earned.
+// The afterprint uses the same drawing instructions for any two still-tied clocks.
+function sleeve(t){
+ const y=230+12*sin(.6*t)
+ group(540,y,()=>{
+  path('M98 -9Q34 -3 -17 42L-8 124L112 128Z',oak,night,4)
+  const p='M8 13C-42 16 -89 -20 -84 -46C-76 -91 -14 -80 -25 -43C-39 -3 -149 -17 -146 -66Q-151 -101 -127 -110'
+  group(0,0,()=>{
+   path(p,null,'#371a2eaa',8);path(p,null,'#ab3325',5.5);path(p,null,'#ff7d4d',1.7)
+   path('M-127 -110L-120 -114M-127 -110L-124 -119',null,berry,2)
+  },.9,+.12*Math.sin(t))
+  group(10,54,()=>{
+   tile(-32,-41,76,141,12,maroon,coalwood,4)
+   for(let i=-32;i<90;i+=10){
+    rule(-28,i,40,i,oak,5)
+    rule(-27,i+2,39,i+2,poppy,3)
+    for(let s=-25;s<35;s+=10)rule(s,i-2,s+4,i+4,peach,1.7)
+   }
+   dot(0,-14,18,malt,coalwood,2)
+   dot(0,-15,15,gold,ivory,3)
+   for(let s of [-1,1])dot(s*6,-15,3,oak)
+   rule(-6,-15,6,-15,tomato,2.4)
+  },1,-.36)
+ })
+}
+function exposure(i,t){
+ tile(-10,-10,600,358,4,coalwood,oak,3)
+ tile(-5,-5,590,348,3,vgrad(0,340,ivory,light,peach),coalwood,1.4)
+ clipBox(6,6,568,292,()=>{
+  const b=Glass.boat(-1,t)
+  const camera=clamp(1092+72*b.x-259,44,740)
+  group(-camera,1,()=>harbourWindow(t))
+  sleeve(t)
+  const shadow=C.createRadialGradient(270,172,79,270,172,345)
+  shadow.addColorStop(0,'#fcd27016');shadow.addColorStop(.72,'#713c2826');shadow.addColorStop(1,'#361022ab')
+  box(0,0,580,300,shadow)
+  seed=7003+i
+  for(let k=0;k<1600;k++)dot(rnd(0,580),rnd(0,305),rnd(.6,1.5),k%2?'#2c16352d':'#fff6c642')
+  for(let j=0;j<14;j++){
+   const x=rnd(6,580),y=rnd(0,270)
+   rule(x,y,x+1,y+rnd(10,156),'#fff1ab4d',.7)
+  }
+  tile(20,19,136,51,5,'#1b2038c7',peach,1.6)
+  type(t+' SEC',88,54,27,light,true)
+ })
+ print('W  /  Plate '+(i+1),290,330,26,coalwood,'italic')
+ for(let u of [-1,1])for(let v of [-1,1])group(290+294*u,169+174*v,()=>{
+  poly([0,-48*v,-51*u,0,0,0],baize,coalwood,2.2)
+  rule(-42*u,0,0,-40*v,gold,1.4)
+ })
+}
+function wash(pair,survived){
+ plinth(1320,700)
+ print('In the corner of the glass',660,77,50,baize,'italic')
+ for(let j=0;j<2;j++){
+  const i=pair[j],time=Tin.four[survived[0]].t[i]
+  group(58+623*j,127,()=>exposure(i,time),1,j?.014:-.017)
+ }
+ type('STILLPOINT   ·   XXV       /       WEST CAMERA       /       '+(survived.length===1?'CLOCK ':'POSSIBLE CLOCKS  ')+survived.map(v=>labels[v]).join('  ·  '),660,538,20,oak,true)
+ if(survived.length===1){
+  const ids=Tin.four[survived[0]].row
+  rule(93,610,1227,610,burnt,6)
+  for(let j=0;j<12;j++)jewel(ids[j],106+100.7*j,610,41,.12*sin(j))
+ }else{
+  print('The sea is the same in both pictures, whichever of these clocks you try.',660,625,34,baize,'italic')
+ }
+}
+
+let lensBox=Tin.hand,order=Tin.deal.slice(),row=[],view,rank=0,notes=false,aid=false
+const list=(tag,cls,txt)=>{const el=document.createElement(tag);el.className=cls;if(txt!=null)el.textContent=txt;return el}
+const digits=n=>n.toLocaleString('en-US')
+const press=(el,v)=>el.setAttribute('aria-pressed',String(v))
+const describe=i=>Tin.names[i]+'. '+(notes?Tin.windows[i].join(' or ')+' seconds':lensBox.values[i].map((v,j)=>cord[j]+(v==='–'?' covered':' '+v+' m')).join(', '))
+const buttonArt=i=>paper(()=>jewel(i,27,26,24),54,54,2)
+function dealCards(){
+ const choices=aid?view.options():[]
+ $('case').replaceChildren()
+ for(const id of order){
+  const used=row.includes(id),ok=!!choices[id]
+  const el=list('button',ok?'good':'')
+  el.id='card'+id;el.disabled=used
+  el.append(piece(id,lensBox.values[id],notes,used))
+  el.title=describe(id)+(used?' · on the string':aid?' · '+digits(choices[id])+' clocks if chosen next':'')
+  el.setAttribute('aria-label',el.title)
+  el.onclick=()=>{row.push(id);update();$('card'+order.find(v=>!row.includes(v)))?.focus({preventScroll:true});if(row.length===12)$('undo').focus({preventScroll:true})}
+  $('case').append(el)
+ }
+ press($('notes'),notes);$('notes').textContent=notes?'See thread':'Turn over'
+ $('notes').disabled=lensBox!==Tin.hand
+ $('notes').title=lensBox===Tin.hand?'Possible seconds on the back of each card':'Restore all three colours at half a metre to use the notes.'
+ $('legend').textContent=notes?'Possible gaps in seconds':('W · L · E  /  nearest '+lensBox.step+' m')
+}
+function change(mask,step){
+ lensBox=mask===7&&step===.5?Tin.hand:Tin.open(mask,step)
+ notes=false
+ update()
+}
+function update(prefer=null){
+ view=lensBox.follow(row);rank=prefer?view.rankOf(prefer):0
+ $('count').textContent=digits(view.count)
+ $('unit').textContent=(view.count===1?'clock fits':'clocks fit')+(row.length?' this row':' the loose cards')
+ $('say').textContent=!view.count?'No ending fits. Undo, or touch a button on the string to return it and everything after it.':row.length===12?(lensBox===Tin.hand?'A whole minute! Another order may fit the very same box. Try Mr Reed’s glass below.':'All cards used. Try showing all three colours at half a metre.'):aid?'The lit cards each leave a way home. Twins may lead to the same clocks.':row.length?'Choose the next card, or tap a threaded button to take it and its followers off.':lensBox===Tin.hand?'Two Irises. Either can stand in for the other. Try turning the cards over.':'Each covered thread is ignored. The backs belong to the full half-metre box.'
+ $('string').replaceChildren()
+ for(let k=0;k<12;k++){
+  const id=row[k],used=k<row.length
+  const el=list(used?'button':'span','slot'+(used?' live':k===row.length?' next':''),used?null:k+1)
+  if(used){
+   el.append(buttonArt(id),Tin.names[id])
+   el.id='slot'+k;el.setAttribute('aria-label','Return '+Tin.names[id]+', card '+(k+1)+', and all after it')
+   el.onclick=()=>{row.length=k;update();$('card'+id).focus({preventScroll:true})}
+  }
+  $('string').append(el)
+ }
+ press($('aid'),aid)
+ $('clear').disabled=$('undo').disabled=!row.length
+ for(let j=0;j<3;j++){
+  const on=!!(lensBox.mask&(1<<j))
+  press($('show'+j),on);$('sort'+j).disabled=!on
+ }
+ $('step').value=String(lensBox.step)
+ dealCards();browse()
+}
+function inspect(){
+ const k=+$('gap').value-1
+ if(!view.count){$('when').textContent='—';$('numbers').textContent='No matching clock.';return}
+ const {t,row:ids}=view.nth(rank)
+ const a=t[k],b=t[k+1],id=ids[k]
+ $('when').textContent=Tin.names[id]+' · '+a+' to '+b+' s'
+ $('numbers').replaceChildren()
+ for(let i=0;i<3;i++){
+  const at=s=>{const {x,z}=Thread.at(i,s);return '('+x.toFixed(3)+', '+z.toFixed(3)+')'}
+  const text=cord[i]+'   '+at(a)+' → '+at(b)+'    ·    '+Tin.matrix[a][b][i].toFixed(5)+' m    ·    '+(lensBox.values[id][i]==='–'?'covered':'tag '+lensBox.values[id][i]+' m')
+  $('numbers').append(list('div','',text))
+ }
+}
+function browse(){
+ $('example').replaceChildren()
+ for(const k of ['take','gap','back','forward','lucky','rank'])$(k).disabled=!view.count
+ $('outof').textContent='of '+digits(view.count)
+ $('rank').value=view.count?String(rank+1):''
+ if(view.count){
+  const {t,row:ids}=view.nth(rank)
+  ids.forEach((id,k)=>{
+   const el=list('div','sample'+(k<row.length?' chosen':''))
+   el.append(list('b','',t[k]+'–'+t[k+1]),buttonArt(id),Tin.names[id])
+   $('example').append(el)
+  })
+ }
+ inspect()
+}
+$('gap').oninput=inspect
+$('rank').onkeydown=e=>{if(e.key==='Enter')$('rank').blur()}
+$('rank').onchange=e=>{
+ const v=Number(e.target.value.replaceAll(',',''))
+ if(Number.isInteger(v)&&v>=1&&v<=view.count)rank=v-1
+ browse()
+}
+$('back').onclick=()=>{rank=(rank+view.count-1)%view.count;browse()}
+$('forward').onclick=()=>{rank=(rank+1)%view.count;browse()}
+$('lucky').onclick=()=>{rank=Math.floor(view.count*Math.random());browse()}
+$('take').onclick=()=>{const chosen=view.nth(rank);row=chosen.row;update(chosen.t);$('string').scrollIntoView({block:'center'})}
+$('undo').onclick=()=>{row.pop();update()}
+$('clear').onclick=()=>{row=[];update()}
+$('notes').onclick=()=>{notes=!notes;dealCards()}
+$('aid').onclick=()=>{aid=!aid;update()}
+$('mix').onclick=()=>{order=Tin.mix(order);dealCards()}
+for(let i=0;i<3;i++){
+ $('show'+i).onclick=()=>change(lensBox.mask^(1<<i),lensBox.step)
+ $('sort'+i).onclick=()=>{order=Tin.sort(order,i,lensBox);dealCards()}
+}
+$('step').onchange=()=>change(lensBox.mask,+$('step').value)
+$('restore').onclick=()=>change(7,.5)
+$('sheet').onclick=()=>savePaper(supper,folio.w,folio.h,2,'Two little windows')
+$('portrait').onclick=()=>savePaper(boxPortrait,1320,1424,2,'Kit’s button box')
+update()
+
+let secret=Math.floor(Math.random()*4),stamps=[],opened=false,sec=0,motor=null
+const labels=['A','B','C','D']
+const groupsNow=()=>Tin.partitions(stamps)
+const distinct=()=>groupsNow().length===4
+function puzzle(){
+ const groups=groupsNow()
+ const survived=groups.find(g=>g.includes(secret))
+ for(let i=0;i<13;i++){
+  const el=$('stamp'+i)
+  press(el,stamps.includes(i));el.disabled=opened
+ }
+ $('times').replaceChildren()
+ for(let j=0;j<4;j++){
+  const el=list('div','line'+(opened&&!survived.includes(j)?' dismiss':''))
+  el.append(list('b','initial',labels[j]))
+  Tin.four[j].t.forEach((v,i)=>el.append(list('span',stamps.includes(i)?'lit':opened&&survived.includes(j)?'match':'',v)))
+  $('times').append(el)
+ }
+ $('drip').disabled=opened||stamps.length!==2
+ const twins=groups.filter(g=>g.length>1).map(g=>g.map(j=>labels[j]).join(' & ')).join(', ')
+ $('report').textContent=opened?'The glass reads '+stamps.map(i=>'plate '+(i+1)+' at '+Tin.four[secret].t[i]+' s').join(' and ')+'.':stamps.length===0?'Choose any two black tabs. Count from plate 1.':(distinct()?'Four distinct pairs. This works whichever clock is inside.':('Still alike: '+twins+'. ')+(stamps.length===1?'Choose another plate.':'Change a tab, or risk the two drops.'))
+ $('after').hidden=!opened
+ if(opened){
+  const stampPair=stamps.slice().sort((a,b)=>a-b)
+  $('wash').replaceChildren(paper(()=>wash(stampPair,survived),1320,700,1))
+  $('proof').onclick=()=>savePaper(()=>wash(stampPair,survived),1320,700,2,'In the corner of the glass')
+  $('letter').textContent=survived.length===1?'Clock '+labels[secret]+(distinct()?' · Both drops well spent.':' · A lucky draw.'):'Too much of the minute is still dark.'
+  $('reply').textContent=survived.length>1?'These clocks agree on the two stamps: '+survived.map(j=>labels[j]).join(', ')+'. Try a fresh envelope.':distinct()?'Kit held the glass up to the light. “There. That little hook in the corner. That’s the end of my sleeve.”':('This clock is alone. But you could still have confused '+twins+'. Try again for a pair that always works.')
+ }
+ project()
+}
+$('plates').append(list('span',''))
+for(let i=0;i<13;i++){
+ const el=list('button','',i+1)
+ el.id='stamp'+i;el.setAttribute('aria-label','Plate '+(i+1))
+ el.onclick=()=>{
+  if(stamps.includes(i))stamps=stamps.filter(v=>v!==i)
+  else stamps=[...stamps.slice(-1),i]
+  puzzle()
+ }
+ $('plates').append(el)
+}
+$('drip').onclick=()=>{opened=true;puzzle()}
+$('again').onclick=()=>{opened=false;secret=Math.floor(Math.random()*4);stamps=[];puzzle()}
+function stop(){
+ if(motor!==null)cancelAnimationFrame(motor)
+ motor=null;$('play').textContent=sec>=60?'Play again':'Wind on'
+}
+function go(){
+ if(motor!==null){stop();return}
+ if(sec>=60)sec=0
+ let prev=performance.now()
+ function tick(now){
+  sec=min(60,sec+clamp(now-prev,0,80)*.004)
+  prev=now;project()
+  if(sec>=60)stop()
+  else motor=requestAnimationFrame(tick)
+ }
+ $('play').textContent='Pause'
+ motor=requestAnimationFrame(tick)
+}
+$('play').onclick=go
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+$('tock').oninput=e=>{sec=+e.target.value;stop();project()}
+$('print').onclick=()=>{stop();savePaper(()=>theatre(sec),1320,760,2,'Along the string')}
+puzzle()
+</script></body></html>

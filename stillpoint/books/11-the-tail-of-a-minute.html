@@ -1,0 +1,969 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>The Tail of a Minute · Stillpoint XI</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--sky:#091d31;--glow:#ffdc8e;--foam:#fff1ce;--line:#b59155;--cool:#bcdbd9;--back:#142f45}
+body{margin:0;background:radial-gradient(ellipse at 50% 25%,#235267,#0c273c 57%,#061726);min-height:100vh;color:var(--foam);font:16px/1.48 Georgia,serif}
+main{width:min(1160px,96%);margin:auto;padding:0 16px}
+header,footer,form,.keys,.bottom,.pair,.bank,.who,.reel,.strip{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,h3,p{margin:0;font-weight:400}
+header{padding:16px 0 20px}
+header span,small,.reel,#hint,#message,#sheetStatus,.pair,button,select,.bottom{font:600 14px/1.3 'Trebuchet MS',sans-serif}
+header span{letter-spacing:2px;color:var(--glow);font-size:13px}header b{padding:0 3px}
+h1{font-size:clamp(28px,3.3vw,42px);line-height:1.3}
+button,select{color:var(--foam);font-size:15px;background:var(--back);cursor:pointer;padding:9px 14px;border-radius:30px;border:1px solid #688c95;min-height:40px}
+select{padding-right:6px}
+button:hover,select:hover{background:#24505e;border-color:var(--glow)}
+button[aria-pressed=true],#run{background:var(--glow);border-color:var(--glow);color:var(--sky)}
+#run[aria-pressed=true]{background:#9d3932;color:var(--foam)}
+#run:hover,button[aria-pressed=true]:hover{box-shadow:0 0 8px #fde4a888}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+.theatre{display:grid;grid-template-columns:1fr 4fr 1fr;gap:18px;align-items:center;position:relative}
+.theatre::before{content:"";position:absolute;top:50%;height:5px;border-block:1px solid var(--line);left:1%;right:1%;z-index:-1}
+.mount{box-shadow:0 0 0 2px var(--glow),0 0 0 5px var(--sky),0 0 0 6px var(--line),0 15px 25px #030c1c66;border-radius:10px;overflow:hidden}
+canvas{width:100%;height:auto;display:block}
+.dial{text-align:center}
+.dial small{display:block;color:var(--cool);letter-spacing:1px;font-size:12px}
+.hand{cursor:grab;touch-action:none;margin:8px auto;border-radius:100%;max-width:186px}
+.hand:active{cursor:grabbing}
+.pair,.bank{justify-content:center;gap:6px}
+.pair span{width:47px;font-size:15px}
+.pair button,#prev,#next,#earlier,#later{padding:0;width:40px;font:22px/1 Georgia,serif}
+#prev,#next{font-size:28px;padding-bottom:4px}
+#run{min-width:85px}
+.strip{padding:23px 0 16px;gap:20px}
+.who{gap:6px}
+.who button{font-size:12px;min-width:108px;border-radius:12px;padding:8px 11px 10px}
+.who strong{display:block;font:18px/1.5 Georgia,serif}
+.text{flex:1;text-align:center}
+#line{font-size:clamp(19px,2.1vw,26px)}
+#hint,#message,#sheetStatus,.bottom{font-weight:400;color:var(--cool);margin-top:4px}
+.drive{border-block:1px solid var(--line);padding:11px 0 15px}
+.reel{gap:16px;color:var(--glow);font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.reel span{min-width:max-content}
+input{width:100%;min-width:0;cursor:pointer;accent-color:var(--glow);height:24px;margin:0}
+footer{padding:15px 0 10px;color:var(--cool);text-align:center;font-size:15px}
+#message,#sheetStatus{text-align:center;padding-bottom:6px}
+dialog{max-width:min(94%,630px);max-height:90dvh;width:100%;background:var(--sky);color:var(--foam);border:1px solid var(--line);border-radius:12px;padding:0 24px 24px}
+dialog::backdrop{background:#020e1ed9}
+form{position:sticky;top:0;background:var(--sky);padding:15px 0 10px;border-bottom:1px solid var(--line);z-index:1}
+dialog h2,dialog h3{color:var(--glow)}
+h3{margin-top:18px}
+dialog p{margin-top:12px}
+#story{max-width:min(97%,1080px);padding-bottom:10px}
+#visits{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0}
+#visits button{padding:3px;border-radius:7px;color:var(--foam);font-weight:400}
+#visits [aria-current]{border-color:var(--glow);box-shadow:0 0 0 1px var(--glow);background:#682833}
+#visits span{display:block;margin:4px 0 1px;font-size:14px}
+.bottom{gap:12px}
+@media(max-width:940px){
+ main{padding:0 5px}.theatre{grid-template-columns:1fr 3.8fr 1fr;gap:12px}
+ .strip{flex-direction:column-reverse;gap:12px;padding:20px 0 12px}
+ button,select{padding:8px 10px}.keys{gap:4px}.pair{gap:3px}.who button{min-width:100px}
+}
+@media(max-width:800px){
+ .keys{flex-wrap:wrap;justify-content:space-evenly;gap:8px}.keys>.bank:first-child{width:100%}
+ header{padding:10px 0 15px}header span{font-size:10px}
+ #visits{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:720px){
+ .theatre{grid-template-columns:1fr 1fr;gap:9px 5px}
+ .mount{grid-row:1;grid-column:1/-1;max-width:480px;justify-self:center;width:97%}
+ .dial{display:flex;flex-direction:column;align-items:center}.dial h2{font-size:18px}.dial small{display:inline;font-size:11px}
+ .hand{max-width:106px;margin:0 auto}
+ .theatre::before{display:none}.strip{padding-top:10px}
+ footer{flex-wrap:wrap}footer p{order:1;width:100%}
+ header span{display:none}h1{font-size:clamp(19px,5.8vw,28px)}
+ button,select{font-size:14px}
+ .reel{font-size:13px;gap:7px}
+ .who{gap:4px}.who button{padding:6px;min-width:88px;font-size:11px}.who strong{font-size:16px}
+ #line{line-height:1.28}#hint{font-size:13px}dialog,#story{padding-inline:12px}
+ #visits{grid-template-columns:repeat(2,1fr);gap:6px}.bottom{flex-direction:column}
+ form h2{font-size:19px}
+}
+@media(max-width:414px){.bank{gap:4px}.keys>.bank:first-child{width:100%}.keys .bank button{padding-inline:8px;font-size:13px}.keys{gap:5px}#earlier,#later{width:35px}}
+#sheetStatus:empty{display:none}
+#story form{gap:5px}
+#story #sheet{margin-left:auto}
+#which{color:var(--cool)}
+@media(max-width:550px){
+ #line{min-height:2.56em;display:grid;align-content:center}
+ .text{width:100%}#hint{min-height:2.6em}
+ #story #sheet{font-size:13px;max-width:117px;padding:4px 8px}
+}
+@media(max-width:355px){#story #sheet{max-width:99px}#tableTitle{font-size:16px}}
+#penny{max-width:min(94%,745px)}
+#penny .bank{margin-block:10px}
+#penny label{cursor:pointer;color:var(--glow);display:flex;gap:8px;align-items:center;justify-content:center}
+#ghost{width:17px;accent-color:var(--glow)}
+#interval,#pennyNote{text-align:center;margin:6px 0}
+#pennyNote:empty{display:none}
+#penny .bottom{flex-direction:row;margin-top:16px}
+#penny .bottom button{padding-inline:9px}
+#hole{margin-top:8px}
+@media(min-width:801px)and (max-width:1000px){.keys button,.keys select{padding:6px 9px;font-size:13px}#run{min-width:68px}}
+@media(max-width:415px){.keys .bank:nth-child(2){width:100%}}
+@media(max-width:360px){#penny .bottom button{font-size:13px}}
+@media(max-height:760px) and (min-width:721px){#penny{max-width:590px}}
+</style>
+<main>
+<header><span>STILLPOINT <b>✦</b> XI</span><h1>The Tail of a Minute</h1>
+<button id="open" aria-haspopup="dialog">How to play</button></header>
+<section class="theatre" aria-label="A theatre in two parts">
+ <section class="dial" id="left">
+  <h2>Tail <small>75 cards</small></h2>
+  <canvas id="t" class="hand" width="510" height="510" tabindex="0" role="slider" aria-label="Tail" aria-valuemin="1" aria-valuemax="75"></canvas>
+  <div class="pair"><button id="tback" aria-label="Previous tail">−</button><span id="tt"></span><button id="tnext" aria-label="Next tail">+</button></div>
+ </section>
+ <div class="mount">
+  <canvas id="plate" width="1760" height="1040" role="img"></canvas>
+ </div>
+ <section class="dial" id="right">
+  <h2>Step <small>24 cards</small></h2>
+  <canvas id="b" class="hand" width="510" height="510" tabindex="0" role="slider" aria-label="Step" aria-valuemin="1" aria-valuemax="24"></canvas>
+  <div class="pair"><button id="bback" aria-label="Previous step">−</button><span id="bt"></span><button id="bnext" aria-label="Next step">+</button></div>
+ </section>
+</section>
+<section class="strip" aria-label="Read one stride in three voices">
+ <div class="who" aria-label="Shift the tail and change the storyteller" role="group">
+  <button id="lamp" aria-pressed="false"><strong>The lamp</strong>One ahead</button>
+  <button id="cat" aria-pressed="true"><strong>The cat</strong>In step</button>
+  <button id="keeper" aria-pressed="false"><strong>The keeper</strong>One behind</button>
+ </div>
+ <div class="text"><p id="line"></p><p id="hint"></p></div>
+</section>
+<section class="drive" aria-label="Wind the walk">
+ <div class="reel"><span id="frame"></span><input type="range" id="time" min="1" max="600" step="1" value="1" aria-label="Drawing"><span id="stride"></span></div>
+ <div class="keys">
+  <div class="bank"><button id="prev" aria-label="Previous drawing">‹</button><button id="run" aria-pressed="false">Walk</button><button id="next" aria-label="Next drawing">›</button>
+  <select aria-label="Drawings per second" id="speed"><option value="3">3 / sec</option><option value="6" selected>6 / sec</option><option value="12">12 / sec</option></select></div>
+  <div class="bank"><button id="fore">Front paw</button><button id="hind">Hind paw</button><button id="fix" aria-haspopup="dialog">Pin the star</button></div>
+  <div class="bank"><button id="earlier" aria-label="Previous stride">−</button><button id="book" aria-haspopup="dialog">25 strides</button><button id="later" aria-label="Next stride">+</button></div>
+ </div>
+</section>
+<footer><button id="reset">First snow</button><p>Turn one dial to stray. Choose the cat to find his walk again.</p><button id="post">Save picture</button></footer>
+<p id="message" role="status"></p>
+</main>
+<dialog id="how" aria-labelledby="title">
+ <form method="dialog"><h2 id="title">An extra fifty beats</h2><button autofocus>Close</button></form>
+ <p>In <i>What the Bell Kept</i> a child crosses the street. A black cat follows, but his clock runs out before he gets all the way across. This is his extra bit of time.</p>
+ <h3>Mind the gold star</h3>
+ <p>Choose <b>Front paw</b>. See the ring in the snow? Go forward eighteen drawings with › or jump to <b>Hind paw</b>. The star has travelled with the snow. A second foot fits the very same hole. Choose <b>Pin the star</b> to hold the snow still instead. Try the pale ink to mark both landings at once.</p>
+ <p><b>Walk</b> runs one circuit, starting wherever you are. Speed is in drawings per second. There are twelve drawings to a beat, spaced evenly here so you can finger through them. The original pendulum slows as it turns.</p>
+ <h3>Watch the tip of his tail</h3>
+ <p>Go forward a stride at a time with the + beside <b>25 strides</b>. His feet come round every 24 drawings. His tail turns twice in 75. It takes 600 drawings for everything to come round together. Open <b>25 strides</b> to see every return of this step.</p>
+ <h3>Borrow an eye</h3>
+ <p>Drag a dial, tap its rim or focus it and use the arrow keys. If both cards have the same seal, you’ve found one moment in the walk. Try two unlike seals. The lamp sees the tail one drawing ahead, the keeper one behind. Those are two other walks I made up.</p>
+ <p>Choose a storyteller to read the same instant in another voice. Each has twenty-five lines. Try reading all three across, then follow one voice to the end. The 25-stride sheet saves all three.</p>
+ <p>This book opens offline. Nothing is sent away. The save buttons make pictures on your device. Closing the file lets the snow cover everything.</p>
+</dialog>
+<dialog id="story" aria-labelledby="tableTitle">
+ <form method="dialog"><h2 id="tableTitle">25 returns</h2><button type="button" id="sheet">Save all three voices</button><button autofocus>Close</button></form>
+ <p role="status" id="sheetStatus"></p><p id="which"></p>
+ <div id="visits"></div>
+ <div class="bottom"><span>Choose a picture to enter the walk there.</span></div>
+
+</dialog>
+<dialog id="penny" aria-labelledby="pennyTitle">
+ <form method="dialog"><h2 id="pennyTitle">The penny turns over</h2><button autofocus>Close</button></form>
+ <canvas id="hole" width="1760" height="1040" role="img"></canvas>
+ <div class="bank"><button id="face">Front</button><input aria-label="Drawings since the front paw landed" id="travel" min="0" max="18" type="range"><button id="reverse">Hind</button></div>
+ <p id="interval"></p>
+ <label><input type="checkbox" id="ghost"> <span id="echo"></span></label>
+ <p>Here the snow stands still. The star marks one print. To turn the penny in your hand, save the pair, trim to the blue pictures and fold between them. Turn the top edge down to see the other side.</p>
+ <div class="bottom"><button id="coin">Save the pair</button><button id="pick">Take this step</button></div>
+ <p role="status" id="pennyNote"></p>
+</dialog>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+function grist(w,h,n){
+ for(let j=0;j<n;j++)box(rnd(0,w),rnd(0,h),rnd(.5,3.4),rnd(.6,2.3),j%2?'#ffdf9827':'#190b241f')
+}
+function motif(i,x,y,k=1,a=0){
+ group(x,y,()=>{
+  switch(i){
+   case 0:
+    oval(0,4,34,21,'#d17331',coal,3)
+    path('M-31 3Q-28 -30 19 -15Q37 -10 31 8Q4 15 -31 3Z',gold,coal,2.3)
+    for(let j=-2;j<=2;j++)path('M'+[10*j,-14+1.6*j*j]+'q-6 7 -4 13',null,white,3.3)
+    break
+   case 1:
+    dot(0,19,7,gold,coal,3);dot(0,-25,6,gold,coal,3)
+    path('M-28 18Q-15 8 -17 -7C-16 -31 16 -31 17 -7Q16 9 28 18Z',gold,coal,3)
+    path('M-11 4Q-11 -9 -7 -13',null,white,3.2)
+    rule(-22,12,22,12,rust,3)
+    break
+   case 2:
+    path('M2 -16Q1 -29 13 -33',null,coal,3)
+    path('M2 -24Q-1 -36 -22 -30Q-15 -19 2 -24','#5a9c5a',coal,2)
+    path('M-2 -20Q9 -22 12 -5C46 31 -34 43 -17 3Q-10 -3 -10 -11Q-9 -18 -2 -20Z','#d4cd49',coal,3)
+    path('M-5 -9Q-13 5 -11 11',null,white,4)
+    dot(3,17,2,rust);dot(10,12,1,rust)
+    break
+   case 3:
+    path('M-37 0Q-14 -30 17 -3L35 -18L32 0L35 19L15 5Q-13 28 -37 0Z','#8dd4d4',coal,3)
+    path('M-13 -12Q-4 0 -14 11 M-2 -5Q6 0 -1 5',null,blueInk,3)
+    dot(-22,-2,3.5,coal);rule(15,-2,27,1,white,2)
+    break
+   case 4:
+    path('M0 29Q-24 20 -17 -4L-9 6Q-12 -15 6 -33Q3 -16 16 -5Q28 18 0 29Z','#fa6833',coal,3)
+    path('M1 24Q-13 19 1 -7Q14 12 1 24Z',white)
+    break
+   case 5:
+    for(let j=0;j<3;j++)group(0,0,()=>star(0,0,32,j?gold:white,.56),1,j*U/12)
+    dot(0,0,8,white,maroon,2);break
+  }
+ },k,a)
+}
+const blueInk='#166282'
+function stud(x,y,r,i=-1,lit=true){
+ dot(x+3,y+6,r+1,'#0f193e61')
+ dot(x,y,r,gild(y-r,y+r),coal,3.4)
+ dot(x,y,r*.88,null,white,1.3)
+ dot(x,y,r*.74,lit?lamps[i]?.hue||pine:navy,coal,2)
+ for(let j=0;j<12;j++)dot(x+r*.823*cos(j*T/12),y+r*.823*sin(j*T/12),r*.033,maroon)
+ if(i>=0)motif(i,x,y,.018*r)
+ else for(let j of [-1,1])dot(x+r*j*.31,y,r*.11,gold,coal,1.75)
+}
+function sprig(x,y,r,c,a){
+ group(x,y,()=>{
+  path('M0 0Q8 -50 68 -52Q58 -5 0 0Z',c)
+  rule(1,-2,48,-38,navy,2.2)
+ },r,a)
+}
+
+// One winding. All positions are sampled from a beat coordinate, never accumulated.
+const Clockwork=(()=>{
+ const π=Math.PI,rad=π/180,teeth=15,half=π/teeth,pitch=2*half
+ const tilt=42*rad,swing=12*rad,bar=132,offset=114,tip=214,root=168
+ const dogWidth=14,toothAngle=5.5*rad
+ const limit=30,reach=bar*Math.sin(tilt)+offset
+ const free=Math.asin((tip-offset)/bar)-tilt
+ const release=Math.acos(-free/swing)/π,land=release+.195
+ const sides=[-1,1]
+ function dog(side,beta){
+  const relative=side*(π/2-tilt)+beta
+  const pin=bar*Math.sin(relative),rail=bar*Math.cos(relative)
+  return {side,pin,rail,r:offset+rail,guide:side*tilt}
+ }
+ function sample(t){
+  t=Math.max(0,Math.min(t,limit))
+  const whole=Math.min(limit-1,Math.floor(t)),u=t-whole,from=whole%2?1:-1
+  const beta=from*swing*Math.cos(π*u)
+  const q=dog(from,beta)
+  const stage=u<release?'hold':u<land?'drop':'catch'
+  const slip=stage==='hold'?0:stage==='catch'?1:((u-release)/(land-release))**2
+  const count=whole+(stage==='catch'?1:0)
+  const turn=whole+slip
+  const angle=-tilt+half*turn
+  const lock=stage==='hold'?from:stage==='catch'?-from:0
+  const dogs=sides.map(d=>d===from?q:dog(d,beta))
+  const tooth=i=>angle+pitch*i
+  const armed=lock||-from
+  const index=((Math.round((armed*tilt-angle)/pitch)%teeth)+teeth)%teeth
+  // The wheel counts the strokes. The arm fills in the unfinished stroke.
+  const pace=(count-(stage==='catch'?1:0))+(1-beta/(from*swing))*.5
+  return {t,whole,u,beta,stage,slip,count,turn,angle,lock,from,dogs,tooth,index,pace}
+ }
+ return {rad,teeth,pitch,half,tilt,swing,bar,offset,tip,root,dogWidth,toothAngle,limit,reach,release,land,dog,sample}
+})()
+
+const Street=(()=>{
+ const gap=60,base=50,delay=5,follow=1.5,planted=1.16
+ const sites=Array.from({length:20},(_,i)=>i+3)
+ const foot=(n,animal)=>base+n*gap+(animal?14:0)
+ const first=n=>n+delay
+ const near=n=>((n%2)+2)%2
+ const down=(n,kind)=>kind==='boot'?n:first(n)+(kind==='hind'?follow:0)
+ const visits=sites.flatMap(n=>['boot','fore','hind'].map(kind=>({
+  n,kind,t:down(n,kind),x:foot(n,kind!=='boot'),side:near(n)
+ }))).sort((a,b)=>a.t-b.t)
+ function leg(beat,side,kind){
+  const u=beat-down(0,kind),n=2*Math.floor((u-side)/2)+side
+  const f=Math.min(1,Math.max(0,(u-n-planted)/(2-planted)))
+  const ground=f===0||f===1
+  const lift=Math.sin(Math.PI*f)**2*(kind==='boot'?26:kind==='fore'?17:13)
+  const x=foot(n,kind!=='boot')+2*gap*f*f*(3-2*f)
+  return {n,side,kind,x,lift,f,ground}
+ }
+ function body(beat,animal){
+  const x=base+gap*(beat-planted/2)+(animal?14-gap*(delay+follow/2):0)
+  const feet=(animal?['hind','fore']:['boot']).flatMap(kind=>[0,1].map(side=>leg(beat,side,kind)))
+  return {x,feet}
+ }
+ function read(t){
+  const arrived=visits.filter(v=>v.t<=t+1e-9)
+  const counts=[0,0,0]
+  for(let v of arrived)counts[['boot','fore','hind'].indexOf(v.kind)]++
+  return {arrived,counts,marks:counts[0]+counts[1],contacts:arrived.length}
+ }
+ return {gap,base,delay,follow,planted,sites,foot,first,near,down,visits,leg,body,read}
+})()
+if(typeof module!=='undefined')module.exports={Clockwork,Street}
+
+// Boots first. Four paws follow in two files.
+function joint(ax,ay,bx,by,l,r,sign){
+ const x=bx-ax,y=by-ay,d=hypot(x,y)
+ const along=(l*l-r*r+d*d)/(2*d),rise=sign*sqrt(max(0,l*l-along*along))
+ return [ax+(x*along+y*rise)/d,ay+(y*along-x*rise)/d]
+}
+
+function following(g,p,indexTail){
+ const x=g.x,y=1064+2.4*sin(T*p)
+ const feet=near=>{
+  for(let f of g.feet){
+   if(!!f.side!==near)continue
+   const hind=f.kind==='hind'
+   const bx=f.x,by=1129-(near?0:8)-f.lift
+   const ax=x+(hind?-44:44),ay=y-3
+   const hx=bx+(hind?-12:0),hy=by-(hind?21:9)
+   const [u,v]=joint(ax,ay,hx,hy,hind?35:36,hind?36:39,hind?1:-1)
+   for(let [col,w]of [[ink,14],[near?'#182433':'#101529',10]])line([ax,ay,u,v,hx,hy,bx,by-6],col,w)
+   oval(bx+4,by-4,10,5.4,ink)
+   line([hx+(bx-hx)*.54,hy+(by-5-hy)*.54,bx,by-5,bx+6,by-5],near?white:celadon,8)
+   oval(bx+4,by-4,9,4.6,near?white:celadon,ink,1.56)
+  }
+ }
+ feet(false)
+ group(x,y,()=>{
+  const a=7*sin(Trail.phase(indexTail)),b=10*cos(Trail.phase(indexTail))
+  const tail='M-48 -7C-91 -6 -86 '+(-65+a)+' -124 '+(-63+a)+'Q-139 '+(-64+a)+' -136 '+(-43+b)
+  path(tail,null,ink,13);path(tail,null,'#253245',8)
+  dot(-136,-43+b,5,birch)
+  path('M-60 -3Q-60 -28 -30 -26Q-7 -28 30 -20L48 -39L66 -22Q54 31 14 17L-36 18Q-60 22 -60 -3Z',deepBlue,ink,4)
+  path('M-53 -17Q-31 -32 18 -18',null,'#506470',3)
+  oval(-42,0,19,23,deepBlue)
+  path('M-54 -8Q-24 -14 -40 20',null,navy,4)
+  path('M38 -14Q38 8 48 23L61 -12Z',white)
+  group(61,-32+1.25*cos(T*p),()=>{
+   path('M-24 -3L-25 -30L-7 -17L14 -28L15 -9L22 -1L28 8L19 17Q-2 22 -22 14Z',ink,ink,3)
+   poly([-20,-22,-18,-9,-10,-14],rose)
+   oval(10,-2,6,5,gold);oval(12,-2,1.95,5,ink)
+   path('M9 9L23 4L27 8L17 17L6 16Z',ivory)
+   dot(25,7,2.6,rose)
+   for(let j=0;j<3;j++)rule(10,9,-10,2+7*j,birch,1.19)
+  },1,.025*sin(p*T))
+  rule(39,-19,68,-9,rose,6);dot(63,-3,4.5,gold,ink,1.6)
+ })
+ feet(true)
+}
+function printMark(x,y,animal,col,k=1,a=0){
+ group(x,y,()=>{
+  if(animal){
+   oval(-2,0,5.3,6,col)
+   for(let d of [-1,1]){dot(4,d*5,2.2,col);dot(7,d*1.81,2,col)}
+  }else{
+   tile(-13,-6,8,12,2,col)
+   tile(-3,-6,17,12,5,col)
+  }
+ },k,a)
+}
+
+// A reader with two counters. Plates sample equal increments of the walking
+// coordinate from XI. The pendulum in XI would feed them at a varying rate.
+const Trail=(()=>{
+ const turn=2*Math.PI,feet=24,tails=75,spool=600,origin=14
+ const stripe=['Drop','Leaf','Flame']
+ const wrap=(v,m)=>((v%m)+m)%m
+ const at=k=>({foot:wrap(k,feet),tail:wrap(k,tails)})
+ const pace=k=>origin+k/12
+ const phase=k=>turn*(.32*origin+2*k/75)
+ const near=k=>wrap(k,3)
+ const array=Array.from({length:feet},()=>Array(tails).fill(null))
+ for(let k=0;k<spool;k++){
+  let {foot,tail}=at(k)
+  if(array[foot][tail]!==null)throw Error('An early return')
+  array[foot][tail]=k
+ }
+ const find=(foot,tail)=>array[foot][tail]
+ const steps=(b,t)=>({foot:b,tail:t,k:find(b,t),mark:stripe[near(b)],swatch:stripe[near(t)]})
+ const strideIndices=Array.from({length:25},(_,j)=>at(j*24).tail)
+ const tip=n=>({x:-136,y:-43+10*Math.cos(phase(n)),bend:7*Math.sin(phase(n))})
+ return {at,pace,phase,find,near,wrap,steps,tip,feet,tails,spool,origin,stripe,strideIndices}
+})()
+if(typeof module!=='undefined')module.exports=Trail
+
+// The three visits partition all 1,800 combinations, including the two imagined walks.
+function reading(b,t){
+ const shift=Trail.wrap(t-b+1,3)-1
+ const frame=Trail.find(b,Trail.wrap(t-shift,75))
+ return {b,t,frame,shift,row:Math.floor(frame/24)}
+}
+function turnTo(frame,shift=0){
+ const {foot,tail}=Trail.at(frame)
+ return reading(foot,Trail.wrap(tail+shift,75))
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{reading,turnTo})
+
+// A small hand-coloured theatre. The pictures for paper use four units per millimetre.
+const S=Street,K=Trail,U=T,W=352,H=208
+const snow='#f8ebd0',ink='#091d31',deepBlue='#182a3e',birch='#ffe1a3',rose='#fb5142'
+const wine='#782937',lamp='#ffde8c',indigo='#233958',evergreen='#0b4c52',powder='#a9ccca'
+const two=n=>String(n).padStart(2,'0')
+const number=n=>two(n+1)
+const colors=[denimBlue(),'#256140','#a73421']
+function denimBlue(){return '#165376'}
+function type(t,x,y,h,k,style='',w=335){
+ group(x,y,()=>print(t,0,0,12*h,k,style,w*12),1/12)
+}
+function sign(i,x,y,r){
+ const j=K.near(i)
+ group(x,y,()=>{
+  dot(0,0,10,colors[j],ink,1)
+  dot(0,0,8.9,null,milk,.45)
+  if(!j){
+   path('M0 -7C-1 -4 -5 0 -5 2A5 4.7 0 0 0 5 2Q5 -1 0 -7',milk)
+   path('M-3 2Q-2 5 0 5',null,denimBlue(),.85)
+  }else if(j===1){
+   path('M-5 5Q-6 -5 5 -5Q6 5 -5 5Z',milk)
+   rule(-5,5,2,-2,evergreen,.9)
+  }else{
+   path('M0 7Q-6 5 -4 -2L-2 0L1 -7Q1 -4 4 -1Q7 5 0 7Z',milk)
+   path('M0 6Q-2 3 1 1Q3 4 0 6',gold)
+  }
+ },r/10)
+}
+const milk='#ffefbf'
+function tree(x,y,r,fir){
+ group(x,y,()=>{
+  rule(0,-4,0,-26,ink,2)
+  for(let j=0;j<4;j++){
+   const h=-12-8*j,w=14-2.6*j
+   poly([-w,h+8,0,h-13,w,h+8,0,h+3],fir,ink,.46)
+   line([-w+.6,h+7,0,h-12.8,w,h+7],snow,1)
+  }
+ },r)
+}
+function shed(x,y,k,tint){
+ group(x,y,()=>{
+  tile(-9,-16,18,22,.7,tint,ink,.85)
+  box(4.3,-25,2.7,5,ink)
+  poly([-12,-16,0,-26,12,-16],ink)
+  line([-11.7,-16,.3,-26,12,-16],snow,1.23)
+  for(let i=-1;i<=1;i++){
+   const a=5.4*i
+   halo(a,-8,9,'#ffac3a63')
+   tile(a-1.75,-12.6,3.6,6,.48,milk,ink,.67)
+   rule(a,-12.3,a,-7,ink,.33);rule(a-1.85,-10,a+1.85,-10,ink,.33)
+  }
+  dot(0,-19,1.6,gold,ink,.6)
+ },k)
+}
+function landscape(){
+ seed=548294
+ box(0,0,W,H,vgrad(0,145,'#0a2946','#25566e','#c46658','#ffd67c'))
+ for(let j=0;j<173;j++){
+  const x=rnd(1,351),y=rnd(2,100)
+  if(j%7)dot(x,y,rnd(.1,.51),milk)
+  else star(x,y,rnd(.96,3),milk)
+ }
+ // A sleeping moon chiselled from the same gold as the star.
+ group(296,39,()=>{
+  halo(0,0,45,'#fee9984e')
+  path('M5 -21C-18 -6 -2 19 19 9A22 22 0 1 1 5 -21Z',milk,ink,.68)
+  path('M-16 0Q-14 3 -11 1',null,wine,.7)
+  dot(-10,5,1.64,'#eb9457')
+  star(9,-5,5,milk)
+ })
+ for(let j=0;j<3;j++){
+  const a=[0,147]
+  for(let i=0;i<=W;i+=2)a.push(i,82+14*j+6*sin(i*.085)+10*sin(i*.035+2.3*j)+.22*rnd(-2,2))
+  poly([...a,W,147],['#75526a','#445273','#293f57'][j])
+ }
+ for(let i=-2;i<21;i++){
+  const x=i*19+3
+  if(x<120)continue
+  shed(x,137+.4*cos(i),rnd(.79,1.25),pick(['#894240','#446675','#456762']))
+ }
+ path('M0 128Q101 110 183 128T358 128V150H0Z','#70949b')
+ for(let x of [0,18,45,66,308,328,348]){
+  tree(x,142,x<100?rnd(.56,.86):rnd(.9,1.5),evergreen)
+ }
+ for(let x of [14,335]){
+  rule(x,93,x,152,ink,1.8)
+  halo(x,92,22,'#ffd577c8')
+  tile(x-5,83,10,16,1.6,milk,ink,1.6)
+  poly([x-7,83,x,76,x+7,83],ink)
+  rule(x,85,x,98,bronze,.6);star(x,91,4,white)
+ }
+ path('M-1 141Q73 130 157 139T355 137V220H-3Z',vgrad(130,206,'#f3e3bc','#c5d8d6','#82abb8'))
+ for(let j=0;j<330;j++){
+  const x=rnd(1,W),y=rnd(144,204)
+  rule(x,y,x+rnd(.4,4),y,j%2?'#fff5d786':'#1c527925',.25)
+ }
+}
+const bronze='#ba7535'
+function sky(){
+ if(!sky.cache)sky.cache=paper(landscape,352,208,4)
+ C.drawImage(sky.cache,0,0,W,H)
+}
+function ploughStar(x,y,hue,lift){
+ group(x,y,()=>{
+  halo(0,0,22,'#ffc635d9')
+  dot(0,0,6.5,wine,ink,.9)
+  star(0,0,9.5,milk,.82)
+  for(let i=0;i<5;i++)star(10*cos((.3+i)*T/5),10*sin((i+.3)*T/5),1.15,milk)
+  dot(0,0,2.6,hue,ink,.5)
+  if(lift>0){
+   rule(0,-9,0,-17,brickRed,.7)
+   line([-2,-15,0,-18,2,-15],brickRed,.75)
+   dot(0,0,11+lift*3,null,'#822d39',.62)
+  }
+ },1)
+}
+const brickRed='#962435'
+function pathData(foot){
+ const p=K.pace(foot),g=S.body(p,true)
+ const dx=178-g.x,dy=104-1064-2.4*sin(T*p)
+ return {p,g,dx,dy}
+}
+function way(foot){
+ const {p,g,dx,dy}=pathData(foot)
+ oval(178,1127+dy,82,6.7,'#13375f29')
+ for(let n=4;n<18;n++){
+  const x=S.foot(n,true)+dx
+  if(x<-24||x>W+20)continue
+  const y=(S.near(n)?1129:1121)+dy
+  if(p>=S.first(n)){
+   printMark(x+4,y+3,true,p>=S.first(n)+1.5?'#27455c':'#6d8a99',.66,0)
+  }
+  if(!S.near(n))continue
+  const f=clamp((x-95)/46,0,1)*clamp((324-x)/46,0,1)
+  if(!f)continue
+  const near=abs(S.first(n)-p),far=abs(S.first(n)+1.5-p)
+  const flash=max(0,1-min(near,far)*6)
+  C.save();C.globalAlpha=f
+  ploughStar(x+4,y+21,near<far?gold:ivory,flash)
+  C.restore()
+ }
+}
+function border(){
+ for(let n of [2,3.56])tile(n,n,W-n*2,H-n*2,3,null,n===2?ink:milk,n===2?1.85:.52)
+ for(let x of [5,347])for(let y of [5,203])dot(x,y,1.75,gold,ink,.49)
+}
+function clasp(){
+ dot(112,92.5,10.15,ink)
+ dot(112,92.5,8.4,rose,ink,.7)
+ dot(112,92.5,6.9,brickRed,ivory,.58)
+ star(112,92.5,6,milk)
+ dot(112,92.5,1.48,gold)
+}
+function tag(t,id,x,y){
+ tile(x,y,65,15,7.5,deepBlue,gold,.78)
+ sign(id,x+8,y+7.5,6)
+ type(t+' '+number(id),x+39,y+10.53,8.28,milk,'bold',46)
+}
+function art(b,t,marked=true){
+ const {p,g,dx,dy}=pathData(b)
+ sky();way(b)
+ group(dx,dy,()=>following(g,p,t))
+ clasp()
+ if(marked){
+  tag('Tail',t,8,8)
+  tag('Step',b,279,8)
+ }
+ border()
+}
+function tailPanel(t,k){
+ return paper(()=>art(0,t),112,104,k)
+}
+function pressed(b,t,k=3){
+ return paper(()=>art(b,t),352,208,k)
+}
+
+// Two card selectors. The little brass pointer swings over the glass.
+const el=id=>document.getElementById(id)
+function dial(canvas,n,value){
+ const old=C
+ try{
+  C=canvas.getContext('2d')
+  C.setTransform(2.5,0,0,2.5,255,255)
+  C.clearRect(-102,-102,204,204)
+  C.lineCap='round';C.lineJoin='round'
+  dot(0,0,98.5,gild(-100,100),ink,2)
+  dot(0,0,94,ink,milk,1)
+  dot(0,0,88,deepBlue,gold,.7)
+  dot(0,0,59,ink,gold,1)
+  for(let j=0;j<n;j++){
+   const a=j*T/n,selected=j===value
+   const long=n===24?j%3===0:j%5===0
+   const x=sin(a),y=-cos(a)
+   const d=long?68:75
+   rule(x*80,y*80,x*d,y*d,selected?white:long?gold:powder,selected?3:1.4)
+   if(n===24||long)dot(x*84,y*84,2.2,selected?white:gold)
+  }
+  const angle=value*T/n
+  group(0,0,()=>{
+   path('M-8 -48L0 -91L8 -48Z',rose,ink,.9)
+   line([0,-55,0,-80],milk,1.4)
+   dot(0,-62,4.7,gold,ink,.7);dot(0,-62,2,milk)
+  },1,angle)
+  dot(0,0,52.5,cloth,ink,1)
+  dot(0,0,49,ink,celadon,.9)
+  sign(value,0,-25,14)
+  print(number(value),0,27,45,milk,'bold')
+ }finally{C=old}
+}
+function setDial(id,limit,apply,get){
+ const e=el(id)
+ function seek(event){
+  const rect=e.getBoundingClientRect()
+  const dx=(event.clientX-rect.left)/rect.width-.5,dy=(event.clientY-rect.top)/rect.height-.5
+  if(hypot(dx,dy)<.12)return
+  apply(K.wrap(Math.round(atan2(dx,-dy)*limit/T),limit))
+ }
+ e.onpointerdown=event=>{
+  if(!event.isPrimary||event.button!==0)return
+  halt()
+  e.setPointerCapture(event.pointerId)
+  seek(event)
+ }
+ e.onpointermove=event=>{if(e.hasPointerCapture(event.pointerId))seek(event)}
+ e.onkeydown=event=>{
+  let v=({ArrowLeft:-1,ArrowUp:1,ArrowRight:1,ArrowDown:-1,PageUp:3,PageDown:-3})[event.key]
+  if(event.key==='Home')v=-get()
+  if(event.key==='End')v=limit-1-get()
+  if(v===undefined)return
+  event.preventDefault();apply(K.wrap(get()+v,limit))
+ }
+ for(let [key,x]of [['back',-1],['next',1]])el(id+key).onclick=()=>apply(K.wrap(get()+x,limit))
+}
+function showDial(id,n,v){
+ const e=el(id),seal=K.stripe[K.near(v)]
+ dial(e,n,v)
+ el(id+'t').textContent=seal
+ e.setAttribute('aria-valuenow',v+1)
+ e.setAttribute('aria-valuetext',number(v)+' of '+n+', '+seal)
+}
+
+// A row is one stride in three voices. Each column can also be read straight down.
+const windowsong=[
+ ["I lit the first flake on its way down.","A small red hill grew in my street.","At dusk I counted up the children."],
+ ["I gave it a fine blue rim.","It had one thumb.","All nine came home."],
+ ["The rest came down in handfuls.","A little wind was going in and out.","I counted up the mittens."],
+ ["By six I could see my own breath.","It smelled of bread and iron.","One short."],
+ ["I lengthened the shadows of the rails.","I went up to it sideways.","I put my long coat on."],
+ ["Even the gate grew teeth.","I tapped it with my good white foot.","The door was stiff with ice."],
+ ["I drew a circle round the two of us.","It turned over and gave up a penny.","I took the steps all in one go."],
+ ["The penny had a winter face.","I put my foot upon the face.","I heard the little clink."],
+ ["His Majesty wore a cap of frost.","I took my foot away.","I got down on my knees."],
+ ["I let the old king wink.","Another foot came down exactly there.","The tracks went straight through me."],
+ ["I had one more trick.","I looked back for the other cat.","I counted paws."],
+ ["Two ears came up inside the glass.","She had my narrow chin.","I counted holes."],
+ ["Two eyes took fire a little before his.","Her tail was just ahead of mine.","I did the sum again."],
+ ["Then something cut across my light.","A single thread ran under us.","A stitch had caught upon my sleeve."],
+ ["It went from red to gold.","I tried the thread between my teeth.","I felt a tug."],
+ ["I shone along it to the door.","It led me to the smallest boots.","I got up slowly."],
+ ["A girl stood there in half a pair.","One hand came down as pale as milk.","She had been waiting on the stair."],
+ ["I put a small sun in her palm.","There was a crumb of something good.","I gave the penny back."],
+ ["My light went out behind a cloud of wool.","She picked the empty thing up by its ear.","We shook the weather out."],
+ ["Four fingers made a single hill.","The wind had gone out of it.","I took the seam between my nails."],
+ ["One thumb made a second.","A warm hand grew around my head.","I tied a knot."],
+ ["My circle had grown very small.","I sat inside it with her.","I cut the thread."],
+ ["The gate came softly to.","When I got up there was a star.","I left a little tail."],
+ ["I stayed to keep it bright.","I left it where my foot had been.","I meant to come and trim it."],
+ ["Then snow began to mend the street.","I heard another mitten fall.","At dawn I counted up the stars."]
+]
+const voices=[
+ {name:'The lamp',tag:'One ahead',hint:'An invented walk. The tail is one drawing early.',shift:1},
+ {name:'The cat',tag:'In step',hint:'The walk from What the Bell Kept. Both seals agree.',shift:0},
+ {name:'The keeper',tag:'One behind',hint:'An invented walk. The tail is one drawing late.',shift:-1}
+]
+const words=(frame,shift)=>windowsong[Math.floor(frame/24)][1-shift]
+
+// The handbill and a broadside for three readers.
+function leaf(w,h,paint,k=3){
+ return paper(()=>{
+  box(0,0,w,h,milk)
+  tile(4,4,w-8,h-8,6,null,ink,1.4)
+  tile(7,7,w-14,h-14,5,null,brickRed,.54)
+  for(let x of [12,w-12])for(let y of [12,h-12])star(x,y,6,brickRed)
+  paint()
+ },w,h,k)
+}
+function littleVisit(v){
+ return leaf(398,322,()=>{
+  type('THE TAIL OF A MINUTE',199,25,12,brickRed,'bold')
+  group(23,35,()=>art(v.b,v.t))
+  type(voices[1-v.shift].name+'   ·   Stride '+number(v.row)+'   ·   '+voices[1-v.shift].tag,199,261,10.2,evergreen,'bold')
+  type(words(v.frame,v.shift),199,282,14,ink,'italic')
+  const caption=v.shift===0?'From the walk in What the Bell Kept':'Imagined walk'
+  type('Stillpoint XI     ✦     '+caption+'     ✦     '+(v.frame+1)+' / 600',199,302,8.4,brickRed)
+ },5)
+}
+function broadside(v){
+ return leaf(700,990,()=>{
+  type('The Tail of a Minute',350,43,26,ink,'bold')
+  type('Three readers at a lighted window   ·   Read across or down',350,64,13,brickRed,'italic')
+  for(let i=0;i<3;i++){
+   const x=141+218*i
+   const {name,shift,tag}=voices[i]
+   const {b,t}=turnTo(v.frame,shift)
+   group(x-101,81,()=>art(b,t),202/352)
+   type(name,x,221,17,ink,'bold')
+   type(tag+(shift?'   ·   imagined':'   ·   original gait'),x,238,11,evergreen,'italic')
+   if(i<2)rule(x+109,250,x+109,924,'#987440',.48)
+  }
+  for(let i=0;i<25;i++){
+   const y=264+i*27
+   if(i===v.row)tile(18,y-15,663,23,3,'#e7be78')
+   else if(!(i%2))tile(18,y-15,663,23,3,'#b86a3c17')
+   type(number(i),27.5,y,9,brickRed,'bold')
+   for(let a=0;a<3;a++){
+    const col=1-a===v.shift?evergreen:ink
+    type(windowsong[i][a],141+a*218,y,11,col,'',205)
+   }
+  }
+  rule(28,931,672,931,brickRed,.9)
+  type('Step '+number(v.b)+' of 24    ✦    Stride '+number(v.row)+' of 25    ✦    '+voices[1-v.shift].name,350,950,12,brickRed,'bold')
+  type('Stillpoint XI     ·     The paper theatre of What the Bell Kept',350,970,10,ink)
+ })
+}
+function deliver(canvas,name,target){
+ const link=document.createElement('a')
+ link.href=canvas.toDataURL('image/png')
+ link.download='The Tail of a Minute - '+name+'.png'
+ link.click()
+ el(target).textContent='Picture ready. Check your downloads.'
+ if(target==='sheetStatus')el('story').scrollTop=0
+}
+function chooseRow(v){
+ halt()
+ const visits=el('visits')
+ visits.replaceChildren()
+ el('sheetStatus').textContent=''
+ el('which').textContent=voices[1-v.shift].name+' · Step '+number(v.b)+' every time. Notice the gold tip. Choose a picture to step inside.'
+ for(let i=0;i<25;i++){
+  const u=turnTo(i*24+v.b,v.shift)
+  const key=document.createElement('button'),caption=document.createElement('span')
+  caption.textContent=number(i)+' · Tail '+number(u.t)
+  key.setAttribute('aria-label','Stride '+(i+1)+', tail '+(u.t+1)+'. '+words(u.frame,u.shift))
+  key.append(pressed(u.b,u.t,1),caption)
+  if(i===v.row)key.setAttribute('aria-current','true')
+  key.onclick=()=>{
+   el('story').close()
+   set(u)
+  }
+  visits.append(key)
+ }
+ el('story').showModal()
+ el('story').scrollTop=0
+}
+
+let view=turnTo(0),reel=null
+function show(v){
+ view=v
+ const {frame,b,t,row,shift}=v
+ screen.setTransform(5,0,0,5,0,0)
+ screen.lineCap='round';screen.lineJoin='round'
+ art(b,t)
+ const action=b===0?'The front paw touches a star.':b===18?'His hind paw has found that same star.':b<18?'A star travels under him.':'The next star approaches.'
+ scene.setAttribute('aria-label','A black cat crossing the snow. '+action+' Step '+number(b)+', tail '+number(t)+'.')
+ showDial('b',24,b);showDial('t',75,t)
+ el('time').value=frame+1
+ el('frame').textContent=String(frame+1).padStart(3,'0')+' / 600'
+ el('stride').textContent='Stride '+number(row)+' / 25'
+ el('hint').textContent=voices[1-shift].hint
+ el('line').textContent=words(frame,shift)
+ el('message').textContent=''
+ for(let [i,name]of ['lamp','cat','keeper'].entries()){
+  el(name).setAttribute('aria-pressed',String(shift===1-i))
+ }
+}
+function halt(){
+ if(!reel)return
+ cancelAnimationFrame(reel.id)
+ reel=null
+ el('run').textContent='Walk'
+ el('run').setAttribute('aria-pressed','false')
+}
+function set(u){halt();show(u)}
+function tick(now){
+ if(!reel)return
+ if(document.hidden)return halt()
+ const step=1000/Number(el('speed').value)
+ if(reel.last===null)reel.last=now
+ if(now-reel.last+1e-6>=step){
+  reel.last=max(now-step/2,reel.last+step)
+  show(turnTo(view.frame+1,view.shift))
+  if(!--reel.left){
+   halt()
+   el('message').textContent='All the way round. Even the tail is home.'
+   return
+  }
+ }
+ reel.id=requestAnimationFrame(tick)
+}
+function wind(){
+ if(reel)return halt()
+ if(document.hidden)return
+ el('run').textContent='Rest'
+ el('run').setAttribute('aria-pressed','true')
+ reel={id:requestAnimationFrame(tick),last:null,left:600}
+}
+el('run').onclick=wind
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})
+window.addEventListener('pagehide',halt)
+el('time').oninput=()=>set(turnTo(+el('time').value-1,view.shift))
+for(let [id,delta]of Object.entries({prev:-1,next:1,later:24,earlier:-24})){
+ el(id).onclick=()=>set(turnTo(view.frame+delta,view.shift))
+}
+el('fore').onclick=()=>set(turnTo(view.row*24,view.shift))
+el('hind').onclick=()=>set(turnTo(view.row*24+18,view.shift))
+for(let [i,id]of ['lamp','cat','keeper'].entries()){
+ el(id).onclick=()=>set(turnTo(view.frame,1-i))
+}
+el('book').onclick=()=>chooseRow(view)
+el('open').onclick=()=>{halt();el('how').showModal();el('how').scrollTop=0}
+el('post').onclick=()=>{
+ halt()
+ deliver(littleVisit(view),voices[1-view.shift].name+' '+number(view.row)+' step '+number(view.b),'message')
+}
+el('sheet').onclick=()=>deliver(broadside(view),'Three readers '+number(view.row)+' step '+number(view.b),'sheetStatus')
+el('reset').onclick=()=>set(turnTo(0))
+setDial('t',75,v=>set(reading(view.b,v)),()=>view.t)
+setDial('b',24,v=>set(reading(v,view.t)),()=>view.b)
+show(view)
+
+// A second camera. The hole, the snow and the marks stay in one place.
+// Use the identical body in world coordinates. Only the frame moves.
+const pin={x:235,y:165}
+function snowCamera(v){
+ const p=K.pace(v.b),g=S.body(p,true)
+ const dx=pin.x-S.foot(9,true)-4,dy=pin.y-1129
+ return {p,g,dx,dy}
+}
+function visit(v){
+ const {p,g,dx,dy}=snowCamera(v)
+ group(dx,dy,()=>following(g,p,v.t))
+}
+function held(v,ghost=false){
+ const {p,g,dx,dy}=snowCamera(v)
+ sky()
+ oval(g.x+dx,pin.y-2,82,6.7,'#13375f29')
+ for(let n=5;n<=10;n++){
+  const x=dx+S.foot(n,true)+4,y=pin.y+(S.near(n)?3:-5)
+  if(p>=S.first(n))printMark(x,y,true,p>=S.first(n)+1.5?'#27455c':'#6d8a99',.66,0)
+ }
+ if(ghost){
+  for(const b of [0,18])if(v.b!==b){
+   const trace=paper(()=>visit(turnTo(v.row*24+b,v.shift)),352,208,3)
+   C.save();C.globalAlpha=.30;C.drawImage(trace,0,0,W,H);C.restore()
+  }
+ }
+ visit(v)
+ ploughStar(pin.x,pin.y+21,v.b<18?gold:ivory,1)
+ const tick=pin.x-18
+ rule(tick,179,tick,193,ink,.6)
+ rule(pin.x+18,179,pin.x+18,193,ink,.6)
+ tag('Step',v.b,279,8)
+ border()
+}
+function keepsake(v){
+ return leaf(390,510,()=>{
+  type('THE PENNY TURNS OVER',195,25,12,brickRed,'bold')
+  for(let j=0;j<2;j++){
+   const step=turnTo(v.row*24+j*18,v.shift)
+   group(19,35+208*j,()=>held(step))
+  }
+  type(voices[1-v.shift].name+'   ·   '+voices[1-v.shift].tag+'   ·   Stride '+number(v.row),195,470,11,evergreen,'bold')
+  type('Fold between the pictures, ink out. Turn top to bottom.',195,489,10.5,ink,'italic')
+ },5)
+}
+let penny
+function illuminate(b){
+ penny=turnTo(view.row*24+b,view.shift)
+ const q=el('hole')
+ const old=C
+ try{
+  C=q.getContext('2d')
+  C.setTransform(5,0,0,5,0,0);C.lineCap='round';C.lineJoin='round'
+  held(penny,el('ghost').checked)
+ }finally{C=old}
+ const f=b===0?'His front paw lands.':b===18?'His hind paw takes its place.':b<=13?'The front paw holds.':'A moment of air.'
+ el('interval').textContent=number(b)+' / 19  ·  '+f
+ el('echo').textContent='Mark both landings in pale ink'
+ el('travel').value=b
+ q.setAttribute('aria-label',f+' The star stays in one place. '+(el('ghost').checked?'Both landings marked.':''))
+ el('pennyNote').textContent=''
+}
+el('fix').onclick=()=>{
+ halt()
+ el('ghost').checked=false
+ illuminate(view.b<=18?view.b:0)
+ el('penny').showModal()
+ el('penny').scrollTop=0
+}
+el('travel').oninput=()=>illuminate(+el('travel').value)
+el('ghost').onchange=()=>illuminate(penny.b)
+el('face').onclick=()=>illuminate(0)
+el('reverse').onclick=()=>illuminate(18)
+el('pick').onclick=()=>{el('penny').close();set(penny)}
+el('coin').onclick=()=>deliver(keepsake(penny),'The penny '+voices[1-penny.shift].name+' '+number(penny.row),'pennyNote')
+</script></html>

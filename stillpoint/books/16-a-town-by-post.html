@@ -1,0 +1,1413 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>A Town by Post · Stillpoint XVI</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--sky:#111830;--brass:#ffcb7a;--shell:#fff0d1;--fog:#bad0de;--green:#9ee1cf;--rule:#3d536a}
+body{max-width:1390px;margin:0 auto;padding:0 clamp(14px,3vw,50px);min-height:100vh;color:var(--shell);background:radial-gradient(ellipse at 19% 5%,#203e54,transparent 72%),#10152b fixed;font:16px/1.48 Georgia,'Times New Roman',serif}
+header,main,.row,.join,#weights,.checks,nav,label{display:flex;align-items:center}
+header{padding:24px 0 19px;border-bottom:1px solid #b4895e;justify-content:space-between;gap:15px;flex-wrap:wrap}
+nav,.row{gap:7px;justify-content:space-between}
+main{gap:clamp(20px,3.4vw,55px);margin:25px 0;align-items:flex-start}
+#window{flex:1.6;position:sticky;top:12px;min-width:0;text-align:center}
+canvas{display:block;width:100%;height:auto}
+#plate{touch-action:none;cursor:grab;border-radius:3%;box-shadow:0 15px 25px -15px #050819}
+#plate:active{cursor:grabbing}
+.views{margin:16px 0 10px}
+article{flex:1;min-width:354px}
+small,footer,summary,label,.join,.row,.checks,#weights,#drag,.hint,#sum{font:600 13px/1.45 system-ui,sans-serif}
+small,footer,nav button{text-transform:uppercase;letter-spacing:.17em;color:var(--brass);font-size:11px}
+h1,h2,h3{margin:0;font-weight:normal;line-height:1.18;text-wrap:balance}
+h1{font-size:clamp(34px,4vw,54px);letter-spacing:-.035em}
+h2{font-size:clamp(30px,3vw,42px);padding:.15em 0}
+h3{font-size:23px;margin:16px 0 0;color:var(--brass)}
+p{margin:6px 0 12px;text-wrap:pretty}
+#letter{font-size:18px;line-height:1.37}
+button,input{font:600 14px/1.2 system-ui,sans-serif;accent-color:var(--brass);color:var(--shell)}
+button{min-height:41px;padding:7px 10px;border-radius:8px;cursor:pointer;background:#213452;border:1px solid #52677c;touch-action:manipulation}
+button:disabled{cursor:default;background:#1c2a42;color:#879fb0;border-color:#38495f}
+button:enabled:hover,summary:hover{color:var(--brass);border-color:var(--brass)}
+button:enabled:active{transform:translateY(1px)}
+button[aria-pressed=true],#more:enabled,#wrap:enabled,#load{border-color:var(--brass);color:#1a2238;background:var(--brass)}
+#more:enabled:hover,#wrap:enabled:hover,#load:hover,button[aria-pressed=true]:hover{background:var(--shell);color:#192539}
+#rack button{position:relative;width:49px;height:50px;font:normal 21px/1 Georgia;padding:0 0 3px;border-radius:4px}
+#rack button:after{display:block;content:attr(data-seal);position:absolute;bottom:-7px;right:1px;padding:1px 4px;background:#642138;color:var(--brass);font:14px/1.1 Georgia;border-radius:20px}
+#rack button[data-seal=""]:after{display:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.row button{flex:1;white-space:nowrap}
+.sliders label{color:var(--green);min-width:0;flex:1;gap:7px;margin:0}
+.sliders{gap:20px}
+input{border:1px solid var(--rule);padding:6px;min-width:0;border-radius:6px;width:100%;background:#121b33;min-height:41px}
+input[type=range]{margin:0;padding:0;cursor:pointer;min-height:26px}
+#drag,.hint{font-weight:400;color:var(--fog);margin:7px 0 10px}
+.checks,.join,#weights,#sum div{justify-content:space-between}
+.checks{border-top:1px solid var(--rule);padding:12px 0 6px}
+.checks span,.join span,#sum span{color:var(--green)}
+#stamps{padding:3px 0 0;gap:6px}
+#stamps button{background:#141830;min-width:0;padding:5px 4px 7px;font:italic 17px/1.2 Georgia;color:var(--shell);border-color:#344560}
+#stamps button:hover{color:var(--brass);border-color:var(--brass)}
+#stamps canvas{margin:auto auto 4px;max-width:151px}
+#weights{padding:10px 0;border-block:1px solid var(--rule);color:var(--fog);font-weight:400}
+#weights strong{display:block;font:normal 23px/1.2 Georgia;color:var(--brass)}
+#weights button{padding-inline:15px}
+.join{margin:13px 0 6px;gap:6px}
+#lot{font-size:16px}
+.light{margin-top:6px}
+.light button,#one,#peak{color:var(--green);background:transparent}
+.light button:disabled{color:#8a9db3}
+#clerk{color:var(--brass);font-style:italic;margin:10px 0 17px}
+#parcel,#over{border:1px solid #935767;border-radius:11px;padding:16px;margin:16px 0;background:#42213a}
+#over{background:#143d4c;border-color:#47808b}
+#over h3{margin:0 0 14px}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-size:15px;padding:15px 0;color:var(--shell)}
+summary::marker{color:var(--brass)}
+details[open]{padding-bottom:16px}
+#grid{width:min(100%,calc(var(--n) * 63px));margin:14px auto;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;padding:4px;border-bottom:4px solid #f57562;border-left:4px solid #61c6ef}
+#grid button,#grid span{padding:0;aspect-ratio:1;border-radius:4px;min-height:0;font-variant-numeric:tabular-nums}
+#grid button.tall[aria-pressed=false]{background:#20594e}
+#grid span{background:#15213e}
+.lookup{margin:6px 0}
+.lookup input{flex:3;text-align:center}
+#count{overflow-wrap:anywhere}
+#sum{margin-bottom:14px}
+#sum div{display:flex;gap:5px;padding:4px;border-bottom:1px dotted var(--rule)}
+footer{text-align:center;border-top:1px solid var(--rule);padding:24px 0 32px;letter-spacing:.13em}
+@media(max-width:975px){
+ .row{gap:5px}button{font-size:13px;padding:7px}
+}
+@media(max-width:800px){
+ body{max-width:600px}main{display:block;margin-top:14px}
+ article{min-width:0;margin-top:18px}
+ header{padding:12px 0;gap:9px}
+ #window{position:static}
+ #rack button{height:40px;font-size:18px;min-width:0;width:auto}
+ #drag{font-size:12px}
+ nav{flex-basis:100%;min-width:0}
+ nav button{flex:1}
+ .views{margin:10px 0 5px}
+ #stamps canvas{max-width:124px}
+}
+@media(max-width:395px){
+ button{font-size:12px;padding:5px 4px}
+ #weights strong{font-size:19px}
+ #weights button{padding:7px}
+ #rack button{min-width:0}
+ #grid{gap:1px}
+ #grid button{font-size:13px}
+ .checks,.join,#weights,.hint{font-size:12px}
+ #letter{font-size:17px}
+}
+#doors{width:min(100%,calc(var(--n) * 63px));margin:14px auto;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;padding:4px;border-bottom:4px solid #f57562;border-left:4px solid #61c6ef}
+#doors button,#doors span{padding:0;aspect-ratio:1;border-radius:4px;min-height:0;font-variant-numeric:tabular-nums}
+#doors [aria-disabled=true]{cursor:default}
+#doors .knocked{color:var(--sky);background:var(--brass)}
+#doors .learned{color:var(--green);background:#195448}
+#doors span{background:#15213e}
+#doors .tip{border:2px dashed var(--brass);color:var(--brass);background:#74314a}
+#story{min-height:3em}
+#advice{color:var(--brass)}
+#doors [aria-disabled=true]:active{transform:none}
+@media(max-width:395px){#doors{gap:1px}}
+#over canvas{margin:0 0 15px}
+</style>
+<body><header><div><small>Stillpoint &nbsp; ✦ &nbsp; Book XVI</small><h1>A Town by Post</h1></div>
+<nav id="rack" aria-label="Six parcels"></nav></header>
+<main>
+<div id="window"><canvas width="1880" height="1508" id="plate" tabindex="0" role="img" aria-describedby="drag"></canvas>
+<div class="row views" id="views">
+<button id="toy">Toy</button><button id="quay">Quay</button><button id="end">End</button>
+<button id="above">Above</button><button id="spin">One turn</button></div>
+<div class="row sliders"><label>Turn <input id="bearing" type="range" min="0" max="359" value="31"></label>
+<label>Tilt <input id="tilt" type="range" min="0" max="90" value="31"></label></div>
+<p id="drag">Drag to turn the town. Tap a house to choose it.</p>
+</div>
+<article>
+<small id="address"></small><h2 id="title"></h2>
+<p id="letter"></p>
+<div class="checks"><b id="promise">Three stamps to match</b><span id="missing"></span></div>
+<div class="row" id="stamps">
+<button id="aStamp"><canvas width="404" height="354"></canvas>Quay</button>
+<button id="bStamp"><canvas width="404" height="354"></canvas>End</button>
+<button id="tStamp"><canvas width="404" height="354"></canvas>Above</button>
+</div>
+<p class="hint">Fill the pale squares with ink. Each stamp opens its view.</p>
+<div id="weights"><div>In the box<strong id="weight"></strong></div><div>Lightest fare<strong id="fare"></strong></div>
+<button id="wrap">Wrap parcel</button></div>
+<div class="join"><b id="lot"></b><span id="limit"></span></div>
+<div class="row tools">
+<button id="less" title="Remove one storey">− 1</button><button id="more" title="Add one storey">+ 1</button><button id="one">To one</button><button id="peak">To limit</button></div>
+<div class="row light">
+<button id="undo">Undo</button><button id="redo">Redo</button><button id="help">Clerk’s move</button><button id="reset">Reset</button>
+</div>
+<div id="clerk" role="status" aria-live="polite"></div>
+<div id="parcel" hidden><small id="receipt"></small><p id="after"></p><div class="row">
+<button id="recall">Unpack</button><button id="next">Next parcel →</button></div></div>
+<section id="over" hidden><canvas id="return" width="1500" height="784" role="img" aria-label="A little girl holds an envelope on a stick by the harbour. Her black cat looks at the moon."></canvas><h3>The return address</h3>
+<p>At closing time the little girl was still there. Nell counted out six parcels. “Which one is yours?”</p>
+<p>“None. I’ve come to see if there’s room.”</p>
+<p>Nell sat her on the counter. Between the two tall houses the child took a short one out, turned the door towards the sea and put it back. The three stamps stayed just as they were.</p>
+<p>“That one,” she said.</p>
+<p>Nell took a pen and wrote on the bottom of the house.</p>
+<p><i>If found, please return me to the little girl who lives here.</i></p></section>
+<details id="map"><summary>Street plan &amp; saw bench</summary>
+<p>Red edge to the quay, blue to the end. Choose a square here to reach any hidden house. Each number is its height. An empty site has a +.</p>
+<div id="grid"></div>
+<div class="row"><button id="floor">One storey each</button><button id="full">All to limit</button></div></details>
+<details id="knock"><summary>The lost address · a guessing game</summary>
+<p>Somebody’s rubbed the ticket off a second parcel. It’s one of the lightest towns on this route. The little girl remembers it, one house at a time.</p>
+<p><b>Knock on a ?</b> to ask her how tall a house was. Gold squares are her answers. Green ones are everything you can work out for free. Find the ticket in as few knocks as you can.</p>
+<div class="join"><b id="left"></b><span id="moves"></span></div>
+<div id="doors"></div>
+<p id="story" role="status"></p>
+<div class="row"><button id="ask">Suggest a door</button><button id="show">Try a town</button><button id="another">New address</button></div>
+<p class="hint" id="advice"></p>
+<p class="hint">A suggestion splits the remaining tickets as evenly as one knock allows. Try a town to see one that still fits on the counter. Your knocks belong to this little game alone.</p>
+</details>
+<details id="book"><summary>Register of lightest towns</summary>
+<p id="count"></p>
+<label for="ticket">Ticket number</label>
+<div class="row lookup"><button id="before" aria-label="Previous ticket">−</button>
+<input id="ticket" inputmode="numeric" autocomplete="off" maxlength="14">
+<button id="forward" aria-label="Next ticket">+</button><button id="load">Build it</button></div>
+<div class="row"><button id="first">First</button><button id="middle">A surprise</button><button id="last">Last</button></div>
+<p id="readout" role="status"></p>
+<h3>The clerk’s reckoning</h3><p id="why"></p>
+<div id="sum"></div>
+<p>Every site needs a ground floor for the view from above. A taller stick can supply one peak or two of equal height. Only sticks reaching their limit can supply a peak. A shorter one might as well stay at one to save wood.</p>
+<p>For each height the clerk tries every way of covering its peaks, carrying a list of which are still owed. Each row below the ground-floor charge is the fewest extra cubes for that height. The choices at different heights use separate sites, so the numbers of arrangements multiply.</p>
+<p><b>Try it.</b> Wrap a light town. Build another ticket here. Unpack to bring back the first one. Do the stamps give away which town you wrapped?</p>
+</details>
+<details id="rules"><summary>How to send a town</summary>
+<p>The little girl handed Nell an envelope on a stick. Inside were three stamps cut from the shadows of a town, along with a request for the town itself. “They won’t weigh air,” said the girl.</p>
+<p>One wooden stick to a house. Two lamps shine level down the streets. Each sees only the tallest house in each line. The third shines from the rafters. It sees every roof once, regardless of height. The numbers under each skyline are the required heights.</p>
+<p>Choose a house, then add or remove storeys. The saw stops at the lower of the two heights on its crossing streets. A house may vanish altogether. Restore it on the street plan. Hold a stamp up to the light by tapping it.</p>
+<p>Finish all three stamps to wrap a parcel of any weight. A star on the wrapper means you’ve matched the lightest fare too. The clerk makes one move towards a lightest town with as few changed houses as possible. Undo remembers up to 300 moves per town, including visits to the register.</p>
+<p>Try the parcels in any order. Each has its own work in progress and space for one wrapped town. Wrap again to replace that one. Six wrappers open the last letter. Reloading clears the counter. Nothing goes in the real mail.</p>
+<p>On the toy, use the arrows to turn and tilt. On the street plan the arrows choose houses. Either way, + and − change the height. All the buttons work with Tab and Enter.</p>
+</details>
+<details id="print"><summary>Pictures to take away</summary>
+<p>The postcard keeps your view, three stamps and a plan for rebuilding. A puzzle slip gives a friend the shadows and a blank plan. Both are PNG pictures of this parcel. Print the slip on ordinary paper at any size.</p>
+<div class="row"><button id="card">My postcard</button><button id="slip">Puzzle slip</button></div>
+<p id="pressMsg" role="status"></p></details>
+</article></main><footer>Stillpoint &nbsp; ✦ &nbsp; The harbour post office &nbsp; ✦ &nbsp; One evening only</footer>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+// One stick at each inked square. Front reads x, end reads y, above reads the support.
+const Mail=(()=>{
+ const sum=a=>a.reduce((m,x)=>m+x,0)
+ function parcel(name,front,end,rows){
+  const A=[...front].map(Number),B=[...end].map(Number),w=A.length,h=B.length
+  if(rows.length!==h||rows.some(row=>row.length!==w))throw Error(name+' dimensions')
+  const floor=[...rows.join('')].map(c=>+(c==='#'))
+  const cells=floor.flatMap((q,i)=>q?[i]:[])
+  const caps=floor.map((q,i)=>q*Math.min(A[i%w],B[Math.floor(i/w)]))
+  const idx=i=>String.fromCharCode(65+i%w)+(1+Math.floor(i/w))
+  const above=Math.max(...A,...B)
+  const need=sum(A)+sum(B)+sum(floor)
+  function see(town){
+   const front=A.map(()=>0),end=B.map(()=>0),plan=town.map(n=>+(n>0))
+   for(let i of cells){
+    const x=i%w,y=Math.floor(i/w)
+    front[x]=Math.max(front[x],town[i]);end[y]=Math.max(end[y],town[i])
+   }
+   const left=need-sum(front)-sum(end)-sum(plan)
+   return {front,end,plan,left,weight:sum(town)}
+  }
+  if(cells.some(i=>!caps[i])||see(caps).left)throw Error(name+' has no solution')
+  // Each level owns disjoint squares: sockets whose cap is exactly z.
+  // With a full footprint, levels above 1 make independent promises.
+  function level(z){
+   const posts=cells.filter(k=>caps[k]===z)
+   let all=0
+   const bits=A.concat(B).map(v=>v===z?1<<(all++):0)
+   const cover=posts.map(k=>bits[k%w]|bits[w+Math.floor(k/w)])
+   const goal=(1<<all)-1
+   const cache=new Map()
+   function solve(j,mask){
+    const key=mask*(posts.length+1)+j
+    if(cache.has(key))return cache.get(key)
+    if(j===posts.length)return mask===goal?{cost:0,n:1n,total:1n}:{cost:Infinity,n:0n,total:0n}
+    const low=solve(j+1,mask),high=solve(j+1,mask|cover[j])
+    const cost=Math.min(low.cost,high.cost+1)
+    const n=(cost===low.cost?low.n:0n)+(cost===high.cost+1?high.n:0n)
+    const total=BigInt(z-1)*low.total+high.total
+    const node={cost,n,total,low:low.cost===cost?low:null,high:high.cost+1===cost?high:null}
+    cache.set(key,node)
+    return node
+   }
+   const root=solve(0,0)
+   function unrank(town,id){
+    let p=root
+    for(let k of posts){
+     const split=p.low?.n??0n
+     if(id<split)p=p.low
+     else{town[k]=z;id-=split;p=p.high}
+    }
+   }
+   function rank(town){
+    let p=root,n=0n
+    for(let k of posts){
+     if(town[k]===z){n+=p.low?.n??0n;p=p.high}
+     else if(town[k]===1)p=p.low
+     else return null
+     if(!p)return null
+    }
+    return n
+   }
+   function nearest(town,result){
+    const memo=new Map()
+    function walk(p,i){
+     if(i===posts.length)return 0
+     if(memo.has(p))return memo.get(p).cost
+     const old=town[posts[i]]
+     const a=p.low?+(old!==1)+walk(p.low,i+1):Infinity
+     const b=p.high?+(old!==z)+walk(p.high,i+1):Infinity
+     const cost=Math.min(a,b)
+     memo.set(p,{cost,high:b<a})
+     return cost
+    }
+    walk(root,0)
+    let p=root
+    for(let k of posts){
+     if(memo.get(p).high){result[k]=z;p=p.high}
+     else p=p.low
+    }
+   }
+   // Only branches tied for minimum are present in this graph. A known
+   // height allows one edge. Count completions below, then send the number
+   // of distinct compatible prefixes down each surviving edge.
+   function examine(known){
+    const memo=new Map()
+    function count(node,j){
+     if(!node)return 0n
+     if(j===posts.length)return 1n
+     if(memo.has(node))return memo.get(node)
+     const v=known[posts[j]]
+     const n=(v==null||v===1?count(node.low,j+1):0n)+(v==null||v===z?count(node.high,j+1):0n)
+     memo.set(node,n);return n
+    }
+    const n=count(root,0),highs=new Map()
+    let wave=new Map([[root,1n]])
+    for(let [j,k] of posts.entries()){
+     let tall=0n
+     const next=new Map()
+     for(let [node,c] of wave){
+      for(let up of [false,true]){
+       const q=up?node.high:node.low
+       if(!q||known[k]!=null&&known[k]!== (up?z:1))continue
+       const ways=count(q,j+1)
+       if(!ways)continue
+       if(up)tall+=ways*c
+       next.set(q,(next.get(q)||0n)+c)
+      }
+     }
+     highs.set(k,tall);wave=next
+    }
+    function write(town,r){
+     let node=root
+     for(let [j,k] of posts.entries()){
+      const lo=known[k]===z?0n:count(node.low,j+1)
+      if(r<lo)node=node.low
+      else{r-=lo;node=node.high;town[k]=z}
+     }
+    }
+    return {n,highs,write}
+   }
+   return {z,cost:root.cost,n:root.n,total:root.total,rank,unrank,nearest,examine}
+  }
+  const layers=Array.from({length:above-1},(_,i)=>level(i+2))
+  const minimum=cells.length+sum(layers.map(q=>(q.z-1)*q.cost))
+  const light=layers.reduce((n,q)=>n*q.n,1n)
+  const total=layers.reduce((n,q)=>n*q.total,1n)
+  function build(index=0n){
+   if(index<0n||index>=light)throw Error('Outside the register')
+   const t=floor.slice()
+   for(let l of layers){l.unrank(t,index%l.n);index/=l.n}
+   return t
+  }
+  function number(town){
+   if(see(town).left||see(town).weight!==minimum)return null
+   let index=0n,scale=1n
+   for(let l of layers){
+    const id=l.rank(town);if(id===null)return null
+    index+=scale*id;scale*=l.n
+   }
+   return index
+  }
+  function nearest(town){
+   const best=floor.slice()
+   for(let l of layers)l.nearest(town,best)
+   return best
+  }
+  function hint(town){
+   const best=nearest(town)
+   const changes=cells.filter(i=>best[i]!==town[i])
+   if(!changes.length)return null
+   // Add witnesses before taking anything away.
+   const i=changes.find(k=>best[k]>town[k])??changes[0]
+   return {i,value:best[i],distance:changes.length}
+  }
+  function remember(known){
+   if(caps.some((c,k)=>c<=1&&known[k]!=null&&known[k]!==c))return {count:0n}
+   const pieces=layers.map(l=>l.examine(known))
+   const count=pieces.reduce((n,q)=>n*q.n,1n)
+   if(!count)return {count}
+   const high=caps.map(c=>c===1?count:0n)
+   for(let piece of pieces){
+    for(let [i,n] of piece.highs)high[i]=n*(count/piece.n)
+   }
+   const unknown=cells.filter(i=>high[i]>0n&&high[i]<count)
+   const split=i=>high[i]<count-high[i]?high[i]:count-high[i]
+   const best=unknown.reduce((a,i)=>a==null||split(a)<split(i)?i:a,null)
+   function possible(r=0n){
+    if(r<0n||r>=count)throw Error('No such address')
+    const t=floor.slice()
+    for(let q of pieces){q.write(t,r%q.n);r/=q.n}
+    return t
+   }
+   return {count,high,best,unknown,possible}
+  }
+  return {name,w,h,A,B,idx,above,floor,caps,cells,need,minimum,light,total,layers,see,build,number,nearest,hint,remember}
+ }
+ return {parcel,sum}
+})()
+if(typeof module!=='undefined')module.exports=Mail
+
+const parcels=(maker=>[
+ maker('The ferry steps','232','232',['.#.','###','.#.']),
+ maker('Two chimneys','323','323',['###','#.#','###']),
+ maker('The archway','45434','34543',['.###.','#####','##.##','##.##','##.##']),
+ maker('A letter for Ada','43334','42324',['#####','##.##','#.#.#','##.##','#####']),
+ maker('The night boat','3346432','235643',['...#...','...##..','..###..','#######','.#####.','..###..']),
+ maker('Home by heart','23432983232','3579754653',[
+  '.###...###.',
+  '#####.#####',
+  '###########',
+  '###########',
+  '.#########.',
+  '.#########.',
+  '..#######..',
+  '...#####...',
+  '....###....',
+  '.....#.....'
+ ])
+])(typeof module!=='undefined'?require('./parcel.js').parcel:Mail.parcel)
+if(typeof module!=='undefined')module.exports=parcels
+
+// Beyond the counter. The water and the post office stay put.
+const W=940,H=754,U=T,rad=PI/180
+const ink='#141830',dusk='#233657',slate='#326b81',bay='#177587',reef='#50b8ac',sea='#0e495e'
+const mint='#b2debe',lemon='#ffe08b',pearl='#fff2cd',rose='#fe9175',red='#d94631',berry='#802c3b',brass='#b76237',wood='#62323c',wine='#431e34',tan='#dd995f'
+const blueWax='#176687',redWax='#bf3935',greenWax='#186b60'
+const turn=(a,f)=>group(0,0,f,1,a),orb=(r,c,s,k)=>dot(0,0,r,c,s,k)
+function speckle(w,h,n){
+ for(let j=0;j<n;j++)box(rnd(0,w),rnd(0,h),rnd(.5,2.4),rnd(.4,1.35),j%2?'#ffe7b11f':'#3411461c')
+}
+function sail(x,y,k,a){
+ group(x,y,()=>{
+  path('M-75 -19L58 -26L83 -39L69 -6L-47 0Z',ink)
+  rule(-40,-14,52,-18,pearl,3.25)
+  rule(0,-21,0,-157,ink,5)
+  path('M-7 -147L-89 -30L-7 -28Z',pearl,ink,3.6)
+  path('M7 -128L64 -37L7 -35Z',gold,ink,3.6)
+  poly([0,-160,51,-151,0,-136],red,ink,3)
+ },k,a)
+}
+function sky(){
+ seed=39112
+ box(0,0,W,326,vgrad(0,268,'#131b3d','#275374','#648f9b','#ef947e','#ffdc96'))
+ for(let j=0;j<535;j++){
+  let x=rnd(0,W),y=rnd(0,202)
+  if(j%23)dot(x,y,rnd(.3,1.48),'#fff3bda2')
+  else star(x,y,rnd(4,9),lemon)
+ }
+ for(let i=0;i<27;i++){
+  let x=rnd(-110,839),y=rnd(66,231)
+  group(x,y,()=>{
+   path('M0 0Q44 -2 49 -8Q60 -17 82 -13Q95 -24 116 -9L206 0Z',i%2?'#eca0905a':'#ffd3b347')
+   rule(34,6,167,6,'#ffedb555',1.75)
+  },rnd(.5,1.3))
+ }
+ group(761,88,()=>{
+  halo(0,0,94,'#fff6b850')
+  path('M1 -39A39 39 0 1 0 35 18A38 38 0 0 1 1 -39Z',lemon)
+  star(17,-8,11,pearl)
+ },1.12,-.31)
+ for(let j=0;j<3;j++){
+  const q=[0,290]
+  for(let i=0;i<=W;i+=5)q.push(i,207+j*18+sin(i*.018+j*2)*18+sin(i*.057)*6+rnd(-3,3))
+  poly([...q,W,290],['#795374','#553756','#282446'][j])
+ }
+ for(let j=0;j<45;j++){
+  const x=j*22,y=rnd(209,244)
+  box(x,y,22,44,pick([sea,dusk,wood,berry]))
+  poly([x-3,y,x+9,y-12,x+24,y],ink)
+  if(j%6===1)rule(x+17,y+1,x+17,y-16,ink,4)
+  for(let i=0;i<6;i++)box(x+2+i%3*7,y+3+9*Math.floor(i/3),4,6,pick([lemon,rose,ink]))
+ }
+ box(0,249,W,205,vgrad(249,429,slate,bay,sea,ink))
+ for(let i=0;i<950;i++){
+  const y=rnd(250,413),x=rnd(0,W)
+  oval(x,y,rnd(2,29),rnd(.62,2.2),pick(['#8addc679','#ffbf925c','#0e193b5d']))
+ }
+ sail(113,314,.62,.06);sail(842,345,.86,-.12);sail(746,265,.28,0)
+ for(let i=0;i<4;i++)group(151+i*40,145+15*cos(i*2),()=>{
+  path('M-20 -5Q-9 -8 0 2Q12 -8 20 -4',null,pearl,3)
+ },.6+i*.12,-.16)
+ box(0,402,W,H-402,vgrad(405,H,ink,wood,wine,'#301c30'))
+ for(let j=0;j<1850;j++){
+  const x=rnd(-10,W),y=rnd(406,H+2)
+  oval(x,y,rnd(3,81),rnd(.4,2.3),pick(['#180f366b','#f3926019','#982c2c1c']))
+ }
+ for(let y of [405,434,485,565,693]){
+  rule(0,y,W,y,ink,4);rule(0,y+4,W,y+4,brass,1.4)
+ }
+ for(let s of [-1,1])group(470,0,()=>{
+  C.scale(s,1)
+  box(435,0,40,406,ink)
+  box(439,0,9,406,wood)
+  path('M175 -8Q288 113 440 141',null,ink,3)
+  for(let j=0;j<7;j++){
+   const t=j/7,u=1-t,x=175*u*u+2*288*u*t+440*t*t,y=-8*u*u+226*u*t+141*t*t
+   poly([x,y,x+26,y+17*(1-t)+7,x+1,y+48],j%3===0?gold:j%3===1?red:reef,ink,2.1)
+  }
+ })
+ speckle(W,H,5400)
+}
+function mailArt(x,y,k,a){
+ group(x,y,()=>{
+  tile(-60,-36,120,73,4,pearl,ink,4)
+  path('M-60 -32L-5 8Q0 15 8 8L60 -32M-58 33L-15 0M58 34L13 3',null,brass,2.8)
+  dot(0,7,16,redWax,ink,2);star(0,7,11,lemon)
+ },k,a)
+}
+function anchor(x,y,k,a){
+ group(x,y,()=>{
+  dot(0,-40,12,null,gold,6)
+  path('M0 -24V43M-41 10Q-34 43 0 43Q30 43 41 10M-20 -14H20',null,gold,6.5)
+  poly([-48,24,-46,-4,-26,17],gold)
+  poly([48,24,46,-4,26,17],gold)
+ },k,a)
+}
+function counter(){
+ tile(4,4,W-8,H-8,25,null,ink,9)
+ tile(10,10,W-20,H-20,19,null,tan,1.6)
+ for(let x of [28,W-28])for(let y of [28,H-28])star(x,y,10,lemon)
+ mailArt(78,H-78,.83,-.31)
+ anchor(W-80,H-68,.77,.37)
+}
+
+// Orthographic toy theatre. x runs along the quay, y towards the near edge.
+// At zero azimuth we see the front. At 90° we see the left end.
+function camera(p,a,b){
+ const S=sin(rad*a),C=cos(rad*a),A=sin(rad*b),B=cos(rad*b)
+ const r=hypot(p.w,p.h)/2+.49
+ const k=min(811/(2*r),615/(2*r*A+(p.above+.54)*B))
+ const x0=W/2,y0=393+(p.above-.42)*B*k/2
+ function at(x,y,z){return [x0+k*(C*x+S*y),y0+k*(A*(C*y-S*x)-B*z)]}
+ const center=i=>[i%p.w-(p.w-1)/2,Math.floor(i/p.w)-(p.h-1)/2]
+ const front=([x,y])=>C*y-S*x
+ function side(i,cross){
+  const [x,y]=center(i)
+  if(!cross)return [x,y+.5*Math.sign(C),Math.sign(C),0]
+  return [x-.5*Math.sign(S),y,0,Math.sign(S)]
+ }
+ return {C,S,A,B,r,k,x0,y0,at,center,front,side}
+}
+function face(cam,x,y,z,draw){
+ const {k,S,C:c,A,B,at}=cam
+ const [u,v]=at(x,y,z)
+ C.save()
+ C.transform(k*c,-k*S*A,k*S,k*c*A,u,v)
+ draw()
+ C.restore()
+}
+function drum(p,m){
+ const {k,x0:x,y0:y,A,B,r}=m
+ const w=k*r,v=A*w,d=.39*k*B
+ oval(x,y+d+7,w+7,v+16,'#050e21a5')
+ const material=hgrad(x-w,x+w,ink,brass,wood,'#9f4341',wood,berry,'#271931')
+ if(d>1e-3){
+  oval(x,y+d,w,v,material,ink,3)
+  box(x-w,y,w*2,d,material)
+  for(let f of [.19,.81]){
+   C.beginPath();C.ellipse(x,y+d*f,w,v,0,0,PI)
+   finish(null,gold,1.9)
+  }
+  for(let i=0;i<48;i++){
+   const angle=i*U/48,s=m.C*sin(angle)-m.S*cos(angle)
+   if(s<=.06)continue
+   const [u,h]=m.at(r*cos(angle),r*sin(angle),-.5*.39)
+   oval(u,h,4*s,4*B,lemon,ink,1.2)
+  }
+ }
+ if(A<.0001){rule(x-w,y,x+w,y,gold,2);return}
+ oval(x,y,w,v,brass,ink,2)
+ oval(x,y,w-4,v-4*A,'#f1b664',lemon,1.6)
+ oval(x,y,w-10,v-10*A,sea,ink,2.5)
+ oval(x,y,w-17,v-17*A,null,celadon,1)
+ face(m,0,0,0,()=>{
+  const edge=r-13/k
+  for(let j=0;j<64;j++)turn(j*U/64,()=>{
+   if(j%8)dot(0,edge,1.6/k,j%2?mint:gold)
+   else star(0,edge,7/k,lemon)
+  })
+  tile(-p.w/2-.12,-p.h/2-.12,p.w+.24,p.h+.24,.13,ink,gold,.035)
+  // A red quay and a blue end identify the first and second stamp.
+  rule(-p.w/2,p.h/2+.07,p.w/2,p.h/2+.07,red,.095)
+  rule(-p.w/2-.07,-p.h/2,-p.w/2-.07,p.h/2,reef,.095)
+  for(let y=0;y<p.h;y++)for(let x=0;x<p.w;x++){
+   const i=y*p.w+x,X=x-p.w/2,Y=y-p.h/2
+   const tint=p.floor[i]?((x+y)%2?pearl:'#e1b67c'):((x+y)%2?sea:slate)
+   tile(X+.014,Y+.014,.972,.972,.043,tint)
+   if(!p.floor[i])path('M'+(X+.18)+' '+(Y+.46)+'q.08 -.11 .16 0t.16 0t.16 0t.16 0',null,reef,.04)
+  }
+ })
+}
+const paints=[
+ ['#f7c36d','#c65e34',redWax,pearl],
+ ['#62b9b1','#2f7182','#174462',pearl],
+ ['#e9694c','#9e323f',lemon,ink],
+ ['#ebd7a1','#b98054',jadeRoof(),pearl],
+ ['#6b9cbc','#435481',berry,ivory],
+ ['#dda0ab','#993d59','#224360',pearl]]
+function jadeRoof(){return '#176057'}
+function colours(p,i){
+ const row=Math.floor(i/p.w),col=i%p.w
+ return paints[(5*row+col*7+Math.floor(row*col/5))%paints.length]
+}
+function littleWindow(x,y,w,h,lit){
+ tile(x,y,w,h,3.5,ink)
+ tile(x+3,y+3,w-6,h-8,2,lit?lemon:slate)
+ rule(x+w*.5,y+1,x+w*.5,y+h-3,ink,1.8)
+ rule(x+1,y+h,x+w-1,y+h,pearl,2)
+}
+function frontBoard(p,i,n,cross,hot){
+ const [paint,shade,roof,light]=colours(p,i),size=n*100
+ const tower=p.caps[i]===p.above&&n>=3&&n===p.above
+ seed=(i+1)*725+n
+ box(0,0,100,size,cross?shade:paint)
+ for(let j=0;j<6;j++){
+  const x=10+15*j
+  rule(x,8,x,size-5,'#69353720',rnd(.6,2))
+ }
+ for(let j=0;j<n;j++){
+  group(0,j*100,()=>{
+   if(j)rule(1,0,99,0,ink,2.5)
+   const bottom=j===n-1
+   if(tower&&!bottom){
+    if(j===0){
+     box(1,1,98,98,roof);box(3,15,94,62,ink)
+     box(8,22,84,47,gold)
+     for(let x of [23,77])rule(x,16,x,72,ink,4)
+     star(50,46,34,pearl,1)
+    }else{
+     box(1,2,98,96,j%2?pearl:red)
+     if(cross)box(1,2,98,96,'#16214842')
+     littleWindow(38,20,24,51,true)
+    }
+   }else if(bottom){
+    tile(37,31,26,69,6,ink);box(42,38,16,19,lemon)
+    dot(57,74,2.4,pearl)
+    for(let x of [8,70])littleWindow(x,40,22,33,(i+x+j)%3!==0)
+    for(let j=0;j<7;j++)tile(5+13*j,13,13,18,4,j%2?white:roof,ink,1.4)
+    rule(6,13,94,13,ink,2)
+    rule(32,96,68,96,pearl,6)
+   }else{
+    for(let k of [13,57])littleWindow(k,21,30,46,rnd(0,1)>.21)
+    rule(6,82,94,82,roof,6)
+    for(let k of [21,50,79])dot(k,84,3,light)
+   }
+  })
+ }
+ box(1,0,98,8,roof)
+ tile(1,1,98,size-2,0,null,hot?lemon:ink,3.2)
+}
+function lid(p,i,n,hot,tag){
+ const [a,b,c,d]=colours(p,i)
+ tile(-49,-49,98,98,4,c,ink,3.5)
+ tile(-42,-42,84,84,2,null,d,1.9)
+ for(let j=0;j<4;j++)turn(j*PI/2,()=>{
+  line([-35,-35,-22,-22,-10,-22],d,2)
+  dot(30,0,3,d)
+ })
+ if(hot||tag){
+  orb(28,hot?lemon:pearl,ink,2.7)
+  print(n,0,14,40,ink,'bold')
+ }else if(p.caps[i]===p.above&&n===p.above){
+  orb(23,ink,gold,3);star(0,0,21,white)
+ }else star(0,0,22,d,.93)
+ if(hot)tile(-46,-46,92,92,4,null,lemon,7)
+}
+function surfacePath(m,i,z){
+ const [x,y]=m.center(i)
+ return [[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].flatMap(([a,b])=>m.at(x+a,y+b,z))
+}
+function inPatch(poly,x,y){
+ let inside=false
+ for(let i=0,j=poly.length-2;i<poly.length;j=i,i+=2){
+  if((poly[i+1]>y)!==(poly[j+1]>y)&&x<(poly[j]-poly[i])*(y-poly[i+1])/(poly[j+1]-poly[i+1])+poly[i])inside=!inside
+ }
+ return inside
+}
+function pickBlock(list,x,y){
+ for(let j=list.length-1;j>=0;j--)if(inPatch(list[j].path,x,y))return list[j].i
+ return -1
+}
+function buildStage(p,town,a,b,chosen=-1,labels=false){
+ const m=camera(p,a,b)
+ const {k,A,B,S,C:c}=m
+ tile(0,0,W,H,24,ink);C.save();C.clip()
+ const back=buildStage.back||(buildStage.back=paper(sky,W,H,2))
+ C.drawImage(back,0,0,W,H)
+ drum(p,m)
+ const targets=[]
+ const order=p.cells.slice().sort((i,j)=>m.front(m.center(i))-m.front(m.center(j)))
+ if(A>.0001){
+  for(let i of order){
+   const [x,y]=m.center(i),n=town[i]
+   const hot=chosen===i
+   if(!n){
+    face(m,x,y,0,()=>{
+     tile(-.36,-.36,.72,.72,.07,hot?gold:tan,wood,.026)
+     rule(-.16,0,.16,0,wood,.054);rule(0,-.16,0,.16,wood,.054)
+    })
+    targets.push({i,path:surfacePath(m,i,0)})
+   }
+  }
+  for(let i of order){
+   if(!town[i])continue
+   const [x,y]=m.center(i)
+   face(m,x,y,0,()=>{
+    const d=min(1.2,town[i]*.24)
+    poly([-.5,.5,.5,.5,.5,-.5,.5+d,-.5-d*.48,.5+d,.5-d*.48,-.5+d,.5-d*.48],'#2116274c')
+   })
+  }
+ }
+ for(let i of order){
+  const n=town[i],hot=chosen===i
+  if(!n)continue
+  const [x,y]=m.center(i)
+  for(let cross of [false,true]){
+   if(B<.0001||abs(cross?S:c)<.0001)continue
+   const [X,Y,dx,dy]=m.side(i,cross)
+   const u=m.at(X-.5*dx,Y-.5*dy,n),v=m.at(X+.5*dx,Y+.5*dy,n)
+   const h=n*k*B,outline=[...u,...v,v[0],v[1]+h,u[0],u[1]+h]
+   C.save()
+   C.transform((v[0]-u[0])/100,(v[1]-u[1])/100,0,k*B/100,u[0],u[1])
+   frontBoard(p,i,n,cross,hot)
+   C.restore()
+   targets.push({i,path:outline})
+  }
+  if(A>.0001){
+   face(m,x,y,n,()=>group(0,0,()=>lid(p,i,n,hot,labels),.01))
+   targets.push({i,path:surfacePath(m,i,n)})
+  }
+ }
+ if(chosen>=0&&!labels){
+  const [x,y]=m.center(chosen)
+  const [X,Y]=m.at(x,y,town[chosen])
+  group(X,Y,()=>{
+   orb(8,lemon,ink,2)
+   poly([0,-12,-12,-34,12,-34],lemon,ink,2.5)
+  })
+ }
+ counter();C.restore()
+ return targets
+}
+
+// Each printed square of ink covers one ray through the solid toy.
+// The perforations, bell and cancellation belong to the stationery.
+const lamps=['Quay','End','Above'],wax=[redWax,blueWax,greenWax]
+function stamp(p,seen,j,hot=-1,blank=false){
+ const tint=wax[j],plan=j===2
+ const goal=[p.A,p.B,p.floor][j],real=[seen.front,seen.end,seen.plan][j]
+ const w=plan?p.w:goal.length,h=plan?p.h:max(...goal)
+ const k=min(152/w,(plan?142:117)/h)
+ const ox=101-k*w/2,oy=(plan?88:78)-k*h/2
+ tile(3,3,196,171,3,pearl)
+ for(let i=0;i<15;i++)for(let y of [3,174])dot(10+i*13,y,3.55,ink)
+ for(let i=0;i<12;i++)for(let x of [3,199])dot(x,10+i*14,3.55,ink)
+ tile(10,10,182,157,1,null,tint,2.5)
+ tile(14,14,174,149,1,null,tint,1)
+ for(let i=0;i<w;i++){
+  const x=ox+i*k
+  const focus=!plan&&hot>=0&&i===(j?Math.floor(hot/p.w):hot%p.w)
+  if(!plan){
+   if(focus)tile(x,137,k,22,3,gold)
+   print(goal[i],x+k/2,154,min(19,.95*k),ink,'bold')
+  }
+  for(let l=0;l<h;l++){
+   const y=oy+l*k,m=plan?i+l*w:i
+   const wanted=plan?goal[m]:goal[i]>=h-l
+   const has=blank|| (plan?real[m]:real[i]>=h-l)
+   if(!wanted)continue
+   tile(x+1,y+1,k-2,k-2,1,has?tint:'#ffdda1',tint,min(1,k*.04))
+   if(!has)dot(x+k/2,y+k/2,k*.1,tint)
+   if(plan&&hot===m){
+    tile(x+1,y+1,k-2,k-2,1,null,ink,2.2)
+    star(x+k/2,y+k/2,k*.43,has?lemon:ink)
+   }else if(has&&k>=22){
+    group(x+k/2,y+k/2,()=>{
+     if(plan||l===h-goal[i])star(0,0,k*.32,pearl)
+     else for(let a of [-1,1])dot(k*.14*a,0,k*.07,lemon)
+    })
+   }
+  }
+ }
+ if(plan){
+  rule(ox,oy+h*k+2,ox+w*k,oy+h*k+2,redWax,2.7)
+  rule(ox-2,oy,ox-2,oy+h*k,blueWax,2.7)
+ }else rule(ox-3,oy+h*k+1,ox+w*k+3,oy+h*k+1,tint,2)
+}
+function showStamps(p,seen,hot){
+ const imgs=document.querySelectorAll('#stamps canvas')
+ for(let j=0;j<3;j++){
+  const t=paper(()=>stamp(p,seen,j,hot),202,177,2)
+  const g=imgs[j].getContext('2d');g.clearRect(0,0,404,354);g.drawImage(t,0,0)
+  const describe=a=>j===2?Array.from({length:p.h},(_,i)=>a.slice(i*p.w,i*p.w+p.w).join('')).join(', '):a.join(' ')
+  imgs[j].parentNode.setAttribute('aria-label','Look from '+lamps[j]+'. Wanted '+describe([p.A,p.B,p.floor][j])+'. Have '+describe([seen.front,seen.end,seen.plan][j]))
+ }
+}
+function homeGrid(p,town,hot,make){
+ const g=$('grid')
+ if(make){
+  g.replaceChildren()
+  g.style.setProperty('--n',p.w)
+  for(let i=0;i<p.floor.length;i++){
+   const tile=document.createElement(p.floor[i]?'button':'span')
+   if(p.floor[i]){
+    tile.onclick=()=>selectHouse(i)
+    tile.onkeydown=e=>boardKey(e,i)
+    tile.id='lot'+i
+   }
+   g.append(tile)
+  }
+ }
+ for(let i of p.cells){
+  const e=g.children[i]
+  e.textContent=town[i]||'+'
+  e.setAttribute('aria-pressed',i===hot)
+  e.title=p.idx(i)+' · '+town[i]+' of '+p.caps[i]
+  e.setAttribute('aria-label',e.title)
+  e.classList.toggle('tall',town[i]===p.caps[i])
+ }
+}
+function boardKey(e,i){
+ const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-pkg.w,ArrowDown:pkg.w}[e.key]
+ if(!d)return cutKey(e,i)
+ e.preventDefault()
+ let j=i+d
+ while(j>=0&&j<pkg.floor.length&&(abs(d)!==1||Math.floor(j/pkg.w)===Math.floor(i/pkg.w))){
+  if(pkg.floor[j]){selectHouse(j);$('lot'+j).focus();return}
+  j+=d
+ }
+}
+function cutKey(e,i){
+ if(e.altKey||e.metaKey||e.ctrlKey)return
+ const d={'+':1,'=':1,'-':-1,'_':-1}[e.key]
+ if(!d)return
+ e.preventDefault()
+ current.hot=i
+ setHeight(current.town[i]+d)
+}
+
+const $=id=>document.getElementById(id)
+const fmt=n=>n.toLocaleString('en-US')
+const unit=(n,word='cube')=>fmt(n)+' '+word+(n===1||n===1n?'':'s')
+const same=(a,b)=>a.every((x,i)=>x===b[i])
+const shelves=[
+ ['To Nell, care of the ferryman','“Please send the steps I used to sit on while my father tied the boat. Don’t forget the light at the top.”',
+ 'On the first step she put a bucket of whitebait. On the second, a small damp bottom in a pair of good trousers.',
+ 'One storey short on the steps. Try + 1, then wrap it.'],
+ ['To the sisters at No. 2','“One fire for the bakery, one for the bath. Would you mind leaving a little air between them?”',
+ 'The baker washed on Tuesdays. All along the front they knew when she’d got out. The rolls came out too.',
+ 'Try taking one corner to its limit. Watch two stamps fill at once.'],
+ ['For the night porter','“Let me have the archway, please. I should like to go through it again with my eyes shut and hear my own boots.”',
+ 'Nell used the box that had held the clock. Every loose nail in the lid rattled as it went.',
+ 'A puzzle from the porter. Can you save two cubes without losing a single square of ink, even for a moment?'],
+ ['To Ada, no fixed address','“I can remember all four corners. I forget the bit in the middle. Please put in somewhere to have my tea.”',
+ 'Nell folded a paper napkin so small it could have gone through the door. In the folds she put the address of a friend.',
+ 'Take a look from above. The street plan can reach the middle too.'],
+ ['For the crew of the Rose','“They’ve moved the boat to a different harbour. Could we have a little of the old one in a box?”',
+ 'The crew took turns on watch. The others sat on the lid and kept an eye on the little boat inside.',
+ 'One lamp needs a tall mast. Find the only crossing where it will fit.'],
+ ['No name on the last one','“Here are the three shadows of the place I was born. I’ve drawn them as well as I can. Please put my house back.”',
+ '“Where?” said Nell, turning it round in her hands. She could read every word on the stamps.',
+ 'Try wrapping the whole town. Then open the register and find out how many places it could be.']
+]
+function firstCut(j,p){
+ const t=p.caps.slice()
+ if(j===0)t[7]--
+ if(j===1)for(let i of [0,2,6,8])t[i]=1
+ if(j===2)return Array.from('0131011414150114103113011',Number)
+ if(j===3)t[12]=0
+ if(j===4)return p.floor.slice()
+ return t
+}
+const mail=parcels.map((p,j)=>({
+ town:firstCut(j,p),hot:[7,0,18,12,24,38][j],past:[],future:[],sent:null,ticket:1n,
+ note:shelves[j][3]
+}))
+let which=0,pkg=parcels[0],current=mail[0],a=31,b=31,targets=[]
+function announce(t){
+ $('clerk').textContent=current.note=t
+}
+function point(i){
+ const x=i%pkg.w,y=Math.floor(i/pkg.w)
+ return pkg.idx(i)+' · quay '+pkg.A[x]+' / end '+pkg.B[y]
+}
+function refresh(replace=false){
+ const {town,hot:i,sent,past,future,ticket}=current
+ const p=pkg,d=p.see(town),id=p.number(town)
+ const wrapped=mail.filter(m=>m.sent).length
+ const s=shelves[which]
+ const sameBox=sent&&same(town,sent)
+ for(let [j,m] of mail.entries()){
+  const e=$('rack').children[j]
+  const marked=m.sent&&parcels[j].number(m.sent)!==null
+  e.setAttribute('aria-pressed',which===j)
+  e.dataset.seal=!m.sent?'':marked?'★':'✓'
+  e.title=parcels[j].name+(m.sent?(marked?' · wrapped at lightest fare':' · wrapped'):'')
+  e.setAttribute('aria-label',e.title)
+ }
+ $('address').textContent=(which+1)+' / 6   ·   '+s[0]
+ $('title').textContent=p.name
+ $('letter').textContent=s[1]
+ $('missing').textContent=d.left?unit(d.left,'square')+' short':'All match  ✓'
+ $('weight').textContent=unit(d.weight)
+ $('fare').textContent=unit(p.minimum)
+ $('lot').textContent=p.idx(i)+'  ·  '+unit(town[i],'storey')
+ $('limit').textContent='Limit '+p.caps[i]+'   ·   Quay '+p.A[i%p.w]+' / End '+p.B[Math.floor(i/p.w)]
+ $('wrap').disabled=!!(d.left||sameBox)
+ $('wrap').textContent=sameBox?'Wrapped':sent?'Rewrap':id===null?'Wrap parcel':'★ Wrap'
+ $('less').disabled=!town[i]
+ $('more').disabled=$('peak').disabled=town[i]===p.caps[i]
+ $('one').disabled=town[i]===1
+ $('help').disabled=id!==null
+ $('undo').disabled=!past.length
+ $('redo').disabled=!future.length
+ $('reset').disabled=same(town,firstCut(which,p))
+ $('clerk').textContent=current.note
+ $('parcel').hidden=!sent
+ if(sent){
+  const num=p.number(sent)
+  $('receipt').textContent=(num!==null?'★  No. '+fmt(num+1n):unit(p.see(sent).weight))+'   ·   '+wrapped+' of 6 wrapped'
+  $('after').textContent=s[2]
+  $('recall').disabled=sameBox
+  $('next').textContent=wrapped===6?'First parcel':'Next parcel →'
+ }
+ $('over').hidden=wrapped!==6
+ $('ticket').value=String(ticket)
+ $('before').disabled=$('forward').disabled=$('middle').disabled=$('last').disabled=p.light===1n
+ $('readout').textContent=id!==null?'On the counter now · ticket '+fmt(id+1n)+' of '+fmt(p.light)+'.':d.left?'The stamps are still short of ink.':unit(d.weight-p.minimum)+' over the lightest fare.'
+ if(replace){reckon(p);getLetter()}
+ showStamps(p,d,i)
+ homeGrid(p,town,i,replace)
+ theatre()
+}
+function reckon(p){
+ $('count').textContent=fmt(p.total)+(p.total===1n?' town fits':' towns fit')+' these three stamps. '+fmt(p.light)+(p.light===1n?' travels':' travel')+' at the lightest fare. Every lightest town has its own ticket, starting at 1. The buttons below put one on the table.'
+ $('why').textContent='The stamps ask for '+p.cells.length+' houses. The quay needs heights '+p.A.join(' · ')+'. The end needs '+p.B.join(' · ')+'.'
+ $('sum').replaceChildren()
+ function add(t,x,y){
+  const e=document.createElement('div')
+  for(let s of [t,x,y]){
+   const a=document.createElement('span')
+   a.textContent=s;e.append(a)
+  }
+  $('sum').append(e)
+ }
+ add('Ground floors',unit(p.cells.length),'1 way')
+ for(let q of p.layers)if(q.cost)add(unit(q.cost,'stick')+' at '+q.z,'+ '+(q.z-1)*q.cost,unit(q.n,'way'))
+ add('Lightest fare',unit(p.minimum),unit(p.light,'way'))
+}
+function go(j){
+ stopTurn()
+ which=j
+ pkg=parcels[j];current=mail[j]
+ $('pressMsg').textContent=''
+ refresh(true)
+}
+function selectHouse(i){
+ if(!pkg.floor[i])return
+ current.hot=i
+ announce(point(i)+'. This house may rise to '+pkg.caps[i]+'.')
+ refresh()
+}
+function entry(){return {town:current.town,hot:current.hot}}
+function edit(town,hot,msg){
+ const p=pkg,m=current
+ if(!same(m.town,town)){
+  m.past.push(entry())
+  if(m.past.length>300)m.past.shift()
+  m.future=[]
+ }
+ m.town=town;m.hot=hot
+ const k=p.number(town)
+ if(k!==null)m.ticket=k+1n
+ const d=p.see(town)
+ announce(msg+(d.left?'':k!==null?' A star for the lightest fare. Ticket '+fmt(k+1n)+'.':' All three stamps match. You can wrap this.'))
+ refresh()
+}
+function setHeight(n,i=current.hot,clerk=false){
+ const p=pkg,t=current.town.slice()
+ n=clamp(n,0,p.caps[i])
+ if(t[i]===n){selectHouse(i);return}
+ const was=t[i]
+ t[i]=n
+ const old=p.see(current.town).left,now=p.see(t).left
+ edit(t,i,(clerk?'The clerk moved ':'')+p.idx(i)+' from '+was+' to '+n+'. '+(old===now?'Same shadows.':unit(abs(old-now),'square')+(old>now?' filled.':' lost.')))
+}
+function undo(back){
+ const m=current,from=back?m.past:m.future,into=back?m.future:m.past
+ if(!from.length)return
+ into.push(entry())
+ Object.assign(m,from.pop())
+ const id=pkg.number(m.town)
+ if(id!==null)m.ticket=id+1n
+ announce(back?'Last cut undone.':'Last cut restored.')
+ refresh()
+}
+function send(){
+ if(pkg.see(current.town).left)return
+ current.sent=current.town.slice()
+ announce('Tied with string. This copy stays wrapped while you try other houses.')
+ refresh()
+}
+function findTicket(q){
+ const p=pkg
+ if(q<1n||q>p.light)return
+ current.ticket=q
+ edit(p.build(q-1n),current.hot,'From the register.')
+}
+function lookup(){
+ const s=$('ticket').value.trim()
+ const n=/^[0-9]+$/.test(s)?BigInt(s):0n
+ if(n<1n||n>pkg.light){
+  $('readout').textContent='Use a whole ticket number from 1 to '+fmt(pkg.light)+'.'
+  return
+ }
+ findTicket(n)
+}
+
+// Illustrated endpaper. The letter on a stick has travelled from the tea tin.
+function passenger(){
+ seed=137
+ tile(0,0,750,392,19,ink)
+ C.save();C.clip()
+ box(0,0,750,392,vgrad(0,285,dusk,slate,'#e8876b',lemon))
+ for(let i=0;i<175;i++)dot(rnd(0,750),rnd(0,230),rnd(.55,1.7),pearl)
+ for(let i=0;i<8;i++)star(rnd(20,720),rnd(24,150),rnd(4,12),lemon)
+ halo(147,92,100,'#fff1886c')
+ path('M163 36A59 59 0 1 0 203 124A60 60 0 0 1 163 36',lemon)
+ star(189,76,20,pearl)
+ path('M0 232L110 170L176 202L206 188L315 235L410 201L509 232L680 174L750 207V292H0Z',wood)
+ for(let j=0;j<34;j++){
+  const x=j*24,y=219+rnd(-13,8)
+  box(x,y,23,45,pick([slate,ink,dusk,redWax]))
+  poly([x-3,y,x+10,y-14,x+26,y],ink)
+  for(let k of [4,13])box(x+k,y+4,6,8,lemon)
+ }
+ box(0,243,750,149,vgrad(243,356,bay,sea,ink))
+ for(let j=0;j<300;j++){
+  const y=rnd(249,366)
+  oval(rnd(0,750),y,rnd(3,24),rnd(.4,1.6),pick([reef,lemon,dusk]))
+ }
+ sail(143,291,.8,-.02)
+ // Rail, lamppost and knotted string
+ box(0,312,750,88,wood)
+ for(let i=0;i<200;i++)oval(rnd(0,750),rnd(318,395),rnd(5,62),rnd(.5,1.8),pick([brass,wine,berry]))
+ for(let y of [311,340,377])rule(0,y,750,y,ink,6)
+ for(let x of [35,695])group(x,0,()=>{
+  tile(-10,-14,21,349,6,ink);rule(-3,0,-3,329,brass,3)
+  for(let y of [0,226,248,290])tile(-15,y,31,12,5,ink,gold,2)
+ })
+ path('M40 147Q233 294 446 97Q569 181 692 85',null,ink,4)
+ for(let j=0;j<5;j++){
+  let u=(j+1)/6,x=40+399*u,y=147+294*u-344*u*u
+  dot(x,y,6,lemon,ink,2)
+ }
+ // The little passenger. A red tam, yellow oilskins, one good mitten.
+ group(467,127,()=>{
+  path('M-68 113Q-77 158 -57 191L-3 201L23 137',sea,ink,4)
+  rule(-34,182,-42,225,ink,31);rule(5,186,2,231,ink,32)
+  for(let x of [-43,2])group(x,221,()=>{
+   tile(-30,5,45,14,6,ink)
+   path('M-30 6Q-36 -9 -15 -10L-12 -27H13L15 8Z',redWax,ink,3)
+   rule(-13,-17,13,-17,lemon,4)
+  })
+  path('M-36 45Q-60 61 -56 115L-81 188Q-35 209 40 191L33 92Q31 50 1 42Z',gold,ink,5)
+  path('M-31 65Q-43 138 -61 193L-45 197L-18 78',brass)
+  rule(-24,70,-31,194,ink,2.5)
+  for(let y of [85,108,131,154,177])dot(-19,y,4,pearl,ink,2)
+  // A bob of black hair and two bits of ribbon
+  path('M-55 -19Q-65 12 -53 38Q-12 76 26 30L37 -22Z','#f8b882',ink,4)
+  path('M-62 -12Q-70 -68 9 -58Q46 -54 47 -6Q48 28 62 46Q40 58 16 38L-4 -11L-18 3L-20 -11L-49 3L-42 -13Z',ink)
+  dot(8,19,10,'#f6af7f',ink,2)
+  oval(-18,30,12,6,'#df6753')
+  dot(-38,17,4.6,ink)
+  path('M-47 34Q-42 38 -35 33M-48 9Q-42 5 -37 7',null,ink,2.6)
+  path('M-59 22L-66 29L-56 31',tan,ink,2)
+  path('M-69 -12Q-88 -50 -35 -69Q38 -95 58 -37Q55 -20 40 -18Q-26 -39 -69 -12Z',redWax,ink,4)
+  path('M-70 -15Q-20 -44 43 -21L40 -8Q-19 -23 -67 -3Z',red,ink,3)
+  dot(-9,-75,13,rose,ink,3);star(-9,-75,10,lemon)
+  path('M7 46Q66 71 127 38L121 66L157 73Q84 110 2 63Z',greenWax,ink,4)
+  path('M-45 47Q-6 63 18 37L31 58Q13 82 -49 63Z',reef,ink,4)
+  for(let x of [50,73,96])rule(x,61,x+3,79,lemon,3)
+  path('M21 88Q32 127 -5 120L-81 95L-86 127Q-8 173 36 148Q56 124 44 96',gold,ink,4)
+  path('M-81 99L-95 91Q-114 84 -118 109Q-124 127 -90 128L-79 118Z',redWax,ink,3)
+  rule(-82,97,-90,127,ink,6)
+  rule(-85,178,-146,-21,ink,9);rule(-83,178,-144,-21,tan,3)
+  path('M-108 114Q-103 88 -92 94L-93 111Z',red,ink,3)
+  mailArt(-152,-26,.92,-.28)
+ })
+ // Cat
+ group(607,281,()=>{
+  path('M27 39Q90 67 87 30Q85 16 75 25',null,ink,13)
+  path('M-3 39Q-23 18 -12 -7L-27 -13L-25 -44L-10 -34L12 -39L24 -50L27 -15L15 -4Q49 15 32 42Z',ink,ink,4)
+  for(let x of [-17,4])dot(x,-22,4,lemon)
+  rule(-14,1,20,-3,red,5)
+  dot(-6,1,4,gold)
+ })
+ speckle(750,392,1800)
+ C.restore()
+ tile(7,7,736,378,16,null,lemon,2)
+}
+$('return').getContext('2d').drawImage(paper(passenger,750,392,2),0,0)
+const PW=1560,PH=1040
+function stationery(w,h){
+ box(0,0,w,h,pearl)
+ tile(24,24,w-48,h-48,20,null,wood,3)
+ tile(32,32,w-64,h-64,17,null,brass,1.5)
+ for(let x of [46,w-46])for(let y of [46,h-46])star(x,y,16,redWax)
+}
+function streetMap(p,town,x,y,w,h,hide=false){
+ const k=min(w/(p.w+1),h/(p.h+1),109)
+ group(x-k*p.w/2,y-k*p.h/2,()=>{
+  const x2=k*p.w,y2=k*p.h
+  for(let i=0;i<p.floor.length;i++){
+   let X=i%p.w*k,Y=Math.floor(i/p.w)*k
+   if(p.floor[i]){
+    const n=town[i]
+    tile(X+2,Y+2,k-4,k-4,2,hide?white:n>1?dusk:'#efc18a',ink,2)
+    if(!hide)print(n,X+.5*k,Y+.7*k,k*.6,n>1?pearl:ink,'bold')
+   }else group(X+k*.18,Y+k*.53,()=>path('M0 0Q8 -8 16 0T32 0T48 0',null,reef,2),k/82)
+  }
+  rule(-3,y2+4,x2,y2+4,redWax,6);rule(-5,0,-5,y2+4,blueWax,6)
+  for(let i=0;i<p.w;i++)print(p.A[i],(i+.5)*k,y2+min(.82*k,55),min(37,k*.66),redWax,'bold')
+  for(let i=0;i<p.h;i++)print(p.B[i],-min(.62*k,44),(i+.65)*k,min(37,k*.66),blueWax,'bold')
+ })
+}
+function printedStamps(p,d,x,y,spacing,k,hide){
+ for(let i=0;i<3;i++)group(x+(i-1)*spacing,y,()=>{
+  tile(-8,-9,218,196,7,ink)
+  stamp(p,d,i,-1,hide)
+  print(lamps[i],101,219,30,wax[i],'italic')
+ },k)
+}
+function postcard(p,town,A,B){
+ const d=p.see(town),n=p.number(town)
+ stationery(PW,PH)
+ print('STILLPOINT     ✦     THE HARBOUR POST OFFICE     ✦     XVI',PW/2,88,27,wood,'bold')
+ group(64,118,()=>buildStage(p,town,A,B),.98)
+ const x=1275
+ print('A Town by Post',x,193,47,redWax,'italic')
+ rule(1085,214,1465,214,brass)
+ print(p.name,x,259,38,ink,'bold',441)
+ streetMap(p,town,x+11,485,432,406)
+ print('The view from above',x,779,28,dusk,'italic')
+ print('Numbers inside give storeys.',x,818,25,ink)
+ print('Outside, the two skylines asked for.',x,852,25,ink)
+ tile(1054,891,442,70,13,greenWax)
+ print(n!==null?'Ticket  '+fmt(n+1n):d.left?'Still building':'Ready for the post',x,938,35,pearl,'bold')
+ printedStamps(p,d,206,878,133,.54,false)
+ print(unit(d.weight)+' of wood',725,919,39,redWax,'bold')
+ print(d.left?unit(d.left,'square')+' of ink missing':'Three shadows in the post',725,964,31,ink,'italic')
+}
+function puzzleSlip(p){
+ const w=1080,h=1512,x=w/2
+ stationery(w,h)
+ print('THE HARBOUR POST OFFICE     ✦     SIXPENNY PUZZLES',x,92,25,wood,'bold')
+ print(p.name,x,165,69,ink,'italic')
+ printedStamps(p,p.see(p.caps),x-122,198,295,1.21,true)
+ print('Could you send me the town that made these three shadows?',x,517,31,berry,'italic')
+ streetMap(p,p.floor,x+21,825,828,549,true)
+ print('Write a height in each square. Every house is at least one storey tall.',x,1167,29,ink)
+ print('From the quay each column must reach the red number below it.',x,1211,29,ink)
+ print('From the end each row must reach the blue number on its left.',x,1255,29,ink)
+ print('The tallest house in a line decides its shadow. No gaps under a roof.',x,1299,29,ink)
+ rule(136,1325,944,1325,brass,2)
+ print('Can you send the whole town for just '+unit(p.minimum)+' of wood?',x,1380,32,redWax,'bold')
+ print('A Town by Post     ✦     Stillpoint XVI     ✦     One cube per storey',x,1443,24,wood,'italic')
+}
+function take(puzzle){
+ stopTurn()
+ const item=which,p=pkg,d=current.town
+ const canvas=puzzle?paper(()=>puzzleSlip(p),1080,1512,2):paper(()=>postcard(p,d,a,b),PW,PH,2)
+ const done=t=>{if(item===which)$('pressMsg').textContent=t}
+ done('Setting the ink…')
+ canvas.toBlob(blob=>{
+  if(!blob){done('I couldn’t make the picture.');return}
+  const url=URL.createObjectURL(blob),e=document.createElement('a')
+  e.href=url;e.download=p.name+(puzzle?' - puzzle':' - postcard')+'.png'
+  document.body.append(e);e.click();e.remove()
+  done('PNG prepared · '+canvas.width+' × '+canvas.height+'.')
+  setTimeout(()=>URL.revokeObjectURL(url),15000)
+ },'image/png')
+}
+
+function getLetter(){
+ if(!current.secret)foldLetter(pkg.light*33n/100n)
+ drawDoors(true)
+}
+function foldLetter(number){
+ const known=[]
+ current.secret={
+  hidden:pkg.build(number),known,q:pkg.remember(known),suggest:null,attempt:0n,
+  line:'The writing has come off in the rain.'
+ }
+}
+function drawDoors(start=false){
+ const s=current.secret,q=s.q
+ const grid=$('doors')
+ if(start){
+  grid.replaceChildren()
+  grid.style.setProperty('--n',pkg.w)
+  pkg.floor.forEach((v,i)=>{
+   const e=document.createElement(v?'button':'span')
+   if(v){
+    e.id='door'+i;e.onclick=()=>knock(i)
+    e.onkeydown=ev=>{
+     const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-pkg.w,ArrowDown:pkg.w}[ev.key]
+     if(!d)return
+     ev.preventDefault()
+     for(let j=i+d;j>=0&&j<pkg.floor.length;j+=d){
+      if(abs(d)===1&&j%pkg.w===(d>0?0:pkg.w-1))break
+      if(pkg.floor[j]){$('door'+j).focus();break}
+     }
+    }
+   }
+   grid.append(e)
+  })
+ }
+ for(let i of pkg.cells){
+  const el=grid.children[i],ask=q.unknown.includes(i)
+  el.className=ask?s.suggest===i?'tip':'':s.known[i]?'knocked':'learned'
+  const n=ask?'?':q.high[i]===0n?1:pkg.caps[i]
+  el.textContent=n
+  el.title=pkg.idx(i)+(ask?' · one or '+pkg.caps[i]:' · height '+n+(s.known[i]?' · asked':' · implied'))
+  el.setAttribute('aria-label',el.title)
+  el.setAttribute('aria-disabled',!ask)
+ }
+ $('left').textContent=unit(q.count,'ticket')+' left'
+ $('moves').textContent=unit(s.known.filter(Boolean).length,'knock')
+ const found=q.count===1n
+ $('ask').disabled=found
+ $('show').textContent=found?'See it':'Try a town'
+ $('another').disabled=pkg.light===1n
+ $('story').textContent=found?(pkg.light===1n?'This one almost tells its own story. The stamps give you every height.':'“That’s the one!” ')+ ' Ticket '+fmt(pkg.number(s.hidden)+1n)+'.':s.line
+ $('advice').textContent=s.suggest===null?'':splitNote(s.suggest,q)
+}
+function splitNote(i,q){
+ return pkg.idx(i)+' could be one storey on '+unit(q.count-q.high[i],'ticket')+' or '+pkg.caps[i]+' storeys on '+unit(q.high[i],'ticket')+'.'
+}
+function knock(i){
+ const s=current.secret,q=s.q
+ if(!q.unknown.includes(i))return
+ const n=s.known[i]=s.hidden[i]
+ s.q=pkg.remember(s.known);s.suggest=null;s.attempt=0n
+ const learned=q.unknown.length-1-s.q.unknown.length
+ s.line=pkg.idx(i)+' · “'+(n===1?'Just one.':n+' storeys.')+'” '+unit(q.count-s.q.count,'ticket')+' crossed out.'+(learned?' You learnt '+unit(learned,'other height')+' too.':'')
+ drawDoors()
+}
+$('ask').onclick=()=>{current.secret.suggest=current.secret.q.best;drawDoors()}
+$('another').onclick=()=>{
+ const k=pkg.number(current.secret.hidden)
+ foldLetter((k+1n+BigInt(Math.floor(Math.random()*Number(pkg.light-1n))))%pkg.light)
+ drawDoors()
+}
+$('show').onclick=()=>{
+ const s=current.secret,t=s.q.possible(s.attempt)
+ s.attempt=(s.attempt+1n)%s.q.count
+ edit(t,current.hot,'From the other parcel.')
+ s.line='Last tried · ticket '+fmt(pkg.number(t)+1n)+'.'
+ drawDoors()
+ if(matchMedia('(max-width:800px)').matches)scene.scrollIntoView({block:'center'})
+}
+
+let turnId=0,returnAngle=0,hand=null
+function theatre(){
+ screen.setTransform(2,0,0,2,0,0)
+ screen.lineJoin='round';screen.lineCap='round'
+ screen.clearRect(0,0,W,H)
+ targets=buildStage(pkg,current.town,a,b,current.hot,b>=65)
+ $('bearing').value=a;$('tilt').value=b
+ scene.setAttribute('aria-label',pkg.name+', turned '+a+' degrees, tilt '+b+' degrees. Selected '+pkg.idx(current.hot)+', height '+current.town[current.hot]+'.')
+ for(let [id,A,B] of [['quay',0,0],['end',90,0],['above',0,90],['toy',31,31]]){
+  $(id).setAttribute('aria-pressed',a===A&&b===B)
+ }
+}
+function move(A,B){
+ a=(Math.round(A)%360+360)%360;b=clamp(Math.round(B),0,90);theatre()
+}
+function stopTurn(){
+ cancelAnimationFrame(turnId);turnId=0
+ $('spin').textContent=still.matches?'Turn 45°':'One turn'
+}
+function pose(A,B){stopTurn();move(A,B)}
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+still.addEventListener('change',stopTurn)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTurn()})
+window.addEventListener('pagehide',stopTurn)
+function spin(){
+ if(turnId)return stopTurn()
+ if(still.matches)return pose(a+45,b)
+ returnAngle=a
+ const t=performance.now()
+ function tick(now){
+  const u=clamp((now-t)/10500,0,1)
+  const newA=(returnAngle+Math.round(360*u))%360
+  if(a!==newA)move(newA,b)
+  if(u<1)turnId=requestAnimationFrame(tick)
+  else stopTurn()
+ }
+ $('spin').textContent='Stop'
+ turnId=requestAnimationFrame(tick)
+}
+scene.onpointerdown=e=>{
+ if(hand||e.button!==0)return
+ stopTurn();scene.setPointerCapture(e.pointerId)
+ hand={id:e.pointerId,x:e.clientX,y:e.clientY,a,b,drag:false}
+}
+scene.onpointermove=e=>{
+ if(!hand||hand.id!==e.pointerId)return
+ const dx=e.clientX-hand.x,dy=e.clientY-hand.y
+ if(!hand.drag&&hypot(dx,dy)<5)return
+ hand.drag=true
+ const A=hand.a+230*dx/scene.clientWidth,B=hand.b-129*dy/scene.clientHeight
+ if(Math.round(A)!==a||Math.round(B)!==b)move(A,B)
+}
+scene.onpointerup=e=>{
+ if(!hand||hand.id!==e.pointerId)return
+ const h=hand;hand=null
+ if(h.drag)return
+ const box=scene.getBoundingClientRect()
+ const i=pickBlock(targets,(e.clientX-box.left)*W/box.width,(e.clientY-box.top)*H/box.height)
+ if(i>=0)selectHouse(i)
+}
+scene.onpointercancel=scene.onlostpointercapture=e=>{if(hand&&hand.id===e.pointerId)hand=null}
+scene.onkeydown=e=>{
+ const k=e.shiftKey?1:10
+ const step={ArrowRight:[k,0],ArrowLeft:[-k,0],ArrowUp:[0,k],ArrowDown:[0,-k]}[e.key]
+ if(step){e.preventDefault();pose(a+step[0],b+step[1])}
+ else cutKey(e,current.hot)
+}
+$('bearing').oninput=e=>pose(+e.target.value,b)
+$('tilt').oninput=e=>pose(a,+e.target.value)
+for(let [j,p] of parcels.entries()){
+ const el=document.createElement('button')
+ el.textContent=['I','II','III','IV','V','VI'][j]
+ el.onclick=()=>go(j)
+ $('rack').append(el)
+}
+const actions={
+ toy:()=>pose(31,31),spin,quay:()=>pose(0,0),end:()=>pose(90,0),above:()=>pose(0,90),
+ less:()=>setHeight(current.town[current.hot]-1),
+ more:()=>setHeight(current.town[current.hot]+1),
+ one:()=>setHeight(1),peak:()=>setHeight(pkg.caps[current.hot]),
+ undo:()=>undo(true),redo:()=>undo(false),
+ help:()=>{const h=pkg.hint(current.town);if(h)setHeight(h.value,h.i,true)},
+ reset:()=>edit(firstCut(which,pkg),[7,0,7,12,24,38][which],shelves[which][3]),
+ floor:()=>edit(pkg.floor.slice(),current.hot,'Ground floors only.'),
+ full:()=>edit(pkg.caps.slice(),current.hot,'Every stick at its limit.'),
+ wrap:send,
+ recall:()=>edit(current.sent.slice(),current.hot,'A copy of the town in the parcel.'),
+ next:()=>{
+  let j=0
+  if(mail.some(m=>!m.sent)){
+   j=(which+1)%6
+   while(mail[j].sent)j=(j+1)%6
+  }
+  go(j);$('title').scrollIntoView({block:'nearest'})
+ },
+ before:()=>findTicket(current.ticket===1n?pkg.light:current.ticket-1n),
+ forward:()=>findTicket(current.ticket%pkg.light+1n),
+ first:()=>findTicket(1n),last:()=>findTicket(pkg.light),
+ middle:()=>findTicket(1n+(current.ticket+BigInt(Math.floor(Math.random()*Number(pkg.light-1n))))%pkg.light),
+ load:lookup,card:()=>take(false),slip:()=>take(true)
+}
+Object.assign(actions,{aStamp:actions.quay,bStamp:actions.end,tStamp:actions.above})
+for(let [key,fn] of Object.entries(actions))$(key).onclick=()=>{
+ fn()
+ if(['aStamp','bStamp','tStamp'].includes(key)&&matchMedia('(max-width:800px)').matches)scene.scrollIntoView({block:'center'})
+}
+$('ticket').onkeydown=e=>{if(e.key==='Enter')lookup()}
+go(0)
+</script></body></html>

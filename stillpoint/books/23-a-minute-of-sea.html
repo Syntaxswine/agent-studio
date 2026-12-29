@@ -1,0 +1,1315 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>A Minute of Sea · Stillpoint XXIII</title><style>:root{--ink:#202441;--slate:#363e71;--dark:#1b2240;--teal:#334f7c;--cream:#fff1d0;--paper:#fff6df;--copper:#96482d;--red:#9e3138;--line:#bc9d72;--muted:#4e5750;--gold:#ffda7a;--mint:#a2ead0}
+*{box-sizing:border-box}html{scroll-padding-top:1em}
+body{margin:0;color:var(--ink);font:18px/1.43 Georgia,serif;min-height:100vh;background:linear-gradient(90deg,#dfc19742,transparent 26%,transparent 74%,#dfc19742),radial-gradient(ellipse at 64% 8%,#fff9e6,#f6e7c7)}
+header,main{width:min(94%,1420px);margin:auto}
+header,nav,.row,.group{display:flex;align-items:center;gap:.6rem}
+header,.row{justify-content:space-between}
+header{padding:20px 0 15px;border-bottom:4px double var(--line)}
+button,nav,.logo,.small,label,output,footer,#ordinal,.status,#answer,#audit{font:500 15px/1.4 system-ui,sans-serif}
+.logo,footer{font-size:13px;text-transform:uppercase;letter-spacing:.21em}
+.logo b{color:var(--copper);padding:0 6px}
+a,summary{color:var(--slate);text-decoration:none}
+nav a{padding:5px 0}nav{gap:24px}
+a:hover{color:var(--red);text-decoration:underline}
+:focus-visible{outline:3px solid #db6130;outline-offset:3px}button:active{transform:translateY(1px)}
+p{margin:.6em 0}
+h1,h2,h3{font-weight:normal;line-height:1.08;letter-spacing:-.025em;margin:0;color:var(--dark)}
+h1{font-size:clamp(44px,5.4vw,84px);letter-spacing:-.055em;font-style:italic}
+h2{font-size:clamp(28px,2.7vw,42px);font-style:italic}h3{font-size:23px}
+.lead{font-size:clamp(19px,1.58vw,24px);max-width:38em}
+.columns{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(367px,1fr);gap:clamp(24px,3vw,46px);align-items:start;margin:26px 0 17px}
+.columns>*{min-width:0}
+.controls{padding-top:5px}
+canvas{display:block;margin:auto;width:100%;height:auto;border-radius:15px}
+#plate{margin-top:1.3em;box-shadow:0 9px 18px #4e2e192d}
+#plate{cursor:crosshair;touch-action:manipulation}
+button,summary{min-height:44px;background:var(--paper);border:1px solid var(--line);color:var(--ink);cursor:pointer;padding:9px 12px;border-radius:9px;touch-action:manipulation}
+button:hover,summary:hover{border-color:var(--copper);color:var(--copper);background:#ffebbe}
+button:disabled{opacity:.48;cursor:default}
+.group{align-items:stretch;margin:12px 0}
+.group>*{flex:1;padding:8px 6px}
+.group button[aria-pressed=true]{background:var(--slate);border-color:var(--teal);color:var(--cream)}
+button.big{background:var(--red);border-color:var(--red);color:var(--paper);font-weight:700}
+button.big:hover{background:#bc3849}
+input{cursor:pointer;accent-color:var(--slate);min-width:0;width:100%;height:30px;margin:0}
+output,#ordinal{white-space:nowrap;color:var(--copper);font-variant-numeric:tabular-nums}
+#seconds{min-width:77px;text-align:right}
+label{color:var(--slate);font-weight:650}
+.small{font-size:14px;color:var(--muted)}
+em{color:var(--red)}
+.drive,.box,.slab,details{border:1px solid var(--line);border-radius:15px;background:#fffae742;padding:16px 18px;margin:16px 0}
+.drive .group:first-child,.box .group:first-child{margin-top:0}.drive .group:last-child,.box .group:last-child{margin-bottom:0}
+.drive{margin-bottom:8px}.box{background:var(--dark);border-color:var(--dark);box-shadow:inset 0 0 0 4px var(--dark),inset 0 0 0 5px #bf89576e}
+.box button{background:var(--slate);border-color:#726a9a;color:var(--cream)}
+.box button:hover{border-color:var(--gold)}
+.box label,.box output{color:var(--gold)}.box input{accent-color:var(--gold)}
+.box .group button[aria-pressed=true]{background:var(--cream);color:var(--dark)}
+.box .small{color:#c6ddfc}
+.box .row button{min-width:43px;padding:5px;border-radius:50%;font-size:21px}
+details{padding:18px 28px;margin:18px auto}
+summary{font-size:22px;padding:18px 28px;background:transparent;margin:-18px -28px;color:var(--slate);border:0;border-radius:15px}
+details[open] summary{margin-bottom:1em;border-bottom:1px solid var(--line)}
+details>p,details>.row,details>.group{max-width:896px;margin:1em auto}
+details canvas{max-width:1040px}
+#sheet{border-radius:4px}
+.text h3{margin-top:1.2em}
+footer{text-align:center;margin:32px auto;font-size:12px;color:var(--red)}
+[hidden]{display:none!important}
+@media(max-width:949px){
+main,header{max-width:710px}.columns{grid-template-columns:1fr;gap:12px;margin-top:20px}
+h1{font-size:clamp(36px,8vw,58px)}
+}
+@media(max-width:610px){
+header{flex-wrap:wrap;justify-content:center;gap:6px;padding:14px 0 9px}
+nav{gap:15px}nav,.small,.group button,.logo,button,label,output{font-size:14px}
+.drive,.box,.slab,details{padding:12px}.drive .group{gap:5px}
+body{font-size:17px}summary{margin:-12px;padding:15px;font-size:19px}.lead{font-size:18px}
+.group,.row{gap:5px}#stubs small{font-size:13px}
+}
+@media(max-width:385px){
+.drive .group button,.group button,.ribbons button,.ribbons span{font-size:13px;padding:6px 4px}
+nav{font-size:13px;gap:10px}.logo{font-size:12px}
+}
+#real{width:auto;height:auto;vertical-align:0}
+#time,#timeText{min-width:73px;text-align:right}
+#reading{background:var(--dark);color:var(--cream);border-radius:11px;display:flex;align-items:center;padding:14px 16px;gap:9px;justify-content:space-between;margin:1em 0}
+#reading b{font:15px system-ui,sans-serif;line-height:1.45}
+#reading strong{color:var(--gold);font:italic 29px Georgia,serif}
+#order{margin:.9em 0}
+.choices{display:grid;gap:7px}
+.choices button{display:flex;gap:12px;align-items:center;padding:9px 15px;min-height:58px}
+.choices b{font:italic 21px Georgia,serif}
+.choices i{height:23px;width:23px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal}
+.choices span{margin-left:auto}
+.choices button[aria-pressed=true]{background:var(--slate);color:var(--cream);border-color:var(--slate)}
+.choices button[aria-pressed=true] i{color:var(--ink);background:var(--gold);border-color:var(--ink)}
+.choices button:disabled{opacity:.9}
+#tipbox{display:flex;gap:15px;align-items:center;margin-top:13px}
+#tipbox p{flex:1}
+#answer,#reply{color:var(--red)}
+#watch p{margin:12px auto}
+#settings{padding:12px 16px}
+#settings .small{margin:.3em auto}
+#records{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px auto}
+#records button{text-align:left;padding:17px 22px;min-width:0}
+#records button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--red)}
+#records b{font:italic 23px Georgia,serif;color:var(--red);display:block;margin-bottom:8px}
+#records small{display:block;font-size:14px;margin-top:7px}
+#logs{border-top:4px double var(--line);padding:24px 0 14px;margin-top:18px}
+#ending{max-width:923px;margin:2em auto}
+#ending h2,#positions{text-align:center}
+#ending .drive,#ending>.group{max-width:680px;margin:16px auto}
+.text{max-width:636px;font-size:20px;margin:1em auto}
+#fold{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:30px;max-width:980px;margin:auto}
+#paper #key{max-width:860px;margin-top:32px}
+#water p,#survey p{max-width:800px}
+#choose{flex:1.4}
+#four{max-width:814px}
+#predictions{font-style:italic;color:var(--red)}
+#tipbutton{font-size:14px}
+@media(max-width:949px){
+#watch{margin-top:7px}
+#records{gap:7px}#records button{padding:12px 15px}
+#fold{grid-template-columns:1fr}#fold canvas{max-width:505px}
+}
+@media(max-width:700px){
+#records{grid-template-columns:1fr}#records b{font-size:20px}#records small{margin-top:4px}
+#reading{padding:10px}#watch p{margin:8px auto}
+#plate{margin-top:14px}#tipbox{gap:9px}
+#logs{margin:12px auto}#records{margin-top:10px}
+#paper #key{padding:8px;border:0}#key summary{margin:0;padding:6px}
+#tipbutton{padding:7px}
+}
+@media(max-width:380px){.choices b{font-size:18px}.choices button{padding:10px}.choices span{font-size:13px}#count{font-size:13px}}
+</style>
+<body id="top">
+<header><a class="logo" href="#top">Stillpoint <b>✦</b> Book XXIII</a><nav aria-label="The booth"><a href="#logs">Logbook</a><a href="#paper">Paper wheel</a><a href="#spoon">Lights</a></nav></header>
+<main>
+<div class="columns">
+<div>
+<h1>A Minute of Sea</h1>
+<p class="lead">For one minute Kit’s paper boat was hidden from sight. Mr Pye watched the waves go east. Which way did the boat go?</p>
+<canvas id="plate" width="1980" height="1317" role="img" aria-label="The water theatre with a ladder, two buoys and the vane reading."></canvas>
+<div class="drive">
+<div class="group"><button id="roll" class="big">Run the sea</button><button id="rewind">Start of minute</button><button id="finish">End of minute</button></div>
+<div class="row"><label for="clock">Time</label><input type="range" id="clock" min="0" max="6000" value="0"><output for="clock" id="time"></output></div>
+<div class="row"><label><input type="checkbox" id="real"> In real time</label><button id="save">↓ Keep this scene</button></div>
+</div>
+<p class="small" id="during"></p>
+</div>
+<section id="watch" aria-label="Read the vane">
+<div class="row"><h2 id="chapter"></h2><span id="ordinal"></span></div>
+<p id="intro"></p>
+<div id="settings" class="box" hidden>
+<div class="row"><label for="piling">Piling</label><output id="pout" for="piling"></output></div>
+<input type="range" min="0" max="11" id="piling">
+<div class="row"><label for="moment">Second</label><output id="nout" for="moment"></output></div>
+<input type="range" min="0" max="11" id="moment">
+<p class="small">You can also tap the numbered brass rail. Before taking a reading, look for three different signs below.</p>
+<div class="group"><button id="take">Read the vane</button></div>
+</div>
+<div id="reading"><b id="place"></b><strong id="observed"></strong></div>
+<div id="order"></div>
+<div class="choices" role="group" aria-label="Keep every possible destination">
+<button id="west"></button><button id="home"></button><button id="east"></button>
+</div>
+<div class="group" id="checks"><button id="check" class="big">Check the log</button><button id="again" hidden>Change lookout</button></div>
+<div id="answer" role="status" aria-live="polite"></div>
+<div class="group" id="ahead" hidden><button id="next" class="big"></button></div>
+<div id="tipbox"><p class="small" id="tip"></p><button id="tipbutton">A little help</button></div>
+</section>
+</div>
+<section id="logs">
+<div class="row"><h2>The logbook</h2><span class="small" id="count"></span></div>
+<div id="records"></div>
+<p class="small" id="progress">Keep every journey consistent with what you’ve seen. Sometimes several boats fit the very same water.</p>
+</section>
+<section id="ending" hidden>
+<h2 tabindex="-1" id="endingTitle">Three places to be</h2>
+<p class="text" id="letter"></p>
+<canvas id="strips" width="1980" height="1323" role="img" aria-label="Three identical seas at one instant, with a different paper boat in each."></canvas>
+<div class="drive">
+<div class="group"><button id="show" class="big">Watch all three</button><button id="finish2">Last frame</button><button id="triptych">↓ Three seas</button></div>
+<div class="row"><label for="time2">Time</label><input type="range" id="time2" min="0" max="6000"><output id="timeText" for="time2"></output></div>
+</div>
+<p id="positions" class="small"></p>
+<p class="text">Kit counted the crests in Mr Pye’s book. Five in a minute. Sixty metres of wave had passed the ladder. She ran a small finger along the picture of her boat.</p>
+<p class="text">“How far did <i>she</i> go?”</p>
+<div class="group"><button id="plot">↓ The minute laid flat</button><button id="shuffle">Another secret crossing</button></div>
+</section>
+<details id="paper"><summary>The paper wheel for two players</summary>
+<p>One player chooses a journey in secret. The other names a piling and a second, both from 0 to 11. The first player tells them which way the vane is pointing. How many questions do you need?</p>
+<div id="fold">
+<canvas id="disk" width="1224" height="1224" role="img" aria-label="Rotating inner sign wheel and three marks on the fixed ring."></canvas>
+<div>
+<div class="row"><label for="dp">Piling</label><output id="dpo" for="dp"></output></div>
+<input id="dp" type="range" min="0" max="11" value="6">
+<div class="row"><label for="dn">Second</label><output id="dno" for="dn"></output></div>
+<input id="dn" type="range" min="0" max="11" value="0">
+<p>Turn the little triangle to the second. Then read the inner wheel at each of the three coloured marks.</p>
+<p>The <em>red W</em> counts the pilings backwards from zero. The green 0 stays at the ladder. The blue E counts forwards.</p>
+<p id="predictions"></p>
+<div class="group"><button id="wheelprint">↓ Cut-out wheel</button></div>
+</div>
+</div>
+<details id="key"><summary>The full answer sheet</summary>
+<canvas id="atlas" width="1590" height="1785" role="img" aria-label="A table of all 144 possible observations."></canvas>
+<p id="findings"></p><div class="group"><button id="keyprint">↓ All 144 glances</button></div>
+</details>
+</details>
+<details id="survey"><summary>Where to put a better instrument</summary>
+<p>Keep the vane at one piling. This time it writes down speeds as well as directions, once every three seconds. Which piling makes even the closest pair of journeys as easy as possible to tell apart?</p>
+<div class="row"><label for="pole">Piling</label><input type="range" min="0" max="11" value="3" id="pole"><output id="poleout" for="pole"></output></div>
+<canvas id="four" width="1560" height="915" role="img" aria-label="Signed speeds for each journey and a chart of the closest separation at each piling."></canvas>
+<p id="compare"></p>
+<p class="small">Values are in metres per second, positive east. Compare two rows by taking the four differences, squaring them, averaging the squares and taking the square root. Each bar below the table shows the smallest result among the three pairs for one piling.</p>
+<div class="group"><button id="choose" class="big">Put it here</button><button id="fourprint">↓ Four turns</button></div>
+<p id="reply" role="status"></p></details>
+<details id="spoon"><summary>A spoonful of light</summary>
+<p>There’s one more secret under the stage. Pick a boat. Now try to tell which of two seas she’s sailing on. Even if we lift the screen and follow her every move, the boat gives nothing away.</p>
+<p>On the stroke of the clock, eighteen specks of light fall into place along the ladder. Blue shows one current, coral the other. Follow any one speck for twelve seconds. The boat, the vane at <i>every</i> piling and the entire waterline agree in both seas.</p>
+<div class="group" id="seaPick" role="group" aria-label="Journey above the lights"><button id="map0">West buoy</button><button id="map1">The ladder</button><button id="map2">East buoy</button></div>
+<canvas id="bath" width="1980" height="1167" role="img" aria-label="The two possible paths of each grain below an identical journey."></canvas>
+<div class="row"><label for="dust">Grain</label><input id="dust" type="range" min="0" max="17" value="13"><output id="deep" for="dust"></output></div>
+<div class="row"><label for="blot">Time</label><input id="blot" type="range" min="0" max="720" value="720"><output id="exposure" for="blot"></output></div>
+<div class="group" role="group" aria-label="Trails"><button id="glow0">Blue</button><button id="glow1">Both</button><button id="glow2">Coral</button></div>
+<div class="group"><button id="cast" class="big">Release the lights</button><button id="keepLight">↓ Light print</button></div>
+<p id="inkDrop"></p>
+<p>The pale dots show the starting places. The numbers along the bottom give metres east or west. Height is exaggerated. The gap is horizontal. In the lowest three metres I added two opposing bands of motion and reversed their directions between the drawings. The upper metre has exactly the same current in each version. Grains that begin there can travel down into the difference.</p>
+</details>
+<details id="water"><summary>What moves under the waves</summary>
+<p>This is a water theatre. We give it three invented currents and the same travelling waterline. A crest takes twelve seconds to travel twelve metres to the east. The boat starts at zero and rides the surface without wind, drag or inertia. The red dot marks the observation point. The brass instrument only tells you whether the horizontal speed is westward, eastward or zero at the stated instant.</p>
+<p>The vanes respond to the horizontal flow. In one sea their turns travel east, in another they all turn together, and in the third the turns travel west. They always agree at the ladder. Following one bit of water is a different experiment from standing still and watching what goes by.</p>
+<p>Take east as positive <i>x</i> in metres. Let <i>t</i> be seconds, <i>k</i> = π/6 and <i>m</i> = −1, 0 or +1. The waterline is 0.35 cos(<i>k</i>(<i>x</i> − <i>t</i>)) metres high. The horizontal current is 0.60 cos(<i>k</i>(<i>mx</i> − <i>t</i>)) metres per second. A boat moves horizontally at the local speed, always at its <i>own</i> position.</p>
+<p>When <i>m</i> is zero the boat simply rocks back and forth. Otherwise a full turn of the angle at the moving boat takes fifteen seconds. Four turns pass in a minute. Each spans twelve metres in the moving coordinate. The missing twelve metres out of sixty are the boat’s displacement, with its sign set by <i>m</i>.</p>
+<p>The stage doubles wave height relative to horizontal distance. Buildings, buoys and boats are enlarged. The white edge traces the waterline and the base of the paper boat marks its centre’s horizontal position. The shiny bands below it are paint. This toy prescribes motion without solving for water pressure.</p></details>
+<footer>Stillpoint &nbsp; ✦ &nbsp; The water theatre<br>No record of play. Reload for a new minute.</footer>
+</main><script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+const ink='#142740',blue='#244574',deeps='#102744',berry='#8e293a',tomato='#ed4835',poppy='#ff6441',sand='#fff0c9',peach='#ffbc85',yellow='#ffcf55',malt='#b76239',ocean='#146780',wave='#139599',green='#177575',mint='#95deca',aqua='#c4f0d4',light='#fff7de',cedar='#77383b'
+const lens=(x,y,r)=>{halo(x,y,r*3,'#ffdf8252');star(x,y,r,light);dot(x,y,r*.09,white)}
+const clipBox=(x,y,w,h,f,r=0)=>{C.save();tile(x,y,w,h,r,null);C.clip();f();C.restore()}
+function brass(x,r){return hgrad(x,x+r,cedar,gold,ivory,malt,berry)}
+
+function gull(x,y,k,a){
+ group(x,y,()=>{
+  path('M-38 -6Q-19 -15 -1 -1Q19 -17 39 -9Q17 -8 0 7Q-19 -7 -38 -6',light,ink,1.8)
+ },k,a)
+}
+function pierLight(x,y,k){
+ group(x,y,()=>{
+  path('M-78 19Q-61 -12 -31 -7Q-9 -35 57 0L78 19Z',ink)
+  poly([-24,0,-12,-107,12,-107,24,0],white,ink,4)
+  for(let i=0;i<3;i++)poly([-22+3*i,-10-i*33,-20+3*i,-26-33*i,17-3*i,-38-33*i,19-3*i,-23-33*i],tomato)
+  for(let j=0;j<3;j++)tile(-4,-88+j*35,8,12,2,ink)
+  tile(-16,-136,32,32,1,yellow,ink,5)
+  rule(-21,-107,21,-107,ink,7)
+  poly([-26,-137,0,-159,26,-137],tomato,ink,4)
+  rule(0,-157,0,-171,ink,4)
+  lens(0,-121,23)
+ },k)
+}
+
+const night='#191c35',wine='#542343',plum='#38284f',red='#d03544',cinnabar='#ff5037',lime='#d3edbb',butter='#ffe692',cyan='#8ff2d8'
+
+function cat(x,y,k,t=0,look=0,blink=false){
+ group(x,y,()=>{
+  const brown='#d65d2e'
+  const angle=.5*sin(t*3)
+  const tail='M26 -10Q65 -6 52 -43Q'+(36+angle*18)+' -75 '+(56+angle*20)+' -81'
+  path(tail,null,night,19);path(tail,null,brown,12)
+  dot(56+angle*20,-81,6,light)
+  oval(5,-27,34,33,brown,night,4)
+  oval(-2,-23,17,26,ivory)
+  for(let a of [0,10,20])poly([30,-44+a,14,-41+a,34,-37+a],rust)
+  group(-10,-69,()=>{
+   path('M-33 -3L-38 -41L-10 -26Q1 -29 12 -24L34 -39L31 -3Q41 24 1 31Q-40 31 -33 -3Z',poppy,night,4)
+   poly([-31,-13,-33,-33,-15,-21],berry)
+   poly([14,-19,29,-32,25,-13],berry)
+   for(let i of [-1,0,1])poly([i*9-4,-23,i*8,-9,i*9+4,-23],rust)
+   oval(0,13,21,13,white)
+   for(let i of [-1,1]){
+    if(blink)rule(i*10,-1,i*22,-2,night,3)
+    else{
+     oval(i*15,-2,9,10,light,night,2)
+     oval(i*15+look*4,0,4,7,night)
+     dot(i*15+look*4+1,-2,1.8,white)
+    }
+    for(let u of [0,1,2])rule(i*16,10+u*4,i*48,3+u*11,night,1.5)
+    path('M0 13q'+(i*7)+' 9 '+(i*10)+' 0',null,ink,2)
+   }
+   poly([-6,7,6,7,0,13],night)
+  },1,.075*look)
+  for(let i of [-17,7])oval(i,-5,12,8,white,ink,3)
+ },k)
+}
+
+function littleBoat(x,y,k,tilt){
+ group(x,y,()=>{
+  // The underside cuts a narrow channel in the reflected light.
+  oval(3,2,171,8,'#0b203899')
+  path('M-243 -124L-8 -90L239 -124L162 -9L-157 -9Z',malt,night,5)
+  poly([-171,-97,-15,-256,158,-83],vgrad(-250,-35,light,sand,peach),night,5)
+  poly([-15,-256,158,-83,20,-52],peach,cedar,2)
+  line([-15,-256,-40,-93],pink,1.8)
+  line([-103,-147,-26,-222,-38,-161],white,4)
+  for(let i=0;i<5;i++)rule(8+i*20,-191+i*18,14+i*20,-159+i*18,ivory,3)
+  print('K i t',-34,-111,21,berry,'italic')
+  poly([-243,-124,22,-73,-157,-9],ivory,night,5)
+  poly([-243,-124,-157,-9,159,-9,239,-124,-7,-71],vgrad(-119,2,light,white,sand),night,5)
+  line([-145,-15,-7,-71,138,-18],peach,2)
+  for(let y of [-32,-23])rule(-162,y,163,y,ocean,5)
+  for(let i=-3;i<=3;i++){
+   const x=i*46,y=-53-Math.abs(i)*4
+   halo(x,y,32,'#ffcb3b88')
+   tile(x-12,y-10,24,20,3,yellow,ink,3)
+   rule(x-7,y-6,x+6,y-6,white,2)
+  }
+  line([-170,-10,-110,-6,-41,-10,24,-5,82,-10,159,-6,207,-14],cyan,6)
+  path('M-179 -1Q-139 3 -84 -2Q-33 4 11 0L131 4',null,white,3)
+ },k,tilt)
+}
+
+// A minute of sea. A surface without currents drawn on it.
+const Glass=(()=>{
+ const {PI,abs,sqrt,min,max,sin,cos,atan2,hypot}=Math
+ const k=PI/6,h=.35,s=.6,maps=[-1,0,1]
+ const top=(x,t)=>h*cos(k*(x-t))
+ const u=(m,x,t)=>s*cos(k*(m*x-t))
+ function at(m,x,t){
+  const v=u(m,x,t)
+  return {x,z:top(x,t),u:v,w:(1-v)*k*h*sin(k*(x-t))}
+ }
+ // Integrate theta = k(t - mx) by the tangent half-angle formula.
+ // Slip through a whole wavelength each fifteen seconds, then take
+ // the argument on a single half-circle. No step size or history.
+ function boat(m,t){
+  let x
+  if(m===0)x=s/k*sin(k*t)
+  else{
+   const laps=Math.floor(t/15),a=PI*((t-15*laps)/15),b=m*s
+   const angle=2*atan2(sqrt(1-b)*sin(a),sqrt(1+b)*cos(a))
+   x=m*(t-12*laps-angle/k)
+  }
+  return {...at(m,x,t),slope:-h*k*sin(k*(x-t))}
+ }
+ const sign=v=>abs(v)<1e-10?0:Math.sign(v)
+ const names=['West buoy','The ladder','East buoy']
+ const where=m=>names[m+1]
+ const word=v=>['West','Still','East'][sign(v)+1]
+ const direction=(m,p,t)=>sign(u(m,p,t))
+ function view(p,t){
+  const turns=maps.map(m=>direction(m,p,t))
+  const speeds=maps.map(m=>u(m,p,t))
+  const clear=new Set(turns).size===3
+  const margin=clear?Math.min(...speeds.map(Math.abs).filter(v=>v>1e-10)):0
+  return {turns,speeds,clear,margin}
+ }
+ function possible(secret,p,t){
+  const sight=direction(secret,p,t)
+  return maps.filter(m=>direction(m,p,t)===sight)
+ }
+ function four(p){
+  const samples=maps.map(m=>[0,3,6,9].map(t=>u(m,p,t)))
+  let gap=2
+  for(let i=0;i<2;i++)for(let j=i+1;j<=2;j++){
+   const error=samples[i].map((x,n)=>x-samples[j][n])
+   gap=min(gap,hypot(...error)/2)
+  }
+  return {gap,samples}
+ }
+ function chart(){
+  const cells=Array.from({length:144},(_,n)=>{
+   const p=n%12,t=Math.floor(n/12)
+   return {p,t,...view(p,t)}
+  })
+  const clear=cells.filter(r=>r.clear)
+  const maxSingle=max(...clear.map(a=>a.margin))
+  const sites=Array.from({length:12},(_,p)=>({p,...four(p)}))
+  const maxFour=max(...sites.map(a=>a.gap))
+  return {cells,clear,maxSingle,sites,maxFour}
+ }
+ // Truth table for the two found log slips and the final watch.
+ const equal=(a,b)=>a.length===b.length&&b.every(m=>a.includes(m))
+ function check(m,p,t,choices,planning=false){
+  const survivors=possible(m,p,t),split=view(p,t).clear
+  if(planning&&!split)return 'repeat'
+  if(equal(choices,survivors))return 'match'
+  if(choices.some(a=>!survivors.includes(a)))return 'extra'
+  return 'missing'
+ }
+ return {k,h,s,maps,top,u,at,boat,sign,word,where,direction,view,possible,four,chart,equal,check}
+})()
+if(typeof module!=='undefined')module.exports=Glass
+
+// A painted booth, facing north. The brass rail belongs to the surveyor.
+const W=1320,H=878,$=id=>document.getElementById(id),U=T
+const skyInk='#101534',oriel='#2e2253',jade='#17ada5',shell='#ffdfa7',apricot='#ff8964',scarlet='#c9343f',china='#ebffda'
+const way=['W','0','E'],port=x=>660+40*x,rise=z=>503-80*z
+function pearl(x,y,r=5){
+ dot(x,y,r,brass(x-r,r*2),night,2)
+ dot(x-r*.22,y-r*.38,r*.26,light)
+}
+function rococo(w,h){
+ tile(6,6,w-12,h-12,13,null,skyInk,14)
+ tile(13,13,w-26,h-26,9,null,gold,3)
+ for(let i of [0,1])for(let j of [0,1]){
+  group(i*w,j*h,()=>{
+   C.scale(1-2*i,1-2*j)
+   path('M13 104L13 13H104Q33 33 13 104',night,gold,2)
+   star(32,32,16,white)
+  })
+ }
+}
+function theatreSky(){
+ seed=177683
+ box(0,0,W,557,vgrad(0,418,'#111635','#272653','#654277','#fa8079','#ffcc86'))
+ const x=359,y=228
+ for(let i=0;i<340;i++){
+  const a=rnd(0,W),b=rnd(8,345)
+  if(i%9===0)star(a,b,rnd(4,13),light)
+  else dot(a,b,rnd(.6,2),pick([ivory,celadon,'#fffbddaa']))
+ }
+ halo(x,y,311,'#ffb97882')
+ group(x,y,()=>{
+  dot(0,0,92,null,'#ffe3b765',2.7)
+  for(let i=0;i<60;i++)group(0,0,()=>{
+   rule(0,101,0,i%5?105:120,'#fffbc286',i%5?1.7:3)
+   if(i%5===0)dot(0,125,2,white)
+  },1,i*PI/30)
+  dot(0,0,81,vgrad(-70,87,china,white,ivory))
+  path('M-6 -64Q-47 -39 -37 -8Q-29 25 24 59Q-41 55 -63 7Q-75 -43 -6 -64','#ffc46d66')
+ })
+ for(let i=0;i<21;i++){
+  const x=rnd(18,W),y=rnd(206,350)
+  group(x,y,()=>{
+   path('M-139 0L-90 -5Q-82 -12 -51 -9Q-21 -31 9 -12Q23 -14 48 -5L145 0Z','#ffeab948')
+   rule(-40,5,109,5,'#fff4cc77',2.1)
+  },rnd(.48,1.7))
+ }
+ gull(865,230,.8,.1);gull(780,264,.49,-.24);gull(909,193,.6,-.15)
+ for(let n=0;n<3;n++){
+  const a=[0,440]
+  for(let x=0;x<W+13;x+=10){
+   let y=357+n*24+19*cos(.014*x+5*n)+11*sin(.032*x+.4*n)+rnd(-6,4)
+   a.push(x,y)
+  }
+  poly([...a,W,460],['#ad5669','#704476','#362a52'][n])
+ }
+ for(let i=0;i<95;i++){
+  const x=rnd(0,W),y=rnd(377,413),w=rnd(8,21)
+  poly([x-w,423,x-w,y,x,y-rnd(7,19),x+w,y,x+w,423],pick([ink,plum,wine,berry]))
+  for(let j=0;j<3;j++)if(rnd()<.75)box(x-w*.76+.54*w*j,y+7,rnd(3,6),6,pick([peach,white,yellow]))
+ }
+ pierLight(1058,403,.77)
+ box(0,412,W,152,vgrad(412,530,'#eda67e',green,navy))
+ for(let i=0;i<215;i++){
+  const x=rnd(0,W),y=rnd(411,473)
+  rule(x,y,x+rnd(12,66),y,abs(x-354)<91?'#ffdd98ad':'#2c395574',rnd(1,3))
+ }
+ // Twelve guides, a metre apart. Ladder at zero.
+ for(let n=0;n<12;n++){
+  const x=port(n)
+  box(x-5,421,10,109,night)
+  box(x-2,420,3,73,malt)
+  tile(x-9,419,18,9,3,ink,gold,2)
+ }
+ for(let x of [port(0)-33,port(0)+33]){
+  tile(x-6,334,12,189,5,cedar,night,4);rule(x-3,342,x-3,504,peach,2)
+ }
+ for(let y=361;y<521;y+=22)rule(632,y,688,y,navy,8)
+ tile(551,319,218,32,6,navy,night,4)
+ tile(550,315,219,12,3,gold,ink,3)
+ for(let x of [569,751])pearl(x,339,7)
+ for(let side of [0,1])group(side?W:0,0,()=>{
+  if(side)C.scale(-1,1)
+  // Pulled-back velvet and the two little lamps on its cords.
+  path('M0 0H392Q222 121 58 325Q91 421 77 592H0Z',hgrad(0,230,wine,scarlet,berry,wine,red),night,6)
+  for(let i=0;i<6;i++){
+   path('M'+(39+i*60)+' 0Q'+(42+i*23)+' 182 '+(8+i*8)+' 319Q'+(22+i*12)+' 387 '+(5+i*10)+' 604',null,i%2?'#fd756a8c':'#36143996',12)
+  }
+  path('M380 0Q201 134 59 322Q86 453 77 584',null,gold,6)
+  tile(0,306,76,26,8,gild(306,332),ink,3)
+  rule(68,327,89,397,ivory,4);dot(89,396,11,gold,ink,3)
+  poly([89,395,108,434,75,434],gold,ink,3)
+  rule(162,12,162,200,gold,2)
+  tile(149,192,26,43,4,yellow,ink,5)
+  poly([141,190,162,172,183,190],tomato,ink,3)
+  rule(143,235,180,235,ink,4)
+  halo(162,212,76,'#ff973ac9')
+  star(162,213,24,light)
+ })
+ for(let j=0;j<6;j++)group(220*j,0,()=>{
+  path('M-4 0L-4 30Q110 108 224 30L224 0Z',vgrad(10,80,berry,scarlet,wine),night,5)
+  path('M0 22Q110 96 220 22',null,gold,4)
+  dot(110,65,6,gold,ink,2)
+ })
+}
+let back
+function pendulum(t){
+ const p=t/60*U
+ group(660,120,()=>{
+  dot(0,0,83,brass(-85,184),night,4)
+  dot(0,0,73,navy,gold,3)
+  dot(0,0,47,null,'#c38354',2)
+  for(let i=0;i<60;i++)group(0,0,()=>{
+   rule(0,-68,0,i%5?-62:-51,i%5?sand:gold,i%5?1.7:4)
+  },1,i*PI/30)
+  group(0,0,()=>{
+   poly([0,-67,-6,-50,0,-56,6,-50],light)
+   rule(0,-52,0,20,ivory,3)
+   dot(0,19,8,tomato,gold,2)
+  },1,p)
+  pearl(0,0,8)
+  for(let i of [-1,1]){
+   group(104*i,-4,()=>{
+    if(i<0)C.scale(-1,1)
+    for(let j=0;j<3;j++)group(0,j*16,()=>{
+     path('M-26 7Q14 -3 84 -32Q58 -7 44 -7Q36 2 -26 11',j===0?gold:j===1?tomato:cedar,night,3)
+    },1-j*.1,j*.2)
+   })
+  }
+ })
+}
+function floatingMark(s,t){
+ const x=port(s*12),z=Glass.top(s*12,t),y=rise(z)
+ group(x,y,()=>{
+  tile(-32,-79,64,74,16,s<0?scarlet:ocean,ink,5)
+  box(-30,-54,60,29,ivory)
+  print(s<0?'W':'E',0,-31,27,ink,'bold')
+  tile(-45,-11,90,16,7,ivory,ink,5)
+  rule(0,-79,0,-95,navy,5)
+  dot(0,-100,10,gold,navy,4)
+  lens(0,-100,19)
+ },.83)
+}
+function current(t){
+ // Contours of the stage. The thin white upper line is the observed graph.
+ const topX=(x)=>rise(Glass.top((x-660)/40,t))
+ const outline=[]
+ for(let x=-4;x<=1324;x+=4)outline.push(x,topX(x))
+ poly([...outline,W,721,0,721],vgrad(466,699,'#31b9b0','#096c87','#11284b'))
+ for(let i=0;i<11;i++){
+  const a=[]
+  for(let x=0;x<=W;x+=10)a.push(x,topX(x)+8+i*17+3*sin(.041*x+i*2))
+  line(a,i%3===0?'#6cddd260':'#132c574a',i%3===0?4:8)
+ }
+ for(let i=0;i<178;i++){
+  const x=(i*127)%W,w=8+13*(1+sin(i*8.7263)),y=topX(x)+18+(i*47)%128
+  rule(x-w*.5,y,x+w*.5,y,i%4===0?'#13356276':'#9cf7d958',2.6)
+ }
+ line(outline,night,10);line(outline,light,5)
+ for(let j=-3;j<=1;j++){
+  const x=port(12*j+t%12)
+  halo(x,475,53,'#ffea807c')
+  star(x,475,16,white)
+ }
+}
+function lowerRail(p,n,reading,kind){
+ box(0,598,W,280,vgrad(598,864,ink,'#0c172e'))
+ rule(0,601,W,601,night,11);rule(0,603,W,603,gold,3)
+ for(let i=-12;i<12;i++){
+  const x=port(i)
+  rule(x,605,x,i<0?620:630,i<0?'#94805d':gold,2)
+  if(i>=0){
+   dot(x,646,17,i===p?yellow:cloth,i===p?white:gold,2)
+   lettermark(String(i),x,653,19,i===p?night:light)
+  }
+ }
+ print('W E S T      ✦      12 m',284,654,23,ivory)
+ print('VANE',547,654,22,gold,'bold')
+ tile(90,689,1140,133,24,'#162844',gold,3)
+ for(let x of [119,1201])for(let y of [714,797])pearl(x,y,6)
+ print('PILING   '+p,297,745,33,light,'bold')
+ print('at '+n+(n===1?' second':' seconds'),297,785,29,ivory,'italic')
+ print(kind,1036,743,26,ivory,'italic')
+ print(reading===null?'Covered':Glass.word(reading),1036,790,42,light,'bold')
+ // A three-way sign. Speed is deliberately hidden.
+ group(660,755,()=>{
+  for(let i=-1;i<=1;i++){
+   dot(i*161,0,42,reading===i?ivory:night,reading===i?light:cedar,3)
+   let c=reading===i?night:ivory
+   if(i)poly([i*161+i*25,0,i*161-i*1,-21,i*161-i*1,-7,i*161-i*22,-7,i*161-i*22,7,i*161-i*1,7,i*161-i*1,21],c)
+   else{dot(0,0,19,null,c,4);dot(0,0,6,c)}
+   if(reading===i){dot(i*161,0,50,null,gold,3);star(i*161,-52,10,light)}
+  }
+ })
+}
+function stage(t,p,n,reading,m=null,kind='Log slip'){
+ if(!back)back=paper(theatreSky,W,536,1.5)
+ C.drawImage(back,0,0,W,536)
+ pendulum(t)
+ cat(655,313,.9,t*.38,-.65,abs(t%7-2)<.17)
+ if(p!==0){
+  const x=port(p)
+  rule(x,389,x,470,night,4)
+  poly([x,389,x+42,401,x,412],tomato,night,3)
+ }
+ current(t)
+ for(let i of [-1,1])floatingMark(i,t)
+ const x=port(p)
+ C.setLineDash([4,8]);rule(x,rise(Glass.top(p,t)),x,605,light,2);C.setLineDash([])
+ if(m===null){
+  dot(x,rise(Glass.top(p,t)),12,scarlet,white,3)
+  for(let i of [-1,1])star(x+i*21,rise(Glass.top(p,t)),7,yellow)
+ }else{
+  const b=Glass.boat(m,t),x=port(b.x),y=rise(b.z)
+  halo(x,y-12,96,'#ffd97277')
+  littleBoat(x,y,.253,Math.atan(-2*b.slope))
+ }
+ lowerRail(p,n,reading,kind)
+ rococo(W,H)
+}
+
+// Lay the three strips of the minute alongside one another.
+const format=(v,n=2)=>Math.abs(v)<.5*10**(-n)?(0).toFixed(n):(v<0?'−':'+')+abs(v).toFixed(n)
+const paintName=m=>[scarlet,pine,ocean][m+1]
+function banner(t,s){
+ tile(34,26,1252,89,12,night,ivory,2)
+ print(s,517,84,43,sand,'italic')
+ print(t.toFixed(2)+' s',1101,84,38,white)
+ for(let x of [84,958,1233])star(x,69,17,gold)
+}
+const stripH=882
+function panels(t,fav=null){
+ seed=273809
+ box(0,0,W,stripH,navy)
+ banner(t,'Three places to be')
+ for(let m of Glass.maps)group(0,135+(m+1)*242,()=>{
+  const b=Glass.boat(m,t),c=paintName(m)
+  clipBox(34,0,1252,219,()=>{
+   box(34,0,1252,219,vgrad(0,163,'#735682','#f9a172',shell))
+   for(let x=61;x<1270;x+=34)star(x,16+13*sin(.08*x),4+3*cos(x),white)
+   for(let q of [-12,0,12]){
+    const x=port(q)
+    box(x-8,75,16,126,navy)
+    for(let y=79;y<195;y+=25)poly([x-8,y,x+8,y+7,x+8,y+17,x-8,y+10],q===0?pine:scarlet)
+    tile(x-18,62,36,31,5,light,ink,3)
+    print(way[q/12+1],x,86,24,ink,'bold')
+   }
+   const pts=[]
+   for(let x=30;x<=1300;x+=4)pts.push(x,145-80*Glass.top((x-660)/40,t))
+   poly([...pts,1300,220,27,220],vgrad(119,214,jade,'#185788'),navy,8)
+   line(pts,light,4)
+   for(let i=0;i<73;i++){
+    const x=42+17*i,y=148-80*Glass.top((x-660)/40,t)
+    rule(x-8,y+12+i%4*7,x+9,y+12+i%4*7,'#80efda88',3)
+   }
+   const x=port(b.x),y=145-80*b.z
+   halo(x,y-20,105,'#ffef73be')
+   littleBoat(x,y,.249,Math.atan(-2*b.slope))
+   tile(45,8,215,43,13,c,white,2)
+   print(Glass.where(m),151,39,29,light,'bold')
+   tile(1059,8,213,43,15,night,white,2)
+   print(format(b.x)+' m',1166,39,29,white)
+   if(m===fav)star(287,31,26,yellow)
+  },11)
+  tile(34,0,1252,219,11,null,m===fav?yellow:ivory,m===fav?6:2)
+ })
+ rococo(W,stripH)
+}
+function chronicle(){
+ // The deckle on each sheet is decorative. Time increases down the page.
+ box(0,0,1120,1500,ivory)
+ tile(14,14,1092,1472,6,light,navy,3)
+ print('The minute laid flat',560,94,61,ink,'italic')
+ print('One row every three seconds. The waterline is the same for all three.',560,146,26,ink)
+ for(let m of Glass.maps){
+  const x=560+302*m
+  group(x-96,203,()=>emblem(m,11,paintName(m)))
+  print(Glass.where(m),x+24,213,27,paintName(m),'bold')
+ }
+ const ox=570,step=33,y0=260,dt=55
+ tile(104,233,933,1150,9,'#e2ede0',ink,2)
+ for(let i=-13;i<=13;i++){
+  const x=ox+step*i
+  rule(x,y0,x,y0+20*dt,i%12?'#bfccbb':pine,i%12?1:3)
+ }
+ for(let i=0;i<=20;i++){
+  let t=i*3,y=y0+i*dt,pts=[]
+  for(let x=105;x<1038;x+=2)pts.push(x,y-34*Glass.top((x-ox)/step,t))
+  line(pts,'#77a99e',2.5)
+  print(t+'',64,y+8,22,ink)
+ }
+ for(let m of Glass.maps){
+  let arr=[]
+  for(let i=0;i<=600;i++){
+   let t=i/10
+   arr.push(ox+step*Glass.boat(m,t).x,y0+dt*t/3)
+  }
+  line(arr,light,8);line(arr,paintName(m),4)
+ }
+ for(let i=0;i<=20;i++)for(let m of Glass.maps){
+  const x=ox+step*Glass.boat(m,i*3).x,y=y0+dt*i
+  group(x,y,()=>emblem(m,8.7,paintName(m)))
+ }
+ print('Seconds',76,1427,20,ink,'italic')
+ print('WEST     −12 m',224,1427,23,berry,'bold')
+ print('THE LADDER     0 m',570,1427,23,pine,'bold')
+ print('EAST     +12 m',925,1427,23,ocean,'bold')
+ print('S T I L L P O I N T     ✦     X X I I I',560,1464,18,ink)
+}
+function emblem(m,r,c){
+ if(m===0)dot(0,0,r,c,light,2)
+ else poly([m*r*1.3,0,-m*r,-r,-m*r,r],c,light,2)
+}
+function tableOfFour(p){
+ const {gap,samples}=Glass.four(p)
+ box(0,0,1040,610,ivory)
+ tile(9,9,1022,592,7,light,ink,3)
+ print('Four turns at piling '+p,520,65,38,ink,'italic')
+ for(let i=0;i<4;i++)print((i*3)+' s',340+i*174,120,22,ink,'bold')
+ for(let m of Glass.maps)group(0,190+98*m+98,()=>{
+  let c=paintName(m)
+  print(Glass.where(m),132,11,26,c,'bold')
+  for(let i=0;i<4;i++)group(340+174*i,0,()=>{
+   const u=samples[m+1][i]
+   rule(-72,0,72,0,ink,2)
+   rule(0,-14,0,14,ink,2)
+   rule(0,0,115*u,0,c,7)
+   dot(115*u,0,10,c,ink,2)
+   print(format(u,3),0,36,22,c)
+  })
+ })
+ print('Least separation     '+gap.toFixed(4)+' m/s',520,478,30,ink)
+ for(let i=0;i<12;i++)group(112+74*i,538,()=>{
+  const v=Glass.four(i).gap
+  tile(-34,-35,68,80,6,p===i?ink:sand)
+  const l=v*42
+  box(-25,1-l,50,l,i===p?yellow:ocean)
+  print(i,0,31,22,i===p?white:ink,'bold')
+ })
+}
+
+// The clock on paper. Read the three inks at minus p, zero and plus p.
+const bearing=i=>i*PI/6
+const tickColour=i=>[berry,pine,ocean][i+1]
+function lettermark(s,x,y,px,color,w=1440){
+ C.textAlign='center';C.textBaseline='alphabetic'
+ C.fillStyle=color;C.font='bold '+px+'px Arial,sans-serif'
+ C.fillText(s,x,y,w)
+}
+const coords=(i,r)=>[r*sin(bearing(i)),-r*cos(bearing(i))]
+function ring(){
+ dot(0,0,337,ink,gold,4)
+ dot(0,0,323,null,ivory,2)
+ dot(0,0,251,null,ivory,2)
+ dot(0,0,241,light,gold,1)
+ for(let i=0;i<12;i++){
+  const [x,y]=coords(i,283)
+  const [x1,y1]=coords(i,305)
+  const [x2,y2]=coords(i,318)
+  rule(x1,y1,x2,y2,gold,4)
+  lettermark(i,x,y+12,33,light)
+  group(0,0,()=>star(0,-286,14,apricot),1,bearing(i+.5))
+ }
+ dot(0,0,9,null,navy,2);dot(0,0,3,navy)
+}
+function disc(n=0){
+ group(0,0,()=>{
+  dot(0,0,237,sand,night,3)
+  dot(0,0,228,null,ink,2)
+  for(let j=0;j<12;j++)group(0,0,()=>{
+   const direction=Glass.direction(1,j,0),c=tickColour(direction)
+   C.beginPath()
+   C.arc(0,0,225,-PI/2-PI/12,-PI/2+PI/12)
+   C.arc(0,0,142,-PI/2+PI/12,-PI/2-PI/12,true)
+   C.closePath();finish(c,light,2)
+   lettermark(way[direction+1],0,-169,40,light)
+   if(j===0)poly([0,-225,-12,-207,12,-207],yellow,ink,2)
+  },1,bearing(j))
+  dot(0,0,132,light,berry,3)
+  for(let i=0;i<12;i++)group(0,0,()=>star(0,-120,7,gold),1,bearing(i+.5))
+  print('SECOND',0,-70,24,ink,'bold')
+  poly([0,-139,-11,-108,11,-108],berry)
+  rule(0,-107,0,-97,berry,5)
+  rule(-88,0,88,0,ink,1.5);rule(0,-56,0,39,ink,1.5)
+  dot(0,0,9,ivory,navy,2);dot(0,0,3,navy)
+  littleBoat(0,83,.24,0)
+ },1,bearing(n))
+}
+function marks(p){
+ let bins=Array.from({length:12},()=>[])
+ for(let m of Glass.maps)bins[(m*p+12)%12].push(m)
+ for(let i=0;i<12;i++){
+  const a=bins[i]
+  if(!a.length)continue
+  for(let j=0;j<a.length;j++){
+   const m=a[j]
+   const [x,y]=coords(i+(j-(a.length-1)*.5)*.26,367)
+   dot(x,y,23,paintName(m),night,3)
+   lettermark(way[m+1],x,y+9,26,light)
+  }
+ }
+}
+function dial(p,n){
+ box(0,0,816,816,ivory)
+ tile(5,5,806,806,21,light,ink,4)
+ group(408,408,()=>{ring();disc(n);marks(p)})
+}
+function kitting(){
+ box(0,0,1140,1570,light)
+ tile(13,13,1114,1544,4,null,ink,3)
+ print('A minute of sea',570,96,69,ink,'italic')
+ print('T H E   T W E L V E   P I L I N G S     ✦     S T I L L P O I N T   X X I I I',570,147,21,berry)
+ group(406,557,ring)
+ function section(x,y,a,ls,w){
+  print(a,x,y,33,berry,'italic')
+  ls.forEach((s,i)=>print(s,x,y+52+i*37,25,ink,'',w))
+ }
+ section(918,286,'The two hands',[
+  'Leave the navy ring',
+  'on the page. Cut out',
+  'the smaller wheel.',
+  'Hold the centres',
+  'together with the',
+  'tip of a pencil.',
+  '',
+  'Turn SECOND to the',
+  'time on the ring.',
+  'Find the piling',
+  'on the same ring.',
+  '',
+  'E means east,',
+  'W means west,',
+  '0 means still.'
+ ],325)
+ rule(60,938,1080,938,berry,2)
+ group(338,1222,()=>disc(0))
+ print('Cut out this wheel',338,1516,26,berry,'italic')
+ section(841,1020,'Where to read',[
+  'Choose a piling from 0 to 11.',
+  'The three journeys give three',
+  'places to look on the wheel.',
+  '',
+  'East buoy • read at the piling.',
+  'Ladder • always read at 0.',
+  'West buoy • count that many',
+  'places back from 0.',
+  '',
+  'Choose a journey in secret.',
+  'Let a friend ask for a piling',
+  'and a second. Tell them only',
+  'the sign. Can they find you?'
+ ],463)
+}
+function codebook(p,n){
+ const mtx=Glass.chart()
+ box(0,0,1060,1190,ivory)
+ tile(12,12,1036,1166,4,light,ink,3)
+ print('A single glance',530,85,54,navy,'italic')
+ print('P I L I N G     →',552,145,25,ink)
+ for(let i=0;i<12;i++){
+  print(i,151+i*74,206,26,ink,'bold')
+  print(i,84,266+i*68,26,ink,'bold')
+ }
+ group(43,625,()=>print('S E C O N D     →',0,0,22,ink),1,PI/2)
+ for(let cell of mtx.cells){
+  const x=151+cell.p*74,y=258+cell.t*68
+  const lit=cell.clear
+  tile(x-35,y-32,70,64,3,lit?pine:sand)
+  if(cell.margin>.59)tile(x-32,y-29,64,58,1,null,yellow,3)
+  let symbols=cell.turns.map(q=>way[q+1]).join('')
+  lettermark(symbols,x,y+7,21,lit?white:ink,61)
+  if(p===cell.p&&n===cell.t)tile(x-35,y-32,70,64,3,null,tomato,4)
+ }
+ print('Read west buoy, ladder, east buoy.   W west  ·  0 still  ·  E east',530,1105,26,ink)
+ print('Green separates all three. Gold has the widest single glance.',530,1147,24,pine)
+}
+
+// A spoonful of light. Two sections through exactly the same journey.
+const Spoon=(()=>{
+ const {sin,cos,min,max}=Math
+ const depth=n=>n===0?.35:n===17?-4:.35-4.35*n/17
+ // Smooth fade below -1 and a small loop in the stream function.
+ // The extra transport between bed and surface integrates to zero.
+ function drift(m,b,x,z,t){
+  const k=Glass.k,e=Glass.top(x,t),u=Glass.u(m,x,t)
+  const d=min(1,max(0,(z+4)/3)),a=d*(1-d)
+  const fade=d*d*d*(10+d*(-15+6*d)),slope=10*a*a
+  const extra=b*33.6*a*a*(1-2*d)
+  const vertical=k*.35*(1-u)*sin(k*(x-t))+(z-e)*.6*k*m*sin(k*(m*x-t))
+  return [fade*u+slope*(e+(z-e)*u)+extra,fade*vertical]
+ }
+ function advance(m,b,x,z,t,h){
+  const [a,l]=drift(m,b,x,z,t)
+  const [c,r]=drift(m,b,x+h*a/2,z+h*l/2,t+h/2)
+  const [e,s]=drift(m,b,x+h*c/2,z+h*r/2,t+h/2)
+  const [f,y]=drift(m,b,x+h*e,z+h*s,t+h)
+  return [x+h*(a+2*c+2*e+f)/6,z+h*(l+2*r+2*s+y)/6]
+ }
+ function run(m,b,hz=60){
+  return Array.from({length:18},(_,n)=>{
+   let x=0,z=depth(n)
+   const a=[[x,z]]
+   for(let i=0;i<hz*12;i++){
+    ;[x,z]=advance(m,b,x,z,i/hz,1/hz)
+    a.push([x,z])
+   }
+   return a
+  })
+ }
+ const cache=new Map()
+ function tracks(m,b){
+  let key=m*3+b
+  if(!cache.has(key))cache.set(key,run(m,b))
+  return cache.get(key)
+ }
+ return {drift,advance,run,tracks,depth}
+})()
+if(typeof module!=='undefined')module.exports=Spoon
+const liquid=['#53eddc','#ff9770']
+function waterPrint(m,both,grain,index){
+ const x=v=>660+v*45,y=z=>194-z*106,t=index/60
+ seed=993039
+ box(0,0,W,778,skyInk)
+ box(0,0,W,272,vgrad(0,242,night,'#4d467a','#ea8481'))
+ for(let i=0;i<167;i++)star(rnd(20,W-20),rnd(24,202),rnd(1,6),white)
+ const top=[]
+ for(let i=-150;i<=150;i++)top.push(x(i/10),y(Glass.top(i/10,t)))
+ poly([...top,W,618,0,618],vgrad(140,628,'#114b6c','#092943','#0c1735'))
+ for(let i=0;i<460;i++)dot(rnd(20,W-20),rnd(248,617),rnd(.55,1.6),pick(['#c7f9f349','#21c8e833','#cf75554d']))
+ line(top,white,3.4)
+ for(let j=1;j<=4;j++){
+  rule(24,y(-j),1296,y(-j),j===1?'#a0ffdd5e':'#acd7d323',1.8)
+  print('−'+j,53,y(-j)-8,19,light)
+ }
+ for(let v of [-12,-9,-6,-3,0,3,6,9,12]){
+  rule(x(v),y(Glass.top(v,t)),x(v),619,'#96e8ca27',1.5)
+  print(format(v,0),x(v),651,23,sand)
+ }
+ rule(20,619,1300,619,ivory,2)
+ rule(660,156,660,618,'#c9fff397',1)
+ for(let i=0;i<18;i++)dot(660,y(Spoon.depth(i)),3,light)
+ // The pale circles at x=0 are starting places. The long curves are
+ // trajectories, not streamlines of the instantaneous field.
+ for(let focus of [false,true])for(let b of [-1,1]){
+  if(both&&b!==both)continue
+  const paths=Spoon.tracks(m,b)
+  for(let i=0;i<=17;i++){
+   if(focus!==(grain===i))continue
+   const col=liquid[(b+1)/2],arr=paths[i],points=[]
+   for(let j=0;j<index;j+=3)points.push(x(arr[j][0]),y(arr[j][1]))
+   const [xx,zz]=arr[index],px=x(xx),py=y(zz)
+   points.push(px,py)
+   if(focus){
+    line(points,skyInk,9)
+    line(points,col,5)
+    halo(px,py,55,col+'92')
+    dot(px,py,13,skyInk,col,3)
+    star(px,py,11,col)
+   }else{
+    line(points,col+'8e',2)
+    halo(px,py,16,col+'69')
+    dot(px,py,3.8,col)
+   }
+  }
+ }
+ const b=Glass.boat(m,t)
+ littleBoat(x(b.x),y(b.z),.208,Math.atan(-106*b.slope/45))
+ print('A spoonful of light',235,73,39,light,'italic')
+ print(Glass.where(m)+'    ✦    '+t.toFixed(2)+' s',1051,72,31,ivory)
+ tile(50,677,1220,151-82,17,ink,ivory,2)
+ const u=Spoon.tracks(m,-1)[grain][index][0],v=Spoon.tracks(m,1)[grain][index][0]
+ print('GRAIN  '+grain,188,721,26,white,'bold')
+ print('Blue    '+format(u)+' m',473,722,28,liquid[0])
+ print('Coral    '+format(v)+' m',795,722,28,liquid[1])
+ print('Gap    '+abs(v-u).toFixed(2)+' m',1104,722,28,white)
+ rococo(W,778)
+}
+
+const text=(id,s)=>$(id).textContent=s
+const pressed=(id,b)=>$(id).setAttribute('aria-pressed',String(b))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const map=Glass.chart(),pickIds=['west','home','east'],roman=['I','II','III']
+const chapters=['At the ladder','Piling six','Your lookout','Another minute']
+const slips=[null,null,null]
+const kit=Math.random()<.5?-1:1
+let secret=kit,part=0,p=0,n=3,recorded=true,choice=[],done=false,t=0,frame,playing=false,last,help=0
+let newPlace=3,route=-1,mode=0,index=720,lit=false
+function draw(id,width,fn){
+ const cv=$(id),ctx=cv.getContext('2d'),old=C
+ C=ctx;ctx.save()
+ try{
+  ctx.scale(cv.width/width,cv.width/width)
+  ctx.lineJoin='round';ctx.lineCap='round';fn()
+ }finally{ctx.restore();C=old}
+}
+function save(name,fn,w,h,scale=2){
+ const a=document.createElement('a')
+ a.download=name+'.png';a.href=paper(fn,w,h,scale).toDataURL('image/png')
+ a.click()
+}
+function viewPlace(m){
+ return m===0?'at the ladder':'at the '+Glass.where(m).toLowerCase()
+}
+function signed(v){return (v<0?'←  ':v>0?'→  ':'○  ')+Glass.word(v)}
+function reveal(){return part>=2&&done}
+function sight(){return recorded?Glass.direction(secret,p,n):null}
+function setting(i,j){
+ return 'Piling '+i+'   ·   '+j+' s'
+}
+function picture(){
+ stage(t,p,n,sight(),reveal()?secret:null,recorded?'Log slip':'Vane')
+}
+function running(){
+ const label=playing?'Pause':t>0&&t<60?'Continue':null
+ text('roll',reduced.matches?'Go 3 s':label||'Run the sea')
+ text('show',reduced.matches?'Go 3 s':label||'Watch all three')
+ $('real').disabled=reduced.matches
+}
+function project(){
+ draw('plate',W,picture)
+ if(reveal()){
+  draw('strips',W,()=>panels(t,secret))
+  text('positions',Glass.maps.map(m=>Glass.where(m)+'   '+format(Glass.boat(m,t).x)+' m').join('   ·   '))
+ }
+ for(let id of ['clock','time2']){
+  $(id).value=Math.round(t*100)
+  $(id).setAttribute('aria-valuetext',t.toFixed(2)+' seconds')
+ }
+ text('time',t.toFixed(2)+' s');text('timeText',t.toFixed(2)+' s')
+ const observation=recorded?setting(p,n)+'   ·   '+Glass.word(sight()):'No observation yet.'
+ const msg=reveal()?'The boat is '+format(Glass.boat(secret,t).x)+' m from the ladder. East is positive.':(reduced.matches?'Move the clock by hand. ':'')+'The screen hides the boat. The slip keeps its own instant as the sea runs.'
+ text('during',msg)
+ $('plate').setAttribute('aria-label','The sea at '+t.toFixed(2)+' seconds. '+observation+'. '+msg)
+ running()
+}
+function stop(){
+ cancelAnimationFrame(frame);playing=false;running()
+ if(lit){lit=false;lights()}
+}
+function seek(x){
+ stop();t=clamp(x,0,60);project()
+}
+function roll(){
+ if(playing){stop();return}
+ if(lit)stop()
+ if(t>=60)t=0
+ if(reduced.matches){seek(t+3);return}
+ playing=true;last=performance.now();running()
+ function step(now){
+  t=min(60,t+max(0,now-last)*($('real').checked?1:5)/1000)
+  last=now
+  if(t>=60)stop()
+  project()
+  if(playing)frame=requestAnimationFrame(step)
+ }
+ frame=requestAnimationFrame(step)
+}
+function visit(){
+ $('plate').scrollIntoView({block:'center'})
+}
+function logbook(){
+ const count=slips.filter(Boolean).length
+ text('count',count+' of 3 kept')
+ for(let i=0;i<3;i++){
+  const b=$('slip'+i),s=slips[i]
+  b.disabled=!s&&i>count
+  pressed(b.id,i===part)
+  b.replaceChildren()
+  const title=document.createElement('b'),desc=document.createElement('small')
+  title.textContent=roman[i]+'   ·   '+chapters[i]
+  desc.textContent=s?s.keep.map(Glass.where).join('  ·  '):b.disabled?'Still folded':'Open the slip'
+  b.append(title,s?setting(s.p,s.n)+'   ·   '+Glass.word(s.turn):'No entry yet',desc)
+ }
+ text('progress',count===3?'All three slips are safe. Return to Your lookout to see Kit’s crossing.':'Keep every journey consistent with what you’ve seen. Sometimes several journeys fit the very same water.')
+}
+function paintChoices(){
+ const signs=Glass.view(p,n).turns
+ for(let i=0;i<3;i++){
+  const id=pickIds[i],b=$(id),active=choice.includes(i-1)
+  pressed(id,active)
+  b.firstChild.textContent=active?'✓':''
+  b.lastChild.textContent=signed(signs[i])
+  b.disabled=done||!recorded
+ }
+}
+function entry(){
+ const planning=!recorded
+ text('chapter',chapters[part]);text('ordinal',part===3?'✦':roman[part]+' / III')
+ text('intro',[
+ 'Kit launched the boat from the ladder. After sixty seconds it could be back here or at a buoy twelve metres away. Mr Pye kept a slip from the vane.',
+ 'A second slip! Same minute, same boat. A vane six metres east of the ladder was read when the first crest reached Mr Pye.',
+ 'You can look once more. Choose a piling and a second that would tell all three journeys apart, even if both slips blew away.',
+ 'Mr Pye resets the theatre. Any of the three journeys can turn up this time. Find a place and time that will tell them apart.'
+ ][part])
+ for(let [id,x]of [['piling',p],['moment',n]])$(id).value=x
+ text('pout',p+' m east');text('nout',n+' s')
+ $('settings').hidden=!planning
+ text('place',setting(p,n))
+ text('observed',planning?'Covered':signed(sight()))
+ text('order',planning?'These are the signs each journey would give.':'The vane reports the water’s horizontal motion. Keep every journey that predicts the sign on the slip.')
+ paintChoices()
+ $('checks').hidden=done||planning
+ $('again').hidden=part<2
+ $('ahead').hidden=!done
+ text('next',part<2?'Open the next slip  →':'Watch all three  ↓')
+ $('tipbox').hidden=done
+ text('tipbutton',help?'Hide hint':'A little help')
+ text('tip',help?[
+  'Compare the three signs to the one on the dark slip. Keep all three if all three match.',
+  'An eastbound boat can be in water moving west at this instant.',
+  planning?'Try three seconds after the crest at a piling between 1 and 5.':'The destination is on the left of each row. Compare the signs on the right.',
+  planning?'Try the fourth piling three seconds after a crest.':'The sign next to the destination must match the dark slip.'
+ ][part]:'The sign beside a destination is a prediction at the vane, wherever the boat may be.')
+ $('ending').hidden=!reveal()
+ if(reveal())text('letter','At the end of this minute the boat was '+viewPlace(secret)+'. The gold star marks that journey. Play all three possibilities on the same clock. Watch the waterline as the little boats part company.')
+ logbook()
+}
+function openSlip(i){
+ stop()
+ part=i
+ const s=slips[i]
+ secret=i===3?pickSecret():kit
+ p=s?s.p:[0,6,6,0][i]
+ n=s?s.n:[3,0,0,0][i]
+ t=n
+ choice=s?s.keep.slice():[]
+ done=!!s;recorded=done||i<2;help=0
+ text('answer',s?'This slip is already in the book.':'')
+ entry();project()
+}
+function pickSecret(){return Math.floor(Math.random()*3)-1}
+function put(x,y){
+ if(recorded)return
+ stop();p=x;n=y;t=n;choice=[]
+ text('answer','')
+ entry();project()
+}
+function take(){
+ if(!Glass.view(p,n).clear){
+  text('answer','Two journeys would leave the same sign. Move the vane or choose a different second. You still have your reading.')
+  return
+ }
+ recorded=true;help=0;seek(n);entry()
+ text('answer','The slip is open. Which journey predicted its sign?')
+}
+function check(){
+ const result=Glass.check(secret,p,n,choice,part>=2)
+ if(result!=='match'){
+  text('answer',result==='extra'?'One of the journeys you kept gives another sign. Compare its prediction with the dark slip.':'There’s another journey that could have made this sign. Keep it too.')
+  return
+ }
+ stop();done=true
+ if(part<3)slips[part]={p,n,keep:Glass.possible(secret,p,n),turn:sight()}
+ text('answer',part===0?'All three. Even a whole minute of readings at this ladder would be identical.':part===1?'Either buoy. At piling six, the two travelling currents agree for the entire minute.':'Lift the screen. At sixty seconds the boat is '+viewPlace(secret)+'.')
+ t=part>=2?60:n
+ entry();project()
+}
+for(let i=0;i<3;i++){
+ const b=$(pickIds[i])
+ b.innerHTML='<i aria-hidden="true"></i><b>'+Glass.where(i-1)+'</b><span></span>'
+ b.onclick=()=>{
+  choice=choice.includes(i-1)?choice.filter(a=>a!==i-1):choice.concat(i-1)
+  text('answer','');paintChoices()
+ }
+ const slip=document.createElement('button')
+ slip.id='slip'+i;slip.onclick=()=>{openSlip(i);visit()}
+ $('records').append(slip)
+}
+$('piling').oninput=e=>put(+e.target.value,n)
+$('moment').oninput=e=>put(p,+e.target.value)
+scene.onclick=e=>{
+ if(recorded)return
+ const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height
+ if(x>=640&&x<=1120&&y>575&&y<686)put(clamp(Math.round((x-660)/40),0,11),n)
+}
+$('take').onclick=take
+$('check').onclick=check
+$('again').onclick=()=>{recorded=false;help=0;put(p,n)}
+$('tipbutton').onclick=()=>{help=1-help;entry()}
+$('next').onclick=()=>{
+ if(part<2){openSlip(part+1);visit()}
+ else{
+  $('endingTitle').focus({preventScroll:true})
+  $('ending').scrollIntoView()
+ }
+}
+$('roll').onclick=$('show').onclick=roll
+$('clock').oninput=$('time2').oninput=e=>seek(+e.target.value/100)
+$('rewind').onclick=()=>seek(0)
+$('finish').onclick=$('finish2').onclick=()=>seek(60)
+$('shuffle').onclick=()=>{openSlip(3);visit()}
+$('save').onclick=()=>save('The water theatre',picture,W,H)
+$('triptych').onclick=()=>save('Three places to be',()=>panels(t,secret),W,stripH)
+$('plot').onclick=()=>save('The minute laid flat',chronicle,1120,1500)
+function stationery(){
+ const i=+$('dp').value,j=+$('dn').value
+ text('dpo',i);text('dno',j+' s')
+ const pred=Glass.maps.map(m=>Glass.where(m)+'   ·   '+Glass.word(Glass.u(m,i,j)))
+ text('predictions',pred.join('     /     '))
+ if($('paper').open)draw('disk',816,()=>dial(i,j))
+ if($('key').open&&$('paper').open)draw('atlas',1060,()=>codebook(i,j))
+ text('findings',map.clear.length+' of 144 choices distinguish all three journeys in one glance. At pilings 3 and 9, seconds 3 and 9 give the strongest contrast. The two moving needles reach 0.6 m/s in opposite directions. The red frame marks your choice.')
+}
+$('paper').ontoggle=$('key').ontoggle=$('dp').oninput=$('dn').oninput=stationery
+$('wheelprint').onclick=()=>save('The twelve pilings',kitting,1140,1570)
+$('keyprint').onclick=()=>save('A single glance',()=>codebook(+$('dp').value,+$('dn').value),1060,1190)
+function survey(){
+ newPlace=+$('pole').value
+ const r=Glass.four(newPlace)
+ text('poleout',newPlace)
+ text('compare','At piling '+newPlace+' the closest pair is separated by '+r.gap.toFixed(4)+' m/s.')
+ $('four').setAttribute('aria-label',Glass.maps.map(m=>Glass.where(m)+' '+r.samples[m+1].map(x=>format(x,3)).join(', ')).join('. '))
+ if($('survey').open)draw('four',1040,()=>tableOfFour(newPlace))
+ text('reply','')
+}
+$('survey').ontoggle=$('pole').oninput=survey
+$('choose').onclick=()=>{
+ const gap=Glass.four(newPlace).gap
+ text('reply',abs(gap-map.maxFour)<1e-10?'Here or at piling '+(12-newPlace)+'. Over four turns, the three signals are equally far apart. A different spot wins the single glance.':gap<1e-8?'At least two journeys are indistinguishable here. Try a piling between zero and six.':'One pair is still too close. Look for the tallest bars under the four turns.')
+}
+$('fourprint').onclick=()=>save('Four turns',()=>tableOfFour(newPlace),1040,610)
+reduced.addEventListener('change',stop)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+openSlip(0)
+function lights(){
+ const n=+$('dust').value,c=index/60
+ for(let i=0;i<3;i++){
+  pressed('map'+i,route===i-1)
+  pressed('glow'+i,mode===i-1)
+ }
+ text('deep',n+' / 17')
+ $('blot').value=index
+ $('blot').setAttribute('aria-valuetext',c.toFixed(2)+' seconds')
+ text('exposure',c.toFixed(2)+' s')
+ text('cast',reduced.matches?'Go 1 s':lit?'Pause':index>0&&index<720?'Continue':'Release the lights')
+ if(!$('spoon').open)return
+ draw('bath',W,()=>waterPrint(route,mode,n,index))
+ let x=Spoon.tracks(route,-1)[n][index][0],y=Spoon.tracks(route,1)[n][index][0]
+ text('inkDrop','Grain '+n+' started '+(n===0?'at the surface':n===17?'on the bed':(Glass.h-Spoon.depth(n)).toFixed(2)+' m below the initial crest')+'. Blue is at '+format(x)+' m. Coral is at '+format(y)+' m. They are '+abs(y-x).toFixed(2)+' m apart horizontally.')
+}
+for(let i=0;i<3;i++){
+ $('map'+i).onclick=()=>{route=i-1;lights()}
+ $('glow'+i).onclick=()=>{mode=i-1;lights()}
+}
+$('dust').oninput=lights
+$('blot').oninput=e=>{stop();index=+e.target.value;lights()}
+$('spoon').ontoggle=()=>{if(lit)stop();lights()}
+$('cast').onclick=()=>{
+ if(lit){stop();return}
+ stop()
+ if(index===720)index=0
+ if(reduced.matches){index=min(720,index+60);lights();return}
+ lit=true
+ const start=performance.now()-index*1000/60
+ function animate(now){
+  index=clamp(Math.round((now-start)*.06),0,720)
+  if(index>=720)lit=false
+  lights()
+  if(lit)frame=requestAnimationFrame(animate)
+ }
+ frame=requestAnimationFrame(animate)
+}
+$('keepLight').onclick=()=>save('A spoonful of light',()=>waterPrint(route,mode,+$('dust').value,index),W,778)
+</script></body></html>

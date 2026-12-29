@@ -1,0 +1,1452 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>Room for One More · Stillpoint XXI</title><style>:root{--ink:#182f31;--slate:#13504a;--dark:#0d393a;--teal:#176154;--cream:#fff1d0;--paper:#fff6df;--copper:#96482d;--red:#923728;--line:#bc9d72;--muted:#4e5750;--gold:#ffda7a;--mint:#a2ead0}
+*{box-sizing:border-box}html{scroll-padding-top:1em}
+body{margin:0;color:var(--ink);font:18px/1.43 Georgia,serif;min-height:100vh;background:linear-gradient(90deg,#dfc19742,transparent 26%,transparent 74%,#dfc19742),radial-gradient(ellipse at 64% 8%,#fff9e6,#f6e7c7)}
+header,main{width:min(94%,1420px);margin:auto}
+header,nav,.row,.group{display:flex;align-items:center;gap:.6rem}
+header,.row{justify-content:space-between}
+header{padding:20px 0 15px;border-bottom:4px double var(--line)}
+button,nav,.logo,.small,label,output,footer,#ordinal,.status,#answer,#audit{font:500 15px/1.4 system-ui,sans-serif}
+.logo,footer{font-size:13px;text-transform:uppercase;letter-spacing:.21em}
+.logo b{color:var(--copper);padding:0 6px}
+a,summary{color:var(--slate);text-decoration:none}
+nav a{padding:5px 0}nav{gap:24px}
+a:hover{color:var(--red);text-decoration:underline}
+:focus-visible{outline:3px solid #db6130;outline-offset:3px}button:active{transform:translateY(1px)}
+p{margin:.6em 0}
+h1,h2,h3{font-weight:normal;line-height:1.08;letter-spacing:-.025em;margin:0;color:var(--dark)}
+h1{font-size:clamp(44px,5.4vw,84px);letter-spacing:-.055em;font-style:italic}
+h2{font-size:clamp(28px,2.7vw,42px);font-style:italic}h3{font-size:23px}
+.lead{font-size:clamp(19px,1.58vw,24px);max-width:38em}
+.columns{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(367px,1fr);gap:clamp(24px,3vw,46px);align-items:start;margin:26px 0 17px}
+.columns>*{min-width:0}
+.controls{padding-top:5px}
+canvas{display:block;margin:auto;width:100%;height:auto;border-radius:15px}
+#plate{margin-top:1.3em;box-shadow:0 9px 18px #4e2e192d}
+#plate,#chart{cursor:pointer;touch-action:manipulation}
+button,summary{min-height:44px;background:var(--paper);border:1px solid var(--line);color:var(--ink);cursor:pointer;padding:9px 12px;border-radius:9px;touch-action:manipulation}
+button:hover,summary:hover{border-color:var(--copper);color:var(--copper);background:#ffebbe}
+button:disabled{opacity:.48;cursor:default}
+.group{align-items:stretch;margin:12px 0}
+.group>*{flex:1;padding:8px 6px}
+.group button[aria-pressed=true]{background:var(--slate);border-color:var(--teal);color:var(--cream)}
+button.big{background:var(--red);border-color:var(--red);color:var(--paper);font-weight:700}
+button.big:hover{background:#b2432f}
+input{cursor:pointer;accent-color:var(--slate);min-width:0;width:100%;height:30px;margin:0}
+output,#ordinal{white-space:nowrap;color:var(--copper);font-variant-numeric:tabular-nums}
+#seconds{min-width:77px;text-align:right}
+label{color:var(--slate);font-weight:650}
+.small{font-size:14px;color:var(--muted)}
+em{color:var(--red)}
+.drive,.box,.slab,details{border:1px solid var(--line);border-radius:15px;background:#fffae742;padding:16px 18px;margin:16px 0}
+.drive .group:first-child,.box .group:first-child{margin-top:0}.drive .group:last-child,.box .group:last-child{margin-bottom:0}
+.drive{margin-bottom:8px}.box{background:var(--dark);border-color:var(--dark);box-shadow:inset 0 0 0 4px var(--dark),inset 0 0 0 5px #bf89576e}
+.box button{background:var(--slate);border-color:#438277;color:var(--cream)}
+.box button:hover{border-color:var(--gold)}
+.box label,.box output{color:var(--gold)}.box input{accent-color:var(--gold)}
+.box .group button[aria-pressed=true]{background:var(--cream);color:var(--dark)}
+.box .small{color:#c1d9c8}
+.box .row button{min-width:43px;padding:5px;border-radius:50%;font-size:21px}
+.ribbons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ribbons button{text-align:left;padding:8px 11px;font-size:14px}
+.ribbons i{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:50%;margin-right:6px}
+.ribbons span{display:block;font-size:13px;color:var(--red);font-variant-numeric:tabular-nums}
+.ribbons .lit span{color:var(--teal)}
+.ribbons [aria-pressed=true]{background:#f3d8a0;border-color:#8e4d20;box-shadow:inset 0 0 0 1px #8e4d20}
+.status{color:var(--slate);font-weight:680}
+#answer,#audit{color:var(--red);min-height:20px}
+#stubs,#choices{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+#stubs button{min-height:115px;text-align:left;padding:15px;background:#ffefc5;border-style:dashed}
+#stubs button:hover,#stubs button[aria-pressed=true]{border-color:var(--red);outline:1px solid var(--red)}
+#stubs b{font:italic 23px Georgia;display:block;margin-bottom:6px}
+#stubs button.kept{color:var(--cream);background:var(--slate);border-style:solid;box-shadow:inset 0 0 0 5px var(--slate),inset 0 0 0 6px var(--gold)}
+#stubs .kept b{color:var(--gold)}
+#stubs small{font-size:14px}
+#last{margin:32px auto 0;max-width:972px}.text{max-width:660px;margin:1.5em auto}
+#last h2{text-align:center}#last p{font-size:20px}
+details{padding:18px 28px;margin:18px auto}
+summary{font-size:22px;padding:18px 28px;background:transparent;margin:-18px -28px;color:var(--slate);border:0;border-radius:15px}
+details[open] summary{margin-bottom:1em;border-bottom:1px solid var(--line)}
+details>p,details>.row,details>.group{max-width:896px;margin:1em auto}
+details canvas{max-width:1040px}
+#sheet{border-radius:4px}
+.text h3{margin-top:1.2em}
+footer{text-align:center;margin:32px auto;font-size:12px;color:var(--red)}
+[hidden]{display:none!important}
+@media(max-width:949px){
+main,header{max-width:710px}.columns{grid-template-columns:1fr;gap:12px;margin-top:20px}
+#stubs,#choices{grid-template-columns:repeat(2,1fr)}
+h1{font-size:clamp(36px,8vw,58px)}
+}
+@media(max-width:610px){
+header{flex-wrap:wrap;justify-content:center;gap:6px;padding:14px 0 9px}
+nav{gap:15px}nav,.small,.group button,.logo,button,label,output{font-size:14px}
+.drive,.box,.slab,details{padding:12px}.drive .group{gap:5px}
+body{font-size:17px}summary{margin:-12px;padding:15px;font-size:19px}.lead{font-size:18px}
+#stubs,#choices{gap:7px}#stubs button{padding:11px}#stubs b{font-size:20px}
+.group,.row{gap:5px}#stubs small{font-size:13px}
+.ribbons button{padding:6px 8px}
+}
+@media(max-width:385px){
+.drive .group button,.group button,.ribbons button,.ribbons span{font-size:13px;padding:6px 4px}
+nav{font-size:13px;gap:10px}.logo{font-size:12px}
+}
+</style>
+<body>
+<header><a class="logo" href="#top">Stillpoint <b>✦</b> Book XXI</a><nav aria-label="The booking office"><a href="#shelf">Sittings</a><a href="#stock">Wheel drawer</a><a href="#paper">Paper wheel</a></nav></header>
+<main id="top">
+<div class="columns">
+<div class="play">
+<h1>Room for One More</h1>
+<p class="lead">At last they had a photograph of everybody on the pier. Everybody except Mr Reed, who sold them their tickets and took the picture.</p>
+<canvas id="plate" width="2560" height="1920" role="img" aria-label="A marble timer and a little man at a ticket office on the pier"></canvas>
+<div class="drive">
+<div class="group"><button class="big" id="walk">▶ Set him off</button><button id="finish">To the shutter</button><button id="slow" aria-pressed="false">Slow</button></div>
+<div class="row"><label id="timeLabel" for="time">Clock</label><input id="time" type="range" min="0" max="10000" value="0"><output for="time" id="seconds"></output></div>
+<div class="group"><button id="draw">Roll the chalk wheel</button><button id="print">Postcard ↓</button></div>
+</div>
+<p class="small">Turn the wheel against the underside of the ticket window. A speck of chalk on its rim draws a path for the centre of the marble. Use the clock slider to take either journey by hand.</p>
+</div>
+<section class="controls" aria-label="Set the timer">
+<div class="row"><h2 id="job"></h2><span id="ordinal"></span></div>
+<p>Give Mr Reed <em>eight seconds</em> to get into the photograph. The lamp flashes then, for three milliseconds either side. The seventh punch opens the shutter.</p>
+<p id="problem"></p>
+<div class="box">
+<div class="group" role="group" aria-label="Path of the marble"><button id="bowl">Circular bowl</button><button id="trace">Wheel trace</button></div>
+<div class="row"><label for="size">Wheel radius</label><output for="size" id="mm"></output></div>
+<div class="row"><button id="smaller" aria-label="One tenth millimetre smaller">−</button><input id="size" type="range" min="2500" max="3300" value="2689"><button id="bigger" aria-label="One tenth millimetre larger">+</button></div>
+<p class="small" id="radiusNote"></p>
+<label id="leave">When should he leave?</label>
+<div class="group" role="group" aria-labelledby="leave"><button id="drop">On release</button><button id="bell">First punch</button></div>
+</div>
+<h3>Four starts, one camera</h3>
+<p class="small">Choose a ribbon to watch. A plus sign means late, a minus sign early. All four must catch the light with the same timer. The distances follow the rail from the bottom.</p>
+<div class="ribbons" role="group" aria-label="Release marks and time errors"><button id="marble0"></button><button id="marble1"></button><button id="marble2"></button><button id="marble3"></button></div>
+<p class="status" id="summary" aria-live="polite"></p>
+<div class="group"><button class="big" id="punch">Stamp ticket</button><button id="help">A hint</button></div>
+<p id="answer" role="status"></p>
+</section></div>
+<section class="slab" id="shelf">
+<div class="row"><h2>The last four sittings</h2><output id="tally"></output></div>
+<p>Choose a ticket for a different day at the window. The wheel drawer has a record of every size in stock. If nothing fits, you can stamp that finding there too.</p>
+<div id="stubs"><button id="stub0"></button><button id="stub1"></button><button id="stub2"></button><button id="stub3"></button></div>
+<div id="last" hidden>
+<canvas id="photo" width="2360" height="1600" role="img" aria-label="Mr Reed, Iris and three sisters in a photograph on the pier, with a little brass wheel between them."></canvas>
+<div class="group"><button id="show">Play the sitting</button></div>
+<div class="text">
+<h2>A ticket for the man at the window</h2>
+<p>“We can mend the catch,” said Iris, “or we can shut the window.”</p>
+<p>“Shut the window,” said Nell.</p>
+<p>Mr Reed looked over his shoulder. It was twenty years since he had shut the window while the boats were running.</p>
+<p>“Suppose somebody comes for a ticket?”</p>
+<p>Kit took the pencil from behind his ear. On the back of a ticket she wrote <em>Gone to have my picture taken. Back in a minute.</em> She propped it in the glass.</p>
+<p>They let the marble go. Mr Reed waited for the first punch. Then he set out along the pier.</p>
+<p>At the seventh punch he was smiling. He’d just thought of something.</p>
+<p>“That’s the first ticket anyone’s ever written for me.”</p>
+<div class="group"><button class="big" id="portrait">The photograph ↓</button><button id="receipt">Four tickets ↓</button></div>
+</div></div></section>
+<details id="punches"><summary>Hold the tickets to the light</summary>
+<p>All seven punches, measured from release. Line up the first punches instead to compare what happens when Mr Reed waits. The scale below magnifies the final arrivals around the lamp flash.</p>
+<div class="group"><button id="fromDrop">Line up releases</button><button id="fromBell">Line up first punches</button></div>
+<canvas id="ledger" width="2280" height="1340" role="img" aria-label="Four rows of seven punched marks aligned to the selected start"></canvas>
+<div class="row"><p id="spread"></p><button id="saveLedger">Punches ↓</button></div>
+</details>
+<details id="stock"><summary>The wheel drawer</summary>
+<p>801 radii in tenths of a millimetre. Each row pairs a rail with a starting signal. The lower the line, the closer the worst of the four arrivals comes to eight seconds. The scale is stretched near zero. The star marks the best radius in the row.</p>
+<canvas id="chart" width="2280" height="1468" role="img" aria-label="A comparison of the four possible mechanisms across all available wheel sizes"></canvas>
+<p id="caption"></p>
+<div id="choices" class="group"></div>
+<p class="small">Choose a row above for its best wheel, or touch a place on the graph to choose by hand. The finding below covers this drawer and these four release marks.</p>
+<div class="group"><button id="apply">Back to the pier ↑</button><button id="empty">No wheel fits</button><button id="chartPrint">Drawer ↓</button></div>
+<p id="audit" role="status"></p>
+</details>
+<details id="paper"><summary>A wheel for the kitchen table</summary>
+<div class="text"><p>Cut out the wheel and put its chalk notch at the first star on the underside of the ruler. Turn it one tooth at a time. Each new position gives you a place to make a pencil mark. Where will the chalk go?</p>
+<canvas id="sample" width="2400" height="1230" role="img" aria-label="Turn the numbered wheel"></canvas>
+<div class="row"><label for="tooth">Tooth</label><input id="tooth" type="range" min="0" max="24" value="8"><output id="toothNum" for="tooth"></output></div>
+<div class="group"><button id="previous">Previous tooth</button><button id="advance">Next tooth</button></div>
+<canvas id="sheet" width="1200" height="1680" role="img" aria-label="A tracing sheet with a removable, numbered wheel and two rulers"></canvas>
+<p>Print on one side. The wheel fits the ruler on its own sheet at any print size. The drawing at the bottom shows how the marks meet.</p>
+<button id="saveSheet" class="big">Keep the paper wheel ↓</button></div></details>
+<details id="notes"><summary>Why the wheel works</summary>
+<div class="text"><h2>Seven times through the gate</h2>
+<p>Put a chalk mark on a wheel of radius R and roll it along the underside of a shelf. The line it draws is a cycloid. Place the centre of a rolling marble on that line. The brass rail in the picture sits one marble radius below it, measured along the normal.</p>
+<p>Measure distance s along the curve from the bottom. The height above the bottom is s² divided by 8R. The farther the marble is from the bottom, the harder gravity pulls it along the rail in exactly the same proportion. Double the starting distance and you double every distance it travels in the same time. This timing property is called tautochronism.</p>
+<p>The circular bowl has radius 4R. It matches the curvature of the chalk line at the bottom. Farther up the two shapes part company.</p>
+<h3>A pair of useful surprises</h3>
+<p>In still air the first trip down the chalk line takes a quarter of a period. The next six crossings take three whole periods. The point gate therefore trips the shutter after thirteen quarter periods.</p>
+<p>A wider catch trips just before the centre. The short run is slower there, so it loses more time. If the marble keeps all its energy, the first and seventh trips approach the same edge at the same speed. Start the walk on the first punch and the early triggers cancel.</p>
+<p>The draught is a simplified resistance proportional to velocity. A point gate still works for every starting mark together. With both resistance and a wide catch the marble arrives at the last punch more slowly than at the first. Waiting no longer cancels the difference exactly.</p>
+<h3>Inside the model</h3>
+<p>The marble is a solid sphere rolling without slipping. At a slope angle θ the acceleration along the rail is −5g sin(θ) / 7, with g = 9.81 m/s². On draughty days there’s an additional acceleration of −0.20 times the velocity per second. The counter takes no energy. The leather catch senses the centre 12 mm short of the bottom on each approach.</p>
+<p>The counter follows separate trials, one marble at a time. The clock above the rail measures the walk. The slider measures from release. Times on the ribbons are early or late relative to the flash. The walking figure, clock hands and lamp illustrate the timing. Only the marble and shutter determine the numbers.</p>
+<p>The book works offline. It requests no camera access and records nothing about you. The arrows save pictures to your device. Reloading starts a fresh set of tickets.</p></div></details>
+<footer>Stillpoint &nbsp; ✦ &nbsp; Room for One More</footer></main>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+// Book XX. The live illustration and the two contact strips use one atlas.
+const W=1280,H=960,U=T,$=id=>document.getElementById(id)
+const ink='#142740',blue='#244574',deeps='#102744',berry='#8e293a',tomato='#ed4835',poppy='#ff6441',sand='#fff0c9',peach='#ffbc85',yellow='#ffcf55',malt='#b76239',ocean='#146780',wave='#139599',green='#177575',mint='#95deca',aqua='#c4f0d4',light='#fff7de',cedar='#77383b'
+const lens=(x,y,r)=>{halo(x,y,r*3,'#ffdf8252');star(x,y,r,light);dot(x,y,r*.09,white)}
+const clipBox=(x,y,w,h,f,r=0)=>{C.save();tile(x,y,w,h,r,null);C.clip();f();C.restore()}
+function brass(x,r){return hgrad(x,x+r,cedar,gold,ivory,malt,berry)}
+function wheel(x,y,r,n=12){
+ group(x,y,()=>{
+  dot(0,0,45,ink,ink,9)
+  for(let i=0;i<n;i++)group(0,0,()=>{
+   rule(0,0,0,43,gold,5)
+   rule(0,23,0,40,white,2)
+  },1,i*U/n)
+  dot(0,0,44,null,tomato,6)
+  dot(0,0,38,null,ivory,2)
+  dot(0,0,13,malt,ink,4)
+  dot(0,0,6,ivory)
+ },r/49)
+}
+// h is the horizontal component of the turning head, 0 for face-on.
+// Each turn runs through 51 poses twice. Negative headings mirror the art.
+function nell(h){
+ const H=ink
+ const nose=64*h
+ const head=h*15
+ const sway=9*h
+ const cheek=44*h
+ const scarf='#e84339',skin='#fcb27d'
+ // Shoulders and bobbed hair
+ path('M-109 318Q-105 250 -37 211H35Q98 243 110 318Z',yellow,H,8)
+ path('M-93 326L-76 255Q-21 225 73 260L98 325Z',gold)
+ oval(head-5*h,164,86-9*h,89,ink,H,6)
+ for(let i=-2;i<=2;i++)oval(i*33-19*h,208+4*cos(i*3),24,26,H)
+ group(head,0,()=>{
+  oval(0,164,76-9*h,78,skin,H,7)
+  path('M-76 158Q-81 74 -3 71Q83 79 69 138Q3 148 -32 117Q-42 144 -76 158Z',ink)
+  oval(-57+22*h,181,17,19,skin,H,5)
+  if(h<.2)oval(57,181,17,19,skin,H,5)
+  for(let s of [-1,1]){
+   if(s===1&&h>.72)continue
+   const u=nose*.67+s*(29-14*h),y=164+2*s*h
+   oval(u+s*6,y+26,15,9,'#ef8066')
+   path('M'+(u-9)+' '+(y-17)+'q9 -6 17 0',null,ink,4)
+   dot(u,y,6,ink);dot(u+2,y-2,1.8,light)
+  }
+  const N=nose
+  path('M'+(N-3)+' 174l'+(5+12*h)+' 11l-15 2',skin,ink,4)
+  path('M'+(cheek-15)+' 204q14 10 28 -2',null,H,5)
+  // Round cap and a long scarlet peak
+  path('M-89 114Q-112 19 -12 16Q83 10 87 108Z',tomato,ink,8)
+  path('M-57 87Q-40 15 17 26Q-18 47 -23 91Z',poppy)
+  dot(sway,16,11,yellow,ink,5)
+  path('M-90 100Q-32 85 85 94L87 113Q14 111 -89 123Z',berry,ink,6)
+  group(h*4-7,0,()=>{
+   const w=101-31*h,X=27*h
+   oval(X,111,w,13,poppy,H,6)
+   path('M'+(X-w+8)+' 109q'+(w-8)+' -15 '+(2*w-16)+' 0',null,peach,4)
+  })
+  dot(43*h,77,15,yellow,H,4);star(43*h,77,12,berry,1)
+ })
+ path('M-82 243Q-24 219 34 229L83 247L63 269L-76 262Z',scarf,H,6)
+ path('M-51 251L-73 296L-38 286L-25 254Z',tomato,H,5)
+ dot(-44,248,16,poppy,H,5)
+ rule(13,271,14,309,ink,4)
+ dot(31,284,7,ivory,ink,3);dot(31,304,7,ivory,ink,3)
+ // Straight contrasting hem defines the exact width, even in a turn.
+ box(-128,311,256,9,yellow)
+}
+
+function gull(x,y,k,a){
+ group(x,y,()=>{
+  path('M-38 -6Q-19 -15 -1 -1Q19 -17 39 -9Q17 -8 0 7Q-19 -7 -38 -6',light,ink,1.8)
+ },k,a)
+}
+function pierLight(x,y,k){
+ group(x,y,()=>{
+  path('M-78 19Q-61 -12 -31 -7Q-9 -35 57 0L78 19Z',ink)
+  poly([-24,0,-12,-107,12,-107,24,0],white,ink,4)
+  for(let i=0;i<3;i++)poly([-22+3*i,-10-i*33,-20+3*i,-26-33*i,17-3*i,-38-33*i,19-3*i,-23-33*i],tomato)
+  for(let j=0;j<3;j++)tile(-4,-88+j*35,8,12,2,ink)
+  tile(-16,-136,32,32,1,yellow,ink,5)
+  rule(-21,-107,21,-107,ink,7)
+  poly([-26,-137,0,-159,26,-137],tomato,ink,4)
+  rule(0,-157,0,-171,ink,4)
+  lens(0,-121,23)
+ },k)
+}
+
+// One ordinary photograph, taken by the man who sold the tickets.
+function skipper(){
+ const skin='#c57557',hair='#351f33'
+ path('M-63 71Q-176 140 -131 336H155Q182 134 56 58Z',pine,ink,7)
+ for(let j=0;j<6;j++)path('M-123 '+(158+j*25)+'q111 -24 239 9',null,mint,7)
+ dot(-54,-32,88,hair,ink,7)
+ dot(-122,-17,49,hair,ink,6)
+ for(let j=0;j<5;j++)dot(-116-5*j,28-j*19,29,hair)
+ path('M-74 -35Q-42 -114 63 -80Q93 -49 88 -6L104 19L87 23Q81 96 28 98L4 124L-64 79Z',skin,ink,7)
+ path('M-97 19Q-141 -77 -69 -123Q36 -174 101 -54Q43 -40 -5 -66Q-15 -20 -69 9Z',hair,ink,6)
+ for(let j=0;j<4;j++)path('M'+(-89+25*j)+' -85q-25 17 -27 63',null,berry,5)
+ path('M-115 -78L-159 -146L-71 -120Q-6 -164 96 -66Q-26 -122 -115 -78',tomato,ink,6)
+ for(let j=0;j<6;j++)star(-111+30*j,-105+6*sin(j*1.52),9,yellow)
+ dot(-54,20,22,skin,ink,4);dot(-60,40,12,brass(-72,24),ink,3)
+ star(-61,65,20,ivory)
+ for(let x of [4,65]){
+  path('M'+(x-11)+' -14q12 -9 22 -1',null,ink,4)
+  dot(x+5,7,7,ink);dot(x+7,5,2,sand)
+ }
+ oval(8,39,19,10,berry)
+ path('M29 56Q50 73 70 50',null,ink,5)
+ path('M-63 79L-103 103Q-41 180 60 132L39 100Q-9 119 -63 79Z',tomato,ink,6)
+ path('M-88 116Q-51 182 -68 208L-42 187L-9 203L-19 140Z',poppy,ink,5)
+ // Ship's wheel
+ group(44,268,()=>{
+  for(let j=0;j<10;j++)group(0,0,()=>{
+   rule(0,0,0,-128,ink,15);rule(0,0,0,-128,malt,8)
+   tile(-10,-149,20,40,8,brass(-10,20),ink,4)
+  },1,j*U/10+.31)
+  dot(0,0,109,null,ink,30);dot(0,0,109,null,malt,19)
+  dot(0,0,109,null,gold,3)
+  dot(0,0,31,gild(-28,38),ink,5);dot(0,0,13,ink)
+ })
+ path('M-102 173Q-164 266 -50 283L-36 222Q-69 221 -69 171',green,ink,6)
+ for(let s of [-1,1])group(44+s*103,230,()=>{
+  path('M-21 -14Q-12 -43 11 -24Q33 -7 15 15Q-14 38 -21 -14Z',skin,ink,5)
+  path('M-15 -7L9 -1M-16 5L7 10',null,ink,3)
+ })
+}
+function knit(x,y,s,a,fill){
+ group(x,y,()=>{
+  path('M-68 5Q-82 -65 -10 -62Q47 -64 56 4Z',fill,ink,6)
+  dot(-14,-63,9,yellow,ink,4)
+  oval(16,4,88,13,fill,ink,6)
+  dot(27,-23,12,yellow,ink,3);star(27,-23,8,berry)
+ },s,a)
+}
+
+// All interior lengths in metres, ribbon measured along the track of the centre.
+// d²s/dt² = -g dz/ds / (1 + I / mr²) - 2 b ds/dt.
+const Seven=(()=>{
+ const g=9.81,mu=7/5,target=8,allowance=.003,marks=[.16,.40,.65,.9]
+ const labels=['Pearl','Persimmon','Peacock','Rose']
+ const low=2500,high=3300
+ const {sqrt,sin,cos,asin,atan2,abs,exp,PI}=Math
+ const nominal=n=>g/mu*(target/(PI*(n?12:13)))**2
+ const jobs=[
+  {name:'The first sitting',b:0,gate:0},
+  {name:'A leather catch',b:0,gate:.012},
+  {name:'A draught',b:.1,gate:0},
+  {name:'Both together',b:.1,gate:.012}
+ ]
+ function plan(r,ring,j,wait){
+  const R=r/10000,D=4*R,w=sqrt(g/(mu*D))
+  const {b,gate}=jobs[j]
+  return {r,R,D,w,b,gate,ring,j,wait}
+ }
+ function point(q,s){
+  const {R,D}=q
+  if(q.ring)return [D*sin(s/D),D*(1-cos(s/D)),s/D]
+  const a=2*asin(s/D)
+  return [R*(a+sin(a)),R*(1-cos(a)),a/2]
+ }
+ function chalk(q,a){
+  return {axle:[q.R*a,q.R],tip:[q.R*(a+sin(a)),q.R*(1-cos(a))],spin:a}
+ }
+ function wheel(q,A){
+  const {w,b,gate}=q,L=sqrt(w*w-b*b)
+  const pos=t=>A*exp(-b*t)*(cos(L*t)+b/L*sin(L*t))
+  const vel=t=>-A*w*w/L*exp(-b*t)*sin(L*t)
+  const times=[]
+  for(let i=0;i<7;i++){
+   let t=(i*PI+atan2(L,-b))/L
+   if(gate){
+    const side=i%2?-1:1
+    let lo=i*PI/L,hi=t
+    if(side*pos(lo)<=gate)throw Error('Missed arm')
+    for(let k=0;k<37;k++){
+     const m=(lo+hi)*.5
+     if(side*pos(m)>gate)lo=m
+     else hi=m
+    }
+    t=(lo+hi)*.5
+   }
+   times.push(t)
+  }
+  return {times,pos,vel}
+ }
+ const dt=1/256
+ function circle(q,A,keep){
+  const {b,gate,D}=q
+  const acc=(s,v)=>-g/mu*sin(s/D)-2*b*v
+  const times=[],ss=keep?[A]:null,vs=keep?[0]:null
+  let s=A,v=0
+  for(let i=0;i<256*11;i++){
+   let k1=acc(s,v),x2=v+dt*k1/2,k2=acc(s+dt*v/2,x2)
+   let x3=v+dt*k2/2,k3=acc(s+dt*x2/2,x3)
+   let x4=v+dt*k3,k4=acc(s+dt*x3,x4)
+   let S=s+dt*(v+2*x2+2*x3+x4)/6
+   let V=v+dt*(k1+2*k2+2*k3+k4)/6
+   const sign=times.length%2?-1:1
+   if(times.length<7&&sign*s>gate&&sign*S<=gate){
+    let f=(s-sign*gate)/(s-S)
+    for(let k=0;k<3;k++)f-=(hermite(s,S,v,V,f)-sign*gate)/(S-s)
+    times.push((i+f)*dt)
+    if(!keep&&times.length===7)break
+   }
+   s=S;v=V
+   if(keep){ss.push(s);vs.push(v)}
+  }
+  if(times.length!==7)throw Error('Missing passage')
+  function sample(t,deriv){
+   let i=Math.min(256*11-1,Math.floor(t/dt))
+   if(deriv)return (hermite(ss[i],ss[i+1],vs[i],vs[i+1],t/dt-i+1e-5)-hermite(ss[i],ss[i+1],vs[i],vs[i+1],t/dt-i-1e-5))/(2e-5*dt)
+   return hermite(ss[i],ss[i+1],vs[i],vs[i+1],t/dt-i)
+  }
+  return {times,pos:t=>sample(t,false),vel:t=>sample(t,true)}
+ }
+ function hermite(x,y,v,u,f){
+  return x+f*(dt*v+f*(3*(y-x)-dt*(2*v+u)+f*(2*(x-y)+dt*(v+u))))
+ }
+ function rolling(q,A,keep=true){
+  const ride=q.ring?circle(q,A,keep):wheel(q,A)
+  const start=q.wait?ride.times[0]:0,end=ride.times[6]
+  const delay=end-start,error=delay-target
+  return {...ride,A,start,end,delay,error,good:abs(error)<=allowance}
+ }
+ function run(q,keep=true){
+  const paths=marks.map(A=>rolling(q,A,keep))
+  const deltas=paths.map(r=>r.error)
+  const span=Math.max(...deltas)-Math.min(...deltas)
+  const worst=Math.max(...deltas.map(abs))
+  return {q,paths,worst,span,win:worst<=allowance}
+ }
+ return {g,mu,target,allowance,marks,labels,low,high,nominal,jobs,plan,point,chalk,wheel,rolling,run}
+})()
+if(typeof module!=='undefined')module.exports=Seven
+
+const stock=[[{"ring":false,"wait":false,"rows":[285767,284224,282682,281140,279598,278057,276516,274975,273434,271894,270354,268814,267275,265736,264197,262659,261121,259583,258046,256509,254972,253435,251899,250363,248827,247292,245757,244222,242688,241154,239620,238086,236553,235020,233488,231955,230423,228891,227360,225829,224298,222768,221237,219708,218178,216649,215120,213591,212063,210535,209007,207479,205952,204425,202899,201372,199846,198321,196795,195270,193745,192221,190696,189173,187649,186126,184603,183080,181557,180035,178513,176992,175471,173950,172429,170909,169389,167869,166349,164830,163311,161793,160274,158756,157239,155721,154204,152687,151171,149655,148139,146623,145108,143593,142078,140563,139049,137535,136022,134508,132995,131482,129970,128458,126946,125434,123923,122412,120901,119391,117881,116371,114862,113352,111843,110335,108826,107318,105810,104303,102795,101289,99782,98275,96769,95264,93758,92253,90748,89243,87739,86235,84731,83227,81724,80221,78719,77216,75714,74212,72711,71210,69709,68208,66708,65207,63708,62208,60709,59210,57711,56213,54715,53217,51719,50222,48725,47228,45732,44236,42740,41244,39749,38254,36759,35265,33771,32277,30783,29290,27797,26304,24811,23319,21827,20335,18844,17353,15862,14372,12881,11391,9902,8412,6923,5434,3946,2457,969,519,2006,3493,4980,6467,7953,9439,10925,12411,13896,15381,16866,18350,19835,21319,22802,24286,25769,27251,28734,30216,31698,33180,34661,36143,37624,39104,40585,42065,43544,45024,46503,47982,49461,50939,52418,53896,55373,56851,58328,59804,61281,62757,64233,65709,67185,68660,70135,71609,73084,74558,76032,77505,78979,80452,81925,83397,84869,86341,87813,89284,90756,92227,93697,95168,96638,98108,99577,101046,102515,103984,105453,106921,108389,109857,111324,112791,114258,115725,117191,118657,120123,121589,123054,124519,125984,127449,128913,130377,131841,133304,134767,136230,137693,139155,140618,142080,143541,145003,146464,147925,149385,150845,152306,153765,155225,156684,158143,159602,161060,162519,163977,165434,166892,168349,169806,171263,172719,174175,175631,177087,178542,179997,181452,182907,184361,185815,187269,188723,190176,191629,193082,194534,195987,197439,198890,200342,201793,203244,204695,206145,207596,209046,210495,211945,213394,214843,216292,217740,219188,220636,222084,223531,224979,226425,227872,229319,230765,232211,233656,235102,236547,237992,239436,240881,242325,243769,245212,246656,248099,249542,250984,252427,253869,255311,256752,258193,259635,261075,262516,263956,265396,266836,268276,269715,271154,272593,274032,275470,276908,278346,279784,281221,282658,284095,285531,286968,288404,289840,291275,292711,294146,295581,297015,298450,299884,301317,302751,304184,305618,307050,308483,309915,311348,312779,314211,315642,317074,318504,319935,321366,322796,324226,325655,327085,328514,329943,331371,332800,334228,335656,337084,338511,339938,341365,342792,344219,345645,347071,348497,349922,351347,352772,354197,355622,357046,358470,359894,361317,362741,364164,365587,367009,368432,369854,371276,372697,374119,375540,376961,378381,379802,381222,382642,384062,385481,386900,388319,389738,391157,392575,393993,395411,396828,398245,399663,401079,402496,403912,405328,406744,408160,409575,410990,412405,413820,415235,416649,418063,419476,420890,422303,423716,425129,426542,427954,429366,430778,432189,433601,435012,436423,437833,439244,440654,442064,443474,444883,446292,447701,449110,450519,451927,453335,454743,456150,457558,458965,460372,461779,463185,464591,465997,467403,468808,470214,471619,473023,474428,475832,477236,478640,480044,481447,482850,484253,485656,487059,488461,489863,491265,492666,494067,495469,496869,498270,499670,501071,502471,503870,505270,506669,508068,509467,510865,512264,513662,515060,516457,517855,519252,520649,522045,523442,524838,526234,527630,529026,530421,531816,533211,534606,536000,537394,538788,540182,541575,542969,544362,545755,547147,548540,549932,551324,552715,554107,555498,556889,558280,559670,561061,562451,563841,565231,566620,568009,569398,570787,572176,573564,574952,576340,577727,579115,580502,581889,583276,584662,586049,587435,588821,590206,591592,592977,594362,595746,597131,598515,599899,601283,602667,604050,605433,606816,608199,609582,610964,612346,613728,615109,616491,617872,619253,620634,622014,623394,624775,626154,627534,628913,630293,631672,633050,634429,635807,637185,638563,639941,641318,642695,644072,645449,646826,648202,649578,650954,652330,653705,655080,656456,657830,659205,660579,661953,663327,664701,666075,667448,668821,670194,671566,672939,674311,675683,677055,678426,679798,681169,682540,683910,685281,686651,688021,689391,690760,692130,693499,694868,696237,697605,698973,700341,701709,703077,704444,705812,707179,708545,709912,711278,712645,714011,715376,716742,718107,719472,720837,722202,723566,724930,726294,727658,729022,730385,731748,733111,734474,735837,737199,738561,739923,741285,742646,744007,745368,746729,748090,749450,750810,752170,753530,754890,756249,757608,758967,760326,761684,763043,764401,765759,767116,768474,769831,771188,772545,773901,775258,776614,777970,779326,780681,782037,783392,784747,786101,787456,788810,790164,791518,792872,794225,795579,796932,798285,799637,800990,802342,803694,805046,806397,807749,809100,810451,811802,813152,814503,815853,817203,818553,819902,821251,822601,823949,825298,826647,827995,829343,830691,832039,833386,834733,836080,837427,838774,840120,841467,842813,844159,845504,846850,848195,849540,850885,852229,853574,854918,856262,857606,858949,860293,861636,862979],"best":2689,"wins":[2687,2688,2689,2690]},{"ring":false,"wait":true,"rows":[879170,877746,876322,874898,873475,872052,870630,869207,867785,866364,864942,863521,862100,860680,859259,857839,856419,855000,853581,852162,850743,849325,847907,846489,845071,843654,842237,840820,839404,837988,836572,835157,833741,832326,830912,829497,828083,826669,825255,823842,822429,821016,819604,818192,816780,815368,813957,812546,811135,809724,808314,806904,805494,804085,802676,801267,799858,798450,797042,795634,794226,792819,791412,790005,788599,787193,785787,784381,782976,781571,780166,778762,777358,775954,774550,773147,771743,770341,768938,767536,766134,764732,763330,761929,760528,759127,757727,756327,754927,753527,752128,750729,749330,747932,746533,745135,743738,742340,740943,739546,738149,736753,735357,733961,732566,731170,729775,728380,726986,725592,724198,722804,721411,720017,718625,717232,715840,714447,713056,711664,710273,708882,707491,706100,704710,703320,701931,700541,699152,697763,696374,694986,693598,692210,690822,689435,688048,686661,685275,683888,682502,681117,679731,678346,676961,675576,674192,672807,671424,670040,668656,667273,665890,664508,663125,661743,660362,658980,657599,656218,654837,653456,652076,650696,649316,647937,646557,645178,643800,642421,641043,639665,638287,636910,635533,634156,632779,631403,630027,628651,627275,625900,624525,623150,621775,620401,619027,617653,616279,614906,613533,612160,610787,609415,608043,606671,605300,603928,602557,601187,599816,598446,597076,595706,594336,592967,591598,590229,588861,587493,586125,584757,583389,582022,580655,579288,577922,576556,575190,573824,572459,571093,569728,568364,566999,565635,564271,562907,561544,560180,558817,557455,556092,554730,553368,552006,550645,549284,547923,546562,545201,543841,542481,541121,539762,538403,537044,535685,534326,532968,531610,530252,528895,527538,526181,524824,523467,522111,520755,519399,518044,516688,515333,513978,512624,511270,509915,508562,507208,505855,504502,503149,501796,500444,499092,497740,496388,495037,493686,492335,490984,489634,488283,486933,485584,484234,482885,481536,480187,478839,477491,476143,474795,473447,472100,470753,469406,468060,466713,465367,464022,462676,461331,459985,458641,457296,455952,454607,453264,451920,450576,449233,447890,446548,445205,443863,442521,441179,439838,438496,437155,435814,434474,433133,431793,430454,429114,427775,426435,425096,423758,422419,421081,419743,418405,417068,415731,414394,413057,411720,410384,409048,407712,406376,405041,403706,402371,401036,399702,398368,397034,395700,394367,393033,391700,390367,389035,387702,386370,385039,383707,382375,381044,379713,378383,377052,375722,374392,373062,371733,370403,369074,367745,366417,365088,363760,362432,361105,359777,358450,357123,355796,354470,353143,351817,350491,349166,347840,346515,345190,343866,342541,341217,339893,338569,337245,335922,334599,333276,331953,330631,329309,327987,326665,325344,324022,322701,321380,320060,318740,317419,316099,314780,313460,312141,310822,309503,308185,306866,305548,304230,302913,301595,300278,298961,297644,296328,295012,293695,292380,291064,289749,288433,287118,285804,284489,283175,281861,280547,279233,277920,276607,275294,273981,272669,271356,270044,268732,267421,266109,264798,263487,262177,260866,259556,258246,256936,255626,254317,253008,251699,250390,249082,247773,246465,245158,243850,242542,241235,239928,238622,237315,236009,234703,233397,232091,230786,229481,228176,226871,225566,224262,222958,221654,220350,219047,217744,216441,215138,213835,212533,211231,209929,208627,207326,206024,204723,203422,202122,200821,199521,198221,196921,195622,194323,193024,191725,190426,189127,187829,186531,185233,183936,182638,181341,180044,178748,177451,176155,174859,173563,172267,170972,169676,168381,167087,165792,164498,163204,161910,160616,159322,158029,156736,155443,154150,152858,151566,150274,148982,147690,146399,145108,143817,142526,141235,139945,138655,137365,136075,134786,133497,132208,130919,129630,128342,127053,125765,124478,123190,121903,120615,119328,118042,116755,115469,114183,112897,111611,110326,109040,107755,106470,105186,103901,102617,101333,100049,98766,97482,96199,94916,93633,92351,91068,89786,88504,87223,85941,84660,83379,82098,80817,79537,78256,76976,75696,74417,73137,71858,70579,69300,68021,66743,65465,64187,62909,61631,60354,59077,57800,56523,55246,53970,52694,51418,50142,48867,47591,46316,45041,43767,42492,41218,39944,38670,37396,36122,34849,33576,32303,31030,29758,28486,27214,25942,24670,23399,22127,20856,19585,18315,17044,15774,14504,13234,11964,10695,9426,8157,6888,5619,4351,3082,1814,547,721,1989,3256,4523,5790,7056,8323,9589,10855,12121,13386,14652,15917,17182,18447,19712,20976,22240,23504,24768,26032,27295,28559,29822,31084,32347,33610,34872,36134,37396,38657,39919,41180,42441,43702,44963,46223,47483,48744,50003,51263,52523,53782,55041,56300,57559,58817,60075,61333,62591,63849,65107,66364,67621,68878,70135,71391,72648,73904,75160,76415,77671,78926,80182,81437,82691,83946,85200,86455,87709,88962,90216,91469,92723,93976,95229,96481,97734,98986,100238,101490,102741,103993,105244,106495,107746,108997,110247,111498,112748,113998,115248,116497,117747,118996,120245,121494,122742,123991,125239,126487,127735,128982,130230,131477,132724,133971,135218,136464,137710,138956,140202,141448,142694,143939,145184,146429,147674,148918,150163,151407,152651,153895,155139,156382,157625,158868,160111,161354,162596,163839,165081,166323,167564,168806,170047,171289,172530,173770,175011,176251,177492,178732,179972,181211],"best":3155,"wins":[3154,3155,3156,3157]},{"ring":true,"wait":false,"rows":[273406,271871,270336,268801,267267,265733,264199,262666,261133,259600,258067,256535,255003,253471,251940,250409,248878,247348,245817,244288,242758,241229,239700,238171,236643,235115,233587,232059,230532,229005,227479,225952,224426,222900,221375,219850,218325,216801,215276,213752,212229,210705,209182,207659,206137,204615,203093,201571,200050,198529,197008,195488,193968,192448,193039,194318,195598,196877,198156,199435,200714,201993,203272,204551,205830,207109,208388,209667,210945,212224,213503,214782,216060,217339,218617,219896,221174,222453,223731,225009,226288,227566,228844,230122,231400,232679,233957,235235,236513,237790,239068,240346,241624,242902,244179,245457,246735,248012,249290,250567,251845,253122,254399,255677,256954,258231,259508,260785,262062,263339,264616,265893,267170,268447,269724,271001,272277,273554,274831,276107,277384,278660,279936,281213,282489,283765,285041,286318,287594,288870,290146,291422,292698,293973,295249,296525,297801,299076,300352,301627,302903,304178,305454,306729,308004,309279,310554,311830,313105,314380,315654,316929,318204,319479,320754,322028,323303,324577,325852,327126,328401,329675,330949,332224,333498,334772,336046,337320,338594,339868,341141,342415,343689,344963,346236,347510,348783,350057,351330,352603,353876,355150,356423,357696,358969,360242,361514,362787,364060,365333,366605,367878,369150,370423,371695,372967,374240,375512,376784,378056,379328,380600,381872,383144,384415,385687,386959,388230,389502,390773,392045,393316,394587,395858,397130,398401,399672,400942,402213,403484,404755,406025,407296,408567,409837,411107,412378,413648,414918,416188,417458,418728,419998,421268,422538,423808,425077,426347,427616,428886,430155,431425,432694,433963,435232,436501,437770,439039,440308,441577,442845,444114,445383,446651,447919,449188,450456,451724,452992,454260,455528,456796,458064,459332,460600,461867,463135,464402,465670,466937,468205,469472,470739,472006,473273,474540,475807,477073,478340,479607,480873,482140,483406,484673,485939,487205,488471,489737,491003,492269,493535,494801,496066,497332,498597,499863,501128,502393,503659,504924,506189,507454,508719,509984,511248,512513,513778,515042,516307,517571,518835,520099,521364,522628,523892,525156,526419,527683,528947,530210,531474,532737,534001,535264,536527,537790,539054,540317,541579,542842,544105,545368,546630,547893,549155,550418,551680,552942,554204,555466,556728,557990,559252,560513,561775,563037,564298,565559,566821,568082,569343,570604,571865,573126,574387,575648,576908,578169,579429,580690,581950,583210,584471,585731,586991,588251,589510,590770,592030,593289,594549,595808,597068,598327,599586,600845,602104,603363,604622,605881,607140,608398,609657,610915,612173,613432,614690,615948,617206,618464,619722,620979,622237,623495,624752,626010,627267,628524,629781,631038,632295,633552,634809,636066,637323,638579,639836,641092,642348,643604,644861,646117,647373,648628,649884,651140,652396,653651,654907,656162,657417,658672,659927,661182,662437,663692,664947,666202,667456,668711,669965,671219,672473,673728,674982,676236,677489,678743,679997,681250,682504,683757,685011,686264,687517,688770,690023,691276,692529,693782,695034,696287,697539,698791,700044,701296,702548,703800,705052,706304,707555,708807,710059,711310,712561,713813,715064,716315,717566,718817,720068,721318,722569,723820,725070,726320,727571,728821,730071,731321,732571,733821,735070,736320,737570,738819,740068,741318,742567,743816,745065,746314,747563,748811,750060,751308,752557,753805,755053,756302,757550,758798,760046,761293,762541,763789,765036,766284,767531,768778,770025,771272,772519,773766,775013,776260,777506,778753,779999,781245,782491,783738,784984,786229,787475,788721,789967,791212,792458,793703,794948,796193,797439,798683,799928,801173,802418,803662,804907,806151,807396,808640,809884,811128,812372,813616,814860,816103,817347,818590,819834,821077,822320,823563,824806,826049,827292,828534,829777,831020,832262,833504,834746,835989,837231,838472,839714,840956,842198,843439,844681,845922,847163,848404,849645,850886,852127,853368,854609,855849,857090,858330,859570,860811,862051,863291,864531,865770,867010,868250,869489,870729,871968,873207,874446,875685,876924,878163,879402,880640,881879,883117,884355,885594,886832,888070,889308,890546,891783,893021,894259,895496,896733,897971,899208,900445,901682,902919,904155,905392,906629,907865,909101,910338,911574,912810,914046,915282,916517,917753,918989,920224,921460,922695,923930,925165,926400,927635,928870,930104,931339,932573,933808,935042,936276,937510,938744,939978,941212,942446,943679,944913,946146,947379,948612,949846,951079,952311,953544,954777,956009,957242,958474,959707,960939,962171,963403,964635,965866,967098,968330,969561,970792,972024,973255,974486,975717,976948,978179,979409,980640,981870,983101,984331,985561,986791,988021,989251,990481,991710,992940,994169,995399,996628,997857,999086,1000315,1001544,1002773,1004001,1005230,1006458,1007686,1008915,1010143,1011371,1012599,1013827,1015054,1016282,1017509,1018737,1019964,1021191,1022419,1023646,1024872,1026099,1027326,1028553,1029779,1031005,1032232,1033458,1034684,1035910,1037136,1038362,1039587,1040813,1042038,1043264,1044489,1045714,1046939,1048164,1049389,1050614,1051838,1053063,1054287,1055512,1056736,1057960,1059184,1060408,1061632,1062856,1064079,1065303,1066526,1067750,1068973,1070196,1071419,1072642,1073865,1075087,1076310,1077532,1078755,1079977,1081199,1082421,1083643,1084865,1086087,1087309,1088530,1089752,1090973,1092194,1093415,1094636,1095857,1097078,1098299,1099519,1100740,1101960,1103181,1104401,1105621,1106841,1108061,1109281,1110500,1111720,1112940,1114159,1115378,1116597,1117816,1119035,1120254,1121473,1122692,1123910,1125129,1126347,1127565],"best":2553,"wins":[]},{"ring":true,"wait":true,"rows":[867760,866342,864926,863509,862093,860677,859261,857845,856430,855015,853600,852186,850772,849358,847944,846531,845118,843705,842293,840881,839469,838057,836646,835235,833824,832413,831003,829593,828183,826774,825365,823956,822547,821139,819731,818323,816915,815508,814101,812694,811288,809882,808476,807070,805665,804260,802855,801450,800046,798642,797238,795835,794432,793029,791626,790224,788822,787420,786018,784617,783216,781815,780415,779014,777614,776215,774815,773416,772017,770618,769220,767822,766424,765027,763629,762232,760835,759439,758043,756647,755251,753856,752460,751066,749671,748276,746882,745489,744095,742702,741309,739916,738523,737131,735739,734347,732956,731565,730174,728783,727392,726002,724612,723223,721833,720444,719055,717667,716279,714890,713503,712115,710728,709341,707954,706568,705181,703795,702410,701024,699639,698254,696869,695485,694101,692717,691333,689950,688567,687184,685801,684419,683037,681655,680273,678892,677511,676130,674750,673369,671989,670609,669230,667851,666472,665093,663714,662336,660958,659581,658203,656826,655449,654072,652696,651319,649944,648568,647192,645817,644442,643068,641693,640319,638945,637572,636198,634825,633452,632079,630707,629335,627963,626591,625220,623849,622478,621107,619737,618367,616997,615627,614258,612889,611520,610151,608783,607415,606047,604679,603312,601945,600578,599211,597845,596479,595113,593747,592382,591017,589652,588288,586923,585559,584195,582831,581468,580105,578742,577379,576017,574655,573293,571931,570570,569209,567848,566487,565127,563767,562407,561047,559688,558328,556969,555611,554252,552894,551536,550178,548821,547464,546107,544750,543393,542037,540681,539325,537970,536615,535260,533905,532550,531196,529842,528488,527134,525781,524428,523075,521723,520370,519018,517666,516315,514963,513612,512261,510910,509560,508210,506860,505510,504161,502811,501462,500114,498765,497417,496069,494721,493374,492026,490679,489332,487986,486639,485293,483947,482602,481256,479911,478566,477222,475877,474533,473189,471845,470502,469158,467815,466473,465130,463788,462446,461104,459762,458421,457080,455739,454398,453058,451717,450377,449038,447698,446359,445020,443681,442343,441004,439666,438328,436991,435653,434316,432979,431643,430306,428970,427634,426298,424963,423628,422293,420958,419623,418289,416955,415621,414287,412954,411621,410288,408955,407622,406290,404958,403626,402295,400963,399632,398301,396971,395640,394310,392980,391651,390321,388992,387663,386334,385005,383677,382349,381021,379693,378366,377039,375712,374385,373059,371732,370406,369080,367755,366429,365104,363779,362455,361130,359806,358482,357158,355835,354511,353188,351865,350543,349220,347898,346576,345254,343933,342612,341291,339970,338649,337329,336009,334689,333369,332050,330730,329411,328092,326774,325455,324137,322819,321502,320184,318867,317550,316233,314917,313600,312284,310968,309653,308337,307022,305707,304392,303078,301763,300449,299135,297822,296508,295195,293882,292569,291256,289944,288632,287320,286008,284697,283386,282075,280764,279453,278143,276833,275523,274213,272904,271594,270285,268977,267668,266360,265051,263744,262436,261128,259821,258514,257207,255900,254594,253288,251982,250676,249371,248065,246760,245455,244151,242846,241542,240238,238934,237631,236327,235024,233721,232418,231116,229814,228512,227210,225908,224607,223305,222004,220704,219403,218103,216803,215503,214203,212904,211604,210305,209006,207708,206409,205111,203813,202515,201218,199921,198623,197327,196030,194733,193437,192141,190845,189550,188254,186959,185664,184369,183075,181780,180486,179192,177898,176605,175312,174019,172726,171433,170141,168848,167556,166265,164973,163682,162390,161099,159809,158518,157228,155938,154648,153358,152069,150779,149490,148201,146913,145624,144336,143048,141760,140472,139185,137898,136611,135324,134497,135645,136793,137941,139089,140237,141385,142532,143680,144827,145975,147122,148269,149416,150563,151710,152857,154004,155151,156297,157444,158590,159736,160882,162029,163175,164321,165466,166612,167758,168903,170049,171194,172340,173485,174630,175775,176920,178065,179210,180354,181499,182644,183788,184932,186077,187221,188365,189509,190653,191796,192940,194084,195227,196371,197514,198657,199800,200944,202087,203229,204372,205515,206658,207800,208942,210085,211227,212369,213511,214653,215795,216937,218079,219220,220362,221503,222645,223786,224927,226068,227209,228350,229491,230632,231772,232913,234053,235193,236334,237474,238614,239754,240894,242034,243173,244313,245452,246592,247731,248870,250009,251149,252288,253426,254565,255704,256842,257981,259119,260258,261396,262534,263672,264810,265948,267086,268223,269361,270498,271636,272773,273910,275047,276184,277321,278458,279595,280731,281868,283005,284141,285277,286413,287549,288685,289821,290957,292093,293228,294364,295499,296635,297770,298905,300040,301175,302310,303445,304580,305714,306849,307983,309117,310252,311386,312520,313654,314788,315921,317055,318189,319322,320455,321589,322722,323855,324988,326121,327254,328386,329519,330651,331784,332916,334048,335181,336313,337445,338577,339708,340840,341972,343103,344234,345366,346497,347628,348759,349890,351021,352152,353282,354413,355543,356674,357804,358934,360064,361194,362324,363454,364583,365713,366842,367972,369101,370230,371359,372489,373617,374746,375875,377004,378132,379261,380389,381517,382645,383773,384901,386029,387157,388285,389412,390540,391667,392795,393922,395049,396176,397303,398430,399556,400683,401810,402936,404062,405189,406315,407441,408567,409693,410819,411944,413070,414195,415321,416446,417571,418696,419821,420946,422071,423196,424320,425445],"best":3044,"wins":[]}],[{"ring":false,"wait":false,"rows":[314127,312590,311053,309517,307980,306445,304909,303374,301839,300305,298770,297236,295703,294169,292636,291104,289571,288039,286507,284976,283444,281914,280383,278853,277323,275793,274264,272734,271206,269677,268149,266621,265093,263566,262039,260513,258986,257460,255934,254409,252884,251359,249834,248310,246786,245262,243739,242216,240693,239171,237648,236127,234605,233084,231563,230042,228522,227002,225482,223962,222443,220924,219406,217887,216369,214851,213334,211817,210300,208784,207267,205751,204236,202720,201205,199690,198176,196662,195148,193634,192121,190608,189095,187583,186071,184559,183047,181536,180025,178515,177004,175494,173984,172475,170966,169457,167948,166440,164932,163424,161916,160409,158902,157396,155889,154383,152878,151372,149867,148362,146858,145353,143849,142346,140842,139339,137836,136334,134831,133329,131828,130326,128825,127324,125824,124323,122823,121324,119824,118325,116826,115328,113830,112332,110834,109336,107839,106342,104846,103350,101854,100358,98862,97367,95872,94378,92883,91389,89896,88402,86909,85416,83924,82431,80939,79447,77956,76465,74974,73483,71993,70503,69013,67523,66034,64545,63056,61568,60080,58592,57104,55617,54130,52643,51157,49671,48185,46699,45214,43729,42244,40760,39275,37791,36308,34824,33341,31858,30376,28893,27411,25930,24448,22967,21486,20005,18525,17045,15565,14085,12606,13115,14598,16081,17564,19046,20528,22010,23492,24973,26454,27935,29415,30895,32375,33855,35334,36813,38292,39771,41249,42727,44205,45682,47160,48637,50113,51590,53066,54542,56017,57493,58968,60443,61917,63391,64865,66339,67812,69286,70758,72231,73703,75176,76647,78119,79590,81061,82532,84002,85473,86943,88412,89882,91351,92820,94288,95757,97225,98693,100160,101628,103095,104561,106028,107494,108960,110426,111891,113356,114821,116286,117750,119214,120678,122142,123605,125068,126531,127993,129456,130918,132379,133841,135302,136763,138224,139684,141144,142604,144064,145523,146982,148441,149900,151358,152816,154274,155732,157189,158646,160103,161559,163015,164471,165927,167383,168838,170293,171747,173202,174656,176110,177564,179017,180470,181923,183376,184828,186280,187732,189184,190635,192086,193537,194987,196438,197888,199338,200787,202236,203686,205134,206583,208031,209479,210927,212374,213822,215269,216715,218162,219608,221054,222500,223945,225390,226835,228280,229724,231169,232613,234056,235500,236943,238386,239828,241271,242713,244155,245597,247038,248479,249920,251361,252801,254241,255681,257121,258560,259999,261438,262877,264315,265754,267191,268629,270066,271504,272941,274377,275814,277250,278686,280121,281557,282992,284427,285861,287296,288730,290164,291598,293031,294464,295897,297330,298762,300194,301626,303058,304489,305921,307351,308782,310213,311643,313073,314503,315932,317361,318790,320219,321647,323076,324504,325931,327359,328786,330213,331640,333066,334493,335919,337345,338770,340195,341621,343045,344470,345894,347318,348742,350166,351589,353012,354435,355858,357280,358702,360124,361546,362967,364389,365810,367230,368651,370071,371491,372911,374330,375749,377168,378587,380006,381424,382842,384260,385677,387095,388512,389929,391345,392762,394178,395594,397009,398425,399840,401255,402670,404084,405498,406912,408326,409740,411153,412566,413979,415391,416804,418216,419628,421039,422451,423862,425273,426683,428094,429504,430914,432324,433733,435143,436552,437960,439369,440777,442185,443593,445001,446408,447815,449222,450629,452035,453442,454848,456253,457659,459064,460469,461874,463279,464683,466087,467491,468895,470298,471701,473104,474507,475909,477312,478714,480115,481517,482918,484319,485720,487121,488521,489921,491321,492721,494120,495520,496919,498318,499716,501114,502512,503910,505308,506705,508103,509500,510896,512293,513689,515085,516481,517876,519272,520667,522062,523456,524851,526245,527639,529033,530426,531820,533213,534605,535998,537390,538783,540175,541566,542958,544349,545740,547131,548521,549912,551302,552692,554081,555471,556860,558249,559638,561026,562415,563803,565191,566578,567966,569353,570740,572126,573513,574899,576285,577671,579057,580442,581827,583212,584597,585982,587366,588750,590134,591517,592901,594284,595667,597050,598432,599814,601196,602578,603960,605341,606722,608103,609484,610865,612245,613625,615005,616384,617764,619143,620522,621901,623279,624657,626035,627413,628791,630168,631546,632922,634299,635676,637052,638428,639804,641180,642555,643930,645305,646680,648055,649429,650803,652177,653551,654924,656297,657671,659043,660416,661788,663160,664532,665904,667276,668647,670018,671389,672760,674130,675500,676870,678240,679610,680979,682348,683717,685086,686454,687822,689190,690558,691926,693293,694660,696027,697394,698761,700127,701493,702859,704225,705590,706956,708321,709685,711050,712414,713779,715143,716506,717870,719233,720596,721959,723322,724685,726047,727409,728771,730132,731494,732855,734216,735577,736937,738298,739658,741018,742378,743737,745096,746455,747814,749173,750531,751890,753248,754606,755963,757321,758678,760035,761392,762748,764105,765461,766817,768172,769528,770883,772238,773593,774948,776302,777657,779011,780364,781718,783072,784425,785778,787131,788483,789836,791188,792540,793891,795243,796594,797945,799296,800647,801998,803348,804698,806048,807398,808747,810096,811445,812794,814143,815491,816840,818188,819536,820883,822231,823578,824925,826272,827618,828965,830311,831657,833003,834348,835694,837039,838384,839728,841073,842417,843761,845105,846449,847793,849136,850479,851822,853165,854507,855849,857192],"best":2700,"wins":[]},{"ring":false,"wait":true,"rows":[879170,877746,876322,874898,873475,872052,870630,869207,867785,866364,864942,863521,862100,860680,859259,857839,856419,855000,853581,852162,850743,849325,847907,846489,845071,843654,842237,840820,839404,837988,836572,835157,833741,832326,830912,829497,828083,826669,825255,823842,822429,821016,819604,818192,816780,815368,813957,812546,811135,809724,808314,806904,805494,804085,802676,801267,799858,798450,797042,795634,794226,792819,791412,790005,788599,787193,785787,784381,782976,781571,780166,778762,777358,775954,774550,773147,771743,770341,768938,767536,766134,764732,763330,761929,760528,759127,757727,756327,754927,753527,752128,750729,749330,747932,746533,745135,743738,742340,740943,739546,738149,736753,735357,733961,732566,731170,729775,728380,726986,725592,724198,722804,721411,720017,718625,717232,715840,714447,713056,711664,710273,708882,707491,706100,704710,703320,701931,700541,699152,697763,696374,694986,693598,692210,690822,689435,688048,686661,685275,683888,682502,681117,679731,678346,676961,675576,674192,672807,671424,670040,668656,667273,665890,664508,663125,661743,660362,658980,657599,656218,654837,653456,652076,650696,649316,647937,646557,645178,643800,642421,641043,639665,638287,636910,635533,634156,632779,631403,630027,628651,627275,625900,624525,623150,621775,620401,619027,617653,616279,614906,613533,612160,610787,609415,608043,606671,605300,603928,602557,601187,599816,598446,597076,595706,594336,592967,591598,590229,588861,587493,586125,584757,583389,582022,580655,579288,577922,576556,575190,573824,572459,571093,569728,568364,566999,565635,564271,562907,561544,560180,558817,557455,556092,554730,553368,552006,550645,549284,547923,546562,545201,543841,542481,541121,539762,538403,537044,535685,534326,532968,531610,530252,528895,527538,526181,524824,523467,522111,520755,519399,518044,516688,515333,513978,512624,511270,509915,508562,507208,505855,504502,503149,501796,500444,499092,497740,496388,495037,493686,492335,490984,489634,488283,486933,485584,484234,482885,481536,480187,478839,477491,476143,474795,473447,472100,470753,469406,468060,466713,465367,464022,462676,461331,459985,458641,457296,455952,454607,453264,451920,450576,449233,447890,446548,445205,443863,442521,441179,439838,438496,437155,435814,434474,433133,431793,430454,429114,427775,426435,425096,423758,422419,421081,419743,418405,417068,415731,414394,413057,411720,410384,409048,407712,406376,405041,403706,402371,401036,399702,398368,397034,395700,394367,393033,391700,390367,389035,387702,386370,385039,383707,382375,381044,379713,378383,377052,375722,374392,373062,371733,370403,369074,367745,366417,365088,363760,362432,361105,359777,358450,357123,355796,354470,353143,351817,350491,349166,347840,346515,345190,343866,342541,341217,339893,338569,337245,335922,334599,333276,331953,330631,329309,327987,326665,325344,324022,322701,321380,320060,318740,317419,316099,314780,313460,312141,310822,309503,308185,306866,305548,304230,302913,301595,300278,298961,297644,296328,295012,293695,292380,291064,289749,288433,287118,285804,284489,283175,281861,280547,279233,277920,276607,275294,273981,272669,271356,270044,268732,267421,266109,264798,263487,262177,260866,259556,258246,256936,255626,254317,253008,251699,250390,249082,247773,246465,245158,243850,242542,241235,239928,238622,237315,236009,234703,233397,232091,230786,229481,228176,226871,225566,224262,222958,221654,220350,219047,217744,216441,215138,213835,212533,211231,209929,208627,207326,206024,204723,203422,202122,200821,199521,198221,196921,195622,194323,193024,191725,190426,189127,187829,186531,185233,183936,182638,181341,180044,178748,177451,176155,174859,173563,172267,170972,169676,168381,167087,165792,164498,163204,161910,160616,159322,158029,156736,155443,154150,152858,151566,150274,148982,147690,146399,145108,143817,142526,141235,139945,138655,137365,136075,134786,133497,132208,130919,129630,128342,127053,125765,124478,123190,121903,120615,119328,118042,116755,115469,114183,112897,111611,110326,109040,107755,106470,105186,103901,102617,101333,100049,98766,97482,96199,94916,93633,92351,91068,89786,88504,87223,85941,84660,83379,82098,80817,79537,78256,76976,75696,74417,73137,71858,70579,69300,68021,66743,65465,64187,62909,61631,60354,59077,57800,56523,55246,53970,52694,51418,50142,48867,47591,46316,45041,43767,42492,41218,39944,38670,37396,36122,34849,33576,32303,31030,29758,28486,27214,25942,24670,23399,22127,20856,19585,18315,17044,15774,14504,13234,11964,10695,9426,8157,6888,5619,4351,3082,1814,547,721,1989,3256,4523,5790,7056,8323,9589,10855,12121,13386,14652,15917,17182,18447,19712,20976,22240,23504,24768,26032,27295,28559,29822,31084,32347,33610,34872,36134,37396,38657,39919,41180,42441,43702,44963,46223,47483,48744,50003,51263,52523,53782,55041,56300,57559,58817,60075,61333,62591,63849,65107,66364,67621,68878,70135,71391,72648,73904,75160,76415,77671,78926,80182,81437,82691,83946,85200,86455,87709,88962,90216,91469,92723,93976,95229,96481,97734,98986,100238,101490,102741,103993,105244,106495,107746,108997,110247,111498,112748,113998,115248,116497,117747,118996,120245,121494,122742,123991,125239,126487,127735,128982,130230,131477,132724,133971,135218,136464,137710,138956,140202,141448,142694,143939,145184,146429,147674,148918,150163,151407,152651,153895,155139,156382,157625,158868,160111,161354,162596,163839,165081,166323,167564,168806,170047,171289,172530,173770,175011,176251,177492,178732,179972,181211],"best":3155,"wins":[3154,3155,3156,3157]},{"ring":true,"wait":false,"rows":[301796,300266,298737,297208,295679,294151,292623,291095,289568,288040,286513,284987,283460,281934,280409,278883,277358,275833,274309,272785,271261,269737,268214,266691,265168,263645,262123,260601,259080,257558,256037,254517,252996,251476,249956,248437,246918,245399,243880,242362,240844,239326,237809,236291,234775,233258,231742,230226,228710,227195,225679,224165,222650,221136,219622,218108,216595,215082,213569,212056,210544,209032,207521,206009,204498,202987,203117,204395,205673,206951,208229,209507,210784,212062,213340,214617,215895,217172,218450,219727,221005,222282,223559,224837,226114,227391,228668,229945,231223,232500,233777,235053,236330,237607,238884,240161,241438,242714,243991,245267,246544,247820,249097,250373,251650,252926,254202,255478,256755,258031,259307,260583,261859,263135,264411,265687,266962,268238,269514,270789,272065,273341,274616,275892,277167,278442,279718,280993,282268,283543,284818,286093,287368,288643,289918,291193,292468,293743,295017,296292,297566,298841,300115,301390,302664,303939,305213,306487,307761,309035,310309,311583,312857,314131,315405,316679,317952,319226,320500,321773,323047,324320,325594,326867,328140,329413,330687,331960,333233,334506,335779,337052,338324,339597,340870,342142,343415,344687,345960,347232,348505,349777,351049,352321,353593,354865,356137,357409,358681,359953,361225,362496,363768,365040,366311,367583,368854,370125,371396,372668,373939,375210,376481,377752,379023,380293,381564,382835,384106,385376,386647,387917,389187,390458,391728,392998,394268,395538,396808,398078,399348,400618,401887,403157,404427,405696,406966,408235,409504,410774,412043,413312,414581,415850,417119,418388,419656,420925,422194,423462,424731,425999,427268,428536,429804,431072,432340,433608,434876,436144,437412,438680,439948,441215,442483,443750,445018,446285,447552,448819,450086,451354,452620,453887,455154,456421,457688,458954,460221,461487,462754,464020,465286,466553,467819,469085,470351,471617,472882,474148,475414,476679,477945,479210,480476,481741,483006,484271,485537,486802,488067,489331,490596,491861,493126,494390,495655,496919,498183,499448,500712,501976,503240,504504,505768,507032,508295,509559,510823,512086,513350,514613,515876,517139,518403,519666,520929,522191,523454,524717,525980,527242,528505,529767,531029,532292,533554,534816,536078,537340,538602,539864,541125,542387,543649,544910,546172,547433,548694,549955,551216,552477,553738,554999,556260,557521,558781,560042,561302,562562,563823,565083,566343,567603,568863,570123,571383,572642,573902,575162,576421,577680,578940,580199,581458,582717,583976,585235,586494,587753,589011,590270,591528,592787,594045,595303,596561,597819,599077,600335,601593,602851,604109,605366,606624,607881,609138,610396,611653,612910,614167,615424,616680,617937,619194,620450,621707,622963,624219,625476,626732,627988,629244,630500,631755,633011,634267,635522,636778,638033,639288,640544,641799,643054,644309,645563,646818,648073,649327,650582,651836,653091,654345,655599,656853,658107,659361,660615,661868,663122,664375,665629,666882,668136,669389,670642,671895,673148,674401,675653,676906,678159,679411,680663,681916,683168,684420,685672,686924,688176,689428,690679,691931,693182,694434,695685,696936,698187,699438,700689,701940,703191,704442,705692,706943,708193,709444,710694,711944,713194,714444,715694,716944,718193,719443,720692,721942,723191,724440,725689,726939,728187,729436,730685,731934,733182,734431,735679,736928,738176,739424,740672,741920,743168,744416,745663,746911,748158,749406,750653,751900,753147,754394,755641,756888,758135,759382,760628,761875,763121,764367,765614,766860,768106,769352,770597,771843,773089,774334,775580,776825,778070,779315,780561,781806,783050,784295,785540,786784,788029,789273,790518,791762,793006,794250,795494,796738,797982,799225,800469,801712,802956,804199,805442,806685,807928,809171,810414,811657,812899,814142,815384,816626,817869,819111,820353,821595,822837,824078,825320,826562,827803,829044,830286,831527,832768,834009,835250,836491,837731,838972,840212,841453,842693,843933,845173,846413,847653,848893,850133,851372,852612,853851,855091,856330,857569,858808,860047,861286,862525,863763,865002,866240,867479,868717,869955,871193,872431,873669,874907,876145,877382,878620,879857,881094,882332,883569,884806,886043,887279,888516,889753,890989,892226,893462,894698,895934,897170,898406,899642,900878,902113,903349,904584,905819,907055,908290,909525,910760,911995,913229,914464,915698,916933,918167,919401,920636,921870,923104,924337,925571,926805,928038,929272,930505,931738,932971,934204,935437,936670,937903,939136,940368,941601,942833,944065,945297,946529,947761,948993,950225,951457,952688,953919,955151,956382,957613,958844,960075,961306,962537,963767,964998,966228,967459,968689,969919,971149,972379,973609,974839,976068,977298,978527,979756,980986,982215,983444,984673,985901,987130,988359,989587,990816,992044,993272,994500,995728,996956,998184,999412,1000639,1001867,1003094,1004322,1005549,1006776,1008003,1009230,1010457,1011683,1012910,1014136,1015363,1016589,1017815,1019041,1020267,1021493,1022719,1023944,1025170,1026395,1027621,1028846,1030071,1031296,1032521,1033746,1034971,1036195,1037420,1038644,1039869,1041093,1042317,1043541,1044765,1045989,1047213,1048436,1049660,1050883,1052106,1053330,1054553,1055776,1056999,1058221,1059444,1060667,1061889,1063112,1064334,1065556,1066778,1068000,1069222,1070444,1071665,1072887,1074108,1075330,1076551,1077772,1078993,1080214,1081435,1082656,1083876,1085097,1086317,1087538,1088758,1089978,1091198,1092418,1093638,1094857,1096077,1097296,1098516,1099735,1100954,1102173,1103392,1104611,1105830,1107049,1108267,1109486,1110704,1111922,1113140,1114358,1115576,1116794,1118012,1119229,1120447,1121664],"best":2565,"wins":[]},{"ring":true,"wait":true,"rows":[867760,866342,864926,863509,862093,860677,859261,857845,856430,855015,853600,852186,850772,849358,847944,846531,845118,843705,842293,840881,839469,838057,836646,835235,833824,832413,831003,829593,828183,826774,825365,823956,822547,821139,819731,818323,816915,815508,814101,812694,811288,809882,808476,807070,805665,804260,802855,801450,800046,798642,797238,795835,794432,793029,791626,790224,788822,787420,786018,784617,783216,781815,780415,779014,777614,776215,774815,773416,772017,770618,769220,767822,766424,765027,763629,762232,760835,759439,758043,756647,755251,753856,752460,751066,749671,748276,746882,745489,744095,742702,741309,739916,738523,737131,735739,734347,732956,731565,730174,728783,727392,726002,724612,723223,721833,720444,719055,717667,716279,714890,713503,712115,710728,709341,707954,706568,705181,703795,702410,701024,699639,698254,696869,695485,694101,692717,691333,689950,688567,687184,685801,684419,683037,681655,680273,678892,677511,676130,674750,673369,671989,670609,669230,667851,666472,665093,663714,662336,660958,659581,658203,656826,655449,654072,652696,651319,649944,648568,647192,645817,644442,643068,641693,640319,638945,637572,636198,634825,633452,632079,630707,629335,627963,626591,625220,623849,622478,621107,619737,618367,616997,615627,614258,612889,611520,610151,608783,607415,606047,604679,603312,601945,600578,599211,597845,596479,595113,593747,592382,591017,589652,588288,586923,585559,584195,582831,581468,580105,578742,577379,576017,574655,573293,571931,570570,569209,567848,566487,565127,563767,562407,561047,559688,558328,556969,555611,554252,552894,551536,550178,548821,547464,546107,544750,543393,542037,540681,539325,537970,536615,535260,533905,532550,531196,529842,528488,527134,525781,524428,523075,521723,520370,519018,517666,516315,514963,513612,512261,510910,509560,508210,506860,505510,504161,502811,501462,500114,498765,497417,496069,494721,493374,492026,490679,489332,487986,486639,485293,483947,482602,481256,479911,478566,477222,475877,474533,473189,471845,470502,469158,467815,466473,465130,463788,462446,461104,459762,458421,457080,455739,454398,453058,451717,450377,449038,447698,446359,445020,443681,442343,441004,439666,438328,436991,435653,434316,432979,431643,430306,428970,427634,426298,424963,423628,422293,420958,419623,418289,416955,415621,414287,412954,411621,410288,408955,407622,406290,404958,403626,402295,400963,399632,398301,396971,395640,394310,392980,391651,390321,388992,387663,386334,385005,383677,382349,381021,379693,378366,377039,375712,374385,373059,371732,370406,369080,367755,366429,365104,363779,362455,361130,359806,358482,357158,355835,354511,353188,351865,350543,349220,347898,346576,345254,343933,342612,341291,339970,338649,337329,336009,334689,333369,332050,330730,329411,328092,326774,325455,324137,322819,321502,320184,318867,317550,316233,314917,313600,312284,310968,309653,308337,307022,305707,304392,303078,301763,300449,299135,297822,296508,295195,293882,292569,291256,289944,288632,287320,286008,284697,283386,282075,280764,279453,278143,276833,275523,274213,272904,271594,270285,268977,267668,266360,265051,263744,262436,261128,259821,258514,257207,255900,254594,253288,251982,250676,249371,248065,246760,245455,244151,242846,241542,240238,238934,237631,236327,235024,233721,232418,231116,229814,228512,227210,225908,224607,223305,222004,220704,219403,218103,216803,215503,214203,212904,211604,210305,209006,207708,206409,205111,203813,202515,201218,199921,198623,197327,196030,194733,193437,192141,190845,189550,188254,186959,185664,184369,183075,181780,180486,179192,177898,176605,175312,174019,172726,171433,170141,168848,167556,166265,164973,163682,162390,161099,159809,158518,157228,155938,154648,153358,152069,150779,149490,148201,146913,145624,144336,143048,141760,140472,139185,137898,136611,135324,134497,135645,136793,137941,139089,140237,141385,142532,143680,144827,145975,147122,148269,149416,150563,151710,152857,154004,155151,156297,157444,158590,159736,160882,162029,163175,164321,165466,166612,167758,168903,170049,171194,172340,173485,174630,175775,176920,178065,179210,180354,181499,182644,183788,184932,186077,187221,188365,189509,190653,191796,192940,194084,195227,196371,197514,198657,199800,200944,202087,203229,204372,205515,206658,207800,208942,210085,211227,212369,213511,214653,215795,216937,218079,219220,220362,221503,222645,223786,224927,226068,227209,228350,229491,230632,231772,232913,234053,235193,236334,237474,238614,239754,240894,242034,243173,244313,245452,246592,247731,248870,250009,251149,252288,253426,254565,255704,256842,257981,259119,260258,261396,262534,263672,264810,265948,267086,268223,269361,270498,271636,272773,273910,275047,276184,277321,278458,279595,280731,281868,283005,284141,285277,286413,287549,288685,289821,290957,292093,293228,294364,295499,296635,297770,298905,300040,301175,302310,303445,304580,305714,306849,307983,309117,310252,311386,312520,313654,314788,315921,317055,318189,319322,320455,321589,322722,323855,324988,326121,327254,328386,329519,330651,331784,332916,334048,335181,336313,337445,338577,339708,340840,341972,343103,344234,345366,346497,347628,348759,349890,351021,352152,353282,354413,355543,356674,357804,358934,360064,361194,362324,363454,364583,365713,366842,367972,369101,370230,371359,372489,373617,374746,375875,377004,378132,379261,380389,381517,382645,383773,384901,386029,387157,388285,389412,390540,391667,392795,393922,395049,396176,397303,398430,399556,400683,401810,402936,404062,405189,406315,407441,408567,409693,410819,411944,413070,414195,415321,416446,417571,418696,419821,420946,422071,423196,424320,425445],"best":3044,"wins":[]}],[{"ring":false,"wait":false,"rows":[265972,264420,262869,261318,259767,258216,256666,255116,253567,252018,250469,248920,247372,245824,244276,242728,241181,239634,238088,236542,234996,233450,231905,230360,228815,227271,225727,224183,222639,221096,219553,218011,216469,214927,213385,211844,210303,208762,207221,205681,204141,202602,201063,199524,197985,196447,194909,193371,191833,190296,188759,187223,185686,184151,182615,181079,179544,178010,176475,174941,173407,171874,170340,168807,167275,165742,164210,162678,161147,159616,158085,156554,155024,153494,151964,150435,148905,147377,145848,144320,142792,141264,139737,138210,136683,135156,133630,132104,130579,129053,127528,126004,124479,122955,121431,119907,118384,116861,115338,113816,112294,110772,109251,107729,106208,104688,103167,101647,100127,98608,97089,95570,94051,92533,91015,89497,87979,86462,84945,83429,81912,80396,78880,77365,75850,74335,72820,71306,69792,68278,66764,65251,63738,62226,60713,59201,57689,56178,54667,53156,51645,50135,48625,47115,45605,44096,42587,41079,39570,38062,36554,35047,33540,32033,30526,29020,27513,26008,24502,22997,21492,19987,18483,16978,15475,13971,12468,10965,9462,7959,6457,4955,3454,1952,451,1050,2550,4050,5550,7050,8550,10049,11548,13046,14544,16043,17540,19038,20535,22032,23529,25025,26521,28017,29512,31008,32503,33997,35492,36986,38480,39974,41467,42960,44453,45945,47438,48930,50421,51913,53404,54895,56385,57876,59366,60856,62345,63834,65323,66812,68301,69789,71277,72764,74252,75739,77226,78712,80198,81684,83170,84656,86141,87626,89110,90595,92079,93563,95046,96530,98013,99495,100978,102460,103942,105424,106905,108386,109867,111348,112828,114309,115788,117268,118747,120226,121705,123184,124662,126140,127617,129095,130572,132049,133526,135002,136478,137954,139430,140905,142380,143855,145329,146804,148278,149751,151225,152698,154171,155644,157116,158588,160060,161532,163003,164474,165945,167416,168886,170356,171826,173296,174765,176234,177703,179171,180639,182107,183575,185043,186510,187977,189443,190910,192376,193842,195308,196773,198238,199703,201168,202632,204096,205560,207023,208487,209950,211413,212875,214337,215800,217261,218723,220184,221645,223106,224566,226027,227487,228946,230406,231865,233324,234783,236241,237699,239157,240615,242072,243530,244987,246443,247900,249356,250812,252267,253723,255178,256633,258087,259542,260996,262450,263903,265357,266810,268263,269715,271168,272620,274072,275523,276975,278426,279877,281327,282778,284228,285678,287127,288577,290026,291475,292923,294372,295820,297268,298715,300163,301610,303056,304503,305949,307396,308841,310287,311732,313178,314622,316067,317511,318956,320399,321843,323286,324730,326172,327615,329058,330500,331942,333383,334825,336266,337707,339147,340588,342028,343468,344908,346347,347786,349225,350664,352102,353541,354979,356416,357854,359291,360728,362165,363601,365038,366474,367909,369345,370780,372215,373650,375085,376519,377953,379387,380821,382254,383687,385120,386553,387985,389417,390849,392281,393712,395143,396574,398005,399435,400866,402296,403725,405155,406584,408013,409442,410871,412299,413727,415155,416582,418010,419437,420864,422290,423717,425143,426569,427994,429420,430845,432270,433695,435119,436543,437967,439391,440815,442238,443661,445084,446507,447929,449351,450773,452195,453616,455037,456458,457879,459299,460719,462139,463559,464979,466398,467817,469236,470655,472073,473491,474909,476327,477744,479161,480578,481995,483411,484828,486244,487659,489075,490490,491905,493320,494735,496149,497563,498977,500391,501804,503218,504631,506043,507456,508868,510280,511692,513104,514515,515926,517337,518748,520158,521568,522978,524388,525798,527207,528616,530025,531433,532842,534250,535658,537066,538473,539880,541287,542694,544101,545507,546913,548319,549725,551130,552535,553940,555345,556749,558154,559558,560961,562365,563768,565172,566574,567977,569380,570782,572184,573586,574987,576388,577790,579190,580591,581991,583392,584792,586191,587591,588990,590389,591788,593187,594585,595983,597381,598779,600176,601574,602971,604368,605764,607161,608557,609953,611348,612744,614139,615534,616929,618324,619718,621112,622506,623900,625293,626686,628079,629472,630865,632257,633649,635041,636433,637824,639216,640607,641998,643388,644779,646169,647559,648948,650338,651727,653116,654505,655894,657282,658670,660058,661446,662833,664221,665608,666995,668381,669768,671154,672540,673926,675311,676697,678082,679467,680851,682236,683620,685004,686388,687771,689155,690538,691921,693304,694686,696068,697450,698832,700214,701595,702977,704358,705738,707119,708499,709879,711259,712639,714018,715398,716777,718156,719534,720913,722291,723669,725046,726424,727801,729178,730555,731932,733308,734685,736061,737437,738812,740188,741563,742938,744313,745687,747061,748436,749809,751183,752557,753930,755303,756676,758048,759421,760793,762165,763537,764908,766280,767651,769022,770393,771763,773133,774504,775873,777243,778613,779982,781351,782720,784088,785457,786825,788193,789561,790928,792296,793663,795030,796396,797763,799129,800495,801861,803227,804592,805958,807323,808688,810052,811417,812781,814145,815509,816872,818236,819599,820962,822325,823687,825049,826412,827774,829135,830497,831858,833219,834580,835941,837301,838662,840022,841382,842741,844101,845460,846819,848178,849536,850895,852253,853611,854969,856327,857684,859041,860398,861755,863111,864468,865824,867180,868536,869891,871247,872602,873957,875311,876666,878020,879374,880728,882082,883436,884789,886142,887495,888848,890200],"best":2674,"wins":[2673,2674,2675,2676]},{"ring":false,"wait":true,"rows":[874083,872656,871229,869803,868377,866951,865525,864100,862674,861250,859825,858401,856977,855553,854130,852707,851284,849861,848439,847017,845595,844174,842753,841332,839911,838491,837071,835651,834232,832813,831394,829975,828557,827139,825721,824303,822886,821469,820052,818636,817220,815804,814388,812973,811558,810143,808729,807315,805901,804487,803074,801661,800248,798835,797423,796011,794600,793188,791777,790366,788955,787545,786135,784725,783316,781907,780498,779089,777680,776272,774864,773457,772050,770642,769236,767829,766423,765017,763611,762206,760801,759396,757991,756587,755183,753779,752375,750972,749569,748167,746764,745362,743960,742558,741157,739756,738355,736955,735554,734154,732754,731355,729956,728557,727158,725760,724361,722964,721566,720169,718772,717375,715978,714582,713186,711790,710395,708999,707604,706210,704815,703421,702027,700634,699240,697847,696454,695062,693669,692277,690886,689494,688103,686712,685321,683931,682540,681150,679761,678371,676982,675593,674205,672816,671428,670040,668653,667265,665878,664492,663105,661719,660333,658947,657561,656176,654791,653406,652022,650638,649254,647870,646487,645103,643721,642338,640956,639573,638191,636810,635428,634047,632667,631286,629906,628526,627146,625766,624387,623008,621629,620250,618872,617494,616116,614739,613362,611985,610608,609231,607855,606479,605103,603728,602353,600978,599603,598228,596854,595480,594107,592733,591360,589987,588614,587242,585870,584498,583126,581755,580383,579012,577642,576271,574901,573531,572162,570792,569423,568054,566685,565317,563949,562581,561213,559846,558479,557112,555745,554379,553013,551647,550281,548915,547550,546185,544821,543456,542092,540728,539364,538001,536638,535275,533912,532550,531188,529826,528464,527102,525741,524380,523020,521659,520299,518939,517579,516220,514860,513501,512143,510784,509426,508068,506710,505352,503995,502638,501281,499925,498568,497212,495857,494501,493146,491791,490436,489081,487727,486373,485019,483665,482312,480958,479606,478253,476900,475548,474196,472845,471493,470142,468791,467440,466090,464739,463389,462040,460690,459341,457992,456643,455294,453946,452598,451250,449902,448555,447208,445861,444514,443168,441822,440476,439130,437784,436439,435094,433749,432405,431061,429717,428373,427029,425686,424343,423000,421657,420315,418973,417631,416289,414948,413606,412265,410925,409584,408244,406904,405564,404224,402885,401546,400207,398868,397530,396192,394854,393516,392179,390842,389505,388168,386831,385495,384159,382823,381487,380152,378817,377482,376147,374813,373479,372145,370811,369477,368144,366811,365478,364146,362813,361481,360149,358818,357486,356155,354824,353493,352163,350833,349502,348173,346843,345514,344185,342856,341527,340199,338870,337542,336215,334887,333560,332233,330906,329579,328253,326927,325601,324275,322950,321624,320299,318974,317650,316326,315001,313678,312354,311030,309707,308384,307061,305739,304417,303095,301773,300451,299130,297808,296487,295167,293846,292526,291206,289886,288566,287247,285928,284609,283290,281972,280653,279335,278018,276700,275383,274065,272749,271432,270115,268799,267483,266167,264852,263536,262221,260906,259592,258277,256963,255649,254335,253021,251708,250395,249082,247769,246457,245144,243832,242521,241209,239898,238586,237275,235965,234654,233344,232034,230724,229414,228105,226796,225487,224178,222870,221561,220253,218945,217638,216330,215023,213716,212409,211103,209796,208490,207184,205878,204573,203268,201963,200658,199353,198049,196745,195441,194137,192833,191530,190227,188924,187621,186319,185017,183715,182413,181111,179810,178509,177208,175907,174606,173306,172006,170706,169407,168107,166808,165509,164210,162911,161613,160315,159017,157719,156422,155124,153827,152530,151234,149937,148641,147345,146049,144754,143458,142163,140868,139573,138279,136984,135690,134396,133103,131809,130516,129223,127930,126637,125345,124053,122761,121469,120177,118886,117595,116304,115013,113722,112432,111142,109852,108562,107273,105983,104694,103406,102117,100828,99540,98252,96964,95677,94389,93102,91815,90528,89242,87955,86669,85383,84097,82812,81527,80241,78957,77672,76387,75103,73819,72535,71251,69968,68685,67402,66119,64836,63554,62271,60989,59707,58426,57144,55863,54582,53301,52021,50740,49460,48180,46900,45621,44342,43062,41783,40505,39226,37948,36670,35392,34114,32836,31559,30282,29005,27728,26452,25175,23899,22623,21348,20072,18797,17522,16247,14972,13698,12423,11149,9875,8602,7328,6055,4782,3509,2236,964,308,1580,2852,4124,5395,6667,7938,9209,10479,11750,13020,14290,15560,16830,18099,19369,20638,21906,23175,24444,25712,26980,28248,29516,30783,32050,33317,34584,35851,37117,38384,39650,40916,42181,43447,44712,45977,47242,48507,49772,51036,52300,53564,54828,56091,57354,58618,59881,61143,62406,63668,64930,66192,67454,68716,69977,71238,72499,73760,75021,76281,77541,78801,80061,81321,82580,83839,85098,86357,87616,88874,90132,91390,92648,93906,95163,96421,97678,98935,100191,101448,102704,103960,105216,106472,107728,108983,110238,111493,112748,114002,115257,116511,117765,119019,120272,121526,122779,124032,125285,126538,127790,129042,130294,131546,132798,134050,135301,136552,137803,139054,140304,141555,142805,144055,145305,146554,147804,149053,150302,151551,152799,154048,155296,156544,157792,159040,160287,161535,162782,164029,165275,166522,167768,169014,170260,171506,172752,173997,175243,176488,177733,178977,180222,181466,182710,183954,185198,186441,187685,188928],"best":3150,"wins":[3148,3149,3150,3151,3152]},{"ring":true,"wait":false,"rows":[259601,258054,256507,254961,253415,251869,250323,248778,247232,245688,244143,242599,241055,239512,237968,236425,234883,233340,231798,230257,228715,227174,225633,224092,222552,221012,219473,217933,216394,214855,213317,211779,210241,208703,207166,205629,204092,202556,201020,199484,197948,196413,194878,193344,191809,190275,188742,187208,185675,184142,182610,181077,179545,178014,176482,174951,173420,171890,170360,168830,167300,165771,164242,162713,161185,159656,158129,156601,155074,153547,152020,150494,148968,147442,145916,144391,142866,141341,139817,138293,136769,135245,133722,132199,130677,129154,127632,126110,124589,123068,121547,120026,118506,116986,115466,113947,112427,110909,109390,107872,106354,104836,103318,101801,100284,98768,97251,95735,94219,92704,91189,89674,91022,92415,93807,95199,96591,97983,99375,100766,102158,103549,104940,106331,107722,109112,110503,111893,113283,114673,116063,117453,118842,120232,121621,123010,124399,125788,127176,128565,129953,131341,132729,134117,135504,136892,138279,139666,141053,142440,143827,145213,146600,147986,149372,150758,152144,153529,154915,156300,157685,159070,160455,161839,163224,164608,165992,167376,168760,170144,171527,172911,174294,175677,177060,178443,179825,181208,182590,183972,185354,186736,188117,189499,190880,192261,193642,195023,196404,197784,199165,200545,201925,203305,204685,206064,207444,208823,210202,211581,212960,214339,215717,217095,218474,219852,221229,222607,223985,225362,226739,228116,229493,230870,232246,233623,234999,236375,237751,239127,240503,241878,243253,244629,246004,247378,248753,250128,251502,252876,254250,255624,256998,258372,259745,261118,262491,263864,265237,266610,267982,269354,270727,272099,273470,274842,276214,277585,278956,280327,281698,283069,284439,285810,287180,288550,289920,291290,292660,294029,295398,296768,298137,299505,300874,302243,303611,304979,306347,307715,309083,310450,311818,313185,314552,315919,317286,318652,320019,321385,322751,324117,325483,326849,328214,329580,330945,332310,333675,335039,336404,337768,339133,340497,341861,343224,344588,345952,347315,348678,350041,351404,352766,354129,355491,356854,358216,359577,360939,362301,363662,365023,366384,367745,369106,370467,371827,373188,374548,375908,377267,378627,379987,381346,382705,384064,385423,386782,388140,389499,390857,392215,393573,394931,396288,397646,399003,400360,401717,403074,404431,405787,407144,408500,409856,411212,412567,413923,415278,416634,417989,419344,420698,422053,423407,424762,426116,427470,428824,430177,431531,432884,434237,435590,436943,438296,439649,441001,442353,443705,445057,446409,447761,449112,450463,451815,453166,454516,455867,457218,458568,459918,461268,462618,463968,465317,466667,468016,469365,470714,472063,473412,474760,476108,477457,478805,480152,481500,482848,484195,485542,486889,488236,489583,490929,492276,493622,494968,496314,497660,499006,500351,501696,503042,504387,505732,507076,508421,509765,511109,512453,513797,515141,516485,517828,519172,520515,521858,523200,524543,525886,527228,528570,529912,531254,532596,533937,535279,536620,537961,539302,540643,541983,543324,544664,546004,547344,548684,550024,551364,552703,554042,555381,556720,558059,559397,560736,562074,563412,564750,566088,567426,568763,570101,571438,572775,574112,575448,576785,578121,579458,580794,582130,583465,584801,586137,587472,588807,590142,591477,592812,594146,595481,596815,598149,599483,600817,602150,603484,604817,606150,607483,608816,610148,611481,612813,614146,615478,616810,618141,619473,620804,622136,623467,624798,626128,627459,628790,630120,631450,632780,634110,635440,636769,638099,639428,640757,642086,643415,644743,646072,647400,648728,650056,651384,652712,654039,655367,656694,658021,659348,660675,662002,663328,664654,665980,667306,668632,669958,671284,672609,673934,675259,676584,677909,679234,680558,681882,683206,684530,685854,687178,688501,689825,691148,692471,693794,695117,696439,697762,699084,700406,701728,703050,704372,705693,707015,708336,709657,710978,712299,713619,714940,716260,717580,718900,720220,721540,722859,724179,725498,726817,728136,729454,730773,732092,733410,734728,736046,737364,738681,739999,741316,742634,743951,745268,746584,747901,749217,750534,751850,753166,754482,755797,757113,758428,759744,761059,762374,763688,765003,766317,767632,768946,770260,771574,772887,774201,775514,776828,778141,779454,780766,782079,783392,784704,786016,787328,788640,789952,791263,792575,793886,795197,796508,797819,799129,800440,801750,803060,804371,805680,806990,808300,809609,810918,812228,813537,814845,816154,817463,818771,820079,821387,822695,824003,825311,826618,827925,829232,830539,831846,833153,834460,835766,837072,838378,839684,840990,842296,843601,844907,846212,847517,848822,850126,851431,852735,854040,855344,856648,857952,859255,860559,861862,863165,864468,865771,867074,868377,869679,870982,872284,873586,874888,876189,877491,878792,880094,881395,882696,883996,885297,886598,887898,889198,890498,891798,893098,894398,895697,896996,898295,899594,900893,902192,903491,904789,906087,907385,908683,909981,911279,912576,913874,915171,916468,917765,919062,920358,921655,922951,924247,925543,926839,928135,929430,930726,932021,933316,934611,935906,937200,938495,939789,941084,942378,943672,944965,946259,947552,948846,950139,951432,952725,954018,955310,956603,957895,959187,960479,961771,963062,964354,965645,966937,968228,969519,970809,972100,973391,974681,975971,977261,978551,979841,981130,982420,983709,984998,986287,987576,988865,990153,991442,992730,994018,995306,996594,997882,999169,1000457,1001744,1003031,1004318,1005605,1006891,1008178,1009464,1010750,1012036],"best":2611,"wins":[]},{"ring":true,"wait":true,"rows":[868700,867277,865854,864431,863009,861587,860165,858744,857323,855902,854481,853061,851641,850221,848801,847382,845963,844544,843126,841708,840290,838873,837455,836038,834622,833205,831789,830373,828957,827542,826127,824712,823298,821883,820469,819056,817642,816229,814816,813403,811991,810579,809167,807756,806345,804934,803523,802112,800702,799292,797883,796473,795064,793656,792247,790839,789431,788023,786616,785208,783802,782395,780989,779582,778177,776771,775366,773961,772556,771152,769747,768343,766940,765536,764133,762730,761328,759925,758523,757122,755720,754319,752918,751517,750117,748716,747316,745917,744517,743118,741719,740321,738922,737524,736127,734729,733332,731935,730538,729142,727745,726349,724954,723558,722163,720768,719374,717979,716585,715191,713798,712404,711011,709619,708226,706834,705442,704050,702659,701267,699876,698486,697095,695705,694315,692926,691536,690147,688758,687370,685981,684593,683205,681818,680430,679043,677657,676270,674884,673498,672112,670726,669341,667956,666571,665187,663803,662419,661035,659652,658269,656886,655503,654121,652738,651356,649975,648593,647212,645831,644451,643070,641690,640310,638931,637552,636172,634794,633415,632037,630659,629281,627903,626526,625149,623772,622396,621019,619643,618267,616892,615517,614142,612767,611392,610018,608644,607270,605897,604523,603150,601778,600405,599033,597661,596289,594918,593546,592175,590804,589434,588064,586694,585324,583954,582585,581216,579847,578479,577111,575743,574375,573007,571640,570273,568906,567540,566173,564807,563442,562076,560711,559346,557981,556616,555252,553888,552524,551161,549797,548434,547071,545709,544346,542984,541623,540261,538900,537538,536178,534817,533457,532096,530737,529377,528018,526658,525300,523941,522582,521224,519866,518509,517151,515794,514437,513080,511724,510368,509012,507656,506300,504945,503590,502235,500881,499526,498172,496818,495465,494112,492758,491406,490053,488701,487348,485997,484645,483293,481942,480591,479241,477890,476540,475190,473840,472491,471141,469792,468444,467095,465747,464399,463051,461703,460356,459009,457662,456315,454969,453623,452277,450931,449586,448240,446895,445551,444206,442862,441518,440174,438830,437487,436144,434801,433458,432116,430774,429432,428090,426749,425408,424067,422726,421385,420045,418705,417365,416025,414686,413347,412008,410669,409331,407993,406655,405317,403980,402642,401305,399969,398632,397296,395960,394624,393288,391953,390617,389283,387948,386613,385279,383945,382611,381278,379944,378611,377278,375946,374613,373281,371949,370618,369286,367955,366624,365293,363962,362632,361302,359972,358642,357313,355984,354655,353326,351997,350669,349341,348013,346686,345358,344031,342704,341377,340051,338725,337399,336073,334747,333422,332097,330772,329447,328123,326799,325475,324151,322827,321504,320181,318858,317535,316213,314891,313569,312247,310926,309604,308283,306962,305642,304321,303001,301681,300362,299042,297723,296404,295085,293766,292448,291130,289812,288494,287176,285859,284542,283225,281909,280592,279276,277960,276644,275329,274014,272699,271384,270069,268755,267441,266127,264813,263499,262186,260873,259560,258247,256935,255623,254311,252999,251688,250376,249065,247754,246444,245133,243823,242513,241203,239893,238584,237275,235966,234657,233349,232041,230733,229425,228117,226810,225502,224196,222889,221582,220276,218970,217664,216358,215053,213748,212443,211138,209833,208529,207225,205921,204617,203313,202010,200707,199404,198102,196799,195497,194195,192893,191592,190290,188989,187688,186387,185087,183787,182486,181187,179887,178587,177288,175989,174690,173392,172093,170795,169497,168200,166902,165605,164308,163011,161714,160418,159121,157825,156529,155234,153938,152643,151348,150053,148759,147465,146170,144876,143583,142289,140996,139703,138410,137117,135825,134533,133240,131949,130657,129366,128074,126783,125493,124202,122912,121621,120332,119042,117752,116463,115174,113885,112596,111308,110019,108731,107443,106156,104868,103581,102294,101007,99720,98434,97148,95862,94576,93290,92005,90720,89435,88150,86865,85581,84297,83013,81729,80446,79162,77879,76596,75314,74031,72749,71467,70185,68903,67622,66340,65059,63778,62498,61217,59937,58657,57377,56097,54818,55438,56652,57866,59080,60294,61508,62721,63935,65148,66361,67574,68787,70000,71212,72425,73637,74849,76061,77273,78485,79696,80908,82119,83330,84541,85752,86963,88173,89384,90594,91804,93014,94224,95433,96643,97852,99062,100271,101480,102688,103897,105106,106314,107522,108730,109938,111146,112354,113561,114769,115976,117183,118390,119597,120803,122010,123216,124422,125628,126834,128040,129246,130451,131657,132862,134067,135272,136476,137681,138886,140090,141294,142498,143702,144906,146109,147313,148516,149719,150922,152125,153328,154531,155733,156936,158138,159340,160542,161743,162945,164146,165348,166549,167750,168951,170152,171352,172553,173753,174953,176153,177353,178553,179753,180952,182151,183351,184550,185748,186947,188146,189344,190543,191741,192939,194137,195335,196532,197730,198927,200124,201321,202518,203715,204911,206108,207304,208500,209697,210892,212088,213284,214479,215675,216870,218065,219260,220455,221649,222844,224038,225232,226426,227620,228814,230008,231201,232395,233588,234781,235974,237167,238359,239552,240744,241936,243128,244320,245512,246704,247895,249087,250278,251469,252660,253851,255042,256232,257423,258613,259803,260993,262183,263372,264562,265751,266941,268130,269319,270508,271696,272885,274073,275262,276450,277638,278826,280013,281201,282388,283576,284763,285950,287137,288324,289510],"best":3104,"wins":[]}],[{"ring":false,"wait":false,"rows":[327266,325736,324206,322677,321148,319619,318091,316562,315035,313507,311980,310453,308926,307400,305874,304348,302823,301298,299773,298249,296724,295201,293677,292154,290631,289108,287586,286064,284542,283021,281499,279979,278458,276938,275418,273898,272379,270860,269341,267823,266305,264787,263270,261752,260236,258719,257203,255687,254171,252656,251140,249626,248111,246597,245083,243570,242056,240543,239031,237518,236006,234494,232983,231472,229961,228450,226940,225430,223920,222411,220901,219393,217884,216376,214868,213360,211853,210346,208839,207333,205826,204321,202815,201310,199805,198300,196796,195291,193788,192284,190781,189278,187775,186273,184771,183269,181768,180266,178766,177265,175765,174265,172765,171265,169766,168267,166769,165271,163773,162275,160777,159280,157784,156287,154791,153295,151799,150304,148809,147314,145819,144325,142831,141338,139844,138351,136858,135366,133874,132382,130890,129399,127908,126417,124926,123436,121946,120456,118967,117478,115989,114501,113013,111525,110037,108550,107062,105576,104089,102603,101117,99631,98146,96661,95176,93691,92207,90723,89240,87756,86273,84790,83308,81825,80343,78862,77380,75899,74418,72938,71457,69977,68497,67018,65539,64060,62581,61103,59625,58147,56669,55192,53715,52238,50762,49286,47810,46334,44859,43384,41909,40435,38961,37487,36013,34540,33067,31594,30121,28649,27177,28287,29776,31266,32754,34243,35731,37220,38707,40195,41682,43169,44656,46142,47628,49114,50600,52085,53570,55055,56540,58024,59508,60992,62475,63958,65441,66924,68406,69888,71370,72852,74333,75814,77295,78775,80255,81735,83215,84694,86174,87653,89131,90609,92087,93565,95043,96520,97997,99474,100950,102426,103902,105378,106853,108329,109803,111278,112752,114226,115700,117174,118647,120120,121593,123065,124537,126009,127481,128952,130424,131894,133365,134835,136305,137775,139245,140714,142183,143652,145120,146589,148057,149524,150992,152459,153926,155393,156859,158325,159791,161257,162722,164187,165652,167117,168581,170045,171509,172972,174436,175899,177361,178824,180286,181748,183210,184671,186133,187594,189054,190515,191975,193435,194894,196354,197813,199272,200730,202189,203647,205105,206562,208020,209477,210934,212390,213847,215303,216758,218214,219669,221124,222579,224034,225488,226942,228396,229849,231302,232755,234208,235661,237113,238565,240017,241468,242919,244370,245821,247271,248722,250171,251621,253071,254520,255969,257417,258866,260314,261762,263210,264657,266104,267551,268998,270444,271890,273336,274782,276227,277673,279118,280562,282007,283451,284895,286338,287782,289225,290668,292111,293553,294995,296437,297879,299320,300761,302202,303643,305083,306524,307964,309403,310843,312282,313721,315160,316598,318036,319474,320912,322349,323787,325224,326660,328097,329533,330969,332405,333840,335276,336711,338145,339580,341014,342448,343882,345316,346749,348182,349615,351047,352480,353912,355343,356775,358206,359638,361068,362499,363929,365360,366789,368219,369648,371078,372507,373935,375364,376792,378220,379648,381075,382502,383929,385356,386783,388209,389635,391061,392486,393911,395337,396761,398186,399610,401034,402458,403882,405305,406728,408151,409574,410997,412419,413841,415262,416684,418105,419526,420947,422367,423788,425208,426628,428047,429467,430886,432304,433723,435142,436560,437978,439395,440813,442230,443647,445064,446480,447896,449312,450728,452144,453559,454974,456389,457804,459218,460632,462046,463460,464873,466287,467700,469112,470525,471937,473349,474761,476173,477584,478995,480406,481817,483227,484637,486047,487457,488866,490276,491685,493093,494502,495910,497318,498726,500134,501541,502948,504355,505762,507169,508575,509981,511387,512792,514198,515603,517008,518412,519817,521221,522625,524028,525432,526835,528238,529641,531044,532446,533848,535250,536652,538053,539454,540855,542256,543656,545057,546457,547857,549256,550656,552055,553454,554852,556251,557649,559047,560445,561843,563240,564637,566034,567431,568827,570223,571619,573015,574411,575806,577201,578596,579990,581385,582779,584173,585567,586960,588354,589747,591139,592532,593924,595317,596709,598100,599492,600883,602274,603665,605056,606446,607836,609226,610616,612005,613395,614784,616172,617561,618949,620338,621725,623113,624501,625888,627275,628662,630048,631435,632821,634207,635593,636978,638364,639749,641133,642518,643902,645287,646671,648054,649438,650821,652204,653587,654970,656352,657734,659116,660498,661880,663261,664642,666023,667404,668784,670165,671545,672924,674304,675683,677062,678441,679820,681199,682577,683955,685333,686711,688088,689465,690842,692219,693595,694972,696348,697724,699100,700475,701850,703225,704600,705975,707349,708723,710097,711471,712845,714218,715591,716964,718337,719709,721081,722453,723825,725197,726568,727939,729310,730681,732052,733422,734792,736162,737532,738901,740270,741640,743008,744377,745745,747114,748482,749849,751217,752584,753951,755318,756685,758052,759418,760784,762150,763516,764881,766246,767611,768976,770341,771705,773069,774433,775797,777161,778524,779887,781250,782613,783975,785338,786700,788061,789423,790785,792146,793507,794868,796228,797589,798949,800309,801669,803028,804388,805747,807106,808465,809823,811181,812540,813898,815255,816613,817970,819327,820684,822041,823397,824753,826110,827465,828821,830176,831532,832887,834242,835596,836951,838305,839659,841013,842366,843719,845073,846426,847778,849131,850483,851835,853187,854539,855891,857242,858593,859944,861295,862645,863996,865346,866696,868045,869395,870744,872093,873442,874791,876139],"best":2700,"wins":[]},{"ring":false,"wait":true,"rows":[905326,903915,902503,901092,899681,898271,896860,895450,894041,892631,891222,889813,888405,886996,885588,884181,882773,881366,879959,878553,877146,875740,874334,872929,871524,870119,868714,867310,865906,864502,863099,861695,860292,858890,857487,856085,854684,853282,851881,850480,849079,847679,846279,844879,843479,842080,840681,839282,837884,836485,835088,833690,832293,830895,829499,828102,826706,825310,823914,822519,821124,819729,818334,816940,815546,814152,812759,811366,809973,808580,807188,805796,804404,803012,801621,800230,798839,797449,796058,794669,793279,791890,790500,789112,787723,786335,784947,783559,782172,780784,779398,778011,776625,775238,773853,772467,771082,769697,768312,766928,765543,764159,762776,761392,760009,758626,757244,755862,754479,753098,751716,750335,748954,747573,746193,744813,743433,742053,740674,739295,737916,736537,735159,733781,732403,731026,729648,728271,726895,725518,724142,722766,721391,720015,718640,717265,715891,714516,713142,711769,710395,709022,707649,706276,704904,703531,702159,700788,699416,698045,696674,695304,693933,692563,691193,689824,688454,687085,685717,684348,682980,681612,680244,678877,677509,676142,674776,673409,672043,670677,669311,667946,666581,665216,663851,662487,661123,659759,658395,657032,655669,654306,652944,651581,650219,648857,647496,646135,644774,643413,642052,640692,639332,637972,636613,635254,633895,632536,631177,629819,628461,627104,625746,624389,623032,621675,620319,618963,617607,616251,614896,613541,612186,610831,609477,608123,606769,605415,604062,602709,601356,600003,598651,597299,595947,594595,593244,591893,590542,589191,587841,586491,585141,583791,582442,581093,579744,578395,577047,575699,574351,573004,571656,570309,568962,567616,566269,564923,563577,562232,560886,559541,558196,556852,555507,554163,552819,551476,550132,548789,547446,546104,544761,543419,542077,540736,539394,538053,536712,535372,534031,532691,531351,530011,528672,527333,525994,524655,523317,521979,520641,519303,517965,516628,515291,513954,512618,511282,509946,508610,507274,505939,504604,503269,501935,500600,499266,497932,496599,495265,493932,492600,491267,489935,488602,487270,485939,484607,483276,481945,480615,479284,477954,476624,475294,473965,472635,471306,469978,468649,467321,465993,464665,463337,462010,460683,459356,458030,456703,455377,454051,452725,451400,450075,448750,447425,446101,444776,443452,442129,440805,439482,438159,436836,435513,434191,432869,431547,430225,428904,427583,426262,424941,423621,422300,420980,419661,418341,417022,415703,414384,413065,411747,410429,409111,407793,406476,405159,403842,402525,401209,399892,398576,397260,395945,394630,393314,392000,390685,389371,388056,386743,385429,384115,382802,381489,380176,378864,377551,376239,374928,373616,372305,370993,369682,368372,367061,365751,364441,363131,361822,360512,359203,357894,356586,355277,353969,352661,351354,350046,348739,347432,346125,344818,343512,342206,340900,339594,338289,336984,335679,334374,333069,331765,330461,329157,327854,326550,325247,323944,322641,321339,320037,318735,317433,316131,314830,313529,312228,310927,309627,308326,307026,305726,304427,303128,301828,300530,299231,297932,296634,295336,294038,292741,291444,290146,288850,287553,286257,284960,283664,282369,281073,279778,278483,277188,275893,274599,273304,272010,270717,269423,268130,266837,265544,264251,262959,261666,260374,259083,257791,256500,255209,253918,252627,251337,250046,248756,247466,246177,244888,243598,242309,241021,239732,238444,237156,235868,234581,233293,232006,230719,229432,228146,226859,225573,224287,223002,221716,220431,219146,217861,216577,215292,214008,212724,211441,210157,208874,207591,206308,205025,203743,202461,201179,199897,198616,197334,196053,194772,193492,192211,190931,189651,188371,187091,185812,184533,183254,181975,180697,179418,178140,176862,175585,174307,173030,171753,170476,169199,167923,166647,165371,164095,162819,161544,160269,158994,157719,156445,155171,153897,152623,151349,150076,148802,147529,146257,144984,143712,142439,141168,139896,138624,137353,136082,134811,133540,132270,130999,129729,128460,127190,125920,124651,123382,122113,120845,119576,118308,117040,115773,114505,113238,111970,110704,109437,108170,106904,105638,104372,103106,101841,100576,99311,98046,96781,95517,94252,92988,91725,90461,89198,87934,86671,85409,84146,82884,81622,80360,79098,77836,76575,75314,74053,72792,71532,70271,69011,67751,66492,65232,63973,62714,61455,60196,58938,57679,56421,55163,53906,52648,51391,50134,48877,47621,46364,45108,43852,42596,41340,40085,38830,37575,36320,35065,33811,32557,31303,30049,28795,27542,26289,25036,23783,22530,21278,20026,18774,17522,18244,19509,20774,22039,23303,24568,25832,27096,28360,29623,30886,32149,33412,34675,35938,37200,38462,39724,40986,42247,43509,44770,46031,47291,48552,49812,51073,52332,53592,54852,56111,57370,58629,59888,61147,62405,63663,64921,66179,67437,68694,69951,71208,72465,73722,74978,76234,77490,78746,80002,81257,82513,83768,85023,86277,87532,88786,90040,91294,92548,93801,95055,96308,97561,98813,100066,101318,102570,103822,105074,106326,107577,108828,110079,111330,112581,113831,115081,116331,117581,118831,120080,121330,122579,123828,125076,126325,127573,128821,130069,131317,132564,133812,135059,136306,137553,138799,140046,141292,142538,143784,145029,146275,147520,148765,150010,151255,152499,153744,154988,156232,157475,158719,159962,161206,162449,163691,164934,166176,167419,168661,169902,171144,172386,173627,174868,176109,177350,178590,179831,181071],"best":3169,"wins":[]},{"ring":true,"wait":false,"rows":[320981,319455,317930,316405,314880,313356,311832,310308,308785,307262,305739,304217,302695,301173,299651,298130,296609,295088,293568,292048,290528,289009,287489,285971,284452,282934,281416,279898,278381,276864,275347,273831,272314,270798,269283,267768,266253,264738,263224,261710,260196,258682,257169,255656,254144,252631,251119,249608,248096,246585,245074,243564,242053,240543,239034,237524,236015,234507,232998,231490,229982,228475,226967,225460,223954,222447,220941,219435,217930,216424,214919,213415,211910,210406,208903,207399,205896,204393,202890,201388,199886,198384,196883,195382,193881,192380,190880,189380,187880,186381,184882,183383,181884,180386,178888,177390,175893,174396,172899,171402,169906,168410,166914,165419,163924,162429,160934,159440,157946,156452,154959,153466,151973,150481,148988,147496,146005,144513,143022,141531,140041,138550,137060,135571,134081,132592,131103,129615,128126,126638,125151,123663,122176,120689,119203,117716,116230,114744,115276,116661,118045,119429,120814,122198,123582,124965,126349,127733,129116,130499,131882,133265,134647,136030,137412,138794,140177,141558,142940,144322,145703,147084,148465,149846,151227,152608,153988,155368,156749,158129,159508,160888,162268,163647,165026,166405,167784,169163,170541,171920,173298,174676,176054,177432,178809,180187,181564,182941,184318,185695,187072,188448,189824,191201,192577,193952,195328,196704,198079,199454,200829,202204,203579,204954,206328,207702,209076,210450,211824,213198,214571,215945,217318,218691,220064,221436,222809,224181,225554,226926,228298,229669,231041,232412,233784,235155,236526,237896,239267,240638,242008,243378,244748,246118,247488,248857,250226,251596,252965,254334,255702,257071,258439,259808,261176,262544,263911,265279,266646,268014,269381,270748,272115,273481,274848,276214,277581,278947,280312,281678,283044,284409,285774,287139,288504,289869,291234,292598,293963,295327,296691,298054,299418,300782,302145,303508,304871,306234,307597,308959,310322,311684,313046,314408,315770,317131,318493,319854,321215,322576,323937,325298,326658,328018,329379,330739,332098,333458,334818,336177,337536,338895,340254,341613,342972,344330,345688,347046,348404,349762,351120,352477,353835,355192,356549,357906,359262,360619,361975,363331,364688,366043,367399,368755,370110,371465,372821,374175,375530,376885,378239,379594,380948,382302,383656,385009,386363,387716,389069,390423,391775,393128,394481,395833,397185,398538,399889,401241,402593,403944,405296,406647,407998,409349,410699,412050,413400,414750,416100,417450,418800,420150,421499,422848,424197,425546,426895,428244,429592,430941,432289,433637,434985,436332,437680,439027,440374,441721,443068,444415,445762,447108,448454,449800,451146,452492,453838,455183,456529,457874,459219,460564,461908,463253,464597,465941,467285,468629,469973,471317,472660,474003,475346,476689,478032,479375,480717,482060,483402,484744,486086,487427,488769,490110,491451,492793,494133,495474,496815,498155,499495,500836,502176,503515,504855,506195,507534,508873,510212,511551,512890,514228,515567,516905,518243,519581,520919,522256,523594,524931,526268,527605,528942,530279,531615,532951,534288,535624,536960,538295,539631,540966,542302,543637,544972,546306,547641,548975,550310,551644,552978,554312,555646,556979,558312,559646,560979,562312,563644,564977,566309,567642,568974,570306,571638,572969,574301,575632,576963,578294,579625,580956,582287,583617,584947,586277,587607,588937,590267,591596,592925,594255,595584,596912,598241,599570,600898,602226,603554,604882,606210,607538,608865,610192,611520,612847,614173,615500,616827,618153,619479,620805,622131,623457,624782,626108,627433,628758,630083,631408,632733,634057,635381,636706,638030,639354,640677,642001,643324,644648,645971,647294,648616,649939,651261,652584,653906,655228,656550,657872,659193,660514,661836,663157,664478,665798,667119,668440,669760,671080,672400,673720,675040,676359,677678,678998,680317,681636,682954,684273,685592,686910,688228,689546,690864,692181,693499,694816,696134,697451,698768,700084,701401,702717,704034,705350,706666,707982,709297,710613,711928,713243,714559,715873,717188,718503,719817,721132,722446,723760,725073,726387,727701,729014,730327,731640,732953,734266,735579,736891,738203,739516,740828,742139,743451,744763,746074,747385,748696,750007,751318,752629,753939,755249,756559,757869,759179,760489,761798,763108,764417,765726,767035,768344,769653,770961,772269,773577,774885,776193,777501,778809,780116,781423,782730,784037,785344,786651,787957,789263,790570,791876,793182,794487,795793,797098,798404,799709,801014,802318,803623,804928,806232,807536,808840,810144,811448,812751,814055,815358,816661,817964,819267,820570,821872,823175,824477,825779,827081,828383,829684,830986,832287,833588,834889,836190,837491,838791,840092,841392,842692,843992,845292,846591,847891,849190,850489,851789,853087,854386,855685,856983,858281,859580,860878,862175,863473,864771,866068,867365,868662,869959,871256,872553,873849,875145,876442,877738,879034,880329,881625,882920,884216,885511,886806,888100,889395,890690,891984,893278,894572,895866,897160,898454,899747,901040,902333,903627,904919,906212,907505,908797,910089,911381,912673,913965,915257,916548,917840,919131,920422,921713,923004,924294,925585,926875,928165,929455,930745,932035,933325,934614,935903,937192,938481,939770,941059,942347,943636,944924,946212,947500,948788,950075,951363,952650,953937,955224,956511,957798,959085,960371,961657,962944,964230,965515,966801,968087,969372,970657,971942,973227,974512,975797,977081,978366,979650,980934,982218,983502,984785,986069,987352,988635,989918,991201,992484,993766,995049,996331,997613],"best":2637,"wins":[]},{"ring":true,"wait":true,"rows":[899995,898587,897180,895772,894365,892959,891552,890146,888740,887335,885930,884525,883120,881715,880311,878907,877504,876101,874698,873295,871892,870490,869088,867687,866285,864884,863483,862083,860683,859283,857883,856484,855084,853686,852287,850889,849491,848093,846695,845298,843901,842505,841108,839712,838316,836921,835526,834131,832736,831341,829947,828553,827160,825766,824373,822980,821588,820196,818804,817412,816020,814629,813238,811848,810457,809067,807678,806288,804899,803510,802121,800733,799344,797956,796569,795181,793794,792407,791021,789635,788249,786863,785477,784092,782707,781322,779938,778554,777170,775786,774403,773020,771637,770255,768872,767490,766109,764727,763346,761965,760584,759204,757824,756444,755064,753685,752306,750927,749549,748170,746792,745415,744037,742660,741283,739906,738530,737154,735778,734402,733027,731652,730277,728902,727528,726154,724780,723406,722033,720660,719287,717915,716543,715171,713799,712428,711056,709685,708315,706944,705574,704204,702835,701465,700096,698727,697359,695991,694622,693255,691887,690520,689153,687786,686420,685053,683687,682322,680956,679591,678226,676861,675497,674133,672769,671405,670042,668678,667316,665953,664591,663228,661866,660505,659144,657782,656422,655061,653701,652341,650981,649621,648262,646903,645544,644185,642827,641469,640111,638754,637396,636039,634682,633326,631970,630614,629258,627902,626547,625192,623837,622483,621128,619774,618421,617067,615714,614361,613008,611656,610303,608951,607600,606248,604897,603546,602195,600845,599494,598144,596795,595445,594096,592747,591398,590050,588701,587353,586006,584658,583311,581964,580617,579270,577924,576578,575232,573887,572542,571197,569852,568507,567163,565819,564475,563131,561788,560445,559102,557760,556417,555075,553733,552392,551050,549709,548368,547028,545687,544347,543007,541668,540328,538989,537650,536312,534973,533635,532297,530959,529622,528285,526948,525611,524275,522938,521602,520267,518931,517596,516261,514926,513591,512257,510923,509589,508256,506922,505589,504256,502924,501591,500259,498927,497596,496264,494933,493602,492271,490941,489611,488281,486951,485621,484292,482963,481634,480306,478977,477649,476321,474994,473666,472339,471012,469686,468359,467033,465707,464381,463056,461731,460406,459081,457756,456432,455108,453784,452461,451137,449814,448491,447169,445846,444524,443202,441880,440559,439238,437917,436596,435275,433955,432635,431315,429996,428676,427357,426038,424719,423401,422083,420765,419447,418130,416812,415495,414178,412862,411546,410229,408914,407598,406282,404967,403652,402338,401023,399709,398395,397081,395767,394454,393141,391828,390515,389203,387891,386579,385267,383956,382644,381333,380022,378712,377402,376091,374781,373472,372162,370853,369544,368235,366927,365619,364310,363003,361695,360388,359080,357773,356467,355160,353854,352548,351242,349937,348631,347326,346021,344716,343412,342108,340804,339500,338196,336893,335590,334287,332985,331682,330380,329078,327776,326475,325173,323872,322571,321271,319970,318670,317370,316070,314771,313472,312173,310874,309575,308277,306979,305681,304383,303085,301788,300491,299194,297898,296601,295305,294009,292713,291418,290122,288827,287533,286238,284943,283649,282355,281062,279768,278475,277182,275889,274596,273304,272011,270719,269428,268136,266845,265554,264263,262972,261682,260391,259101,257812,256522,255233,253944,252655,251366,250077,248789,247501,246213,244926,243638,242351,241064,239777,238491,237204,235918,234632,233347,232061,230776,229491,228206,226922,225637,224353,223069,221786,220502,219219,217936,216653,215370,214088,212805,211523,210242,208960,207679,206398,205117,203836,202555,201275,199995,198715,197436,196156,194877,193598,192319,191040,189762,188484,187206,185928,184651,183373,182096,180819,179543,178266,176990,175714,174438,173163,171887,170612,169337,168062,166788,165513,164239,162965,161692,160418,159145,157872,156599,155326,154054,152781,151509,150238,148966,147695,146423,145152,143882,142611,141341,140070,138801,137531,136261,134992,133723,132454,131185,129917,128648,127380,126113,124845,123577,122310,121043,119776,118510,117243,115977,114711,113445,112180,110914,109649,108384,107120,105855,104591,103327,102063,100799,99535,98272,97009,95746,94483,93221,91959,90696,89435,88173,86911,85650,84389,83128,81868,80607,79347,78087,76827,75567,74308,73049,71790,70909,72118,73326,74535,75743,76951,78159,79367,80575,81782,82989,84197,85404,86611,87817,89024,90230,91437,92643,93849,95055,96261,97466,98672,99877,101082,102287,103492,104697,105902,107106,108310,109515,110719,111922,113126,114330,115533,116736,117940,119143,120346,121548,122751,123953,125156,126358,127560,128762,129963,131165,132366,133567,134769,135970,137170,138371,139572,140772,141972,143173,144373,145572,146772,147972,149171,150370,151569,152768,153967,155166,156364,157563,158761,159959,161157,162355,163553,164750,165948,167145,168342,169539,170736,171932,173129,174325,175522,176718,177914,179110,180305,181501,182696,183891,185087,186282,187476,188671,189866,191060,192254,193448,194642,195836,197030,198223,199417,200610,201803,202996,204189,205382,206574,207767,208959,210151,211343,212535,213726,214918,216109,217301,218492,219683,220874,222064,223255,224445,225636,226826,228016,229206,230395,231585,232774,233964,235153,236342,237531,238719,239908,241096,242285,243473,244661,245849,247036,248224,249411,250599,251786,252973,254160,255346,256533,257720,258906,260092,261278,262464,263650,264835,266021,267206,268391,269576,270761,271946,273131,274315,275500,276684,277868,279052,280235,281419],"best":3124,"wins":[]}]]
+
+// Stillpoint XXI. A day in the old ticket office.
+const redwood='#7c312a',brown='#301627',black='#10252b',slate='#104340',jade='#1a625a',copper='#cb7441',verdigris='#65b0a1',lemon='#ffe486',cream='#fff1c9'
+const gems=['#ffedc3','#ff754d','#41dbcc','#ff9cac']
+const number=n=>n.toFixed(3)+' s'
+const rad=n=>(n/10).toFixed(1)+' mm'
+const offset=n=>abs(n)<.0000005?'0.000 ms':(n<0?'−':'+')+(1000*abs(n)).toFixed(3)+' ms'
+const maple=(a,b)=>vgrad(a,b,'#d17b40','#82342a','#67322d','#461f29')
+const gilt=(a,b)=>vgrad(a,b,ivory,copper,lemon,copper,redwood)
+const scale=520,base=489,centre=W/2,ballR=22
+function xy(x,y){return [centre+scale*x,base-scale*y]}
+function place(q,s,dist=0){
+ const [x,z,u]=Seven.point(q,s)
+ const [a,b]=xy(x,z)
+ return [a+sin(u)*dist,b+cos(u)*dist]
+}
+function branch(x,y,k=1,angle=0,col=gold){
+ group(x,y,()=>{
+  path('M0 0Q78 -27 74 -87Q70 -131 109 -143M39 -23Q26 -102 0 -113M58 -40C87 -66 118 -59 130 -95',null,col,3)
+  for(let [x,y,r]of [[18,-6,-.27],[36,-29,-2.45],[35,-48,-1.33],[59,-45,-.16],[75,-63,-1.44],[74,-84,-.6],[73,-90,-2.04],[102,-66,-.09],[19,-89,-2.06]])group(x,y,()=>path('M0 0Q25 18 42 -2Q21 -19 0 0',col),.93,r)
+  for(let [x,y,r] of [[12,-38,5],[104,-105,7],[53,-89,7],[47,-4,6],[128,-92,8],[7,-112,7]])dot(x,y,r,col)
+ },k,angle)
+}
+function screw(x,y){
+ dot(x,y,10,gilt(y-10,y+10),brown,2.5)
+ rule(x-4,y+4,x+4,y-4,brown,2.7)
+}
+function sellerDial(x,y,r,index){
+ group(x,y,()=>{
+  dot(0,0,48,gilt(-48,48),brown,4);dot(0,0,39,black,brown,3)
+  for(let j=0;j<24;j++)group(0,0,()=>rule(0,37,0,j%3?34:31,gold,1.6),1,j*U/24)
+  dot(0,0,27,null,verdigris,1)
+  group(0,0,()=>{
+   poly([0,-31,6,0,0,12,-6,0],poppy,white,2)
+   dot(0,0,5,lemon,ink,1.8)
+  },1,index*U)
+ },r/50)
+}
+function enamel(){
+ seed=8715
+ box(0,0,W,584,maple(0,584))
+ for(let j=0;j<755;j++){
+  const x=rnd(-41,W),y=rnd(0,581)
+  rule(x,y,x+rnd(4,198),y,pick(['#ffbb6d35','#2c102644']),rnd(.5,2))
+ }
+ tile(13,13,W-26,555,19,null,copper,3)
+ tile(30,123,W-60,429,23,vgrad(120,553,black,slate,jade,slate),brown,7)
+ tile(38,131,W-76,412,19,null,gold,2)
+ for(let i=0;i<2856;i++){
+  const x=rnd(45,W-45),y=rnd(138,535)
+  oval(x,y,rnd(.4,3),.64,'#ffefa628')
+ }
+ for(let x of [36,W-36])for(let y of [35,549])screw(x,y)
+ for(let s of [1,-1])group(centre,0,()=>{
+  C.scale(s,1)
+  branch(-578,524,1.24,0,'#e7b05c96')
+  branch(-402,529,.82,-.02,'#78c5aa6a')
+  group(-577,139,()=>{C.scale(1,-1);branch(0,0,.57,0,lemon)})
+  path('M-522 95C-467 71 -519 34 -470 36Q-427 39 -447 73Q-462 86 -463 61M-500 80Q-448 64 -403 97',null,gold,3)
+  star(-427,50,16,gold)
+ })
+ tile(241,22,798,89,20,vgrad(21,111,cream,ivory,peach),brown,5)
+ for(let j=0;j<39;j++){
+  const x=258+20*j
+  for(let y of [25,107])dot(x,y,2.7,redwood)
+ }
+ for(let x of [260,1020])screw(x,67)
+}
+let board
+function counter(z){
+ for(let j=0;j<7;j++){
+  const x=328+104*j
+  dot(x,66,31,z>j?black:sand,redwood,2.4)
+  if(z>j){
+   for(let n=0;n<12;n++)dot(x+30*cos(n*U/12),66+30*sin(n*U/12),2.3,redwood)
+   star(x,66,22,j===6?yellow:mint,1)
+  }else print(j+1,x,78,33,redwood,'italic')
+ }
+}
+function traceWheel(q,a){
+ const {axle,tip}=Seven.chalk(q,a)
+ const [x,y]=xy(...axle),[u,v]=xy(...tip)
+ const r=q.R*scale
+ group(x,y,()=>{
+  dot(0,0,r-5,'#10252bc4',brown,11)
+  for(let i=0;i<10;i++)group(0,0,()=>{
+   path('M-12 13Q-6 45 -12 103L0 115L12 103Q6 45 12 13Z',brass(-13,26),brown,2.7)
+   dot(0,86,5,brown,gold,1.7)
+  },r/113,U*i/10)
+  dot(0,0,r-6,null,lemon,8)
+  dot(0,0,r-17,null,copper,3)
+  for(let i=0;i<40;i++)dot((r-11)*cos(U*i/40),(r-11)*sin(U*i/40),2,brown)
+  dot(0,0,32,gilt(-32,32),brown,5)
+  dot(0,0,20,redwood,brown,3)
+  star(0,0,16,ivory)
+  tile(-16,r-35,32,37,5,poppy,brown,4)
+  tile(-9,r-18,18,21,4,white)
+ },1,-a)
+ dot(u,v,7,white);lens(u,v,16)
+}
+function diagram(q,roll){
+ const k=scale*q.R
+ const h=base-k*2
+ const drawing=roll!=null
+ const sweep=drawing?-PI+roll*U:PI
+ const out=[],off=[]
+ // In both shapes the distance coordinate is actual arc length.
+ for(let j=0;j<=416;j++){
+  const a=-PI+U*j/416
+  const s=q.D*sin(a/2)
+  const b=place(q,s)
+  if(!drawing)out.push(...b)
+  else if(a<=sweep)out.push(...xy(...Seven.chalk(q,a).tip))
+  if(abs(s)<.966)off.push(...place(q,s,ballR+7))
+ }
+ if(drawing)out.push(...xy(...Seven.chalk(q,sweep).tip))
+ if(!q.ring||drawing){
+  tile(75,h-15,W-150,15,3,gilt(h-15,h),brown,2)
+  for(let i=-5;i<=5;i++)dot(centre+100*i,h-8,3,brown)
+  for(let s of [-1,1]){
+   const X=centre+s*PI*k
+   rule(X,h-1,X,h+16,white,2)
+  }
+ }
+ if(drawing){
+  const ghost=[]
+  for(let i=0;i<=210;i++)ghost.push(...xy(...Seven.chalk(q,-PI+i/210*U).tip))
+  C.save();C.setLineDash([3,13]);line(ghost,'#f1e7a75f',3);C.restore()
+  line(out,white,4)
+  traceWheel(q,sweep)
+  return
+ }
+ line(out,'#edfdcfb7',2)
+ line(off,brown,18)
+ line(off,copper,13)
+ line(off,lemon,7)
+ line(off,'#fff6da',2)
+ for(let s of [-.965,.965])dot(...place(q,s,ballR+7),10,gold,brown,3)
+ // The dotted upright through the saddle is the centre reference.
+ C.save();C.setLineDash([4,9]);rule(640,base-44,640,base+26,mint,2);C.restore()
+ if(q.gate)for(let i of [-1,1]){
+  const X=centre+i*q.gate*scale
+  rule(X,base-21,X,base+25,poppy,4)
+ }
+ for(let j=0;j<4;j++){
+  const [x,y]=place(q,Seven.marks[j],ballR+25)
+  dot(x,y,10,gems[j],ink,3)
+  dot(x-2,y-3,3,light)
+ }
+}
+function marble(x,y,j,a){
+ group(x,y,()=>{
+  dot(1,4,ballR+1,'#071b245e')
+  dot(0,0,ballR,gems[j],brown,3)
+  group(0,0,()=>{
+   path('M-18 -8Q-6 3 17 -10Q1 12 18 8Q-9 19 -18 -8',j===0?malt:berry)
+   dot(6,-14,3,ink)
+  },1,a)
+  oval(-7,-9,6,4,light)
+  path('M-14 10Q0 24 15 8',null,'#47254394',3)
+ })
+}
+function machine(run,j,t,roll=null){
+ const {q}=run,path=run.paths[j]
+ const count=path.times.filter(x=>x<=t+1e-9).length
+ board??=paper(enamel,W,584,2)
+ C.drawImage(board,0,0,W,584)
+ counter(roll==null?count:0)
+ sellerDial(114,67,46,(roll??(t/path.end)))
+ sellerDial(W-114,67,46,(roll??(count/7)))
+ diagram(q,roll)
+ if(roll!=null){
+  tile(424,500,432,39,15,ink,copper,2)
+  print('Chalk on the rim   ·   '+rad(q.r),640,528,25,sand,'italic')
+  return
+ }
+ const s=path.pos(t),[x,y]=place(q,s)
+ // One turn as the centre rolls one circumference.
+ marble(x,y,j,(s-path.A)*scale/ballR)
+ tile(443,237,394,88,14,black,verdigris,2.5)
+ print(t<path.start?'Wait for the bell':count===7?'Shutter':'Time on the pier',640,266,23,mint,'italic')
+ print(number(max(t-path.start,0)),640,308,39,lemon)
+ print(q.ring?'Circular bowl':'Wheel trace',204,515,24,cream,'italic')
+ print(Seven.labels[j]+'   ·   '+Math.round(path.A*100)+' cm',1074,515,24,cream,'italic')
+}
+
+// The length of the jetty and the pace of the ticket seller are illustrative.
+function waterline(){
+ seed=448
+ box(0,0,W,376,vgrad(0,235,'#4e6382','#be7481','#fd9b60','#ffda8d'))
+ dot(814,104,69,lemon)
+ halo(819,95,218,'#ffdf8796');dot(814,104,62,light)
+ for(let i=0;i<43;i++)oval(rnd(0,W),rnd(28,162),rnd(12,101),rnd(1,4),'#fff1b977')
+ for(let i=0;i<3;i++){
+  let p=[0,264]
+  for(let x=0;x<=1280;x+=8)p.push(x,145+26*i+24*cos(i*6.63+x*.024)+rnd(-7,7))
+  poly([...p,1280,250],['#ac6562','#714562','#3c3454'][i])
+ }
+ for(let j=0;j<44;j++){
+  const x=j*30,y=rnd(184,215)
+  box(x,y,33,72,pick([slate,cedar,ink,berry]))
+  poly([x-4,y,x+13,y-rnd(12,25),x+38,y],ink)
+  for(let i=0;i<2;i++)for(let h=0;h<2;h++)box(x+6+i*13,y+6+h*15,7,10,pick([lemon,peach,ink]))
+ }
+ pierLight(376,216,.83)
+ box(0,225,W,112,vgrad(225,331,wave,ocean,deeps))
+ for(let i=0;i<500;i++){
+  const x=rnd(0,W),y=rnd(225,310)
+  oval(x,y,rnd(3,30),rnd(.5,2),pick(abs(x-815)<95?[yellow,light,copper]:[peach,mint,blue,ink]))
+ }
+ gull(632,77,.78,-.1);gull(704,118,.64,.32);gull(844,55,.59,-.4);gull(1090,87,.51,.2)
+ group(592,252,()=>{
+  path('M-129 -26L81 -21L167 -36L126 -3Q-51 17 -117 -6Z',ink)
+  rule(-122,-18,133,-20,gold,4)
+  rule(-9,-26,-9,-177,ink,5)
+  path('M-17 -155L-19 -35L-117 -41Z',light,ink,4)
+  path('M-1 -145Q40 -79 94 -43L-1 -35Z',tomato,ink,4)
+  poly([-10,-177,63,-161,-10,-151],tomato,ink,3)
+ },.77)
+ // Ferry ticket window
+ tile(16,18,229,300,3,slate,black,6)
+ for(let x=30;x<232;x+=17)rule(x,20,x,299,green,3)
+ tile(45,103,159,128,20,plumglass,black,6)
+ tile(58,119,133,108,12,vgrad(119,225,black,cedar),gold,2)
+ rule(122,116,122,223,black,10)
+ for(let j=0;j<2;j++){
+  const x=94+56*j
+  tile(x-11,181,22,46,4,gild(183,224),black,4)
+  if(j)tile(x-7,173,14,15,4,tomato,black,3)
+ }
+ tile(32,220,193,21,6,maple(220,241),black,4)
+ tile(8,53,245,47,7,berry,black,6)
+ print('T I C K E T S',129,86,27,light,'bold')
+ for(let j=0;j<10;j++)tile(24+j*21,24,23,31,10,j%2?ivory:tomato,black,3)
+ tile(5,10,249,16,4,gilt(10,26),black,4)
+ // Deck
+ box(0,293,W,52,maple(294,345))
+ for(let x=0;x<W;x+=47){
+  rule(x,295,x-13,341,black,3)
+  dot(x+12,304,3,ivory)
+ }
+ rule(0,295,W,295,black,7);rule(0,300,W,300,peach,3)
+ box(0,340,W,36,ink)
+}
+const plumglass='#5e3541'
+function lampPost(x,y,on){
+ group(x,y,()=>{
+  tile(-8,-177,16,177,3,brass(-9,18),black,5)
+  tile(-18,-38,36,45,5,slate,black,5)
+  path('M-14 -172L-24 -224H24L14 -172Z',on?light:ivory,black,6)
+  path('M-31 -224L0 -252L31 -224Z',slate,black,4)
+  rule(0,-258,0,-248,black,5)
+  if(on){halo(0,-204,92,'#ffe673bd');lens(0,-202,39)}
+  else rule(0,-224,0,-176,black,3)
+ })
+}
+function reed(t,still=false){
+ // Shoulder, elbow, hip and knee on each side of a walking figure.
+ const a=t*U*.94,am=still?0:clamp((7.94-t)*3.6,0,1)
+ const step=cos(a)*am,foot=sin(a)*am
+ const y=-60-abs(foot)*5
+ function leg(s){
+  const high=max(0,s*foot)
+  const x=33*step*s,z=-high*18
+  const m=[-3,y,x*.44+high*15,(y+z)*.51,x,z-6]
+  line(m,black,19);line(m,s===1?blue:cloth,12)
+  group(x,z-7,()=>{
+   tile(-8,-2,27,11,5,black)
+   rule(-4,6,16,6,copper,2)
+  },1,-high*.35)
+ }
+ leg(-1);leg(1)
+ group(0,y,()=>{
+  C.rotate(.16*am)
+  function arm(s){
+   let ex=-14*s*step,hy=-18-8*am
+   let dx=ex-16*s*step+11*am,dy=hy-13*am*max(0,s*step)+13*(1-am)
+   const m=[0,-38,ex,hy,dx,dy]
+   line(m,black,19);line(m,green,12)
+   dot(dx,dy,8,peach,black,3)
+  }
+  arm(-1)
+  path('M-19 6L-20 -37Q-17 -63 12 -53L26 7Z',slate,black,4)
+  for(let j=0;j<3;j++)dot(15,-27+j*11,2.4,gold)
+  path('M-21 -47Q-43 -32 -64 -54L-55 -42L-62 -35Q-39 -18 -11 -39Z',tomato,ink,3)
+  tile(-19,-57,41,17,6,tomato,ink,3)
+  group(2,-74,()=>{
+   dot(0,0,23,peach,ink,3)
+   path('M-24 0Q-12 -12 -11 7L-6 16L-20 10Z',light)
+   dot(14,-3,3,black)
+   poly([20,-3,28,5,20,7],peach,ink,2)
+   path('M3 10Q16 3 22 12Q11 17 3 10',white,ink,2)
+   tile(-25,-31,46,22,6,slate,black,3)
+   tile(-24,-16,56,8,4,black);dot(11,-23,5,lemon)
+  })
+  arm(1)
+ })
+}
+function party(){
+ // Iris in green, the girl with the red cap and both sisters.
+ for(let i=0;i<4;i++){
+  const size=i===3?1.12:[.72,.68,.77][i]
+  group(1003+i*64,294,()=>{
+   for(let s of [-1,1]){
+    rule(14*s,-47,16*s,-5,ink,12)
+    rule(15*s,-3,15*s-8,-3,black,9)
+   }
+   path('M-32 -31L-26 -79Q0 -108 22 -80L31 -31Z',[yellow,tomato,mint,green][i],black,4)
+   if(i<3)group(0,-87,()=>{
+    C.scale(-1,1);C.drawImage(little(i),-31,-72,62,74)
+   })
+   else group(2,-123,()=>{
+    dot(26,-12,26,black)
+    dot(0,0,32,'#c77550',black,4)
+    path('M-34 -16Q-10 -67 32 -19L29 7L-6 -12Z',ink)
+    rule(-15,-32,25,-27,tomato,6)
+    dot(-14,1,3,black);dot(2,2,3,black);dot(21,15,5,yellow)
+    path('M-15 15Q-2 22 4 13',null,ink,3)
+    tile(-29,27,48,16,4,tomato,ink,3)
+   })
+   for(let s of [-1,1]){
+    rule(19*s,-73,33*s,-42,ink,14);rule(19*s,-73,33*s,-42,[yellow,tomato,mint,green][i],8)
+    dot(34*s,-40,6,i===3?'#c77550':peach,ink,3)
+   }
+  },size)
+ }
+}
+const smalls=[]
+function little(i){
+ return smalls[i]??=paper(()=>{
+  group(128,0,()=>nell(i?.3:1))
+  if(i){tile(29,92,188,22,7,i===1?green:berry,ink,3);star(131,78,10,lemon)}
+ },256,320,1)
+}
+let pier
+function arrival(t,finished){
+ pier??=paper(waterline,W,376,2)
+ C.drawImage(pier,0,0,W,376)
+ lampPost(890,293,abs(t-8)<=Seven.allowance)
+ party()
+ const x=282+653*clamp(t/7.94,0,1)
+ group(x,292,()=>reed(max(0,t),t<=0||t>=7.94))
+ if(finished&&abs(t-8)<=Seven.allowance)halo(873,106,311,'#fff6ca75')
+ print(finished?'The shutter opens':t<0?'At the window':'Mr Reed’s walk',Aleft,366,22,cream,'italic')
+ for(let j=0;j<=8;j++){
+  const u=263+84*j
+  rule(u,346,u,358,verdigris,2.6)
+ }
+ rule(263,353,935,353,jade,3)
+ dot(x,353,7,lemon)
+ print(number(max(t,0)),1096,367,24,white)
+}
+const Aleft=124
+function mainPlate(run,j,seconds,chalking=null){
+ const r=run.paths[j]
+ clipBox(0,0,W,H,()=>{
+  machine(run,j,seconds,chalking)
+  group(0,584,()=>arrival(seconds-r.start,seconds>=r.end))
+ },20)
+}
+
+const nick=['Wheel · release','Wheel · first','Bowl · release','Bowl · first']
+const sheetX=274,sheetW=801
+const fmtMs=n=>(n*1000).toFixed(3)+' ms'
+function framePaper(height){
+ box(0,0,1140,height,cream)
+ tile(13,13,1114,height-26,15,null,malt,3)
+ tile(20,20,1100,height-40,11,null,copper,1.7)
+}
+function draws(ride){
+ framePaper(670)
+ const {q,paths}=ride
+ print('A ticket for eight seconds',570,85,51,redwood,'italic')
+ print(Seven.jobs[q.j].name+'     ·     '+railName(q)+'     ·     '+rad(q.r)+'     ·     '+cue(q),570,128,24,ink)
+ const z=318,s=76
+ print('SECONDS',135,180,20,cedar)
+ for(let i=-1;i<=10;i++)print(i,z+i*s,180,20,ink)
+ paths.forEach((p,j)=>{
+  const y=219+50*j
+  tile(41,y-22,1058,44,7,slate,black,2)
+  dot(64,y,10,gems[j])
+  print(Seven.labels[j],152,y+8,23,light,'italic')
+  for(let i=-1;i<=10;i++)rule(z+i*s,y-16,z+i*s,y+16,i===8?yellow:verdigris,2)
+  for(let k=0;k<7;k++){
+   dot(z+s*(p.times[k]-p.start),y,k===6?14:9,gems[j],ink,2)
+   if(k===6)star(z+s*p.delay,y,10,berry)
+  }
+ })
+ const R=max(.005,ride.worst*1.12)
+ const x=548,m=262/R
+ print('Early',294,433,23,cedar,'italic');print('The flash',x,433,23,slate,'italic');print('Late',805,433,23,cedar,'italic')
+ box(x-m*.003,448,m*.006,148,'#82cdb8')
+ rule(x,443,x,601,slate,1.5)
+ paths.forEach((p,j)=>{
+  const y=467+37*j
+  dot(63,y-1,10,gems[j],ink,2)
+  print(number(p.delay),156,y+7,23,ink)
+  rule(x-262,y,x+262,y,'#aa693f',1.2)
+  dot(x+m*p.error,y,10,p.good?jade:tomato,ink,2)
+  print(offset(p.error),951,y+7,23,p.good?jade:berry)
+ })
+ print('Each side    '+fmtMs(R)+'     ·     Spread    '+fmtMs(ride.span),570,633,23,cedar,'italic')
+}
+function drawer(j,r){
+ framePaper(734)
+ print('The wheel drawer',570,78,53,redwood,'italic')
+ print(Seven.jobs[j].name+'     ·     Worst miss on four trials',570,120,25,ink)
+ const d=h=>90*Math.log1p(h/1000)/Math.log(1801)
+ for(let k=0;k<=8;k++)print(250+k*10,274+k*100,161,19,ink)
+ stock[j].forEach((v,i)=>{
+  const y=275+i*124
+  print(nick[i],144,y-74,25,ink,'italic')
+  print(rad(v.best),144,y-41,25,cedar)
+  print((v.rows[v.best-2500]/1000).toFixed(3)+' ms',144,y-10,23,v.wins.length?green:berry)
+  tile(sheetX-3,y-103,807,111,6,black)
+  const pts=[]
+  for(let k=0;k<=800;k++){
+   if(k%100===0)rule(sheetX+k,y-95,sheetX+k,y,slate,1)
+   pts.push(sheetX+k,y-d(v.rows[k]))
+  }
+  box(sheetX,y-d(3000),801,d(3000),'#21665c')
+  line(pts,v.wins.length?mint:peach,2.6)
+  const X=sheetX+r-2500
+  rule(X,y-97,X,y+3,light,1.8)
+  const h=v.best-2500
+  dot(sheetX+h,y-d(v.rows[h]),11,black)
+  star(sheetX+h,y-d(v.rows[h]),10,v.wins.length?'#73ffb7':tomato,1)
+ })
+ print('Radius in mm    ·    White thread at '+rad(r)+'    ·    Green band within 3 ms',570,695,23,cedar,'italic')
+}
+function drawPunches(){
+ paint('ledger',()=>draws(trial))
+ say('spread','The four openings span '+fmtMs(trial.span)+'.')
+}
+function drawChart(){
+ paint('chart',()=>drawer(job,trial.q.r))
+ let n=0
+ stock[job].forEach((row,i)=>{
+  n+=row.wins.length
+  say('row'+i,nick[i]+' · '+row.wins.length+' fit')
+  press('row'+i,row.wait===trial.q.wait&&row.ring===trial.q.ring)
+ })
+ say('caption',Seven.jobs[job].name+'. '+n+' of the 3,204 combinations give every walk eight seconds within 3 ms.')
+}
+function loadRow(i,r){
+ const u=stock[job][i]
+ edit({ring:u.ring,wait:u.wait,r:r??u.best})
+}
+function setupExtras(){
+ setPaper()
+ for(let i=0;i<4;i++){
+  const a=document.createElement('button')
+  a.id='row'+i;$('choices').append(a);a.onclick=()=>loadRow(i)
+ }
+ by('chart',e=>{
+  const b=$('chart').getBoundingClientRect()
+  const x=(e.clientX-b.left)*1140/b.width,y=(e.clientY-b.top)*734/b.height
+  const i=Math.floor((y-172)/124)
+  if(x>=274&&x<=1075&&i>=0&&i<4)loadRow(i,Math.round(2500+x-274))
+ })
+ by('apply',()=>openTo('plate'))
+ $('stock').ontoggle=()=>{if(opened('stock'))drawChart()}
+ $('punches').ontoggle=()=>{if(opened('punches'))drawPunches()}
+ $('paper').ontoggle=()=>{if(opened('paper')){previewStep();paint('sheet',()=>group(0,0,paperWheel,.5))}}
+ by('chartPrint',()=>save($('chart'),'Wheel drawer - '+Seven.jobs[job].name))
+ by('saveLedger',()=>save($('ledger'),'Seven punches - '+Seven.jobs[job].name))
+ by('saveSheet',()=>save(paper(paperWheel,1200,1680,2),'A chalk mark on the rim'))
+ by('show',playShow)
+ by('portrait',()=>save(paper(familyPhoto,1180,800,2),'One minute at the window'))
+ by('receipt',()=>save(paper(souvenir,1180,1660,2),'Four sittings'))
+}
+
+// Numbered rim for a tabletop cycloid. A pitch of 36 drawing units
+// gives exactly 864 units of circumference. Coordinates rise down the page.
+const cut={R:864/U,x:168,y:256,step:36}
+function tooth(k){return [cut.x+k*cut.step,cut.y]}
+function chalkDot(k){
+ const a=U*k/24
+ const [x,y]=tooth(k)
+ return [x-cut.R*sin(a),y+cut.R*(1-cos(a))]
+}
+function ruler(){
+ box(65,181,1070,75,slate)
+ for(let i=0;i<=24;i++){
+  const [x,y]=tooth(i)
+  if(i===0||i===24)star(x,y-58,10,yellow,1)
+  rule(x,y-17,x,y,ivory,2.6)
+  print(i,x,y-25,21,sand,'bold')
+ }
+ for(let x of [97,1104])screw(x,220)
+}
+function disc(){
+ const r=cut.R
+ dot(0,0,r,ink)
+ dot(0,0,r-29,slate,gold,2)
+ for(let j=0;j<24;j++)group(0,0,()=>{
+  rule(0,-r+1,0,-r+8,gold,2)
+  if(j!==0)print(j,0,-r+24,16,sand,'bold')
+  else print('0',0,-r+27,16,yellow,'bold')
+  dot(0,-r+38,3,j%2?mint:ivory)
+ },1,j*U/24)
+ wheel(0,0,85,12)
+ poly([-11,-r,-6,-r+14,6,-r+14,11,-r],poppy)
+ poly([-5,-r,0,-r+9,5,-r],light)
+}
+function ghost(n){
+ const [x,y]=tooth(n)
+ group(x,y+cut.R,disc,1,-n*U/24)
+}
+function describeWheel(n){
+ box(0,0,1200,615,cream)
+ print('On the underside of the shelf',600,78,53,cedar,'italic')
+ print('Tooth '+n+' of 24',600,133,31,slate)
+ ruler()
+ ghost(n)
+ for(let k=0;k<n;k++)dot(...chalkDot(k),5,tomato,brown,1)
+ dot(...chalkDot(n),9,tomato,ink,3)
+}
+function paperWheel(){
+ box(0,0,1200,1680,'#ffffff')
+ print('A chalk mark on the rim',600,85,60,redwood,'italic')
+ print('A paper experiment from the ticket office',600,134,26,slate)
+ ruler()
+ // The upper space is deliberately blank, with just the two ends.
+ for(let k of [0,24])dot(...chalkDot(k),4,tomato)
+ for(let x of [80,1120])for(let y of [592,1172])star(x,y,18,copper)
+ rule(67,638,1133,638,copper,1.7)
+ group(245,887,disc)
+ print('Cut around the rim.',245,1080,25,redwood,'italic')
+ print('Keep the red tooth.',245,1115,25,ink)
+ const copy=(y,s)=>print(s,796,y,26,ink,'',657)
+ print('A wheel and a pencil',796,729,42,redwood,'italic')
+ copy(785,'Put the wheel under the ruler, red tooth uppermost.')
+ copy(825,'Match 0 to 0. Leave a dot at the tip of the tooth.')
+ copy(895,'Move right and turn the wheel until its 1 touches')
+ copy(935,'the 1 on the ruler. Mark the red tooth again.')
+ copy(1005,'Keep matching numbers. For the last turn match')
+ copy(1045,'0 to 24. Join the dots in order with a smooth line.')
+ copy(1115,'Where is the centre when the chalk is lowest?')
+ rule(67,1216,1133,1216,copper,1.7)
+ print('On the twelfth step',600,1285,39,redwood,'italic')
+ group(147,1144,()=>{
+  const linePoints=[]
+  for(let j=0;j<=240;j++)linePoints.push(...chalkDot(j/10))
+  line(linePoints,green,4)
+  rule(cut.x,cut.y,cut.x+864,cut.y,ink,5)
+  for(let i=0;i<=24;i++)dot(...chalkDot(i),6,redwood)
+  group(600,cut.y+cut.R,()=>{
+   dot(0,0,cut.R,null,copper,4)
+   rule(0,-cut.R,0,cut.R,copper,4)
+   dot(0,0,11,green)
+   dot(0,cut.R,10,tomato)
+  })
+ },.75)
+ print('The centre is halfway down. The wheel has made half a turn.',600,1613,28,slate,'italic')
+}
+function previewStep(){
+ const k=+$('tooth').value
+ paint('sample',()=>describeWheel(k))
+ say('toothNum',k+' / 24')
+ $('previous').disabled=k===0;$('advance').disabled=k===24
+ $('sample').setAttribute('aria-label','The wheel matches '+k+'. Its red tooth is '+Math.round(100*(chalkDot(k)[1]-cut.y)/(2*cut.R))+' percent of a diameter below the ruler.')
+}
+function setPaper(){
+ $('tooth').oninput=previewStep
+ for(let [s,k]of [['previous',-1],['advance',1]])by(s,()=>{$('tooth').value=+$('tooth').value+k;previewStep()})
+}
+
+function ticket(x,y,k,angle){
+ group(x,y,()=>{
+  tile(-130,-68,260,136,10,cream,ink,5)
+  tile(-120,-58,240,116,6,null,copper,2)
+  for(let i=0;i<12;i++){
+   dot(-100+i*18,-65,3,copper);dot(-100+i*18,65,3,copper)
+  }
+  group(0,0,()=>{
+   print('Gone to have my',0,-23,24,ink,'italic')
+   print('picture taken.',0,5,24,ink,'italic')
+   print('Back in a minute.',0,39,26,berry,'italic')
+  },1,-.035)
+ },k,angle)
+}
+function misterReed(){
+ const skin='#ed9d65',hair='#f9e4b8'
+ path('M-185 323Q-205 91 -63 77L74 76Q207 102 189 357Z',slate,ink,7)
+ path('M-133 116Q-74 136 -49 260L-125 267L-147 205M114 127Q98 214 49 267L163 258',jade,black,5)
+ rule(8,135,9,310,black,4)
+ for(let i=0;i<4;i++)dot(35,173+39*i,10,gilt(156+39*i,184+39*i),ink,3)
+ group(0,0,()=>{
+  for(let s of [-1,1])dot(s*96,11,26,skin,ink,6)
+  path('M-97 -65L-89 29Q-79 107 -5 105Q86 99 94 18L96 -88Z',skin,ink,6)
+  for(let s of [-1,1])group(0,0,()=>{
+   C.scale(s,1)
+   path('M77 -29L78 16Q89 39 95 18L100 -38Z',hair,ink,3)
+   oval(59,31,19,11,'#e57a56')
+   path('M13 -11Q35 -37 63 -20Q39 -20 14 -5',hair,ink,2)
+   dot(41,7,7,ink);dot(43,5,2.3,light)
+   dot(42,11,26,'#fff4d823',ink,4)
+   rule(69,6,95,0,ink,4)
+   path('M0 34C21 23 43 61 64 35Q66 76 6 53L0 43Z',hair,ink,4)
+  })
+  rule(-15,10,15,10,ink,4)
+  path('M0 0L-9 26Q2 32 11 24',skin,ink,4)
+  path('M-19 67Q1 82 23 63',null,ink,4)
+  path('M-97 -43L-140 -113Q-10 -181 138 -117L98 -45Z',jade,ink,7)
+  tile(-107,-82,214,37,10,slate,ink,6)
+  rule(-103,-68,103,-68,gold,5)
+  path('M-105 -46Q0 2 105 -46Z',black,ink,5)
+  dot(0,-93,31,gilt(-119,-60),ink,5)
+  dot(0,-93,22,berry,ink,3)
+  star(0,-93,20,lemon,1)
+  rule(-109,-13,-135,-88,ink,12);rule(-109,-13,-135,-88,yellow,6)
+  poly([-137,-88,-139,-108,-129,-88],peach,ink,2)
+ },1,.056)
+ path('M-80 86Q-4 118 74 80L93 108Q42 146 -57 130L-80 114Z',tomato,ink,6)
+ path('M-47 106L-82 230L-55 210L-34 233L-8 122Z',poppy,ink,5)
+ tile(-69,96,63,51,18,tomato,ink,4)
+ for(let i=0;i<3;i++)dot(-43-i*4,162+17*i,6,lemon)
+ // His hand is resting on the far rail.
+ path('M-162 146Q-258 269 -122 292L-83 228L-114 213',slate,ink,7)
+ path('M-116 268Q-71 226 -44 258Q-31 283 -64 310L-106 305Z',skin,ink,5)
+}
+function sister(stamp){
+ const skin=stamp===1?'#ffb97e':'#e99a6b',coat=[green,yellow,tomato][stamp]
+ const trim=[mint,poppy,light][stamp]
+ const hair=stamp===2?cedar:ink
+ path('M-109 178Q-109 92 -56 58L57 58Q108 80 115 180Z',coat,ink,7)
+ for(let j=0;j<2;j++)dot(12,119+j*32,7,light,ink,3)
+ if(stamp===1)oval(-10,-13,101,120,yellow,ink,8)
+ for(let s of [-1,1]){
+  dot(s*73,10,18,skin,ink,5)
+  if(stamp===2)dot(76*s,-27,36,hair,ink,5)
+  if(stamp===0)for(let i=0;i<4;i++)dot(s*(69+i*6),22+19*i,19-i*2,hair,ink,4)
+ }
+ oval(0,0,73,81,skin,ink,6)
+ path('M-74 15Q-107 -66 -46 -88Q45 -136 84 -37L72 7L37 -35L24 -18L12 -47L-13 -16L-29 -38L-45 -18L-60 -24Z',hair,ink,5)
+ for(let s of [-1,1]){
+  dot(s*32,3,7,ink);dot(2+s*32,1,2,light)
+  oval(46*s,25,15,8,'#eb7253')
+ }
+ path('M1 13L-5 25L4 26M-19 41Q0 57 22 39',null,ink,4)
+ if(stamp===1)knit(-9,-61,.97,.035,tomato)
+ else for(let s of [-1,1]){
+  const y=stamp===0?75:-56
+  dot(s*72,y,15,trim,ink,4)
+  star(s*72,y,12,gold)
+ }
+ tile(-71,71,139,27,10,trim,ink,5)
+}
+function familyPhoto(){
+ seed=12273
+ box(0,0,1180,800,cream)
+ tile(19,19,1142,762,28,null,copper,3)
+ clipBox(48,48,1084,608,()=>{
+  box(46,47,1092,610,vgrad(47,433,'#194961','#6e6d91','#ef8980','#ffdf99'))
+  for(let i=0;i<600;i++){
+   const x=rnd(53,1129),y=rnd(59,336)
+   if(i%29===0)lens(x,y,rnd(4,11));else dot(x,y,rnd(.3,1.5),light)
+  }
+  halo(597,208,211,'#fff0bc9a')
+  dot(597,208,76,lemon);dot(595,203,69,light)
+  gull(552,126,.7,.05);gull(694,159,.6,.24)
+  for(let j=0;j<3;j++){
+   const m=[42,494]
+   for(let x=44;x<=1144;x+=5)m.push(x,289+51*j+sin(x*.023+j)*19+rnd(-5,5))
+   poly([...m,1144,481],['#a05872',berry,blue][j])
+  }
+  for(let j=0;j<33;j++){
+   const x=32+35*j,y=rnd(371,434)
+   tile(x,y,37,91,1,pick([slate,ink,berry,malt]))
+   poly([x-4,y,x+17,y-19,x+39,y],ink)
+   for(let i of [6,21])box(x+i,y+9,9,14,yellow)
+  }
+  pierLight(1050,427,1.15)
+  box(44,445,1100,220,vgrad(445,660,wave,ink))
+  for(let i=0;i<339;i++)oval(rnd(44,1134),rnd(451,642),rnd(6,45),1.8,pick([peach,jade,mint,blue,green]))
+  // Outside the shuttered ticket office
+  tile(42,44,171,471,7,slate,black,7)
+  for(let j=0;j<13;j++)tile(57,65+j*32,140,24,5,maple(60+j*32,88+j*32),black,2.5)
+  group(143,294,()=>ticket(0,0,.63,-.13))
+  // The skipper finally has company in front of the lens.
+  group(370,276,misterReed,1.02,-.06)
+  group(813,269,skipper,1.09,.11)
+  tile(26,524,1143,29,6,maple(524,553),ink,6)
+  for(let [x,y,i,a,k] of [[301,517,0,.11,.97],[938,509,2,.04,.96],[608,479,1,-.06,1.12]])group(x,y,()=>sister(i),k,a)
+  for(let i=0;i<=25;i++)group(61+i*43,62+34*sin(i*PI/25),()=>{
+   poly([-21,-5,21,-5,-3,33],[tomato,light,gold,green][i%4],ink,2)
+  },1,.12*cos(i*.16))
+  tile(39,636,1107,48,6,maple(636,676),ink,5)
+  wheel(781,613,69,10)
+  dot(846,621,17,peach,ink,4);dot(717,623,18,peach,ink,4)
+ },17)
+ tile(48,48,1084,608,17,null,ink,5)
+ for(let x of [67,1113])for(let y of [67,637])screw(x,y)
+ print('Room for One More',590,726,56,redwood,'italic')
+ print('S U N D A Y     ✦     T H E   E N D   O F   T H E   P I E R',590,762,17,slate)
+ for(let d of [-1,1])group(590,0,()=>{C.scale(d,1);branch(-488,760,.72,.4,malt);star(-361,718,15,tomato)})
+}
+function souvenir(){
+ box(0,0,1180,1660,cream)
+ familyPhoto()
+ for(let i=0;i<4;i++)group(56+(i%2)*542,835+368*Math.floor(i/2),()=>{
+  const v=kept[i]
+  tile(0,0,525,343,20,i===3?berry:slate,brown,3)
+  tile(10,10,505,323,14,null,gold,2)
+  print(Seven.jobs[i].name,262,65,40,lemon,'italic')
+  if(!v.empty){
+   print(railName(v.q)+'   /   '+cue(v.q)+'   /   '+rad(v.q.r),262,111,24,cream)
+   v.paths.forEach((m,j)=>{
+    const y=159+45*j
+    dot(56,y-6,13,gems[j],black,3)
+    print(Seven.labels[j],157,y,23,sand,'italic')
+    print(number(m.delay),277,y,23,white)
+    print(offset(m.error),417,y,22,ivory)
+   })
+  }else{
+   print('No wheel in the drawer',262,114,29,light)
+   print('could do it with the window open.',262,151,29,light)
+   ticket(262,244,.95,-.055)
+  }
+ })
+ print('Stillpoint     ✦     Book XXI',590,1616,28,cedar,'italic')
+}
+// The newspaper office's little projection. Use the player's own working
+// leather catch. The clock starts on the first punch and runs in real time.
+let latent
+function projection(run,t){
+ const end=run.paths[3].end
+ const time=t-4
+ if(time>end+.58){familyPhoto();return}
+ box(0,0,1180,800,cream)
+ const reveal=time>=end
+ group(110,15,()=>{
+  mainPlate(run,3,clamp(time,0,end),time<0?clamp(t/4,0,1):null)
+  tile(50,690,160,112,5,slate,ink,5)
+  for(let j=0;j<8;j++)tile(57,698+j*12,146,11,2,maple(698+j*12,710+j*12),ink,1.5)
+  ticket(131,749,.51,-.08)
+ },.75)
+ const x=run.paths[3].start
+ print(time<0?'The window was shut.':time<x?'Mr Reed waited.':reveal?'Seven.':'He had eight seconds.',590,779,34,redwood,'italic')
+ if(reveal){
+  C.save();C.globalAlpha=clamp((time-end-.14)/.44,0,1)
+  latent??=paper(familyPhoto,1180,800,2)
+  C.drawImage(latent,0,0,1180,800);C.restore()
+ }
+}
+let cinema=null
+function stopShow(){
+ if(cinema==null)return
+ cancelAnimationFrame(cinema);cinema=null
+ say('show','Play the sitting')
+ paint('photo',familyPhoto)
+}
+function playShow(){
+ if(cinema!=null){stopShow();return}
+ if(count()!==4)return
+ if(moving())rest()
+ say('show','Back to the photograph')
+ let begin=null
+ function reel(now){
+  begin??=now
+  const t=(now-begin)/1000
+  if(t>kept[1].paths[3].end+4.58){stopShow();return}
+  paint('photo',()=>projection(kept[1],t))
+  cinema=requestAnimationFrame(reel)
+ }
+ cinema=requestAnimationFrame(reel)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopShow()})
+window.addEventListener('pagehide',stopShow)
+
+
+const by=(k,fn)=>$(k).onclick=fn
+const say=(k,s)=>$(k).textContent=s
+const press=(k,b)=>$(k).setAttribute('aria-pressed',String(b))
+const openTo=k=>$(k).scrollIntoView({block:'center'})
+const opened=k=>$(k).open
+function paint(id,fn){
+ const old=C
+ try{
+  C=$(id).getContext('2d');C.setTransform(2,0,0,2,0,0);C.lineCap=C.lineJoin='round'
+  fn()
+ }finally{C=old}
+}
+function save(pic,title){
+ const link=document.createElement('a')
+ link.href=pic.toDataURL();link.download=title+'.png';link.click()
+}
+const scenes=[
+ 'The little counter punches a hole whenever the marble crosses the bottom. Try the bowl, then the path made by rolling a wheel.',
+ 'The point has worn out. A leather catch trips 12 mm before the bottom on each approach. Can you give him the same time from every mark?',
+ 'A fresh point, but the window won’t stay shut. A little resistance slows the marble. Can you set the wheel for a draughty day?',
+ 'Now the window is open and the leather catch is back. Can any of the wheels in the drawer give him his eight seconds?'
+]
+const prompts=[
+ 'Roll the chalk wheel. The four times should come together. Try the starting radius of 268.9 mm.',
+ 'Let him wait for the first punch. The marble returns to the same place six punches later. Try a larger wheel.',
+ 'A little drag needn’t spoil the agreement. Try the wheel trace and a slightly smaller wheel. The drawer shows the best size for each row.',
+ 'Look in the wheel drawer. Check whether even the best wheel in each row comes close enough. You can report what you find there.'
+]
+const states=Seven.jobs.map((j,i)=>({r:2689,ring:i===0,j:i,wait:false}))
+const kept=[null,null,null,null]
+let job=0,trial,mar=3,elapsed=0,inked=null,slow=false,timer=null
+const count=()=>kept.filter(Boolean).length
+const ride=()=>trial.paths[mar]
+const moving=()=>timer!==null
+function pause(){
+ if(moving())cancelAnimationFrame(timer)
+ timer=null
+}
+function controls(){
+ press('slow',slow)
+ say('walk',moving()&&inked==null?'Ⅱ Pause':elapsed>0&&elapsed<ride().end&&inked==null?'▶ Resume':'▶ Set him off')
+ say('draw',moving()&&inked!=null?'Ⅱ Pause wheel':inked!=null&&inked<1?'▶ Roll on':'Roll the chalk wheel')
+}
+function frame(){
+ const t=ride()
+ paint('plate',()=>mainPlate(trial,mar,elapsed,inked))
+ const tracing=inked!=null
+ say('seconds',tracing?Math.round(inked*100)+'%':number(elapsed))
+ say('timeLabel',tracing?'Chalk':'Clock')
+ $('time').value=Math.round((tracing?inked:elapsed/t.end)*10000)
+ $('time').setAttribute('aria-valuetext',$('seconds').textContent)
+ if(!moving())scene.setAttribute('aria-label',tracing?'Chalk line '+Math.round(inked*100)+' percent complete.':'Mr Reed at the pier. '+t.times.filter(x=>x<=elapsed).length+' punches. '+number(max(0,elapsed-t.start))+' since he left.')
+}
+function rest(){pause();controls();frame()}
+function play(tracing,resume=false){
+ stopShow()
+ if(!resume&&moving()&&tracing===(inked!=null)){rest();return}
+ pause()
+ if(tracing){
+  if(trial.q.ring)edit({ring:false})
+  elapsed=0
+  if(inked==null||inked>=1)inked=0
+ }else{
+  inked=null
+  if(elapsed>=ride().end)elapsed=0
+ }
+ const goal=tracing?1:ride().end,initial=tracing?inked:elapsed
+ let start=null
+ function loop(t){
+  start??=t
+  const pos=min(goal,initial+(t-start)/(slow?2400:1000)/(tracing?4.6:1))
+  if(tracing)inked=pos;else elapsed=pos
+  if(pos===goal){rest();return}
+  frame();timer=requestAnimationFrame(loop)
+ }
+ timer=requestAnimationFrame(loop)
+ frame();controls()
+}
+function railName(c){return c.ring?'Circular bowl':'Wheel trace'}
+function cue(c){return c.wait?'First punch':'Release'}
+function update(){
+ const q=trial.q
+ say('job',Seven.jobs[job].name);say('ordinal',(job+1)+' / 4')
+ say('problem',scenes[job]);say('mm',rad(q.r))
+ $('size').value=q.r
+ $('smaller').disabled=q.r===Seven.low;$('bigger').disabled=q.r===Seven.high
+ say('radiusNote',q.ring?'The matching bowl has a radius of '+(q.D*1000).toFixed(1)+' mm.':'A bigger wheel makes a gentler slope at the bottom.')
+ for(let [id,v] of [['bowl',q.ring],['trace',!q.ring],['drop',!q.wait],['bell',q.wait],['fromDrop',!q.wait],['fromBell',q.wait]])press(id,v)
+ trial.paths.forEach((p,j)=>{
+  const b=$('marble'+j)
+  b.className=p.good?'lit':''
+  press(b.id,mar===j)
+  const badge=document.createElement('i'),caption=document.createElement('span')
+  badge.style.background=gems[j]
+  caption.textContent=(p.good?'✓ ':'')+offset(p.error)
+  b.replaceChildren(badge,Seven.labels[j]+' · '+Math.round(p.A*100)+' cm',caption)
+ })
+ const n=trial.paths.filter(x=>x.good).length
+ say('summary',n===4?'All four catch the light. Stamp this ticket.':n+' of 4 catch the light. Worst miss '+(trial.worst*1000).toFixed(2)+' ms.')
+ if(opened('stock'))drawChart()
+ if(opened('punches'))drawPunches()
+ refreshTickets()
+ rest()
+}
+function edit(patch){
+ pause()
+ const s=states[job]
+ Object.assign(s,patch)
+ s.r=clamp(Math.round(s.r),Seven.low,Seven.high)
+ trial=Seven.run(Seven.plan(s.r,s.ring,job,s.wait))
+ elapsed=0;inked=null;say('answer','');say('audit','')
+ update()
+}
+function refreshTickets(){
+ say('tally',count()+' / 4')
+ for(let i=0;i<4;i++){
+  const b=$('stub'+i),stored=kept[i],top=document.createElement('b'),sub=document.createElement('small')
+  top.textContent=(stored?'✦ ':'')+Seven.jobs[i].name
+  sub.textContent=stored?(stored.empty?'No wheel fits':rad(stored.q.r)+'  ·  '+cue(stored.q)):['Still air · point','Still air · leather','Draught · point','Draught · leather'][i]
+  press(b.id,job===i)
+  b.className=stored?'kept':''
+  b.replaceChildren(top,sub)
+ }
+}
+function stamp(empty){
+ const k=empty?'audit':'answer'
+ const any=stock[job].some(x=>x.wins.length)
+ if(empty&&any){say(k,'There’s still a way. Look for a row with a green star.');return}
+ if(!empty&&!trial.win){say(k,'We need all four inside the flash. Try a hint or open the wheel drawer below.');return}
+ if(!kept[job])kept[job]=empty?{empty:true}:trial
+ refreshTickets()
+ if(count()===4&&$('last').hidden){
+  $('last').hidden=false
+  paint('photo',familyPhoto)
+  say(k,'All four tickets are here. There’s a photograph with them.')
+  openTo('photo')
+ }else{
+  say(k,empty?'Stamped. No wheel fits these conditions.':'Stamped. Choose another sitting below.')
+  openTo('stubs')
+ }
+}
+function jump(j){
+ job=j
+ const q=kept[j]?.q
+ edit(q?{ring:q.ring,r:q.r,wait:q.wait}:{})
+ $('walk').focus({preventScroll:true});openTo('plate')
+}
+for(let i=0;i<4;i++){
+ by('marble'+i,()=>{mar=i;edit({})})
+ by('stub'+i,()=>jump(i))
+}
+for(let [id,x] of [['bowl',true],['trace',false]])by(id,()=>edit({ring:x}))
+for(let [id,x] of [['drop',false],['bell',true],['fromBell',true],['fromDrop',false]])by(id,()=>edit({wait:x}))
+for(let [id,j] of [['smaller',-1],['bigger',1]])by(id,()=>edit({r:trial.q.r+j}))
+by('walk',()=>play(false));by('draw',()=>play(true))
+by('finish',()=>{inked=null;elapsed=ride().end;rest()})
+by('slow',()=>{slow=!slow;if(moving())play(inked!=null,true);else controls()})
+$('size').oninput=()=>edit({r:+$('size').value})
+$('time').oninput=()=>{
+ const f=+$('time').value/10000
+ if(inked!=null)inked=f
+ else elapsed=ride().end*f
+ rest()
+}
+by('plate',()=>play(inked!=null&&inked<1))
+by('punch',()=>stamp(false));by('empty',()=>stamp(true))
+by('help',()=>say('answer',prompts[job]))
+by('print',()=>{
+ rest()
+ const f=paper(()=>{
+  box(0,0,1360,1140,cream)
+  print('Room for One More',339,84,58,redwood,'italic')
+  print(Seven.jobs[job].name+'    ·    '+rad(trial.q.r),1048,75,30,ink)
+  group(40,112,()=>mainPlate(trial,mar,elapsed,inked))
+  print(railName(trial.q)+'   /   '+cue(trial.q)+'   /   '+Seven.labels[mar]+'   /   '+number(ride().delay),680,1116,23,cedar)
+ },1360,1140,2)
+ save(f,'Room for One More - '+Seven.jobs[job].name+' - '+Seven.labels[mar])
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&moving())rest()})
+window.addEventListener('pagehide',pause)
+window.addEventListener('pageshow',controls)
+for(let a of document.querySelectorAll('nav a'))a.onclick=()=>{
+ if(moving())rest()
+ const panel=$(a.hash.slice(1))
+ if(panel.tagName==='DETAILS')panel.open=true
+}
+setupExtras()
+edit({})
+</script></body></html>

@@ -1,0 +1,1243 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>What the Bell Kept · Stillpoint XI</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#14273a;--red:#7e2b31;--brass:#e3b168;--paper:#ffedc4;--rule:#ba8a53;color-scheme:dark}
+body{margin:0;font:1.06rem/1.45 Georgia,serif;color:var(--paper);min-height:100vh;background:radial-gradient(ellipse at 14% 12%,#1f4955,#0c1f31 59%,#061624)}
+main{width:min(95%,1500px);margin:auto;padding:clamp(14px,1.8vw,30px) 0}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font-size:clamp(2rem,3.2vw,3.18rem);line-height:1.18}
+h2{font-size:clamp(1.74rem,2.25vw,2.34rem);line-height:1.12;font-style:italic}
+h3{font-style:italic;color:var(--red);font-size:1.4rem}
+p{margin-top:.7em;line-height:1.53;text-wrap:pretty}
+button,select,label,.small,#explain{font:550 .89rem/1.35 'Segoe UI',sans-serif}
+.small{font-size:.76rem;letter-spacing:.17em;text-transform:uppercase;color:var(--brass)}
+button,select{padding:.64em 1.2em;min-height:43px;background:#07182640;border:1px solid #c49c65ad;color:inherit;border-radius:24px;cursor:pointer}
+button[aria-pressed=true],button:hover:enabled{color:var(--ink);background:var(--brass)}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #28c2ec;outline-offset:3px}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:3px double #cd9b6266;padding-bottom:17px}
+footer{border-top:3px double #cd9b6266;padding-top:14px}
+.bench{display:grid;align-items:start;gap:clamp(18px,2.16vw,39px);grid-template-columns:minmax(0,1fr) clamp(329px,28vw,421px);margin:20px 0 14px}
+section{align-self:center}
+canvas{display:block;width:100%;height:auto;background:var(--ink);box-shadow:0 13px 30px #0003;border-radius:9px}
+canvas[data-touch]{cursor:pointer}
+#explain{padding:12px 0 2px;text-align:center;color:var(--brass);min-height:2.6em}
+article,dialog{padding:clamp(23px,2.2vw,40px);background:radial-gradient(ellipse at 50% 16%,#fff9e3,#f1d49f);border-radius:7px;border:2px solid #f8d598;outline:1px solid var(--rule);outline-offset:-7px;color:var(--ink);color-scheme:light}
+article{display:flex;flex-direction:column;gap:clamp(14px,1.3vw,23px);justify-content:space-between;min-height:calc(100% - 35px)}
+article .small,dialog .small{color:var(--red)}
+article button,dialog button,select{background:#fff8d459;border-color:#a47e50}
+article button[aria-pressed=true]{color:white;background:var(--ink)}
+#heading{margin-top:.03em}
+#story{font-size:clamp(1rem,1.32vw,1.28rem)}
+#chapter:before{content:'✦';margin-right:9px}
+#run,#lend{width:100%;background:var(--red);border-color:var(--red);color:var(--paper);font:1.19rem Georgia,serif;min-height:48px}
+#run{margin:12px 0}
+#run:hover,#lend:hover{background:#451f2a;color:white}
+#transport{border-top:1px solid var(--rule);padding-top:14px}
+.row{gap:6px;flex-wrap:nowrap}
+.row button{flex:1;padding-inline:4px}
+.row.opt{gap:9px}
+label{display:block}
+output{font-variant-numeric:tabular-nums;float:right;color:var(--red)}
+input[type=range]{margin:.2em 0 .46em;width:100%;cursor:pointer;min-height:36px;accent-color:var(--red)}
+#inside .small{font-size:.68rem;margin-bottom:.65em}
+#inside .row+.small{margin-top:1em}
+#how{width:min(94vw,650px);max-height:91dvh}
+dialog form{float:right;margin:0 0 7px 10px}
+#how h2{margin:.4em 0}
+#how h3{margin:.9em 0 0}
+dialog::backdrop{background:#071622dd}
+@media(max-width:948px){
+ main{width:min(96%,750px)}
+ .bench{display:block;margin:12px auto}
+ article{min-height:0;max-width:600px;margin:7px auto;gap:12px}
+ header,nav,footer{justify-content:center}
+ header{text-align:center;padding-bottom:11px}
+ header>div{width:100%}
+ #story{font-size:1.12rem;margin-top:.48em}
+}
+@media(max-width:580px){
+ nav,footer,header{gap:6px}
+ header>div{margin-bottom:5px}
+ button,select,label,#explain{font-size:.82rem}
+ button,select{padding-inline:.74em}
+ #explain{padding:10px 6px 1px}
+ .small{font-size:.69rem}
+ article{padding:21px}
+ #story{font-size:1.01rem}
+ .row.opt select{max-width:80%}
+}
+</style>
+<main>
+<header>
+ <div><div class="small">STILLPOINT &nbsp; XI</div><h1>What the Bell Kept</h1></div>
+ <nav aria-label="Open the clock"><button id="clock" aria-pressed="true">The clock</button><button id="glass" aria-pressed="false">The catch</button><button id="snow" aria-pressed="false">The snow</button></nav>
+ <button id="help" aria-haspopup="dialog">How to play</button>
+</header>
+<div class="bench">
+ <section aria-label="Illustration">
+  <canvas id="plate" width="1840" height="1334" role="img" aria-describedby="explain"></canvas>
+  <div id="explain"></div>
+ </section>
+ <article>
+  <div class="small" id="chapter"></div>
+  <div aria-live="polite" aria-atomic="true"><h2 id="heading"></h2><p id="story"></p></div>
+  <div id="inside" hidden>
+   <div class="small">Look at a stop</div>
+   <div class="row"><button id="left">Left</button><button id="auto">Follow</button><button id="right">Right</button></div>
+   <div class="small">Freeze the stroke</div>
+   <div class="row"><button id="hold">Rest</button><button id="drop">Turn</button><button id="catch">Catch</button></div>
+  </div>
+  <div id="outside" hidden>
+   <label for="mark">Print <output id="pick" for="mark"></output></label>
+   <input id="mark" type="range" min="1" max="20" step="1">
+   <div class="row"><button id="fore">Front paw</button><button id="hind">Hind paw</button></div>
+  </div>
+  <button id="lend" hidden>Lend a moment</button>
+  <div id="transport">
+   <label for="time">Beat <output for="time" id="reading"></output></label>
+   <input id="time" type="range" min="0" max="3000" step="1" value="0" aria-label="Place in the half minute">
+   <div class="row"><button id="back">−1 beat</button><button id="forward">+1 beat</button></div>
+   <button id="run">Run the clock</button>
+   <div class="row opt"><label for="rate">Pace</label><select id="rate"><option value=".25">Quarter speed</option><option value="1" selected>One beat a second</option><option value="3">Three beats a second</option></select></div>
+  </div>
+ </article>
+</div>
+<footer><button id="begin">Start over</button><nav aria-label="Save a picture"><button id="keep">Keep this view</button><button id="strip">Keep the walk</button></nav></footer>
+</main>
+<dialog id="how" aria-labelledby="howTitle">
+ <form method="dialog"><button>Close</button></form>
+ <div class="small">A note from the keeper</div>
+ <h2 id="howTitle">A half minute to spare</h2>
+ <p>I have laid out a little time for you. As long as you leave the clock alone, it will keep.</p>
+ <h3>The clock</h3>
+ <p>Run thirty beats, move by a beat or slide the time by hand. Stop at any point. The dial follows the wheel. The pendulum carries the number of completed catches. Try the slower pace to see which one moves first.</p>
+ <p>Left and right arrows move by whole beats. On the time slider they move a hundredth of a beat. Space starts or pauses play when the page itself has focus. The single steps jump directly if you prefer reduced motion.</p>
+ <h3>The catch</h3>
+ <p>The two stops take turns. When the swinging bar draws one clear, the wheel turns until a tooth hits the other. Choose a stop and freeze any part of one stroke, or touch the strip under the drawing. The dashed line in the close view marks the tip of a tooth.</p>
+ <p>This is a toy movement. The spring is imaginary. Its pull and the swing are prescribed. There is no need to set the time or to wind a real clock.</p>
+ <h3>The snow</h3>
+ <p>Count only the steps between the two brass pins. Touch any number or choose a print with the slider. The pictures above show two different moments at that spot. Jump to either one, then look at The clock to spot the same foot in the street.</p>
+ <p>Come back to The clock at beat thirty. Someone needs a little more time.</p>
+ <h3>To take home</h3>
+ <p>Keep this view saves the current page. Keep the walk saves ten pictures together. Both make PNGs. This book is silent, runs offline and forgets your place when you close it.</p>
+</dialog><script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+function grist(w,h,n){
+ for(let j=0;j<n;j++)box(rnd(0,w),rnd(0,h),rnd(.5,3.4),rnd(.6,2.3),j%2?'#ffdf9827':'#190b241f')
+}
+function motif(i,x,y,k=1,a=0){
+ group(x,y,()=>{
+  switch(i){
+   case 0:
+    oval(0,4,34,21,'#d17331',coal,3)
+    path('M-31 3Q-28 -30 19 -15Q37 -10 31 8Q4 15 -31 3Z',gold,coal,2.3)
+    for(let j=-2;j<=2;j++)path('M'+[10*j,-14+1.6*j*j]+'q-6 7 -4 13',null,white,3.3)
+    break
+   case 1:
+    dot(0,19,7,gold,coal,3);dot(0,-25,6,gold,coal,3)
+    path('M-28 18Q-15 8 -17 -7C-16 -31 16 -31 17 -7Q16 9 28 18Z',gold,coal,3)
+    path('M-11 4Q-11 -9 -7 -13',null,white,3.2)
+    rule(-22,12,22,12,rust,3)
+    break
+   case 2:
+    path('M2 -16Q1 -29 13 -33',null,coal,3)
+    path('M2 -24Q-1 -36 -22 -30Q-15 -19 2 -24','#5a9c5a',coal,2)
+    path('M-2 -20Q9 -22 12 -5C46 31 -34 43 -17 3Q-10 -3 -10 -11Q-9 -18 -2 -20Z','#d4cd49',coal,3)
+    path('M-5 -9Q-13 5 -11 11',null,white,4)
+    dot(3,17,2,rust);dot(10,12,1,rust)
+    break
+   case 3:
+    path('M-37 0Q-14 -30 17 -3L35 -18L32 0L35 19L15 5Q-13 28 -37 0Z','#8dd4d4',coal,3)
+    path('M-13 -12Q-4 0 -14 11 M-2 -5Q6 0 -1 5',null,blueInk,3)
+    dot(-22,-2,3.5,coal);rule(15,-2,27,1,white,2)
+    break
+   case 4:
+    path('M0 29Q-24 20 -17 -4L-9 6Q-12 -15 6 -33Q3 -16 16 -5Q28 18 0 29Z','#fa6833',coal,3)
+    path('M1 24Q-13 19 1 -7Q14 12 1 24Z',white)
+    break
+   case 5:
+    for(let j=0;j<3;j++)group(0,0,()=>star(0,0,32,j?gold:white,.56),1,j*U/12)
+    dot(0,0,8,white,maroon,2);break
+  }
+ },k,a)
+}
+const blueInk='#166282'
+function stud(x,y,r,i=-1,lit=true){
+ dot(x+3,y+6,r+1,'#0f193e61')
+ dot(x,y,r,gild(y-r,y+r),coal,3.4)
+ dot(x,y,r*.88,null,white,1.3)
+ dot(x,y,r*.74,lit?lamps[i]?.hue||pine:navy,coal,2)
+ for(let j=0;j<12;j++)dot(x+r*.823*cos(j*T/12),y+r*.823*sin(j*T/12),r*.033,maroon)
+ if(i>=0)motif(i,x,y,.018*r)
+ else for(let j of [-1,1])dot(x+r*j*.31,y,r*.11,gold,coal,1.75)
+}
+function sprig(x,y,r,c,a){
+ group(x,y,()=>{
+  path('M0 0Q8 -50 68 -52Q58 -5 0 0Z',c)
+  rule(1,-2,48,-38,navy,2.2)
+ },r,a)
+}
+
+// One winding. All positions are sampled from a beat coordinate, never accumulated.
+const Clockwork=(()=>{
+ const π=Math.PI,rad=π/180,teeth=15,half=π/teeth,pitch=2*half
+ const tilt=42*rad,swing=12*rad,bar=132,offset=114,tip=214,root=168
+ const dogWidth=14,toothAngle=5.5*rad
+ const limit=30,reach=bar*Math.sin(tilt)+offset
+ const free=Math.asin((tip-offset)/bar)-tilt
+ const release=Math.acos(-free/swing)/π,land=release+.195
+ const sides=[-1,1]
+ function dog(side,beta){
+  const relative=side*(π/2-tilt)+beta
+  const pin=bar*Math.sin(relative),rail=bar*Math.cos(relative)
+  return {side,pin,rail,r:offset+rail,guide:side*tilt}
+ }
+ function sample(t){
+  t=Math.max(0,Math.min(t,limit))
+  const whole=Math.min(limit-1,Math.floor(t)),u=t-whole,from=whole%2?1:-1
+  const beta=from*swing*Math.cos(π*u)
+  const q=dog(from,beta)
+  const stage=u<release?'hold':u<land?'drop':'catch'
+  const slip=stage==='hold'?0:stage==='catch'?1:((u-release)/(land-release))**2
+  const count=whole+(stage==='catch'?1:0)
+  const turn=whole+slip
+  const angle=-tilt+half*turn
+  const lock=stage==='hold'?from:stage==='catch'?-from:0
+  const dogs=sides.map(d=>d===from?q:dog(d,beta))
+  const tooth=i=>angle+pitch*i
+  const armed=lock||-from
+  const index=((Math.round((armed*tilt-angle)/pitch)%teeth)+teeth)%teeth
+  // The wheel counts the strokes. The arm fills in the unfinished stroke.
+  const pace=(count-(stage==='catch'?1:0))+(1-beta/(from*swing))*.5
+  return {t,whole,u,beta,stage,slip,count,turn,angle,lock,from,dogs,tooth,index,pace}
+ }
+ return {rad,teeth,pitch,half,tilt,swing,bar,offset,tip,root,dogWidth,toothAngle,limit,reach,release,land,dog,sample}
+})()
+
+const Street=(()=>{
+ const gap=60,base=50,delay=5,follow=1.5,planted=1.16
+ const sites=Array.from({length:20},(_,i)=>i+3)
+ const foot=(n,animal)=>base+n*gap+(animal?14:0)
+ const first=n=>n+delay
+ const near=n=>((n%2)+2)%2
+ const down=(n,kind)=>kind==='boot'?n:first(n)+(kind==='hind'?follow:0)
+ const visits=sites.flatMap(n=>['boot','fore','hind'].map(kind=>({
+  n,kind,t:down(n,kind),x:foot(n,kind!=='boot'),side:near(n)
+ }))).sort((a,b)=>a.t-b.t)
+ function leg(beat,side,kind){
+  const u=beat-down(0,kind),n=2*Math.floor((u-side)/2)+side
+  const f=Math.min(1,Math.max(0,(u-n-planted)/(2-planted)))
+  const ground=f===0||f===1
+  const lift=Math.sin(Math.PI*f)**2*(kind==='boot'?26:kind==='fore'?17:13)
+  const x=foot(n,kind!=='boot')+2*gap*f*f*(3-2*f)
+  return {n,side,kind,x,lift,f,ground}
+ }
+ function body(beat,animal){
+  const x=base+gap*(beat-planted/2)+(animal?14-gap*(delay+follow/2):0)
+  const feet=(animal?['hind','fore']:['boot']).flatMap(kind=>[0,1].map(side=>leg(beat,side,kind)))
+  return {x,feet}
+ }
+ function read(t){
+  const arrived=visits.filter(v=>v.t<=t+1e-9)
+  const counts=[0,0,0]
+  for(let v of arrived)counts[['boot','fore','hind'].indexOf(v.kind)]++
+  return {arrived,counts,marks:counts[0]+counts[1],contacts:arrived.length}
+ }
+ return {gap,base,delay,follow,planted,sites,foot,first,near,down,visits,leg,body,read}
+})()
+if(typeof module!=='undefined')module.exports={Clockwork,Street}
+
+// Front elevation of the movement.
+const M=Clockwork,S=Street,W=1600,H=1160,U=T
+const lamps=[{hue:'#b76d37'},{hue:'#165769'}]
+const ink='#081a2c',birch='#ffe1a3',shell='#fff4cc',nickel='#88c7c3'
+const enamel='#143c4b',denim='#165971',burnish='#b77232',copper='#b25231'
+const brick='#942d31',rose='#fa6245',wine='#581f2d',saffron='#f7b94e',creamStone=birch
+const rim=(x,r)=>hgrad(x-r,x+r,'#873621','#ffc452','#fff6b7','#df9342','#6e3725')
+const brass=(y,h)=>vgrad(y,h,'#f9d37b','#eb943f','#ffec9d','#a2552a','#e99343')
+const axial=(a,f)=>group(0,0,f,1,a)
+function textAt(t,x,y,size,k,style='',width=1000){
+ C.font=style+' '+size+'px Georgia,serif';C.textAlign='left';C.fillStyle=k;C.textBaseline='alphabetic';C.fillText(t,x,y,width)
+}
+function shadowed(f,dy=6,blur=8){
+ C.save();C.shadowColor='#020717a9';C.shadowOffsetY=dy;C.shadowBlur=blur;f();C.restore()
+}
+function screw(x,y,r,a=.15){
+ dot(x,y+r*.13,r*1.12,ink)
+ dot(x,y,r,rim(x,r),ink,.76)
+ group(x,y,()=>{rule(-r*.67,.65,r*.67,.65,shell,r*.25);rule(-r*.66,0,r*.66,0,navy,r*.29)},1,a)
+}
+function dial(x,y,r){
+ dot(x,y+5,r+5,ink,ink,4)
+ dot(x,y,r,brass(y-r,y+r),ink,3)
+ dot(x,y,r-5,null,shell,1.45)
+ dot(x,y,r-12,enamel,ink,4)
+ dot(x,y,r-17,null,'#efbd7596',1.45)
+}
+function facePlate(){
+ dial(0,0,254)
+ dot(0,0,230,vgrad(-230,230,ink,'#16394d',ink),ink,3)
+ for(let j=0;j<120;j++)axial(j*U/120,()=>{
+  rule(0,-240,0,j%4?-236:-230,j%4?'#f6cb81ad':milk,j%4?1.23:2.42)
+ })
+ for(let j of [-1,1]){
+  group(0,0,()=>{
+   C.scale(j,1)
+   path('M-3 -205Q-34 -206 -34 -186Q-16 -170 -3 -193',null,'#d3c08a37',2)
+  })
+ }
+ for(let j=0;j<8;j++)axial((j+.5)*U/8,()=>screw(0,-247,4.6))
+}
+function tooth(i,p){
+ const a=M.toothAngle,active=p.index===i&&p.lock
+ C.beginPath()
+ C.arc(0,0,M.tip,-PI/2-a,-PI/2)
+ C.arc(0,0,M.root-5,-PI/2,-PI/2-a,true)
+ C.closePath()
+ finish(active?milk:brass(-214,-164),ink,1.5)
+ rule(-.9,-211,-.9,-165,active?gold:shell,1.46)
+ line([-18,-212,-4,-213],ivory,1.4)
+ if(active)rule(-2,-203,-2,-171,'#ff9b4f',2)
+}
+function escapeWheel(p){
+ axial(p.angle,()=>{
+  for(let i=0;i<M.teeth;i++)axial(i*M.pitch,()=>tooth(i,p))
+  for(let j=0;j<5;j++)axial(j*U/5,()=>{
+   path('M-27 -15Q-8 -47 -12 -111Q-15 -136 -34 -139H34Q5 -124 12 -111Q9 -55 27 -15Z',brass(-134,-15),ink,3)
+   path('M-5 -50Q-15 -128 -4 -130',null,birch,1.7)
+   dot(0,-117,5.2,ink,ivory,1.5)
+  })
+  C.beginPath();C.arc(0,0,168,0,T);C.arc(0,0,131,T,0,true)
+  finish(brass(-161,168),ink,2)
+  dot(0,0,165,null,milk,1.48)
+  dot(0,0,135,null,brick,1.66)
+  for(let i=0;i<15;i++)axial(i*M.pitch-M.toothAngle/2,()=>{
+   tile(-13,-161,26,23,9,ink,ivory,1)
+   print(String(i+1),0,-144,15,milk,'bold')
+   dot(30,-146.4,4.5,wine,ivory,1)
+  })
+  dot(0,0,46,brass(-40,40),ink,3)
+ })
+}
+function flyArm(p){
+ axial(p.beta,()=>{
+  tile(-142,-11,284,22,11,brass(-11,11),ink,3)
+  tile(-122,-5,244,10,5,wine,brick,.85)
+  for(let j=0;j<10;j++)dot(-108+24*j,0,1.65,gold)
+ })
+}
+function pendulum(p){
+ axial(p.beta,()=>{
+  tile(-10,2,20,361,9,rim(0,10),ink,2.6)
+  tile(-4,115,8,200,3,wine)
+  tile(-10,360,20,36,2,brass(360,396),ink,3)
+  for(let i=0;i<5;i++)rule(-9,374+4*i,9,371+4*i,ink,1.35)
+  tile(-15,391,30,10,3,rim(0,16),ink,1.75)
+  dial(0,337,49)
+  dot(0,337,31,brick,ink,2.3)
+  for(let i=0;i<13;i++)dot(32*cos(i*T/13),337+32*sin(i*T/13),1.5,ivory)
+  print(String(p.count).padStart(2,'0'),0,347,29,milk,'bold')
+ })
+}
+function shoe(q,p,expose=false){
+ const side=q.side,on=p.lock===side,cap=side<0?denim:brick,r=q.r,rail=q.rail
+ axial(q.guide,()=>{
+  // The thin carriage rides above the gear. Only the end stop drops to the tooth plane.
+  if(on)halo(0,-203,46,'#ffcc6178')
+  tile(-3,-r-4,20,r-rail+8,4,brass(-r,-rail),ink,2.6)
+  tile(1,-r+3,11,r-rail-4,2,cap,ink,1)
+  rule(3,-r+6,3,-rail-9,'#ffc67e80',1.24)
+  const x=side<0?-130:-6
+  tile(x,-rail-15,136,30,14,brass(-rail-15,-rail+15),ink,2.2)
+  tile(x+6,-rail-10,124,20,8,cap,ink,1.5)
+  tile(side===1?65:-124,-rail-9,59,18,9,ink,ivory,1.4)
+  screw(q.pin,-rail,7.3,-.16+q.side*.25+p.beta)
+  for(let j of [20,30,40,50])rule(side*j,-rail-4,side*j,-rail+4,ivory,1.3)
+  // The crown of the dog is the collar above the wheel.
+  tile(-10,-r-37,34,19,5,cap,ink,2.5)
+  rule(-7,-r-33,21,-r-33,ivory,1.34)
+  tile(0,-r-20,14,20,1,on?milk:brass(-r-20,-r),ink,1.45)
+  rule(.4,-r-.5,.4,-r-18,on?rose:ink,1.4)
+  screw(7,-r-26,5,.6)
+  if(!expose){
+   tile(-14,-153,42,34,6,vgrad(-152,-118,denim,enamel),ink,2.25)
+   tile(-6,-149,26,26,3,null,ivory,1.34)
+   print(side===-1?'L':'R',7,-130,19,milk,'bold')
+   screw(-10,-136,3);screw(24,-136,3)
+  }
+ })
+}
+function machine(p,expose=false){
+ if(!expose)facePlate()
+ pendulum(p);escapeWheel(p);flyArm(p)
+ for(let q of p.dogs)shoe(q,p,expose)
+ dot(0,0,33,rim(0,33),ink,2.5)
+ dot(0,0,26,enamel,ink,1.8)
+ for(let j=0;j<8;j++)axial(j*U/8,()=>dot(0,-20.4,1.85,gold))
+ screw(0,0,13,.8+p.beta)
+}
+function churchBell(x,y,k,motion,paint=gold){
+ group(x,y,()=>{
+  dot(0,-82,15,null,bronze,9)
+  path('M-75 53Q-51 41 -48 7C-47 -45 -33 -70 0 -70C35 -70 47 -45 48 7Q50 41 77 53Z',hgrad(-72,72,burnish,paint,milk,paint,'#984327'),ink,4)
+  path('M-35 10Q-37 -48 -6 -56',null,white,6)
+  path('M-48 16Q0 26 48 16M-51 26Q0 36 51 26',null,wine,3)
+  group(0,0,()=>{rule(0,50,0,84,ink,9);rule(0,56,0,83,bronze,5);dot(0,79,16,brass(63,93),ink,4)},1,-motion*1.8)
+  tile(-84,48,168,17,7,rim(0,85),ink,4)
+  dot(0,-22,14,brick,burnished,3)
+  star(0,-22,12,milk)
+ },k,motion)
+}
+const milk='#ffefb5',bronze='#aa652d',burnished='#76382b'
+
+function molding(y){
+ box(0,y,W,21,vgrad(y,y+21,ink,burnish,gold,wine,ink))
+ rule(0,y+6,W,y+6,ivory,2)
+ for(let j=0;j<50;j++)dot(16+32*j,y+15,1.7,ink)
+}
+function frond(x,y,k,tilt){
+ group(x,y,()=>{
+  path('M0 0Q53 -48 99 -3T190 -4',null,gold,2.6)
+  for(let i=0;i<9;i++){
+   let x=12+20*i,y=-22*cos((x-49)*PI/96)
+   const a=atan2(22*PI/96*sin((x-49)*PI/96),1)
+   for(let d of [-1,1])group(x,y,()=>{
+    C.scale(1,d)
+    path('M0 0Q9 9 0 24Q-13 12 0 0',i%3?saffron:rose,ink,1.2)
+    rule(0,0,0,15,bronze,1.3)
+   },.9,a-d*.35)
+  }
+ },k,tilt)
+}
+function niche(x){
+ group(x,0,()=>{
+  const top='M-191 584V286A191 191 0 0 1 191 286V584Z'
+  path(top,brass(101,571),ink,9)
+  path('M-179 570V286A179 179 0 0 1 179 286V570Z',vgrad(93,574,ink,enamel,'#0b222e'),ink,3)
+  path('M-171 563V286A171 171 0 0 1 171 286V563Z',null,gold,2)
+  for(let j=0;j<13;j++){
+   const y=182+j*29,r=y<287?sqrt(173**2-(286-y)**2):162
+   for(let i=-r+16;i<=r-14;i+=34)star(i,y,4,'#ffda9655')
+  }
+  for(let j=-6;j<=6;j++){
+   const a=j*PI/13
+   dot(184*sin(a),286-184*cos(a),3,ink,ivory,.9)
+  }
+  for(let d of [-1,1]){
+   tile(183*d-12,295,24,284,8,hgrad(d*183-9,d*183+9,burnish,ivory,bronze),ink,3)
+   for(let y of [301,320,560])tile(183*d-20,y,40,13,5,brass(y,y+14),ink,2)
+  }
+  tile(-208,574,416,27,8,vgrad(574,601,ivory,burnish,brick,ink),ink,3)
+  group(-93,665,()=>frond(0,0,1,0))
+  for(let d of [-1,1])star(133*d,660,16,ivory)
+ })
+}
+function cabinet(){
+ seed=99130
+ box(0,0,W,760,vgrad(0,750,'#172537','#4d2431',wine,'#112c38'))
+ for(let x=0;x<W;x+=22){
+  box(x,0,22,748,x%44?'#9a49341e':'#330f200c')
+  rule(x,0,x,750,'#0c0f2335',2.1)
+ }
+ for(let j=0;j<1650;j++){
+  const x=rnd(0,W),y=rnd(0,750)
+  rule(x,y,x+.4,y+rnd(2,22),'#f6ce7f27',.89)
+ }
+ for(let x of [288,1312])niche(x)
+ path('M508 733V326A292 292 0 0 1 1092 326V733Z',brass(60,698),ink,5)
+ path('M523 735V327A277 277 0 0 1 1077 327V735Z',vgrad(35,732,'#184057',ink,'#145056'),ink,4)
+ for(let i=-6;i<=6;i++)for(let j=0;j<=4;j++)star(800+38*i,524+j*45+(i%2)*17,6,'#efc27366')
+ for(let x of [91,1509])screw(x,63,15)
+ for(let i=0;i<4;i++)frond([127,451,1114,1366][i],60,.56,0)
+ for(let d of [-1,1]){
+  group(800,0,()=>{
+   C.scale(d,1)
+   path('M92 648Q157 614 221 555M102 679Q174 665 229 610',null,gold,2)
+   for(let j=0;j<3;j++)sprig(100+j*44,647-j*25,.48,ivory,-1.44)
+   star(194,681,25,ivory)
+  })
+  const x=800+d*763
+  tile(x-18,26,36,696,9,hgrad(x-16,x+16,'#582231','#b34c35',ink),gold,4)
+  for(let y=72;y<=710;y+=81)dot(x,y,8,deepBlue,gold,2)
+ }
+ molding(2);molding(721)
+}
+const deepBlue='#142438'
+function minute(p){
+ group(288,361,()=>{
+  dial(0,0,158)
+  dot(0,0,140,'#ffe4a7',ink,4)
+  dot(0,0,128,null,bronze,1.8)
+  for(let j=0;j<60;j++){
+   axial(j*U/60,()=>rule(0,-136,0,j%5?-129:-121,ink,j%5?1.4:3.2))
+   if(j%10===0)print(String(j/2||30),102*sin(j*T/60),-102*cos(j*T/60)+11,34,wine,'bold')
+   if(j%10===5)dot(104*sin(j*T/60),-104*cos(j*T/60),4,wine)
+  }
+  dot(0,0,73,null,bronze,1.8)
+  print('BEATS',0,62,14,wine,'bold')
+  star(0,-37,19,brick)
+  axial(p.angle+M.tilt,()=>{
+   path('M0 -126L11 -84L4 -80L6 38Q0 58 -6 38L-4 -80L-11 -84Z',brick,ink,3)
+   dot(0,-84,5,gold,ink,1)
+  })
+  screw(0,0,13,p.angle)
+  for(let d of [-1,1])screw(d*131,176,7.5)
+ })
+}
+function chime(p){
+ const dt=p.u<M.land?p.u+1-M.land:p.u-M.land
+ const action=p.count?Math.exp(-4.9*dt)*sin(7*dt)*.28*(p.count%2?1:-1):0
+ group(1312,198,()=>{
+  for(let x of [-75,75]){rule(x,-59,x,20,bronze,9);screw(x,-58,9)}
+  tile(-131,3,262,36,8,vgrad(1,41,'#b35a39',wine),ink,5)
+  for(let i=-2;i<=2;i++)screw(55*i,19,8)
+  rule(0,32,0,68,gold,12)
+  group(0,55,()=>{
+   rule(0,0,0,36,bronze,9)
+   group(0,126,()=>churchBell(0,0,1.42,-action*.53,saffron))
+  },1,action)
+  screw(0,54,16)
+  if(dt<.33&&p.count)for(let d of [-1,1])for(let j=0;j<3;j++)rule(d*134,209+j*22,d*155,198+j*34,ivory,3.2)
+  for(let d of [-1,1])screw(d*131,339,7.5)
+  print('✦',0,344,33,milk)
+ })
+}
+function full(p){
+ if(!full.built)full.built=paper(cabinet,W,750,1.15)
+ C.drawImage(full.built,0,0,W,750)
+ group(800,300,()=>machine(p),1.03)
+ minute(p);chime(p)
+ parade(p)
+ for(let i of [8,15])tile(i,i,W-2*i,H-2*i,16,null,i===8?ink:ivory,i===8?9:2.25)
+ for(let x of [18,W-18])for(let y of [18,H-18])screw(x,y,12)
+}
+
+// Boots first. Four paws follow in two files.
+function joint(ax,ay,bx,by,l,r,sign){
+ const x=bx-ax,y=by-ay,d=hypot(x,y)
+ const along=(l*l-r*r+d*d)/(2*d),rise=sign*sqrt(max(0,l*l-along*along))
+ return [ax+(x*along+y*rise)/d,ay+(y*along-x*rise)/d]
+}
+function boot(x,y,tint,tilt){
+ group(x,y,()=>{
+  path('M-12 -20H6Q6 -11 16 -12Q29 -11 29 -2Q16 4 -11 1Z',tint,ink,3)
+  rule(-9,-1,26,-2,ink,3)
+  rule(-7,-5,21,-6,saffron,1.5)
+ },1,tilt)
+}
+function mitten(x,y,tint){
+ group(x,y,()=>{
+  path('M-8 -1Q-3 -13 5 -5Q22 -8 14 10Q4 21 -8 7Z',tint,ink,2.8)
+  rule(-6,2,2,-6,ivory,2)
+ })
+}
+function girl(g,p){
+ const x=g.x,y=1036+3.8*cos(p*U)
+ const arm=(side,behind)=>{
+  const f=g.feet[side]
+  const delta=clamp((x-f.x)*.93,-35,35)
+  const xx=x+delta+11,yy=y-4-abs(delta)*.3
+  const elbow=joint(x,y-68,xx,yy,37,40,-1)
+  for(let [col,w]of [[ink,28],[behind?enamel:denim,22]])line([x,y-68,...elbow,xx,yy],col,w)
+  const dx=(xx-elbow[0]),dy=yy-elbow[1]
+  group(xx,yy,()=>{
+   tile(-10,-14,22,10,2,spruce,ink,2)
+   rule(-10,-8,11,-8,gold,2)
+   mitten(1,3,behind?brick:rose)
+  },1,atan2(-dx,dy))
+ }
+ arm(0,true)
+ for(let f of g.feet){
+  const a=x+(f.side?1:-1)*3,h=y-4,b=f.x,by=1114-(f.side?0:8)-f.lift
+  const [u,v]=joint(a,h,b,by-10,45,44,1)
+  for(let [color,w]of [[ink,24],[f.side?'#466780':navy,18]])line([a,h,u,v,b,by-10],color,w)
+  for(let j=0;j<3;j++){
+   const t=.58+j*.136
+   group(b*t+u*(1-t),(by-10)*t+v*(1-t),()=>rule(-8,0,8,0,ivory,3.5),1,atan2(u-b,by-10-v))
+  }
+  boot(b,by,f.side?maroon:wine,.23*sin(T*f.f))
+ }
+ group(x,y,()=>{
+  const breeze=4*sin(p*π2)
+  path('M-18 -80L17 -85Q44 -62 38 1L44 17Q0 34 -49 14L-25 -59Z',vgrad(-82,23,blueInk,deepBlue),ink,3)
+  path('M-41 10Q8 27 41 10',null,ivory,1.8)
+  for(let j=0;j<4;j++)dot(28+j*2,-55+j*15,4.1,brass(-70,0),navy,1.9)
+  group(7,-115,()=>{
+   path('M-39 -8Q-51 24 -33 39L-46 44Q-24 56 3 32L17 -7Z','#6a3224',ink,3)
+   path('M-29 -19L36 -12L39 2L48 10L39 13Q39 35 8 34Q-24 35 -29 15Z','#f0a568',ink,3)
+   path('M-24 -9L-21 6Q4 18 12 -10L19 0L22 -15Z','#5d2c25')
+   oval(25,4,3.3,5.4,ink);dot(26,1.9,1.1,white)
+   dot(17,17,6,'#e26147')
+   path('M30 21Q34 25 39 21',null,wine,2)
+   oval(-2,8,7,9,'#de754c',navy,2)
+   for(let i=0;i<4;i++)oval(-22-i*4,17+i*9,9,8,'#783628',ink,1.8)
+   tile(-45,42,18,7,3,gold,ink,1.7)
+   group(-1,-11,()=>{
+    path('M-43 4Q-42 -53 -3 -45Q36 -46 38 4Z',rose,ink,3)
+    for(let j=-3;j<=3;j++)path('M-6 -42Q'+[j*12,-40]+' '+[j*11,1],null,wine,1.8)
+    tile(-47,-7,91,16,5,fire,ink,2.7)
+    for(let j=-6;j<=6;j++)rule(j*6.8,-4,j*6.8+1.8,5,gold,2)
+    dot(-10,-45,10,gold,navy,2)
+   },1,-.11)
+  })
+  path('M-20 -90Q26 -74 34 -88L39 -71Q1 -57 -30 -73Z',fire,ink,3.2)
+  path('M-19 -87 Q-51 -67 -75 '+(-84+breeze)+'T-133 '+(-83-breeze)+'L-127 '+(-62-breeze)+'Q-96 '+(-80+breeze)+' -66 '+(-64+breeze)+'T-20 -74Z',rose,ink,2.9)
+  for(let j=0;j<4;j++)rule(-132+j,-80+j*5-breeze,-141+j,-76+6*j-breeze,gold,3.1)
+ })
+ arm(1,false)
+}
+const spruce='#226060',π2=2*Math.PI
+function following(g,p){
+ const x=g.x,y=1064+2.4*sin(T*p)
+ const feet=near=>{
+  for(let f of g.feet){
+   if(!!f.side!==near)continue
+   const hind=f.kind==='hind'
+   const bx=f.x,by=1129-(near?0:8)-f.lift
+   const ax=x+(hind?-44:44),ay=y-3
+   const hx=bx+(hind?-12:0),hy=by-(hind?21:9)
+   const [u,v]=joint(ax,ay,hx,hy,hind?35:36,hind?36:39,hind?1:-1)
+   for(let [col,w]of [[ink,14],[near?'#182433':'#101529',10]])line([ax,ay,u,v,hx,hy,bx,by-6],col,w)
+   oval(bx+4,by-4,10,5.4,ink)
+   line([hx+(bx-hx)*.54,hy+(by-5-hy)*.54,bx,by-5,bx+6,by-5],near?white:celadon,8)
+   oval(bx+4,by-4,9,4.6,near?white:celadon,ink,1.56)
+  }
+ }
+ feet(false)
+ group(x,y,()=>{
+  const a=7*sin(p*PI*.64),b=10*cos(p*PI*.64)
+  const tail='M-48 -7C-91 -6 -86 '+(-65+a)+' -124 '+(-63+a)+'Q-139 '+(-64+a)+' -136 '+(-43+b)
+  path(tail,null,ink,13);path(tail,null,'#253245',8)
+  dot(-136,-43+b,5,birch)
+  path('M-60 -3Q-60 -28 -30 -26Q-7 -28 30 -20L48 -39L66 -22Q54 31 14 17L-36 18Q-60 22 -60 -3Z',deepBlue,ink,4)
+  path('M-53 -17Q-31 -32 18 -18',null,'#506470',3)
+  oval(-42,0,19,23,deepBlue)
+  path('M-54 -8Q-24 -14 -40 20',null,navy,4)
+  path('M38 -14Q38 8 48 23L61 -12Z',white)
+  group(61,-32+1.25*cos(T*p),()=>{
+   path('M-24 -3L-25 -30L-7 -17L14 -28L15 -9L22 -1L28 8L19 17Q-2 22 -22 14Z',ink,ink,3)
+   poly([-20,-22,-18,-9,-10,-14],rose)
+   oval(10,-2,6,5,gold);oval(12,-2,1.95,5,ink)
+   path('M9 9L23 4L27 8L17 17L6 16Z',ivory)
+   dot(25,7,2.6,rose)
+   for(let j=0;j<3;j++)rule(10,9,-10,2+7*j,birch,1.19)
+  },1,.025*sin(p*T))
+  rule(39,-19,68,-9,rose,6);dot(63,-3,4.5,gold,ink,1.6)
+ })
+ feet(true)
+}
+function printMark(x,y,animal,col,k=1,a=0){
+ group(x,y,()=>{
+  if(animal){
+   oval(-2,0,5.3,6,col)
+   for(let d of [-1,1]){dot(4,d*5,2.2,col);dot(7,d*1.81,2,col)}
+  }else{
+   tile(-13,-6,8,12,2,col)
+   tile(-3,-6,17,12,5,col)
+  }
+ },k,a)
+}
+function winter(){
+ seed=260117
+ box(0,743,W,417,vgrad(743,1125,ink,'#315277','#ed8970'))
+ for(let j=0;j<157;j++)star(rnd(0,W),rnd(752,971),rnd(1.3,6.5),ivory)
+ group(513,846,()=>{
+  halo(0,0,113,'#ffedb943')
+  path('M7 -52C-65 -21 -29 59 45 26C26 65 -55 63 -52 -1Q-49 -52 7 -52Z',milk)
+ })
+ for(let j=0;j<=4;j++){
+  const a=[0,1092]
+  for(let x=0;x<=W;x+=25)a.push(x,891+19*j+15*sin(x*.022+j*.94)+13*sin(x*.017-j))
+  poly([...a,W,1092],['#3c4d67','#51657b','#2d4057','#314867',enamel][j])
+ }
+ for(let j=-1;j<20;j++){
+  const x=j*94+85,h=rnd(61,134),y=1067-h,c=pick(['#553744','#2e435c','#375765','#8f4340'])
+  tile(x-43,y,85,h,4,c,ink,3)
+  box(x+22,y-34,12,33,ink)
+  poly([x-52,y,x,y-42,x+50,y],ink)
+  line([x-49,y,x,y-43,x+51,y],white,5)
+  for(let l=0;l<2;l++)for(let m=-1;m<=1;m++){
+   const a=x+23*m,b=y+13+44*l
+   if(b>1040)continue
+   const lit=rnd()>.32
+   if(lit)halo(a,b,47,'#ffb65467')
+   tile(a-7,b,15,24,3,lit?birch:ink,deepBlue,2)
+   rule(a,b,a,b+24,ink,1.66);rule(a-7,b+11,a+8,b+11,ink,2)
+  }
+ }
+ path('M0 1057Q301 1032 601 1059T1200 1050T1600 1056V1160H0Z',vgrad(1042,1156,'#f5e6c8','#b1c4d3'))
+ for(let j=0;j<1079;j++){
+  let x=rnd(100,1500),y=rnd(1057,1154)
+  rule(x,y,x+rnd(1.5,10),y,j%3?'#30486724':'#fff3d468',.94)
+ }
+ for(let x of [389,1124]){
+  rule(x,925,x,1064,ink,8)
+  halo(x,915,86,'#ffb147ab')
+  tile(x-18,891,36,51,8,milk,ink,5)
+  poly([x-26,891,x,869,x+26,891],navy,ink,2)
+  rule(x,891,x,941,bronze,3);star(x,914,16,white)
+ }
+}
+function wing(x,d,lit,kit){
+ group(x,0,()=>{
+  C.scale(d,1)
+  box(0,740,143,414,maroon)
+  for(let j=0;j<18;j++)rule(0,768+j*21,142,768+j*21,'#370f249c',2)
+  box(112,740,34,408,ink)
+  rule(125,740,125,1145,gold,5)
+  tile(-18,832,128,153,9,navy,ink,4)
+  halo(65,911,88,'#ffb34d63')
+  tile(16,838,86,130,5,lit?milk:gold,ink,6)
+  if(lit)group(59,919,()=>{
+   tile(-31,15,62,43,12,blueInk,ink,3)
+   oval(0,0,27,27,'#f8ae72',ink,3)
+   for(let j of [-1,1]){dot(j*10,1,3,ink);dot(j*16,11,4,'#e37851')}
+   path('M-6 13Q0 20 7 13',null,brick,2)
+   path('M-30 -6Q-26 -46 1 -40Q28 -43 30 -6Z',rose,ink,3)
+   for(let i=-3;i<=3;i++)rule(i*4,-33,i*8,-9,gold,1.55)
+   tile(-34,-14,68,11,3,fire,ink,2.6);dot(-6,-41,8,gold,ink,2)
+   tile(-24,20,48,12,6,fire,wine,2)
+  })
+  if(!lit)rule(60,840,60,964,ink,4)
+  rule(16,lit?863:893,98,lit?863:893,ink,5)
+  tile(14,957,100,12,4,white,ink,2)
+  tile(-9,1033,108,113,8,spruce,ink,4)
+  tile(22,1091,59,55,11,ink,creamStone,3)
+  if(kit)for(let d of [-1,1]){oval(51+d*10,1114,6.3,5,gold);oval(51+d*10,1114,1.55,4,ink)}
+  tile(0,1133,160,36,7,white,ink,3)
+ })
+}
+function parade(p){
+ if(!parade.built)parade.built=paper(()=>{C.translate(0,-743);winter()},W,417,1.2)
+ C.drawImage(parade.built,0,743,W,417)
+ const extra=p.extra||0,cp=p.pace+extra*2.6
+ const g=S.body(p.pace,false),c=S.body(cp,true)
+ const {arrived}=S.read(p.t)
+ for(let x of [199,1411]){screw(x,1116,7);star(x,1096,9,brick)}
+ for(let v of arrived){
+  const y=(v.kind==='boot'?1108:1124)+8*v.side
+  printMark(v.x,y,v.kind!=='boot',v.kind==='hind'?'#343754cc':'#314b6f73',v.kind==='boot'?.89:.72,(v.side?1:-1)*.12)
+  if(p.t-v.t<.45)star(v.x,y-17,10,white)
+ }
+ oval(g.x,1110,92,10,'#36506242')
+ oval(c.x,1122,72,8,'#3650623a')
+ girl(g,p.pace);following(c,cp)
+ wing(0,1,p.t<1.25,p.t<6);wing(W,-1,p.t>=26,extra>.49)
+ for(let j=0;j<105;j++){
+  let x=65+(j*121.72%1465)+sin(p.t*.7+j)*14,y=749+(j*76.88+p.t*(j%3+2)*7)%331
+  dot(x,y,1.3+j%3*.69,'#fff8dec3')
+ }
+}
+
+const pad=n=>String(n).padStart(2,'0')
+const sideName=d=>d<0?'Left':'Right'
+function cutArea(x,y,w,h,r,paint){
+ C.save()
+ try{C.beginPath();C.roundRect(x,y,w,h,r);C.clip();paint()}
+ finally{C.restore()}
+}
+function ruled(){
+ box(0,0,W,H,vgrad(0,H,'#123a44','#0b2435',ink))
+ for(let y=0;y<H;y+=40)rule(0,y,W,y,'#90b4a11a',1)
+ for(let x=0;x<W;x+=40)rule(x,0,x,H,'#90b4a11a',1)
+ for(let d of [12,22])tile(d,d,W-2*d,H-2*d,15,null,d===12?gold:ivory,d===12?4:1.5)
+ for(let x of [35,1565])for(let y of [35,1125])screw(x,y,11)
+}
+function inset(x,y,w,h,paint){
+ tile(x-6,y-6,w+12,h+12,18,brass(y,y+h),ink,4)
+ cutArea(x,y,w,h,13,paint)
+ tile(x,y,w,h,13,null,ink,4)
+ tile(x+3,y+3,w-6,h-6,10,null,ivory,1.3)
+}
+const nameOfStage=p=>p.stage==='drop'?'Between stops':p.lock<0?'Left stop holds':'Right stop holds'
+function fractions(p){
+ const x=93,y=975,w=1414
+ const u=p.t===30?1:p.u
+ const a=x+w*M.release,b=x+w*M.land
+ tile(x-4,y-4,w+8,51,9,ink,gold,2.4)
+ box(x,y,w,43,enamel)
+ box(a,y,b-a,43,brick);box(b,y,x+w-b,43,'#946029')
+ for(let i=0;i<=100;i++){
+  const X=x+i*w/100
+  rule(X,y+43,X,y+(i%10===0?24:36),milk,i%10===0?3:1)
+ }
+ for(let z of [a,b])rule(z,y-6,z,y+58,ivory,2.5)
+ const xx=x+u*w
+ poly([xx-15,y-22,xx,y-2,xx+15,y-22],gold,ink,2)
+ rule(xx,y-5,xx,y+42,milk,4)
+ print('Rest',x+(a-x)/2,1073,32,birch,'italic')
+ print('Turn',a+(b-a)/2,1073,32,birch,'italic')
+ print('Catch',b+(x+w-b)/2,1073,32,birch,'italic')
+}
+function enlarged(p,side){
+ // Rotate the selected radial guide upright. The thin arm and the bar are in front.
+ inset(963,190,530,399,()=>{
+  box(962,189,532,403,'#173343')
+  for(let x=970;x<1500;x+=20)rule(x,190,x,590,'#ffffd016',1.4)
+  group(1221,393,()=>{
+   C.scale(5.25,5.25);C.translate(0,211)
+   axial(-side*M.tilt,()=>{
+    escapeWheel(p)
+    const q=p.dogs.find(d=>d.side===side)
+    axial(q.guide,()=>{
+     const r=q.r
+     tile(0,-r-20,14,20,.9,side===p.lock?milk:side<0?'#50c8d5':'#f47c5a',ink,1.25)
+     tile(-5,-r-32,24,12,3,side<0?denim:brick,ink,1.2)
+     screw(7,-r-26,3)
+     rule(.45,-r-.4,.45,-r-19,rose,1)
+    })
+   })
+  })
+  C.setLineDash([8,9]);rule(965,377,1492,377,'#fff3ca9f',1.7);C.setLineDash([])
+  line([994,285,1083,285,1066,271,1083,285,1067,299],white,4)
+  if(p.lock===side){
+   const q=p.dogs.find(d=>d.side===side)
+   const y=393+(211-(q.r+min(20,M.tip-q.r)/2))*5.25
+   halo(1221,y,68,'#ffe888c6')
+   star(1221,y,22,white)
+  }
+ })
+}
+function glass(p,follow=0){
+ ruled()
+ const side=follow||p.lock||p.from
+ print('The keeper’s bench',476,106,63,milk,'italic')
+ print(sideName(side)+' stop',1226,110,54,birch)
+ cutArea(41,135,878,758,20,()=>{
+  group(471,537,()=>machine(p,true),1.56)
+ })
+ for(let q of p.dogs){
+  const d=q.side,x=469+333*d,y=273
+  dot(x,y,35,d<0?denim:brick,ivory,3.5)
+  print(d<0?'L':'R',x,y+14,40,milk,'bold')
+ }
+ rule(90,890,861,890,gold,3)
+ print('Watch the pins slide in their slots.',474,933,31,ivory,'italic')
+ enlarged(p,side)
+ print(nameOfStage(p),1229,675,48,milk)
+ print(p.lock?'Tooth '+(p.index+1)+' of 15':'Next tooth   '+(p.index+1),1228,738,33,gold)
+ print('Beat '+pad(min(p.whole+1,30))+'     ·     '+(p.t===30?'100':Math.floor(p.u*100+1e-7))+'%',1228,819,38,white)
+ print('One beat under the glass',1228,867,29,birch,'italic')
+ fractions(p)
+}
+
+function binding(){
+ box(0,0,W,H,vgrad(0,H,'#fff6cf','#f7e4b2','#f4d69d'))
+ for(let d of [12,22])tile(d,d,W-2*d,H-2*d,21,null,d===12?maroon:bronze,d===12?4:1.85)
+ for(let x of [43,1557])for(let y of [43,1117])star(x,y,15,brick)
+}
+function snowCard(x,n,kind){
+ const v=S.down(n,kind)
+ const centre=S.foot(n,true)
+ inset(x,185,697,345,()=>{
+  box(x,185,697,345,vgrad(185,530,'#486681','#b6b6ac','#d8d3ac'))
+  seed=91701
+  for(let j=0;j<130;j++)star(x+rnd(3,690),rnd(187,481),rnd(1,5),white)
+  box(x,430,697,110,'#fff5d0')
+  group(x+389,460,()=>{
+   C.scale(1.7,1.7)
+   C.translate(-centre,-1126)
+   for(let i=-2;i<=2;i++){
+    const y=1121+S.near(n+i)*8
+    printMark(centre+i*60,y+3,true,'#2d497777',.85)
+   }
+   following(S.body(v,true),v)
+   const y=1121+S.near(n)*8
+   dot(centre+4,y-3,15.5,null,brick,1.94)
+   line([centre+4,y+14,centre+4,y+27],brick,2)
+  })
+  tile(x+249,198,199,47,22,navy,gold,2)
+  print(kind==='fore'?'Front paw':'Hind paw',x+348,233,30,milk)
+ })
+ print('Beat '+Math.floor(v)+(v%1?'½':''),x+350,594,42,navy,'italic')
+}
+function tablet(p,n){
+ binding()
+ print('The same little hollow',800,95,64,maroon,'italic')
+ print('Mark '+pad(n-2)+'     ·     One and a half beats apart',800,149,33,navy)
+ snowCard(79,n,'fore');snowCard(824,n,'hind')
+ const {arrived,counts,contacts,marks}=S.read(p.t)
+ rule(83,635,1517,635,bronze,2.3)
+ print('Boots',220,714,42,navy,'italic')
+ print('Paws',220,783,42,navy,'italic')
+ for(let j of S.sites){
+  const x=355+(j-3)*59.2,y=S.near(j)?7:-7
+  if(j===n)tile(x-27,657,54,197,25,'#ffd474',burnish,2.7)
+  const boot=p.t>=j,fore=p.t>=S.first(j),rear=p.t>=S.first(j)+S.follow
+  printMark(x,700+y,false,boot?brick:'#d3b787',1.39,.22*(S.near(j)?1:-1))
+  printMark(x,769+y,true,fore?enamel:'#d3b787',1.92)
+  if(rear)dot(x,769+y,22,null,brick,3.25)
+  print(String(j-2),x,837,25,navy)
+ }
+ print('A ring means the hind paw has found the print.',800,906,34,maroon,'italic')
+ rule(83,943,1517,943,bronze,2.3)
+ const labels=['Boots','Front paws','Hind paws','Touches','Places']
+ const values=[...counts,contacts,marks]
+ labels.forEach((word,j)=>{
+  const x=225+j*285
+  print(String(values[j]),x,1027,52,navy,'bold')
+  print(word,x,1082,34,brick)
+ })
+}
+function guessIndex(x,y){
+ if(y<642||y>872||x<324||x>1512)return null
+ return clamp(3+Math.round((x-355)/59.2),3,22)
+}
+
+// The keeper has put a little extra time in the drawer below the bell.
+const pages=[
+ [0,'What fell out','When I turned the bell upside down to clean it, half a minute fell out. I swept up the pieces and set them in a row.'],
+ [2,'Red wool','The first pieces were all the same shape. They had a heel at one end and a round toe at the other.'],
+ [6.6,'A second traveller','Then a very small white foot came out of the shadow of the house. I found a much smaller piece.'],
+ [9.5,'The counting','I saw four paws. I could have sworn there were four. Why was I finding only two prints at a time?'],
+ [14,'An old trick','I bent close enough for the snow to settle on my glasses. There. He was putting a back foot into the hole the front one left.'],
+ [17.6,'White stockings','At first I thought he had put on white stockings to go out in the snow. Then I saw that he had brought the snow with him.'],
+ [20,'Almost home','The girl had left him a line of little steps. He was taking very good care to have his own.'],
+ [24.5,'The window','A red cap at the window. A bright face looking out. She too had stopped to count.'],
+ [28.5,'Between the pins','Twenty steps in boots. Forty on paws. Only forty places in the snow between the two brass pins.'],
+ [30,'What the bell kept','The half minute was over. Some of the cat was still outside. I looked about to see if anybody was watching.']
+]
+function fable(t){
+ return pages.findLast(row=>t>=row[0]).slice(1)
+}
+function mantel(){
+ binding()
+ print('A little more',800,120,72,brick,'italic')
+ const x=800
+ inset(214,174,1172,735,()=>{
+  seed=11032
+  box(214,174,1172,736,vgrad(174,920,ink,'#245375','#b76844'))
+  for(let j=0;j<700;j++)star(rnd(210,1390),rnd(178,888),rnd(1,7.3),white)
+  for(let j=0;j<2;j++){
+   const a=[206,911]
+   for(let i=200;i<1406;i+=20)a.push(i,711+j*49+56*cos(i*.023+j))
+   poly([...a,1412,912],j?navy:denim)
+  }
+  rule(800,172,800,247,gold,6)
+  churchBell(800,302,.75,.05)
+  for(let d of [-1,1]){
+   const u=x+d*539
+   for(let i=-1;i<=1;i++)tile(u-87,186+(i+1)*251,174,244,57,vgrad(180,850,brick,maroon),ink,6)
+   rule(u-d*87,163,u-d*87,871,gold,19)
+   for(let j=0;j<9;j++)star(u,j*79+224,17,gold)
+  }
+  group(652,697,()=>{
+   tile(-174,-62,335,350,104,denim,ink,9)
+   for(let y of [104,176])stud(23,y,30,1)
+   path('M-135 -40Q-185 -183 -122 -242L102 -258Q193 -168 138 -39Z','#5f3329',ink,7)
+   oval(0,-130,119,137,'#fdba72',ink,7)
+   for(let d of [-1,1]){
+    oval(44*d,-118,11,16,navy)
+    dot(44*d+3,-120,4,white)
+    oval(65*d,-78,25,14,'#e66f54')
+   }
+   path('M-35 -60Q-4 -21 30 -59',null,maroon,6)
+   group(0,-172,()=>{
+    path('M-145 -1Q-116 -157 0 -150Q120 -150 136 -3Z',rose,ink,8)
+    for(let j=-5;j<=5;j++)path('M0 -147 Q'+[j*23,-114]+' '+[j*24,-21],null,brick,4)
+    tile(-158,-34,314,43,18,fire,ink,7)
+    for(let j=-11;j<=11;j++)rule(j*12,-24,j*12-4,1,gold,4)
+    dot(-39,-148,27,saffron,ink,5)
+   },1,.125)
+   path('M-155 -38Q7 -4 145 -44L162 10Q24 55 -161 16Z',rose,ink,7)
+   for(let i=0;i<2;i++)path('M-103 '+(-12+i*12)+'Q0 '+(15+i*12)+' 122 '+(-18+i*12),null,gold,3.6)
+  },1,-.08)
+  group(1014,802,()=>{
+   path('M-72 14Q-95 -65 -56 -139L65 -132Q110 -4 48 36H-69Z',ink)
+   path('M-94 -108L-97 -225L-49 -190Q0 -209 42 -188L86 -235L101 -125Q92 -76 7 -75Q-65 -67 -94 -108Z',ink)
+   for(let d of [-1,1]){
+    oval(d*39,-145,21,15,gold);oval(d*39-6,-145,5,15,ink)
+    for(let j=0;j<3;j++)rule(21*d,-119+9*j,d*128,-135+25*j,milk,3)
+    oval(d*43,26,28,14,milk,ink,3)
+   }
+   path('M-18 -102Q0 -81 21 -103L2 -29Z',white)
+   rule(-75,-80,68,-80,rose,12);dot(0,-77,15,gold,ink,4)
+   dot(0,-117,8,rose)
+  },1.22,-.07)
+  tile(321,855,962,67,12,maroon,ink,8)
+  path('M317 834Q593 814 795 830T1284 833V861H317Z',white,ink,6)
+ })
+ print('I let the cat have some of mine.',800,1010,54,navy,'italic')
+ print('STILLPOINT    XI      ✦      WHAT THE BELL KEPT',800,1093,25,brick)
+}
+function paintScene(p,v,n,side,tail){
+ if(v==='glass')glass(p,side)
+ else if(v==='snow')tablet(p,n)
+ else if(tail===1)mantel()
+ else full({...p,extra:tail})
+}
+function mounted(p,v,n,side,tail,words){
+ return paper(()=>{
+  box(0,0,1728,1520,'#fff2cd')
+  for(let r of [16,24])tile(r,r,1728-r*2,1520-r*2,18,null,r===16?brick:burnish,r===16?4:2)
+  print('WHAT THE BELL KEPT      ·      STILLPOINT XI',864,85,32,maroon)
+  group(64,130,()=>{
+   cutArea(0,0,W,H,0,()=>paintScene(p,v,n,side,tail))
+  })
+  print(words[0],864,1375,51,maroon,'italic')
+  const rows=[]
+  C.font='31px Georgia,serif'
+  let current=''
+  for(let w of words[1].split(' ')){
+   if(current&&C.measureText(current+' '+w).width>1480){rows.push(current);current=''}
+   current+=(current?' ':'')+w
+  }
+  rows.push(current)
+  rows.forEach((s,i)=>print(s,864,1428+42*i,31,navy))
+ },1728,1520,1.15)
+}
+function leaf(){
+ return paper(()=>{
+  box(0,0,1800,2090,'#fff0c6')
+  for(let i of [19,29])tile(i,i,1800-2*i,2090-2*i,24,null,i===19?maroon:burnish,i===19?4:2)
+  print('A half minute in pieces',900,115,75,maroon,'italic')
+  print('WHAT THE BELL KEPT      ✦      STILLPOINT XI',900,174,27,navy)
+  const at=[0,4.5,8.25,11.8,14.4,18,21.6,26.4,28.5,30]
+  at.forEach((t,i)=>{
+   const x=94+826*(i%2),y=228+344*Math.floor(i/2)
+   group(x,y,()=>{
+    cutArea(0,0,780,204,7,()=>group(0,-742*.4875,()=>parade(M.sample(t)),.4875))
+    tile(0,0,780,204,7,null,navy,3)
+    print(fable(t)[0],390,258,36,maroon,'italic')
+    print('Beat '+t,390,305,24,navy)
+   })
+  })
+  print('Then I let the cat have some of mine.',900,2011,42,navy,'italic')
+ },1800,2090,1.2)
+}
+function download(canvas,slug){
+ const a=document.createElement('a')
+ a.href=canvas.toDataURL('image/png');a.download=slug+'.png';a.click()
+}
+
+const el=id=>document.getElementById(id)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const initial=()=>({t:0,view:'clock',mark:9,side:0,tail:0})
+let s=initial(),motor=null,job=0
+function prose(p){
+ if(s.view==='clock'){
+  if(s.tail===1)return ['Time to spare','There was time for two bright eyes at the window. There was even time for the tip of the tail.']
+  if(s.tail>0)return ['A small loan','The wheel stands still. Take your time.']
+  return fable(p.t)
+ }
+ if(s.view==='snow'){
+  const n=s.mark,front=S.first(n),hind=front+1.5
+  return ['Print '+(n-2),p.t<front?'We are looking ahead. Choose Front paw to see where the first foot will land.':p.t<hind?'One paw has touched this place. The hind foot is on its way.':'Two visits. One little hollow. Look at the legs above the red circle.']
+ }
+ const a=p.from<0?'left':'right',b=p.from<0?'right':'left'
+ if(p.stage==='drop')return ['Free to turn','The '+a+' stop has drawn clear of the rim. The wheel can turn until the next tooth meets the '+b+' stop.']
+ if(p.stage==='catch')return ['The catch','The '+b+' stop has caught a tooth. The wheel waits here while the bar finishes its swing.']
+ return [sideName(p.lock)+' stop holds','The '+a+' stop holds the wheel. The pin in the long slot moves the stop with the pendulum. Watch the very end of the tooth.']
+}
+function timeLabel(n){
+ return n.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1')
+}
+function update(){
+ const p=M.sample(s.t),v=s.view
+ const say=(id,text)=>{if(el(id).textContent!==text)el(id).textContent=text}
+ const [title,body]=prose(p)
+ const act=motor?.what||''
+ const now=timeLabel(p.t)
+ say('chapter',v==='glass'?'The escapement':v==='snow'?'The notebook':s.tail===1?'At home':'The keeper’s story')
+ say('heading',title);say('story',body)
+ el('time').value=Math.round(100*p.t)
+ el('time').setAttribute('aria-valuetext',now+' of 30 beats')
+ say('reading',now+' / 30')
+ for(let name of ['clock','glass','snow'])el(name).setAttribute('aria-pressed',name===v)
+ for(let [id,side]of [['left',-1],['right',1],['auto',0]])el(id).setAttribute('aria-pressed',s.side===side)
+ el('mark').value=s.mark-2
+ say('pick',(s.mark-2)+' / 20')
+ el('inside').hidden=v!=='glass'
+ el('outside').hidden=v!=='snow'
+ el('back').disabled=p.t<=0
+ el('forward').disabled=p.t>=30
+ el('lend').hidden=v!=='clock'||s.t!==30||s.tail===1||!!act
+ say('lend',s.tail?'Finish the loan':'Lend a moment')
+ say('run',act?'Stop':p.t>=30?'Wind again':p.t===0?'Run the clock':'Continue')
+ const result=S.read(p.t)
+ const caption=v==='snow'?result.contacts+' touches in '+result.marks+' places so far.':v==='glass'?nameOfStage(p)+' · '+(p.lock?'Tooth '+(p.index+1):'Wheel free') :
+  s.tail===1?'Two faces in the window.':s.tail?'Only the cat is moving.':p.t===30?'The wheel is still. The tail is outside.':p.t<3?'The snow is fresh between the two pins.':result.counts[0]+' boot prints  ·  '+result.counts[1]+' paw prints'
+ say('explain',caption)
+ let label=v==='glass'?'A magnified tooth and two sliding stops. '+sideName(s.side||p.lock||p.from)+' stop under the glass.':v==='snow'?'The cat’s front and hind paws touch mark '+(s.mark-2)+' at beats '+S.first(s.mark)+' and '+(S.first(s.mark)+1.5)+'.':'A brass clock above a snowy street. '
+ if(v==='clock')label+=s.tail===1?'A child and cat together in the window.':p.t<2?'A child waits inside.':p.t<7?'A child crosses in a red hat.':p.t<26?'The child is walking home, followed by a small black cat.':'The child looks back from a window.'
+ scene.setAttribute('aria-label',label)
+ scene.toggleAttribute('data-touch',v!=='clock')
+}
+function draw(){
+ const old=C
+ try{
+  C=screen
+  const k=scene.width/W
+  C.setTransform(k,0,0,k,0,0);C.lineCap=C.lineJoin='round'
+  paintScene(M.sample(s.t),s.view,s.mark,s.side,s.tail)
+ }finally{C=old}
+ update()
+}
+function off(){
+ if(job)cancelAnimationFrame(job)
+ motor=null;job=0
+}
+function seek(t){
+ off();s.t=clamp(Math.round(t*100)/100,0,30);s.tail=0
+ draw()
+}
+function halt(){
+ off();s.t=Math.round(s.t*1000)/1000;draw()
+}
+function playTo(what,to,rate){
+ off()
+ const field=what==='loan'?'tail':'t',from=s[field]
+ if(field==='t')s.tail=0
+ if(from===to){draw();return}
+ if(reduced.matches&&what!=='run'){s[field]=to;draw();return}
+ const run={what,to,from,start:performance.now(),rate}
+ motor=run
+ function frame(t){
+  if(run!==motor)return
+  const dt=Math.max(0,t-run.start)*.001
+  const f=dt*rate/abs(to-from)
+  if(f>=1){
+   s[field]=to
+   off()
+  }else{
+   s[field]=from+(to-from)*f
+   job=requestAnimationFrame(frame)
+  }
+  draw()
+ }
+ job=requestAnimationFrame(frame);update()
+}
+function runClock(){
+ if(motor){halt();return}
+ if(s.t>=30){seek(0);return}
+ playTo('run',30,+el('rate').value)
+}
+function step(n){
+ const to=Math.round((s.t+n)*100)/100
+ playTo('step',clamp(to,0,30),+el('rate').value)
+}
+function switchTo(view){
+ off();s.view=view
+ if(view!=='clock')s.tail=0
+ draw()
+}
+for(let v of ['clock','glass','snow'])el(v).onclick=()=>switchTo(v)
+el('help').onclick=()=>{halt();el('how').showModal()}
+el('run').onclick=runClock
+el('back').onclick=()=>step(-1)
+el('forward').onclick=()=>step(1)
+el('time').oninput=e=>seek(+e.target.value/100)
+el('rate').onchange=()=>{
+ if(!motor||motor.what==='loan')return
+ playTo(motor.what,motor.to,+el('rate').value)
+}
+el('lend').onclick=()=>playTo('loan',1,1/2.6)
+el('begin').onclick=()=>{off();s=initial();el('rate').value=1;draw()}
+function strokeAt(fraction){seek(min(29,Math.floor(s.t))+fraction)}
+for(let [name,fraction] of [['hold',.33],['drop',.82],['catch',.95]])el(name).onclick=()=>strokeAt(fraction)
+for(let [name,side] of [['left',-1],['auto',0],['right',1]])el(name).onclick=()=>{s.side=side;draw()}
+el('mark').oninput=e=>{s.mark=+e.target.value+2;draw()}
+el('fore').onclick=()=>seek(S.first(s.mark))
+el('hind').onclick=()=>seek(S.first(s.mark)+S.follow)
+scene.onclick=e=>{
+ const a=scene.getBoundingClientRect()
+ const x=(e.clientX-a.left)*W/a.width,y=(e.clientY-a.top)*H/a.height
+ if(s.view==='glass'){
+  if(y>=943&&y<1100)strokeAt(clamp((x-93)/1414,0,1))
+  else if(y<899&&x<919){s.side=x<470?-1:1;draw()}
+ }else if(s.view==='snow'){
+  const n=guessIndex(x,y)
+  if(n){s.mark=n;draw()}
+  else if(y>=182&&y<=594)seek(S.first(s.mark)+(x<800?0:S.follow))
+ }
+}
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||el('how').open||e.repeat)return
+ const tag=e.target.tagName
+ if(['INPUT','SELECT'].includes(tag))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();step(e.key==='ArrowLeft'?-1:1)
+ }else if(e.code==='Space'&&tag!=='BUTTON'){
+  e.preventDefault();runClock()
+ }
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&motor)halt()})
+window.addEventListener('pagehide',off)
+reduced.addEventListener('change',()=>{if(reduced.matches&&motor)halt()})
+el('keep').onclick=()=>{
+ halt()
+ const p=M.sample(s.t)
+ download(mounted(p,s.view,s.mark,s.side,s.tail,prose(p)),'Stillpoint XI - '+prose(p)[0])
+}
+el('strip').onclick=()=>{halt();download(leaf(),'Stillpoint XI - A half minute in pieces')}
+draw()
+</script></html>

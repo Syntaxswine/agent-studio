@@ -1,0 +1,1310 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;base-uri 'none';connect-src 'none';form-action 'none'">
+<title>How Far Does a Penny Go? · Stillpoint XII</title>
+<style>*{box-sizing:border-box}
+:root{--night:#111326;--paper:#fae7bf;--ink:#291a29;--rose:#842e30;--leaf:#1a524a;--gold:#ffc979;--dim:#aacfc2;--rim:#a77a4b}
+body{margin:0;background:radial-gradient(ellipse at 22% 30%,#3b2835,#1b1929 57%,#0b1323);color:var(--paper);font:17px/1.46 Georgia,serif;min-height:100vh}
+main{width:min(1160px,96vw);margin:auto;padding:0 10px 10px}
+h1,h2,h3,p{margin:0;font-weight:400}
+header,footer,.flip,.row,form,.sum,.scrub,.count,nav,.sizes,.adjust,#inks,.mark{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:15px 0}
+h1{font-size:clamp(26px,3vw,41px);line-height:1.15}
+.mark{font:600 13px 'Trebuchet MS',sans-serif;letter-spacing:2px;color:var(--gold)}
+button,select{font:600 15px/1.1 'Trebuchet MS',sans-serif;min-height:39px;border:1px solid #ac8359;color:var(--paper);background:#261c2b;border-radius:7px;padding:8px 14px;cursor:pointer}
+button:hover,select:hover{background:#63313a;border-color:#ffe199}
+select{padding:8px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffb042;outline-offset:3px}
+.page :focus-visible{outline-color:var(--leaf)}
+input{cursor:pointer;accent-color:var(--gold);margin:0}
+input[type=range]{min-width:0;width:100%;height:25px}
+#go,#sew,#sampler{background:var(--gold);color:var(--night);border-color:var(--gold)}
+#go:hover,#sew:hover,#sampler:hover{background:#ffe6b7}
+#go{flex:1;min-width:70px}
+.desk{display:grid;grid-template-columns:minmax(0,1.47fr) minmax(369px,1fr);gap:clamp(14px,2vw,30px);align-items:start}
+.box{text-align:center}
+canvas{display:block;width:100%;height:auto}
+#plate{border-radius:18px;touch-action:none;box-shadow:0 0 0 1px var(--rim),0 12px 23px #09071680;cursor:grab}
+#plate:active{cursor:grabbing}
+.transport{padding:12px 2% 0}
+.scrub{margin-bottom:8px}
+#less,#more,.flip button{font:23px/1 Georgia,serif;padding:3px 9px;min-width:38px;border-radius:50%}
+#less,#more{min-height:34px;min-width:34px}
+.instruction,#status,#receipt,.sum,.count span,.options,label,#fit,#howMany,#colour,#number,#where,#download{font:400 14px/1.38 'Trebuchet MS',sans-serif}
+.instruction{color:var(--dim);margin:9px 0 0}
+.page{background:linear-gradient(105deg,#f3d9a3,#fff2cf 52%,#f5deb2);color:var(--ink);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #ad7748,0 10px 15px #0c081438;padding:23px 25px;border-radius:11px}
+.page button,.page select{background:#fff1cd;color:var(--ink);border-color:#ad7748}
+.page button:hover,.page select:hover{background:#f6ca91;border-color:#872921}
+.page button[aria-pressed=true],.page #nextPage{background:var(--rose);color:#fff2cb;border-color:var(--rose)}
+.page #nextPage:hover{background:#662126}
+.page input{accent-color:var(--leaf)}
+.flip{text-align:center}
+.flip button{font-size:27px;min-width:40px;padding-bottom:6px}
+#number{letter-spacing:2px;font-weight:bold;color:var(--rose);font-size:12px}
+h2{font-size:clamp(23px,2.4vw,30px);line-height:1.3}
+#line{font-size:clamp(18px,1.72vw,21px);line-height:1.45;margin:14px 0;min-height:7.26em}
+nav{gap:5px}
+nav button{padding:5px;min-height:36px;font-size:14px;flex:1}
+.account{margin:19px 0 12px;border-block:1px solid #b08652;padding:12px 0}
+.sum{font-weight:600;color:var(--rose);font-size:15px}
+.count{margin:7px 0;gap:8px}
+#portrait{width:76px}
+.count div{text-align:center;flex:1}
+.count strong{display:block;font:normal 26px/1.2 Georgia,serif;color:var(--leaf);font-variant-numeric:tabular-nums}
+.count span{font-size:13px}
+#explain{font-size:15px;line-height:1.35;min-height:2.72em}
+.options{margin:13px 0 16px}
+.options label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.options input{width:17px;height:17px}
+#switch,#nextPage{padding-inline:10px}
+.sewing{padding:16px 8px 0}
+h3{font-size:23px;color:var(--gold)}
+.keep{margin-top:8px;gap:6px}
+.keep button{flex:auto;padding-inline:9px}
+#status,#receipt,#download{color:var(--dim);margin-top:7px;min-height:1.38em}
+#howMany{color:var(--dim)}
+#shop{margin-top:15px}
+.sizes label{display:flex;align-items:center;gap:5px}
+#fit{margin:4px 0;color:var(--rose)}
+.adjust{display:grid;grid-template-columns:35px 1fr 44px;gap:5px;min-height:32px}
+.adjust output{text-align:right}
+#inks{gap:5px;margin:7px 0}
+#inks button{position:relative;border-radius:50%;padding:0;border:1px solid #583235;min-height:0;width:36px;height:36px}
+#inks button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+#inks button[aria-pressed=true]::after{content:"✦";font-size:22px;color:var(--ink)}
+#inks button:focus-visible{box-shadow:0 0 0 5px #107467}
+#clearDie{min-height:32px;padding:6px 8px;font-size:13px}
+footer{padding:14px 0 0;border-top:1px solid #976c41;margin-top:15px;text-align:center;font-style:italic}
+#receipt{text-align:center}
+dialog{color:var(--paper);background:#191729;border:1px solid var(--rim);border-radius:12px;padding:0 25px 22px;width:min(645px,96vw);max-height:90dvh}
+dialog::backdrop{background:#0c0b1cd6}
+form{position:sticky;top:0;z-index:1;background:#191729;padding:12px 0;border-bottom:1px solid var(--rim)}
+dialog p{margin-top:12px}
+dialog h3{margin-top:22px}
+#leaves button{margin-top:12px;color:var(--gold)}
+#sample{max-width:min(55dvh,100%);margin:12px auto}
+#where{margin:4px 0 12px;color:var(--dim)}
+@media(min-width:951px) and (max-height:830px){
+ main{max-width:1050px}header{padding:11px 0}h1{font-size:32px}.desk{grid-template-columns:minmax(0,1.35fr) minmax(385px,1fr)}
+ #line{font-size:19px;min-height:5.85em}.page{padding:18px 22px}.account{margin:14px 0 10px}
+}
+@media(max-width:950px){
+ main{padding-inline:2px}.mark{font-size:11px}.page{padding:18px}
+ #line{font-size:18px;min-height:6em}
+ .transport .row{gap:6px}.transport button,.transport select,.page button{padding-inline:9px}.count strong{font-size:23px}
+}
+@media(max-width:787px){
+ main{max-width:540px}.desk{display:block}.mark{display:none}.instruction{margin-bottom:10px}
+ header{padding:12px 0}h1{font-size:clamp(20px,4.85vw,29px)}
+ button,select{font-size:14px;padding:8px 10px}
+ .page{padding:17px 21px}.transport{padding:7px 0 0}.scrub{margin-bottom:4px}
+ .flip h2{font-size:24px}#line{margin:9px 0;min-height:5.8em}.account{margin:13px 0}
+ .sewing{padding-bottom:0}footer span{display:none}
+ dialog{padding-inline:15px}#table{display:none}
+}
+@media(max-width:395px){
+ header button{padding:6px;font-size:13px}h1{max-width:200px}.page{padding:15px}
+ #portrait{width:57px}#inks button{width:32px;height:32px}.sizes,.transport .row,.options{gap:4px}
+ .sizes label,.options label{font-size:13px;gap:3px}.count span{font-size:12px}
+ #go{min-width:48px}.page button,.transport button,.transport select{font-size:13px;padding-inline:7px}
+ .flip button{font-size:24px}.flip h2{font-size:21px}#line{font-size:17px;min-height:7.3em}
+ .page select{padding:6px}.sewing{padding-inline:3px}.keep button{padding-inline:5px}
+ .instruction{font-size:13px}
+}
+.ticks,.reveal label{display:flex;align-items:center;gap:8px}
+.ticks input{width:96px;padding:4px 6px;font:15px 'Trebuchet MS',sans-serif;background:#fff3ce;border-radius:5px;border:1px solid #b68a52;color:var(--ink);cursor:text}
+.ticks span{color:var(--leaf)}
+.reveal{margin:8px 0 12px}
+.reveal label{font-size:16px}
+#wear{width:17px;height:17px}
+#where{font:italic 18px/1.44 Georgia,serif;color:var(--paper)}
+#sample{max-width:min(49dvh,100%);border:1px solid var(--rim);border-radius:8px}
+dialog form{z-index:2}
+@media(max-width:420px){#cover button{font-size:13px}#cover h2{font-size:21px}}
+.insight{display:flex;gap:8px;justify-content:space-between;align-items:center}
+#seats{font:600 13px 'Trebuchet MS',sans-serif;white-space:nowrap;min-height:36px;background:#174844;color:var(--paper);border-color:var(--leaf);padding:6px 9px}
+#seats:hover{background:#246057}
+#explain{display:grid;align-content:center}
+#twins{margin:10px 0 4px}
+.names{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-weight:normal;font-size:19px}
+.names strong{display:block;font-size:16px;font-weight:400;color:var(--gold)}
+.trip{display:flex;align-items:center;gap:10px;margin:14px 0 9px}
+#amount{min-width:34px;text-align:right}
+.steps{gap:6px}
+.steps button{flex:auto}
+#why{margin-bottom:16px}
+#chairsNote{font:14px 'Trebuchet MS',sans-serif;color:var(--dim)}
+@media(max-width:480px){#chairs p{font-size:16px}#chairs button{padding-inline:7px;font-size:13px}#chairs h2{font-size:20px}.names{font-size:17px}.names strong{font-size:15px}}
+</style>
+<main>
+<header><span class="mark">STILLPOINT <b>✦</b> XII</span><h1>How Far Does a Penny Go?</h1><button id="help" aria-haspopup="dialog">How to play</button></header>
+<div class="desk">
+ <section class="box" aria-label="The rolling table">
+  <canvas id="plate" width="1408" height="1408" tabindex="0" role="slider" aria-label="Roll the penny around the table" aria-valuemin="0" aria-describedby="drag"></canvas>
+  <div class="transport">
+   <div class="scrub"><button id="less" aria-label="Back one degree">−</button><input id="time" type="range" min="0" step="1" value="0" aria-label="Travel around the table"><button id="more" aria-label="On one degree">+</button></div>
+   <div class="row"><button id="go">Roll</button><button id="undoTime">Rewind</button>
+   <select id="pace" aria-label="Rolling speed"><option value="2">Slow</option><option value="1" selected>Steady</option><option value="0.4">Fast</option></select>
+   <button id="end">Finish</button></div>
+  </div>
+  <p class="instruction" id="drag">Drag the red jewel around the rim or choose Roll.</p>
+ </section>
+ <aside>
+ <div class="page">
+  <div class="flip"><button id="prev" aria-label="Previous chapter">‹</button>
+   <div><p id="number"></p><h2 id="name"></h2></div>
+   <button id="next" aria-label="Next chapter">›</button>
+  </div>
+  <section id="chapter">
+   <p id="line"></p>
+   <nav aria-label="Read each moment"><button id="start">Start</button><button id="quarter">Quarter</button><button id="half">Half</button><button id="last">Return</button></nav>
+  </section>
+  <section id="shop" hidden aria-label="Change the rolling table">
+   <div class="sizes"><label>Rim <select id="p"></select></label><label>Penny <select id="q"></select></label>
+    <select id="side" aria-label="Path of penny"><option value="out">Outside</option><option value="in">Inside</option></select></div>
+   <div id="fit"></div>
+   <label class="adjust">Pin <input type="range" id="pin" min="0" max="100" step="1"><output for="pin"></output></label>
+   <label class="adjust">Size <input type="range" id="size" min="35" max="100" step="1"><output for="size"></output></label>
+   <label class="adjust">Start <input type="range" id="angle" min="-180" max="180" step="1"><output for="angle"></output></label>
+   <label class="ticks">Tick <input type="number" id="tick" min="0" step="1" inputmode="numeric"><span id="steps"></span></label>
+   <div id="inks" role="group" aria-label="Thread colour"></div>
+   <div class="row"><span id="colour"></span><button id="clearDie">Original settings</button></div>
+  </section>
+  <div class="account"><div class="sum"><span id="device"></span><span id="ratio"></span></div>
+   <div class="count">
+    <canvas id="portrait" width="200" height="200" role="img" aria-label="The face of the rolling penny"></canvas>
+    <div><strong id="trips"></strong><span id="laps"></span></div>
+    <div><strong id="turns"></strong><span id="sense"></span></div>
+   </div>
+   <div class="insight"><p id="explain"></p><button id="seats" aria-haspopup="dialog">Two views</button></div>
+  </div>
+  <div class="row options"><label><input id="marks" type="checkbox"> Show contact</label><label><input id="lift" type="checkbox"> Lift the coins</label></div>
+  <div class="row"><button id="switch" aria-pressed="false">Make a pattern</button><button id="nextPage">Next chapter</button></div>
+ </div>
+ <section class="sewing" aria-label="The moon’s new coat">
+  <div class="row"><h3>The moon’s coat</h3><span id="howMany"></span></div>
+  <div class="row keep"><button id="sew">Stitch this line</button><button id="undo">Undo</button><button id="cloth">See coat</button></div>
+  <div id="status" role="status"></div>
+ </section>
+ </aside>
+</div>
+<footer><button id="picture">Save this page</button><span>One thread for the road home</span><button id="read" aria-haspopup="dialog">Read the story</button></footer>
+<p id="receipt" role="status"></p>
+</main>
+<dialog id="chairs" aria-labelledby="twoSeats">
+ <form method="dialog"><h2 id="twoSeats">Two seats at the table</h2><button autofocus>Close</button></form>
+ <p>Kit watches from her chair. Nell rides on the arm between the centres. The star hangs above the stove. The red jewel is fixed to the arm. The smaller dot marks where the rims meet.</p>
+ <canvas id="twins" width="1440" height="712" role="img" aria-label="Two views of the penny at the same instant"></canvas>
+ <div class="names"><div>Kit’s chair<strong id="room"></strong></div><div>Nell’s ride<strong id="ride"></strong></div></div>
+ <label class="trip">Laps <input id="trip" type="range" min="0" step="1"><span id="amount"></span></label>
+ <div class="row steps"><button id="origin">Start</button><button id="middle">Half lap</button><button id="lap">One lap</button><button id="all">All</button></div>
+ <p id="math"></p><p id="why"></p>
+ <div class="row"><button id="twoPrint">Save both views</button><button id="use">Use this moment</button></div>
+ <p id="chairsNote" role="status"></p>
+</dialog>
+<dialog id="cover" aria-labelledby="coatTitle">
+ <form method="dialog"><h2 id="coatTitle">The moon’s coat</h2><button autofocus>Close</button></form>
+ <canvas id="sample" width="1408" height="1408" role="img" aria-label="Only the lines stitched into the cloth"></canvas>
+ <div class="row reveal"><label><input id="wear" type="checkbox" checked> Dress the moon</label><button id="readBack">Last stitch</button></div><p id="where"></p><div class="row"><button id="sampler">Save the coat</button><button id="pattern">Save pattern</button></div>
+ <p id="download" role="status"></p>
+</dialog>
+<dialog id="words" aria-labelledby="bookTitle">
+ <form method="dialog"><h2 id="bookTitle">A penny for the moon</h2><button autofocus>Close</button></form>
+ <div id="leaves"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <form method="dialog"><h2 id="guideTitle">The little round table</h2><button autofocus>Close</button></form>
+ <p>There is a hole in the moon. Nell has a penny. See how far she gets.</p>
+ <h3>A trip around the rim</h3>
+ <p>Drag the red jewel around the edge of the table, clockwise at first. Or choose <b>Roll</b>. Start, Quarter, Half and Return let you stop to read four parts of each scene. <b>Read the story</b> opens all six scenes at once.</p>
+ <p>The counters show completed hundredths. Roll stops when the penny is back where it started with the cat upright. A trip is one lap of the penny’s centre around the table. A turn is a full rotation of the cat as seen from your chair. The red jewel can come home before the cat does. Try <i>The green star</i>.</p>
+ <h3>The point of contact</h3>
+ <p><b>Show contact</b> draws the line between the centres and rings the place where the rims touch. The faces meet without sliding. The little white hand turns with the cat. Try changing sides of the blue cup in chapters two and three. <b>Two views</b> lets you compare Kit’s seat at the table with Nell’s seat riding on the arm. The arrows show which way the cat turns as the jewel goes clockwise.</p>
+ <p>The coloured pin draws the thread. If the pin is on the rim, it rests for an instant every time it touches the stationary edge. <b>Lift the coins</b> to see the whole line. Rewinding unpicks the line as far as you go.</p>
+ <h3>A coat of your own</h3>
+ <p><b>Stitch this line</b> copies as much as you have drawn to a piece of dark cloth. The stitches travel with you between chapters. You can add up to 24. Try collecting a complete line from each scene. <b>Undo</b> removes only the last stitch. <b>See coat</b> leaves out the loose thread and lets you save a picture or a pattern.</p>
+ <p><b>Make a pattern</b> sets a spare table with the current scene’s measurements. Change the ratio of the two radii. Turn the cup over, move the pin from centre to rim or rotate the starting point. Zero degrees is on the right. Positive angles go clockwise. Size changes both radii together. The slider keeps your fraction of the whole journey as you experiment. For a precise stop, enter a tick and press Enter. Each tick is half a degree. Last stitch brings the most recently sewn settings back to the spare table.</p>
+ <p>For a straight stitch, put the penny inside a rim twice its size. Move the pin right out to the edge. Try stitching several diameters with different starting angles. Return to the story whenever you like.</p>
+ <h3>By hand or by key</h3>
+ <p>With the table focused, use the arrows to move one degree, Page Up or Page Down to move a quarter lap, and Home or End to go to either end. Space starts or stops. The long slider moves in half degrees.</p>
+ <p>This is an offline book. It sends nothing away and forgets your work when you close it. Save buttons make PNG pictures on your device. The pattern records the settings for making your stitches again by hand.</p>
+</dialog>
+<script>// Stillpoint. All distances on the drawing board are in printer's points.
+const PI=Math.PI,T=PI*2, {sin,cos,abs,hypot,atan2,sqrt,min,max}=Math
+const clamp=(n,a,b)=>max(a,min(n,b))
+let seed=7184
+function rnd(a=0,b=1){seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)}
+const pick=a=>a[Math.floor(rnd(0,a.length))]
+function surface(scale,W=800,H=800){
+ const el=document.createElement('canvas')
+ el.width=W*scale;el.height=H*scale
+ const c=el.getContext('2d');c.scale(scale,scale);return c
+}
+const scene=document.querySelector('#plate'),screen=scene.getContext('2d')
+let C=screen
+function group(x,y,f,k=1,a=0){C.save();C.translate(x,y);C.rotate(a);C.scale(k,k);f();C.restore()}
+function finish(fill,stroke,w=1){
+ if(fill){C.fillStyle=fill;C.fill()}
+ if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke()}
+}
+function box(x,y,w,h,col){C.fillStyle=col;C.fillRect(x,y,w,h)}
+function oval(x,y,w,h,col,s,l){
+ C.beginPath();C.ellipse(x,y,w,h,0,0,T);finish(col,s,l)
+}
+function poly(p,col,s,w){
+ C.beginPath();C.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)C.lineTo(p[i],p[i+1])
+ if(col)C.closePath();finish(col,s,w)
+}
+function line(p,s,w=1){poly(p,null,s,w)}
+function path(str,f,s,w=1){
+ const p=new Path2D(str)
+ if(f){C.fillStyle=f;C.fill(p)}
+ if(s){C.lineWidth=w;C.strokeStyle=s;C.stroke(p)}
+}
+function grad(g,cs){cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+const vgrad=(a,b,...cs)=>grad(C.createLinearGradient(0,a,0,b),cs)
+const hgrad=(a,b,...cs)=>grad(C.createLinearGradient(a,0,b,0),cs)
+function halo(x,y,r,color){
+ const g=C.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,r,col,ratio=.68){
+ let p=[]
+ for(let i=0;i<8;i++){
+ const a=i*PI/4,L=(i%2?.16:1)*r
+ p.push(x+L*cos(a)*ratio,y+L*sin(a))
+ }
+ poly(p,col)
+}
+
+const navy='#10233a',coal='#111b30',pine='#145356',cloth='#1b3d58',white='#fff4d0',ivory='#ffdfa4',pink='#eeaca9',gold='#efb44e',fire='#ee4932',maroon='#883039',celadon='#8ac6b5',rust='#a84930'
+const dot=(x,y,r,c,k,w)=>oval(x,y,r,r,c,k,w)
+const rule=(x,y,u,v,k,w=2)=>line([x,y,u,v],k,w)
+function tile(x,y,w,h,r,c,k,l){C.beginPath();C.roundRect(x,y,w,h,r);finish(c,k,l)}
+const gild=(y,h)=>vgrad(y,h,'#fff1bc','#bb7135','#ffce65','#d88c34','#75412d')
+function print(t,x,y,size,c,style='',width=1470){
+ C.fillStyle=c;C.textAlign='center';C.textBaseline='alphabetic'
+ C.font=style+' '+size+'px Georgia,serif';C.fillText(t,x,y,width)
+}
+function paper(paint,w=W,h=H,k=1.3){
+ const old=C
+ try{C=surface(k,w,h);C.lineJoin='round';C.lineCap='round';paint();return C.canvas}
+ finally{C=old}
+}
+function circlip(x,y,r,draw){
+ C.save();C.beginPath();C.arc(x,y,r,0,U);C.clip();draw();C.restore()
+}
+
+// The board is the reference frame. Positive angles go clockwise.
+// p : q is the standing radius to the rolling radius. One tick = 1/2 degree of travel.
+const Mint=(()=>{
+ const circle=Math.PI*2,unit=720,depth=282
+ const gcd=(x,y)=>y===0?x:gcd(y,x%y)
+ const radians=degrees=>circle*degrees/360
+ const mod=(a,m)=>(a%m+m)%m
+ const vec=(r,a)=>[r*Math.cos(a),r*Math.sin(a)]
+ const sum=(a,b)=>[a[0]+b[0],a[1]+b[1]]
+ const restrict=(n,l,h)=>Math.max(l,Math.min(h,n))
+ function cut({p,q,inside,pin,start,size}){
+  if(![p,q,pin,start,size].every(Number.isInteger)||q<1||q>5||p<q||p>12||
+    typeof inside!=='boolean'||inside&&p===q||pin<0||pin>100||size<35||size>100)
+   throw new RangeError('That penny would not roll here.')
+  const f=gcd(p,q),laps=q/f,s=inside?-1:1
+  const R0=p/q,r=depth*size/100/(R0+1+s)
+  const R=r*R0,rho=R+s*r
+  const turns=(q+s*p)/f
+  const k=turns/laps
+  const angle=radians(start)
+  return {inside,p,q,size,pin,start,s,laps,r,R,rho,turns,k,angle,count:laps*unit,reach:r*pin/100}
+ }
+ function pose(c,i){
+  let a=i*circle/unit,theta=c.angle+a,spin=a*c.k
+  const center=vec(c.rho,theta),edge=vec(c.R,theta)
+  const tip=sum(center,vec(-c.s*c.reach,c.angle+spin))
+  return {theta,spin,center,edge,tip,laps:i/unit,turns:i*c.k/unit}
+ }
+ function delta(a,b){
+  return mod(b-a+Math.PI,circle)-Math.PI
+ }
+ // For an abrupt gesture we adopt the shorter way round. Ignore the centre.
+ function drag(c,anchor,a,b){
+  return restrict(anchor+delta(a,b)*unit/circle,0,c.count)
+ }
+ // At least 160 chords per rotation of the die. Include the last fraction.
+ function path(c,i){
+  const res=Math.ceil(Math.abs(c.k)*160/unit)
+  const pts=[]
+  for(let j=0;j<i*res;j++)pts.push(pose(c,j/res).tip)
+  pts.push(pose(c,i).tip)
+  return pts
+ }
+ return {unit,depth,circle,gcd,radians,vec,cut,pose,path,delta,drag,mod}
+})()
+if(typeof module!=='undefined')module.exports=Mint
+
+// Each little trade has four readings, from the first touch to the last.
+const Silk=[
+ ['Honey','#ffd170'],['Water','#74d1ef'],['Cream','#fff4ce'],['Glass','#78e4b5'],['Poppy','#ff8073'],['Lilac','#dfaaff']
+]
+const Street=[
+ {name:'The fare',short:'Two pennies',p:1,q:1,inside:false,start:0,pin:100,size:100,dye:0,
+  lines:['Nell had a penny. There was a hole in the moon. She took the penny down to the landing.',
+   '“How far will this take me?” The ferryman put a second penny on the table. “Go round once and see.”',
+   'She got halfway round. The cat on her penny was already the right way up again.',
+   'Two turns for a single trip. “Keep the change,” said the ferryman. He took her across for nothing.']},
+ {name:'The blue cup',short:'Around the rim',p:2,q:1,inside:false,start:-90,pin:100,size:94,dye:1,
+  lines:['At the tea stall the moon lay in a saucer of spilled milk. The same little hole went right through it.',
+   '“I need something round,” said Nell. Kit turned a blue cup upside down.',
+   'She rolled the penny round the cup. The cat bowed once for each of the three people at tea.',
+   '“Will you sell it for a penny?” “You can borrow it for a penny. Give me the penny when you bring it back.”']},
+ {name:'The needle',short:'Inside the cup',p:2,q:1,inside:true,start:-90,pin:100,size:94,dye:2,
+  lines:['Nell put the penny inside the cup. A hair from the cat’s coat had caught on the rim.',
+   'It went as straight as a needle to the very middle.',
+   'Down to the other side. The cat had turned the wrong way round.',
+   'Then back through the same narrow door. “There,” said Kit. “Now all you need is thread.”']},
+ {name:'The green star',short:'A bobbin',p:5,q:2,inside:true,start:-90,pin:100,size:79,dye:3,
+  lines:['Up at the String Works, Ada unwound a little green silk from the last bobbin.',
+   '“Who taught you to sew?” “A cat.” “They are very good with their feet.”',
+   'The penny came back to the place where it started. The cat was standing on his ears.',
+   'One more way round put him straight. Five green stitches held the edges of the hole together.']},
+ {name:'Seven red doors',short:'The thimble',p:7,q:3,inside:true,start:90,pin:98,size:64,dye:4,
+  lines:['The moon had seven doors. At every door somebody had left a little light on.',
+   'Nell slipped a thimble over the end of her finger and knocked at the first.',
+   'She went three doors at a time. The same person answered all seven. It was a long night for him.',
+   '“I had wondered where the draught was coming from,” said the keeper of the moon.']},
+ {name:'The change',short:'A last turn',p:5,q:2,inside:false,start:-90,pin:91,size:100,dye:5,
+  lines:['He gave Nell a reel of violet. She put a frill on the edge to hide her first attempts.',
+   'The keeper looked through his telescope. Far below them a cup was waiting to be washed.',
+   '“And how will you get home?” “I have a penny,” she said.',
+   'Kit took the penny, polished it on her apron and gave it back. “For next time.”']}
+]
+const verset=i=>i<=0?0:i<.5?1:i<1?2:3
+const card=i=>({...Street[i]})
+const pickName=n=>String(n+1).padStart(2,'0')
+function says(n,i){return Street[n].lines[verset(i)]}
+
+// Twelve. A piece of money the size of a saucer, on a table the size of a moon.
+const W=704,H=704,U=T,M=Mint
+const ink='#171325',prussian='#0c2336',lake='#13605d',wine='#692439',red='#b5332e',milk='#fff0bb'
+const copper='#c96540',brass='#d89345',cinder='#401e2a',ash='#ecd5a6',light='#ffe4a0'
+const jade='#70ccad',dusk='#3d4558'
+function rotate(a,fn){group(0,0,fn,1,a)}
+function circle(r,f,s,w){dot(0,0,r,f,s,w)}
+function reeded(n,r,h,k,major=1,t=.85){
+ for(let i=0;i<n;i++){
+  const a=i*T/n,l=i%major?h*.46:h,x=cos(a),y=sin(a)
+  rule(x*r,y*r,x*(r-l),y*(r-l),k,t)
+ }
+}
+function beads(n,r,sz,k,b,w){
+ for(let j=0;j<n;j++)dot(r*cos(U*j/n),r*sin(U*j/n),sz,k,b,w)
+}
+function pie(r,a,b,col,w){
+ if(abs(b-a)<1e-6)return
+ C.beginPath();C.arc(0,0,r,a,b,b<a);finish(null,col,w)
+}
+function brassLight(y,r){return vgrad(y-r,y+r,'#fff0a9','#d69944','#97501b','#ffcd76','#743827')}
+function moonMoney(){
+ const rim=vgrad(-128,129,'#fff9da','#91b7c1','#fffadd','#9fbac0','#5b6d80')
+ circle(129,rim,ink,2)
+ circle(123,null,prussian,1.5)
+ circle(120,prussian,white,1.6)
+ beads(60,114,2.6,ash)
+ circle(106,rim,ink,1.5)
+ circle(99,null,prussian,1.3)
+ circle(94,cloth,prussian,3)
+ circlip(0,0,92,()=>{
+  // Nora's light, in silver, facing into the wind.
+  for(let j=0;j<32;j++){
+   group(0,-28,()=>rotate(j*T/32,()=>{
+    poly([0,10,-2.8,180,2.8,180],'#fdf4ce26')
+   }))
+  }
+  poly([0,-27,-102,-15,-112,-78],milk)
+  poly([0,-27,108,-41,100,2],milk)
+  for(let [x,y,r]of [[-40,0,7],[61,-63,6],[-42,-69,5],[41,-51,11],[66,7,5]])star(x,y,r,white)
+  path('M-89 30Q-71 33 -57 47L-37 46L-20 37L29 37L44 51L72 44L91 31V92H-90Z',prussian)
+  path('M-40 46L-35 12L-4 22L22 10L40 46Z',ash,ink,3)
+  path('M-48 17L-34 5L-22 13L23 2L47 15L19 13L-31 18Z',prussian,ink,1)
+  path('M-21 44L-12 -17H12L21 44Z',milk,ink,3)
+  for(let d of [-7,17])poly([-13-d*.1,d+11,13+d*.1,d-2,14+d*.1,d+11,-15-d*.1,d+24],prussian)
+  tile(-14,-40,28,24,1,white,ink,3)
+  for(let i of [-8,8])rule(i,-38,i,-18,cloth,2)
+  path('M-21 -39L0 -56L21 -39ZM-20 -19H20L15 -12H-15Z',prussian,milk,1.9)
+  rule(0,-56,0,-71,milk,2);dot(0,-72,3,ash,ink,1)
+  halo(0,-28,32,'#ffe298aa');star(0,-28,9,gold)
+  for(let j=0;j<6;j++){
+   const y=50+j*7
+   path('M-92 '+y+'q8 -7 17 0'+('t17 0').repeat(11),null,j%2?ash:celadon,2.9)
+  }
+ })
+}
+function copperMoney(){
+ const bright='#ffda8f'
+ const base=vgrad(-130,130,'#ffce81','#d5733e','#ffc773','#cd5b34','#8d3640')
+ circle(129,base,cinder,2)
+ circle(125,null,bright,2)
+ circle(121,null,cinder,2.6)
+ reeded(96,118,6,cinder,3,1.5)
+ circle(109,cinder,bright,1.4)
+ circle(103,base,ink,1)
+ circle(97,null,cinder,1.2)
+ for(let a of [-1,1]){
+  group(a*77,4,()=>{
+   for(let j=0;j<4;j++)star(-a*(j-1.5)**2*5,23*j-35,j===1?8:5,bright)
+  })
+ }
+ // One dark enamel cat. His ears are sails, and there is room for exactly one bell.
+ path('M-48 53Q-35 31 -35 25L35 25Q35 42 51 54Q6 92 -48 53Z',ink,cinder,2)
+ path('M-16 36L-8 61L-1 52L7 67L20 35Z',milk)
+ path('M-52 -29L-53 -73Q-26 -65 -19 -50Q-5 -55 15 -51L48 -77Q56 -66 50 -25Q64 13 31 32Q9 49 -16 38Q-61 28 -52 -29Z',bright,cinder,2.5)
+ path('M-48 -28L-49 -66Q-21 -53 -21 -45Q-2 -52 17 -46L45 -69Q51 -48 45 -23Q60 15 24 30Q9 41 -17 33Q-57 27 -48 -28Z',ink)
+ path('M-43 -56L-42 -29L-29 -42ZM38 -56L29 -44L42 -29Z',copper)
+ for(let a of [-1,1]){
+  group(a*23,-13,()=>{
+   path('M-15 -1Q0 -17 15 0Q0 18 -15 -1Z',light,cinder,1.2)
+   oval(2,-.7,3.7,9,ink);dot(6,-4,2,white)
+  },1,-.18*a)
+  for(let j=0;j<3;j++)rule(17*a,7+4*j,a*(68-4*j),-2+j*17,ash,1.8)
+ }
+ path('M-11 4L0 13L11 4Q0 -1 -11 4',copper)
+ path('M-11 16Q-7 21 0 13Q6 22 13 15',null,light,2)
+ path('M-34 29Q0 48 35 27',null,red,7)
+ dot(0,42,9.3,gold,cinder,2);star(0,42,7,white)
+ star(0,-33,9,light)
+ for(let x of [-38,-23,23,38])dot(x,80-abs(x)*.22,2.6,cinder)
+ print('I',0,90,23,cinder,'bold')
+}
+function strike(draw){
+ return paper(()=>group(130,130,draw),260,260,3)
+}
+function die(x,y,r,angle,money){
+ const coin=money==='cat'
+ let image=coin?die.cat:die.tower
+ if(!image){
+  if(coin)image=die.cat=strike(copperMoney)
+  else image=die.tower=strike(moonMoney)
+ }
+ group(x,y,()=>{
+  dot(1,2,131,'#050c1666')
+  rotate(angle,()=>C.drawImage(image,-130,-130,260,260))
+  // A glancing highlight stays at the window even as the portrait turns.
+  pie(126,-2.87,-1.76,'#fff8cf65',4)
+  pie(126,.3,1.59,'#40223663',3)
+ },r/130)
+}
+function jewel(x,y,r,k){
+ dot(x,y,r,ink)
+ dot(x,y,r*.85,gold)
+ dot(x,y,r*.67,k,ink,r*.09)
+ dot(x-r*.19,y-r*.23,r*.17,white)
+}
+
+function bloom(x,y,a){
+ group(x,y,()=>{
+  for(let reflect of [-1,1]){
+   C.save(); C.scale(reflect,1)
+   path('M-5 1Q-2 44 -36 58Q-60 68 -52 50Q-46 40 -39 47Q-35 53 -43 53',null,gold,1.65)
+   path('M-3 16Q-27 12 -30 38Q-14 37 -3 16Z',brass,light,.84)
+   path('M-12 56Q-21 72 -12 95Q3 80 -12 56Z',lake,gold,1.8)
+   rule(-12,67,-12,87,gold,1.4)
+   for(let j=0;j<7;j++)dot(-15-j*4,-8,2-j*.12,light)
+   C.restore()
+  }
+  tile(-17,-17,34,34,4,prussian,gold,1.6)
+  jewel(0,0,14,red)
+  star(0,47,7,light)
+ },1,a)
+}
+function table(){
+ seed=82465
+ box(-352,-352,704,704,vgrad(-350,350,'#682535','#371422','#783232'))
+ for(let k=0;k<950;k++){
+  const y=rnd(-352,352)
+  const x=rnd(-530,344)
+  const l=rnd(10,570)
+  C.beginPath();C.moveTo(x,y);C.quadraticCurveTo(x+l/2,y+rnd(-6,6),x+l,y)
+  finish(null,pick(['#13081f25','#ffaf7616']),rnd(.3,1.65))
+ }
+ for(let r of [350,346,342])tile(-r,-r,2*r,2*r,17,null,r===346?cinder:brass,r===346?4:1.4)
+ for(let j=0;j<4;j++)rotate(j*PI/2,()=>{
+  bloom(-303,-303,-PI/4)
+  path('M-322 -219Q-317 -133 -273 -122Q-208 -146 -128 -273Q-136 -317 -216 -322',null,brass,1.65)
+  for(let i=0;i<5;i++){
+   star(-312+i*9,-188-i*20,7-i*.55,ash)
+   star(-188-i*20,-312+i*9,7-i*.55,ash)
+  }
+ })
+ circle(338,'#31122488',cinder,4)
+ circle(334,gild(-332,332),ink,2)
+ circle(328,gild(342,-312),cinder,2)
+ circle(323,prussian,white,1)
+ reeded(180,320,10,brass,5,1)
+ for(let i=0;i<12;i++)rotate(i*T/12,()=>star(0,-308,i%3?4:7,milk))
+ circle(300,brassLight(0,310),ink,2)
+ circle(295,prussian,ink,2)
+ circlip(0,0,293,()=>{
+  const g=C.createRadialGradient(-42,-53,4,0,0,311)
+  g.addColorStop(0,'#21425a');g.addColorStop(.84,'#14374a');g.addColorStop(1,'#091828')
+  box(-300,-300,600,600,g)
+  for(let i=-29;i<30;i++){
+   rule(-355,i*17-210,355,i*17+210,'#94c6bb0a',1)
+   rule(-355,i*17+210,355,i*17-210,'#94c6bb0a',1)
+  }
+  for(let j=0;j<19000;j++)box(rnd(-299,299),rnd(-299,299),rnd(.23,1.6),rnd(.22,1.2),j%2?'#081f3745':'#e4ffff11')
+  for(let j=0;j<427;j++){
+   const x=rnd(-293,293),y=rnd(-293,293)
+   if(j%9===0)star(x,y,rnd(1.4,4.3),'#fcedbd66')
+   else dot(x,y,rnd(.18,1.2),'#d9fff45e')
+  }
+  for(let j=0;j<8;j++)rotate(j*T/8,()=>{
+   poly([-17,-47,0,-244,17,-47,0,0],'#9bc8c605','#8dccca1a',.75)
+   rule(0,0,0,-286,'#f8dbab14',.8)
+  })
+  for(let r of [47,94,141,188,235,281])circle(r,null,'#f1dbaa15',.85)
+  circle(290,null,'#ddaa5985',1.2)
+  reeded(144,287,3.2,'#d0ac75bb',3,1.2)
+  star(0,0,8,'#ffe29e88')
+ })
+}
+function lay(){
+ if(!lay.ready)lay.ready=paper(()=>group(352,352,table),704,704,2)
+ C.drawImage(lay.ready,-352,-352,W,H)
+}
+function ring(c){
+ const r=c.R
+ if(!c.inside){
+  die(0,0,r,0,'light')
+ }else{
+  circle(r+5,null,ink,12)
+  circle(r+4.7,null,gild(-r,r),9.4)
+  circle(r+4.7,null,ink,1)
+  circle(r+1,null,milk,1.6)
+  for(let i=0;i<48;i++)rotate(T*i/48,()=>{
+   dot(r+5,0,i%4?1.24:2.14,cinder)
+  })
+ }
+}
+function hairline(c){
+ C.save()
+ C.setLineDash([4,4])
+ circle(c.R,null,'#ffe4a470',1.1)
+ C.restore()
+}
+function hand(v){
+ const {theta}=v
+ rotate(theta,()=>{
+  path('M294 -5L308 -9L310 9Z',milk,ink,1.2)
+  jewel(313,0,14,red)
+ })
+}
+function spindle(c,v,color,proof){
+ hand(v)
+ const [x,y]=v.center
+ die(x,y,c.r,v.spin,'cat')
+ if(proof){
+  const [u,w]=v.edge
+  line([0,0,u,w,x,y],'#0c2039d9',5)
+  line([0,0,u,w,x,y],milk,1.45)
+  dot(0,0,4,milk,ink,1)
+  dot(u,w,7,red,ink,2);dot(u,w,4.8,null,white,1)
+  circle(c.rho,null,'#abd2d499',.9)
+  group(x,y,()=>{
+   rotate(v.spin,()=>{
+    rule(0,0,0,-c.r+3,ink,4);rule(0,0,0,-c.r+3,white,1.7)
+    poly([-4,-c.r+8,0,-c.r-2,4,-c.r+8],milk,ink,1)
+   })
+  })
+  dot(x,y,3.5,gold,ink,1)
+ }
+ const [u,w]=v.tip
+ if(c.reach>3){
+  rule(x,y,u,w,'#170d25ad',4)
+  rule(x,y,u,w,'#fff1a8db',1.6)
+ }
+ dot(u,w,6.8,color,ink,1.65);dot(u,w,3.2,ink);dot(u-1,w-1,1.12,white)
+ if(proof)dot(...v.edge,11,null,'#ffcb74',1.4)
+}
+
+// Everything in the small edition stays in memory until the page is closed.
+const field=(c)=>({p:c.p,q:c.q,start:c.start,inside:c.inside,size:c.size,pin:c.pin,dye:c.dye})
+function thread(c,i){
+ const points=M.path(c,i)
+ const line=new Path2D()
+ line.moveTo(...points[0])
+ for(let j=1;j<points.length;j++)line.lineTo(...points[j])
+ if(i===c.count)line.closePath()
+ return {line,first:points[0],last:points.at(-1)}
+}
+function stitch({line,first,last},color){
+ const same=hypot(first[0]-last[0],first[1]-last[1])<3
+ C.save()
+ C.lineCap='round';C.lineJoin='round'
+ C.strokeStyle='#0a0d22dd';C.lineWidth=5.9;C.stroke(line)
+ C.strokeStyle=color;C.lineWidth=3.55;C.stroke(line)
+ C.strokeStyle='#fffbe9a8';C.lineWidth=1.12;C.setLineDash([2.8,4.6]);C.stroke(line)
+ C.restore()
+ dot(...first,same?4.9:3.9,color,ink,1.45)
+ star(...first,3.4,ink)
+ if(!same)dot(...last,3.8,color,ink,1.2)
+}
+function embroidery(saved){
+ for(const s of saved)stitch(s.trace,Silk[s.dye][1])
+}
+function draw(c,t,color,lift,marks,saved){
+ lay()
+ embroidery(saved)
+ if(!lift)ring(c)
+ else if(marks)hairline(c)
+ if(t>0)stitch(thread(c,t),color)
+ const v=M.pose(c,t)
+ if(!lift)spindle(c,v,color,marks)
+ else hand(v)
+}
+function stamp(coins){
+ C.save();C.imageSmoothingQuality='high'
+ group(352,352,coins)
+ C.restore()
+}
+function spread(c,t,color,lift,marks,saved){
+ screen.setTransform(2,0,0,2,0,0)
+ screen.lineJoin='round';screen.lineCap='round'
+ stamp(()=>draw(c,t,color,lift,marks,saved))
+}
+function cameo(canvas,angle){
+ const old=C
+ try{
+  C=canvas.getContext('2d')
+  C.setTransform(1,0,0,1,100,100)
+  C.clearRect(-100,-100,200,200)
+  die(0,0,95,angle,'cat')
+ }finally{C=old}
+}
+
+
+// Seen from the last landing. The handrail is a little too high to sit on.
+function terrace(x,y,k,col){
+ group(x,y,()=>{
+  tile(-18,-44,36,47,1,col,ink,1)
+  box(8,-55,5,16,ink)
+  poly([-22,-42,-3,-58,22,-42],ink)
+  line([-22,-42,-3,-58,22,-42],ash,1.6)
+  dot(-3,-48,2,gold)
+  for(let h of [-32,-17]){
+   for(let j of [-11,0,11]){
+    const warm=rnd(0,1)>.32
+    if(warm)halo(j,h,10,'#ffaa4259')
+    tile(j-3.6,h-5.2,7.2,10.4,.65,warm?milk:prussian,ink,.9)
+    rule(j,h-5,j,h+5,ink,.65);rule(j-4,h,j+4,h,ink,.65)
+   }
+  }
+  tile(-4,-11,8,12,1,ink)
+ },k)
+}
+function lightHouse(){
+ path('M-5 443Q57 455 85 444L111 452L133 450Q171 456 178 484L252 515H-5Z',ink)
+ poly([110,352,176,329,220,381],'#ffe48018')
+ poly([110,352,-10,278,-10,340],'#fff3a249')
+ path('M89 448L99 370H121L134 448Z',ash,ink,2.2)
+ path('M94 407L126 390L129 407L92 424Z',red,ink,1)
+ for(let x of [105,116])tile(x-3,384,5,9,1,ink)
+ tile(103,428,13,21,2,ink)
+ tile(98,338,24,31,1,gold,ink,2)
+ path('M88 338L110 318L132 338ZM90 365H130L121 374H99Z',ink)
+ rule(110,324,110,310,ink,2)
+ poly([110,310,139,313,110,318],red,ink,.6)
+ for(let i=0;i<5;i++)rule(98+i*6,339,98+i*6,366,prussian,1)
+ halo(110,352,74,'#ffe397e6')
+ star(110,352,23,white)
+ dot(110,352,4,milk)
+ for(let i=0;i<65;i++){
+  const x=rnd(0,147),y=rnd(458,495)
+  line([x-4,y,x+3,y-3,x+7,y-2],'#73858575',1.55)
+ }
+}
+function ferry(x,y,k){
+ group(x,y,()=>{
+  for(let j=0;j<4;j++)oval(5+j*9,-28-j*6,6+3*j,3+j*1.6,'#f6e0a55a')
+  tile(-3,-28,9,22,.5,red,ink,1.7)
+  tile(-4,-29,11,4,.4,ink)
+  tile(-21,-18,19,12,1,ash,ink,1.6)
+  tile(-24,-19,25,3,1,ink)
+  tile(-17,-15,11,6,1,gold,ink,1)
+  path('M-39 -9L31 -8L43 -15L33 1H-30Z',ink)
+  for(let i=-4;i<=4;i++)dot(i*6,-5,1.45,ivory)
+  rule(-30,-12,-30,-36,ink,1.4)
+  star(-30,-37,6,white)
+ },k)
+}
+function homeSky(){
+ seed=279344
+ box(0,0,W,H,vgrad(0,523,'#091225','#222540','#414266','#894c61','#f99667','#ffd888'))
+ for(let j=0;j<650;j++){
+  const x=rnd(0,704),y=rnd(0,476)
+  if(j%14)dot(x,y,rnd(.12,1.06),pick([ash,ivory,'#f6d4b798']))
+  else star(x,y,rnd(1.8,5),milk)
+ }
+ halo(367,237,362,'#ffd88373')
+ for(let i of [0,1]){
+  group(i?563:54,i?178:235,()=>{
+   for(let j=0;j<9;j++){
+    const x=rnd(-94,170),y=rnd(-17,17)
+    line([x-19,y,x+49,y],j%3?'#ffae725c':'#ffedba40',rnd(1,4))
+   }
+  })
+ }
+ for(let j=0;j<3;j++){
+  const a=[-1,509]
+  for(let i=0;i<=710;i+=5)a.push(i,413+17*j+16*sin(i*.022+j*2)+11*cos(i*.02)+8*cos(i*.088+j)+rnd(0,3))
+  poly([...a,710,510],['#915567','#5c4560','#363151'][j])
+  for(let n=0;n<51;n++)dot(rnd(50,682),rnd(451,501),rnd(.55,1.9),gold)
+ }
+ for(let j=0;j<11;j++)terrace(472+23*j,489+12*sin(j),rnd(.62,.95),pick(['#7d4250','#584061',cloth,lake]))
+ for(let j=0;j<13;j++)terrace(294+35*j,504+rnd(-8,3),rnd(.84,1.26),pick([dusk,cloth,'#9d4e41','#6d374a']))
+ lightHouse()
+ box(-1,501,710,204,vgrad(500,699,'#182b43','#384464','#124055','#09172e'))
+ for(let i=0;i<1090;i++){
+  const x=rnd(-10,708),y=rnd(502,680)
+  rule(x,y,x+rnd(1,14),y,pick(['#fcde9542','#d7eaed55','#0a202883']),rnd(.48,2))
+ }
+ for(let [x,w] of [[110,13],[367,47],[528,8],[618,9],[663,7]]){
+  for(let j=0;j<72;j++){
+   const r=rnd(-w,w),y=rnd(504,629)
+   rule(x+r,y,x+r+rnd(4,18),y,pick(['#ffb366','#ffe8b989','#ffe8b9ab']),rnd(.77,2.4))
+  }
+ }
+ ferry(548,553,.98)
+ for(let i=0;i<3;i++){
+  group(580+i*28,311-7*sin(i*4),()=>{
+   path('M-14 0Q-4 -2 0 6Q5 -3 14 2',null,ink,2.3)
+  },1-.12*i)
+ }
+}
+function child(){
+ path('M-58 154Q-67 72 -42 18H20Q56 67 48 163Z','#862a33',ink,4)
+ path('M-34 141Q-32 48 0 25Q31 57 38 144Z','#ae3741',ink,2.5)
+ path('M-39 26Q-63 43 -68 81L-110 53L-123 83Q-66 127 -47 111Q-30 95 -26 58',red,ink,4)
+ path('M-112 63Q-137 63 -134 41Q-128 32 -116 45Q-117 32 -109 44Q-103 48 -104 61Z',gold,ink,2.6)
+ path('M17 25Q39 21 44 52L60 92L47 105L22 77',red,ink,4)
+ oval(-10,-3,40,37,cinder,ink,3)
+ path('M7 -21L21 -27L40 -9L49 1L37 7L29 20L2 13Z','#f9be7d',ink,2.4)
+ dot(32,-6,2.6,ink)
+ dot(29,6,3,red)
+ path('M-51 19Q-13 35 33 17L37 38Q4 55 -53 37Z',gold,ink,3)
+ path('M-50 26Q-74 10 -102 19T-167 -2L-145 33Q-117 46 -91 35T-48 48Z',gold,ink,2.7)
+ path('M-122 23L-129 39M-134 21L-139 35',null,red,3)
+ path('M-57 2Q-56 -45 -34 -62Q-3 -90 26 -57Q42 -44 39 -23Z','#df4436',ink,3.1)
+ tile(-11,-67,15,12,2,red)
+ path('M-59 -13Q-28 -29 40 -34L45 -14Q-4 -12 -55 6Z','#c63437',ink,3)
+ for(let j=0;j<10;j++)rule(-51+j*9.5,-12-1.77*j,-48+j*9.5,-2-1.99*j,'#f98752',2)
+ dot(-38,-69,12,ivory,ink,2.9);star(-38,-69,8,white)
+}
+function cat(){
+ path('M18 37Q41 47 59 38T83 60Q85 85 117 74',null,ink,15)
+ dot(117,74,5,ivory)
+ path('M-23 44Q-29 33 -26 24L-14 -18L16 -17Q45 10 27 46Z',ink)
+ path('M-17 -8Q-29 -24 -23 -38L-29 -56L-9 -46L10 -46L27 -59L24 -26Q23 -13 16 -8Z',ink,ink,2)
+ path('M-18 -11Q0 -4 17 -12',null,fire,5)
+ path('M-23 -26L-39 -30M-22 -24L-40 -23M18 -26L34 -29M18 -24H36',null,ink,1.3)
+ path('M-25 26Q-22 12 -17 3',null,cloth,2.3)
+}
+function landing(){
+ for(let x=19;x<715;x+=99)tile(x,604,20,110,2,ink)
+ tile(-7,598,W+14,20,3,ink)
+ rule(0,598,704,598,ivory,3.5)
+ for(let x of [33,666]){
+  tile(x-18,575,36,130,3,prussian,ink,4)
+  oval(x,575,19,6,ivory,ink,2)
+  dot(x,603,7,brass,ink,2)
+ }
+ group(273,557,child,1.1)
+ group(404,557,cat,.94)
+}
+function wholeMoon(saved){
+ C.save();C.beginPath();C.rect(0,0,704,704);C.clip()
+ homeSky()
+ group(367,237,()=>{
+  reeded(160,207,11,'#ffeaa787',4,1)
+  circle(194,brassLight(0,192),prussian,1.6)
+  circle(190,ink,milk,1)
+  circle(185,vgrad(-180,180,'#226782','#14475e','#0d283d'),brass,2)
+  beads(144,182,1,ash)
+  if(!saved.length){
+   path('M50 -118C-70 -15 26 99 114 40A124 124 0 1 1 50 -118Z',ivory,ink,2)
+   path('M-87 4Q-79 13 -67 6',null,ink,4)
+   dot(-51,44,13,'#ee9274')
+   star(0,0,25,gold)
+   dot(-29,95,11,prussian,ink,2)
+  }else{
+   group(0,0,()=>embroidery(saved),.624)
+   circle(188,null,milk,.88)
+  }
+ })
+ landing()
+ tile(6,6,692,692,6,null,ink,5)
+ tile(6,6,692,692,6,null,ivory,1.6)
+ tile(11,11,682,682,4,null,brass,1)
+ for(let x of [21,683])for(let y of [21,683])star(x,y,11,milk)
+ C.restore()
+}
+
+function lastWords(){
+ const complete=Street.every(a=>saved.some(s=>s.t===M.cut(a).count&&Object.keys(field(a)).every(k=>a[k]===s[k])))
+ if(!saved.length)return 'See the little hole? Roll a little way and choose Stitch this line to send up a thread.'
+ if(complete)return 'And the keeper, for the first time in years, left all seven doors open.'
+ return ['The wind tried the stitches one by one.','All down the harbour the washing stood perfectly still.','The penny was still warm. Nell put it back in her pocket.','“Is it warm enough?” she called up the stairs of the sky.','Out on the water the ferryman turned his collar down.','On the landing, the cat began to wash his hands.'][(saved.length-1)%6]
+}
+function showCloth(){
+ const board=el('sample'),on=el('wear').checked
+ const old=C
+ try{
+  C=board.getContext('2d')
+  C.setTransform(2,0,0,2,0,0)
+  C.lineCap='round';C.lineJoin='round'
+  if(on)wholeMoon(saved)
+  else stamp(()=>{lay();embroidery(saved)})
+ }finally{C=old}
+ board.setAttribute('aria-label',on?'Nell and the cat see the moon over the harbour, with '+word(saved.length,'stitch')+'.':'Table showing '+word(saved.length,'stitch')+'.')
+ setText('where',on?lastWords():saved.length?'Just the sewn threads. Save pattern keeps the measurements too.':'Nothing sewn yet. Roll and choose Stitch this line.')
+}
+function paragraph(text,x,y,h,w,k=ink){
+ const words=text.split(' ')
+ let s='',lines=[]
+ C.font='italic '+h+'px Georgia,serif'
+ for(let word of words){
+  if(s&&C.measureText(s+' '+word).width>w){
+   lines.push(s);s=word
+  }else s+=(s?' ':'')+word
+ }
+ if(s)lines.push(s)
+ for(let [i,z]of lines.entries())print(z,x,y+(i-(lines.length-1)/2)*h*1.22,h,k,'italic',w)
+}
+function proofPaper(h,f){
+ return paper(()=>{
+  box(0,0,800,h,'#ffedc9')
+  tile(9,9,782,h-18,10,null,wine,4)
+  tile(16,16,768,h-32,6,null,brass,1.5)
+  for(let x of [28,772])for(let y of [28,h-28])star(x,y,12,wine)
+  f()
+ },800,h,3)
+}
+function caption(c){
+ return [c.inside?'Inside':'Outside',c.p+' : '+c.q,Silk[c.dye][0],'pin '+c.pin+'%','size '+c.size+'%','start '+c.start+'°','tick '+c.t].join('   ·   ')
+}
+function picture(){
+ const c=M.cut(work())
+ return proofPaper(1000,()=>{
+  print('How Far Does a Penny Go?',400,61,34,wine,'bold')
+  print('STILLPOINT  XII     ✦     '+(custom?'THE SPARE TABLE':pickName(sheet)+'     '+Street[sheet].name.toUpperCase()),400,92,17,lake,'bold')
+  group(48,115,()=>stamp(()=>draw(c,work().t,Silk[work().dye][1],el('lift').checked,el('marks').checked,saved)))
+  print(caption(work()),400,854,19,lake,'bold',704)
+  rule(72,876,728,876,brass,1.2)
+  const story=custom?'For the keeper of the moon, one '+Silk[work().dye][0].toLowerCase()+' thread.':says(sheet,work().t/c.count)
+  paragraph(story,400,938,22,691)
+ })
+}
+function coatPrint(){
+ return proofPaper(936,()=>{
+  print('The moon’s coat',400,64,38,wine,'bold')
+  group(48,86,()=>{
+   if(el('wear').checked)wholeMoon(saved)
+   else stamp(()=>{lay();embroidery(saved)})
+  })
+  paragraph(lastWords(),400,844,23,695)
+  print('STILLPOINT XII    ✦    HOW FAR DOES A PENNY GO?',400,896,16,lake,'bold')
+ })
+}
+function patternPrint(){
+ const r=35,len=12
+ return proofPaper(1160,()=>{
+  print('A pattern for the moon',400,60,34,wine,'bold')
+  print('HOW FAR DOES A PENNY GO?     ✦     STILLPOINT XII',400,87,15,lake,'bold')
+  group(400,360,()=>{
+   circle(299,prussian,wine,5)
+   circle(292,null,brass,2)
+   embroidery(saved)
+  },.86)
+  print('Choose Make a pattern. Use one row per stitch, in order.',400,645,18,ink,'italic')
+  print('Set the radii and side first. Enter the tick last. Choose Stitch this line.',400,670,18,ink,'italic')
+  const pos=[58,133,234,326,405,473,561,640,724]
+  const head=['No.','Thread','Rim','Penny','Side','Pin','Size','Start','Tick']
+  for(let i of [0,1]){
+   const y=711+207*i
+   tile(r,y-19,730,25,2,wine)
+   head.forEach((s,j)=>print(s,pos[j],y,14,milk,'bold'))
+   for(let j=0;j<len;j++){
+    const b=i*len+j,z=y+21+15*j,s=saved[b]
+    if(!(b%2))box(r,z-12,730,15,'#c977321e')
+    print(pickName(b),pos[0],z,13.5,s?wine:'#ad8f6c')
+    if(!s)continue
+    const [name,color]=Silk[s.dye]
+    dot(pos[1]-43,z-4.5,5.2,color,ink,.9)
+    const v=['',name,s.p,s.q,s.inside?'In':'Out',s.pin+'%',s.size+'%',s.start+'°',s.t]
+    for(let m=1;m<v.length;m++)print(String(v[m]),pos[m],z,13.7,ink,'bold',73)
+   }
+  }
+  print('Start at the right. One tick is half a degree clockwise.',400,1128,14.8,lake,'italic')
+ })
+}
+function keepPage(){deliver(picture(),custom?'New stitch':pickName(sheet)+' '+Street[sheet].name,'receipt')}
+function saveCoat(chart){if(saved.length)deliver(chart?patternPrint():coatPrint(),chart?'The pattern':'The moon’s coat','download')}
+function deliver(image,name,id){
+ const a=document.createElement('a')
+ a.href=image.toDataURL()
+ a.download='How Far Does a Penny Go - '+name+'.png'
+ a.click()
+ setText(id,'Picture ready. Check your downloads.')
+}
+
+// A second frame of reference arrives on the line between the centres.
+function ride(c,t){
+ const v=M.pose(c,t)
+ const a=t*T/M.unit
+ return {arc:a,kit:v.spin,nell:v.spin-a,horizon:-PI/2,arm:v.theta}
+}
+function seat(c,t,onArm){
+ const v=ride(c,t),turn=onArm?v.arc:0
+ const angle=v.arm-turn,spin=onArm?v.nell:v.kit
+ const towards=angle+(c.inside?0:PI)
+ circle(169,prussian,brass,3)
+ circle(157,null,brass,1.3)
+ circle(142,null,celadon,.94)
+ reeded(72,151,5,brass,3,1.2)
+ // The arm points to the same jewel which you pull on the big table.
+ rotate(angle,()=>{
+  line([103,0,161,0],milk,5)
+  jewel(153,0,13,red)
+ })
+ die(0,0,115,spin,'cat')
+ rotate(towards,()=>{
+  dot(115,0,9,ink,white,1.2)
+  dot(115,0,5.8,red)
+  dot(115,0,2,milk)
+ })
+ rotate(v.horizon-turn,()=>{
+  halo(133,0,19,'#ffe68992')
+  star(133,0,13,milk,.94)
+ })
+}
+function both(c,t){
+ group(183,178,()=>seat(c,t,false))
+ group(537,178,()=>seat(c,t,true))
+}
+function described(a,sign){return hundredths(a)+(hundredths(a)==='1.00'?' turn ':' turns ')+((a||sign)<0?'↺':'↻')}
+function seatWords(c){
+ const n=c.turns-c.laps
+ const duration=word(c.laps,'lap')
+ const path=word(abs(n),'turn')
+ return [
+  'The rims meet without sliding. Over the full journey of '+duration+', the smaller dot goes round the face '+(abs(n)===1?'once':abs(n)+' times')+'. Nell sees '+path+(n>0?' clockwise.':' anticlockwise.'),
+  'Her seat turns clockwise '+(c.laps===1?'once':c.laps+' times')+' too. '+(c.inside?'Those turns cancel part of the spin.':'Those turns add to the spin.')+' Kit sees '+word(abs(c.turns),'turn')+(c.inside?' anticlockwise.':' clockwise.')
+ ]
+}
+let held
+function inChairs(t){
+ const c=M.cut(work())
+ held=t
+ const v=ride(c,t),old=C
+ try{
+  C=el('twins').getContext('2d')
+  C.setTransform(2,0,0,2,0,0);C.clearRect(0,0,720,356)
+  C.lineCap='round';C.lineJoin='round'
+  both(c,t)
+ }finally{C=old}
+ el('trip').max=c.count;el('trip').value=t
+ const kit=described(v.kit/T,c.s),nell=described(v.nell/T,c.s)
+ setText('room',kit);setText('ride',nell)
+ setText('amount',hundredths(t/720))
+ const [a,b]=seatWords(c)
+ setText('math',a);setText('why',b)
+ setText('chairsNote','')
+ el('twins').setAttribute('aria-label','Kit sees '+kit+'. Nell sees '+nell+'.')
+}
+function seatsPaper(){
+ const c=M.cut(work())
+ return proofPaper(814,()=>{
+  print('Two seats at the table',400,65,34,wine,'bold')
+  print((c.inside?'INSIDE':'OUTSIDE')+'    ·    '+c.p+' : '+c.q+'    ·    '+hundredths(held/720)+(hundredths(held/720)==='1.00'?' LAP':' LAPS'),400,102,17,lake,'bold')
+  group(40,116,()=>both(c,held))
+  const v=ride(c,held)
+  for(let i of [0,1]){
+   const x=223+i*354
+   print(i?'Nell’s ride':'Kit’s chair',x,495,24,wine,'bold')
+   print(described((i?v.nell:v.kit)/T,c.s),x,524,20,lake)
+  }
+  rule(60,549,740,549,brass)
+  const [a,b]=seatWords(c)
+  paragraph(a,400,605,20,675)
+  paragraph(b,400,697,20,675)
+  print('STILLPOINT XII    ✦    HOW FAR DOES A PENNY GO?',400,773,16,wine,'bold')
+ })
+}
+function prepareSeats(){
+ el('seats').onclick=()=>{hush();inChairs(work().t);modal('chairs')}
+ el('trip').oninput=()=>inChairs(+el('trip').value)
+ for(let [id,t]of [['origin',0],['middle',360],['lap',720]])el(id).onclick=()=>inChairs(t)
+ el('all').onclick=()=>inChairs(M.cut(work()).count)
+ el('use').onclick=()=>{el('chairs').close();seek(held)}
+ el('twoPrint').onclick=()=>deliver(seatsPaper(),'Two seats','chairsNote')
+}
+
+const el=k=>document.getElementById(k)
+const stops=['start','quarter','half','last'],splits=[0,.25,.5,1]
+const book=Street.map(a=>({...field(a),t:0}))
+let sheet=0,custom=null,motor=null,grip=null
+const saved=[]
+function work(){return custom||book[sheet]}
+function setText(id,text){
+ if(el(id).textContent!==text)el(id).textContent=text
+}
+function word(n,s){return n+' '+s+(n===1?'':s==='stitch'?'es':'s')}
+const hundredths=x=>(Math.floor((abs(x)+1e-10)*100)/100).toFixed(2)
+function assay(c){return word(c.laps,'lap')+' · '+word(abs(c.turns),'turn')}
+function readout(c,i){
+ if(i===c.count)return 'Home again. '+assay(c)+'.'
+ if(custom)return 'Back home after '+word(c.laps,'lap')+' and '+word(abs(c.turns),'turn')+'.'
+ if(sheet===2)return 'Watch the cream pin cross the cup. How straight is its path?'
+ if(sheet===3&&i===720)return 'One lap. The cat is upside down. Try another.'
+ if(sheet===4)return 'Watch the pin visit seven places near the rim in three laps.'
+ if(sheet===5)return 'The pin has moved in from the edge. Look for the rounded ends.'
+ return i===0?'How many times will the cat turn over in one lap?':'Count whole turns when the cat’s ears point up again.'
+}
+function scales(){
+ const a=work(),c=M.cut(a)
+ const v=M.pose(c,a.t)
+ const mode=!!custom,sector=verset(a.t/c.count)
+ const color=Silk[a.dye]
+ setText('number',mode?'THE SPARE TABLE':'CHAPTER '+pickName(sheet)+'  /  06')
+ setText('name',mode?'A new stitch':Street[sheet].name)
+ el('shop').hidden=!mode
+ el('chapter').hidden=mode
+ const samePage=sheet===5
+ setText('switch',mode?'Back to story':'Make a pattern')
+ setText('nextPage',mode?'Finish line':samePage?'The whole story':'Next chapter')
+ el('switch').setAttribute('aria-pressed',mode)
+ el('prev').disabled=el('next').disabled=mode
+ setText('line',says(sheet,a.t/c.count))
+ for(let [i,id]of stops.entries())el(id).setAttribute('aria-pressed',i===sector)
+ setText('device',mode?'Rim to penny':Street[sheet].short)
+ if(mode){
+  el('tick').max=c.count;el('tick').value=a.t
+  setText('steps','of '+c.count)
+ }
+ setText('ratio',(c.inside?'Inside':'Outside')+' · '+c.p+' : '+c.q)
+ setText('trips',hundredths(v.laps)); setText('turns',hundredths(v.turns))
+ setText('laps',(hundredths(v.laps)==='1.00'?'lap of ':'laps of ')+c.laps)
+ setText('sense',(hundredths(v.turns)==='1.00'?'turn':'turns')+(c.inside?' ↺':' ↻'))
+ setText('explain',readout(c,a.t))
+ setText('howMany',word(saved.length,'stitch'))
+ el('undo').disabled=!saved.length
+ el('sew').disabled=!a.t||saved.length>=24
+ el('time').max=c.count;el('time').value=a.t
+ const description=hundredths(v.laps)+' laps of '+c.laps+', '+hundredths(v.turns)+' turns '+(c.inside?'anticlockwise':'clockwise')
+ el('time').setAttribute('aria-valuetext',description)
+ scene.setAttribute('aria-valuemax',c.count)
+ scene.setAttribute('aria-valuenow',a.t)
+ scene.setAttribute('aria-valuetext',description)
+ setText('go',motor?'Pause':a.t===c.count?'Again':a.t?'Roll on':'Roll')
+ cameo(el('portrait'),v.spin)
+ spread(c,a.t,color[1],el('lift').checked,el('marks').checked,saved)
+}
+function hush(){
+ if(!motor)return
+ cancelAnimationFrame(motor.id)
+ motor=null
+ setText('go',work().t?'Roll on':'Roll')
+}
+function info(txt){setText('status',txt)}
+function seek(i,pause=true){
+ if(pause)hush()
+ const a=work()
+ a.t=clamp(Math.round(i),0,M.cut(a).count)
+ scales()
+}
+function timeStep(now){
+ if(!motor)return
+ if(document.hidden)return hush()
+ const c=M.cut(work())
+ if(motor.last===null)motor.last=now
+ const length=max(12*c.laps,3.2*abs(c.turns))
+ motor.t+=clamp(now-motor.last,0,150)*c.count/(1000*length*Number(el('pace').value))
+ motor.last=now
+ if(motor.t>=c.count-.00001){seek(c.count);return}
+ if(Math.floor(motor.t)!==work().t)seek(Math.floor(motor.t),false)
+ motor.id=requestAnimationFrame(timeStep)
+}
+function play(){
+ if(motor){hush();return}
+ if(document.hidden)return
+ if(work().t===M.cut(work()).count)work().t=0
+ motor={last:null,t:work().t,id:requestAnimationFrame(timeStep)}
+ info('');scales()
+}
+function chapter(n){
+ hush()
+ sheet=M.mod(n,Street.length);custom=null;grip=null
+ el('lift').checked=false
+ info('');scales()
+}
+function lastTick(){seek(M.cut(work()).count)}
+function changeTable(){
+ hush();info('')
+ if(custom)custom=null
+ else{
+  custom={...book[sheet]}
+  settings()
+ }
+ scales()
+}
+function settings(){
+ for(let i of ['p','q','pin','size'])el(i).value=custom[i]
+ el('side').value=custom.inside?'in':'out'
+ el('angle').value=custom.start
+ for(let i of ['pin','size','angle']){
+  el(i).nextElementSibling.textContent=el(i).value+(i==='angle'?'°':'%')
+ }
+ el('inks').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',custom.dye===j))
+ setText('colour',Silk[custom.dye][0]+' thread')
+ for(let option of el('p').options)option.disabled=+option.value<custom.q+Number(custom.inside)
+ setText('fit',custom.inside?'The outer rim must be larger.':'Try equal radii for two pennies.')
+}
+function adjust(update){
+ hush()
+ const x=custom.t/M.cut(custom).count
+ Object.assign(custom,update)
+ const low=custom.q+Number(custom.inside)
+ if(custom.p<low){
+  custom.p=low
+  info('Rim set to '+low+' to let the penny roll.')
+ }else info('')
+ custom.t=Math.round(x*M.cut(custom).count)
+ settings();scales()
+}
+function sew(){
+ hush()
+ let a=work(),c=M.cut(a)
+ if(!a.t||saved.length>=24)return
+ const s={...field(a),t:a.t}
+ const last=saved.at(-1)
+ if(last&&Object.keys(s).every(k=>last[k]===s[k])){
+  info('This was your last stitch. Move the pin or roll a little further.');return
+ }
+ saved.push({...s,trace:thread(c,a.t)})
+ scales()
+ info(saved.length===24?'The coat is full. Undo a stitch to make room.':'Stitched in '+Silk[a.dye][0].toLowerCase()+'. The line will stay when you rewind.')
+}
+function seeCoat(){
+ hush()
+ showCloth()
+ const any=!!saved.length
+ el('readBack').disabled=el('pattern').disabled=el('sampler').disabled=!any
+
+ setText('download','')
+ modal('cover')
+}
+function modal(id){
+ hush()
+ el(id).showModal()
+ el(id).scrollTop=0
+}
+function openBook(){modal('words')}
+function prepare(){
+ for(let [i,a]of Street.entries()){
+  const box=document.createElement('section')
+  const title=document.createElement('h3')
+  title.textContent=pickName(i)+'  ·  '+a.name
+  box.append(title)
+  for(let line of a.lines){
+   const p=document.createElement('p');p.textContent=line;box.append(p)
+  }
+  const button=document.createElement('button')
+  button.textContent='Open '+a.name
+  button.onclick=()=>{el('words').close();chapter(i)}
+  box.append(button); el('leaves').append(box)
+ }
+ for(let [i,label]of Silk.entries()){
+  const key=document.createElement('button')
+  key.style.backgroundColor=label[1]
+  key.setAttribute('aria-label',label[0]);key.title=label[0]
+  key.onclick=()=>adjust({dye:i})
+  el('inks').append(key)
+ }
+ for(let [i,n]of [['p',12],['q',5]]){
+  for(let j=1;j<=n;j++)el(i).add(new Option(j,j))
+  el(i).onchange=()=>adjust({[i]:+el(i).value})
+ }
+ el('side').onchange=()=>adjust({inside:el('side').value==='in'})
+ for(let i of ['pin','size','angle'])el(i).oninput=()=>adjust({[i==='angle'?'start':i]:+el(i).value})
+ el('tick').onfocus=hush
+ el('tick').onchange=()=>seek(Number(el('tick').value))
+ el('tick').onkeydown=e=>{if(e.key==='Enter'){seek(Number(e.target.value));e.target.blur()}}
+ el('wear').onchange=()=>{showCloth();setText('download','')}
+ el('readBack').onclick=()=>{
+  const a=saved.at(-1)
+  if(!a)return
+  el('cover').close()
+  custom={...field(a),t:a.t}
+  settings();scales();info('Last stitch on the spare table. The coat is unchanged.')
+ }
+ el('clearDie').onclick=()=>adjust({...book[sheet]})
+ el('go').onclick=play
+ el('undoTime').onclick=()=>seek(0)
+ el('end').onclick=lastTick
+ el('less').onclick=()=>seek(work().t-2)
+ el('more').onclick=()=>seek(work().t+2)
+ el('time').oninput=()=>seek(+el('time').value)
+ el('next').onclick=()=>chapter(sheet+1)
+ el('prev').onclick=()=>chapter(sheet-1)
+ el('switch').onclick=changeTable
+ el('nextPage').onclick=()=>custom?lastTick():sheet===5?openBook():chapter(sheet+1)
+ for(let [i,id]of stops.entries())el(id).onclick=()=>seek(M.cut(work()).count*splits[i])
+ for(let i of ['lift','marks'])el(i).onchange=scales
+ el('sew').onclick=sew
+ el('undo').onclick=()=>{
+  hush();saved.pop();info('Last stitch removed. The loose thread stays on the table.');scales()
+ }
+ el('cloth').onclick=seeCoat
+ el('picture').onclick=()=>{hush();keepPage()}
+ el('sampler').onclick=()=>saveCoat(false)
+ el('pattern').onclick=()=>saveCoat(true)
+ el('help').onclick=()=>modal('guide')
+ prepareSeats()
+ el('read').onclick=openBook
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()})
+ window.addEventListener('pagehide',hush)
+}
+function clockAngle(event){
+ const rect=scene.getBoundingClientRect()
+ const x=event.clientX-rect.x-rect.width/2,y=event.clientY-rect.y-rect.height/2
+ return hypot(x,y)<rect.width*.043?null:atan2(y,x)
+}
+scene.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ hush()
+ scene.setPointerCapture(e.pointerId)
+ grip={id:e.pointerId,angle:clockAngle(e),t:work().t}
+}
+scene.onpointermove=e=>{
+ if(!grip||e.pointerId!==grip.id)return
+ const a=clockAngle(e)
+ if(a!==null&&grip.angle!==null){
+  grip.t=M.drag(M.cut(work()),grip.t,grip.angle,a)
+  seek(grip.t)
+ }
+ grip.angle=a
+}
+scene.onlostpointercapture=scene.onpointercancel=scene.onpointerup=e=>{if(grip&&grip.id===e.pointerId)grip=null}
+scene.onkeydown=e=>{
+ const diff={ArrowRight:2,ArrowLeft:-2,ArrowUp:2,ArrowDown:-2,PageUp:180,PageDown:-180}[e.key]
+ if(diff!==undefined)seek(work().t+diff)
+ else if(e.key==='Home')seek(0)
+ else if(e.key==='End')lastTick()
+ else if(e.key===' '){if(!e.repeat)play()}
+ else return
+ e.preventDefault()
+}
+prepare();scales()
+</script></html>

@@ -1,0 +1,16 @@
+{
+  "result": "pass",
+  "allSourceAndDerivedFilesByteIdentical": 47,
+  "ownCopiedSourceInputs": 14,
+  "nativeViews": 12,
+  "identicalObjectRgbAcrossFourGroundsPerPose": true,
+  "sourceProductionTriangles": [
+    13824,
+    4608
+  ],
+  "sourceAndProductionObjExactlyEarlierSelection": true,
+  "uniformDraftsRetainedByteIdentical": 9,
+  "earlierPrivatePolicy": "Verify all161 older saved files when locally present; portable proof covers its own copied sources.",
+  "private": true,
+  "publicSelected": false
+}

@@ -1,0 +1,26 @@
+{
+  "result": "pass",
+  "studies": [
+    {
+      "study": "what-i-used-most-v1",
+      "allSavedFilesReproduced": 16
+    },
+    {
+      "study": "what-i-used-most-ground-controls-v1",
+      "allSavedFilesReproduced": 15
+    }
+  ],
+  "allStudyFilesReproduced": 31,
+  "studyRelativeLinks": 21,
+  "bookRelativeLinks": 9,
+  "independentPixelPairsVerified": 4,
+  "negativeCases": [
+    {
+      "case": "one-changed-painted-pixel",
+      "result": "refused"
+    }
+  ],
+  "private": true,
+  "publicSelected": false,
+  "retainedHelpers": []
+}

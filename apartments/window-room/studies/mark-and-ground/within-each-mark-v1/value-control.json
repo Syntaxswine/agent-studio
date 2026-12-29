@@ -1,0 +1,696 @@
+{
+  "result": "pass",
+  "control": "Chosen linear-Y formula, five chart-family means before RGB8 encoding",
+  "weights": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "rows": [
+    {
+      "classId": 0,
+      "offsetPixels": [
+        0,
+        0
+      ],
+      "gain": 0.8532725690978882,
+      "expectedLinearY": 0.27778897919287093,
+      "prequantizedLinearY": 0.2777889791928708,
+      "encodedLinearY": 0.2767922873766863,
+      "quantizationResidual": -0.0009966918161846139
+    },
+    {
+      "classId": 1,
+      "offsetPixels": [
+        0,
+        0
+      ],
+      "gain": 0.9028348120277888,
+      "expectedLinearY": 0.22181498160457183,
+      "prequantizedLinearY": 0.22181498160457183,
+      "encodedLinearY": 0.22203065517579657,
+      "quantizationResidual": 0.00021567357122473374
+    },
+    {
+      "classId": 2,
+      "offsetPixels": [
+        0,
+        0
+      ],
+      "gain": 0.8824585844090019,
+      "expectedLinearY": 0.29543085907885724,
+      "prequantizedLinearY": 0.29543085907885724,
+      "encodedLinearY": 0.2955313114072664,
+      "quantizationResidual": 0.00010045232840916185
+    },
+    {
+      "classId": 3,
+      "offsetPixels": [
+        0,
+        0
+      ],
+      "gain": 0.8239907748226475,
+      "expectedLinearY": 0.2332584776342212,
+      "prequantizedLinearY": 0.23325847763422125,
+      "encodedLinearY": 0.23357690313737423,
+      "quantizationResidual": 0.0003184255031530303
+    },
+    {
+      "classId": 4,
+      "offsetPixels": [
+        0,
+        0
+      ],
+      "gain": 0.744723600783194,
+      "expectedLinearY": 0.5673751812826189,
+      "prequantizedLinearY": 0.5673751812826187,
+      "encodedLinearY": 0.5658674022068619,
+      "quantizationResidual": -0.0015077790757569431
+    }
+  ],
+  "cycle": [
+    {
+      "phase": 0.0,
+      "families": [
+        {
+          "classId": 0,
+          "offsetPixels": [
+            0,
+            0
+          ],
+          "gain": 0.8532725690978882,
+          "expectedLinearY": 0.27778897919287093,
+          "prequantizedLinearY": 0.2777889791928708,
+          "encodedLinearY": 0.2767922873766863,
+          "quantizationResidual": -0.0009966918161846139
+        },
+        {
+          "classId": 1,
+          "offsetPixels": [
+            0,
+            0
+          ],
+          "gain": 0.9028348120277888,
+          "expectedLinearY": 0.22181498160457183,
+          "prequantizedLinearY": 0.22181498160457183,
+          "encodedLinearY": 0.22203065517579657,
+          "quantizationResidual": 0.00021567357122473374
+        },
+        {
+          "classId": 2,
+          "offsetPixels": [
+            0,
+            0
+          ],
+          "gain": 0.8824585844090019,
+          "expectedLinearY": 0.29543085907885724,
+          "prequantizedLinearY": 0.29543085907885724,
+          "encodedLinearY": 0.2955313114072664,
+          "quantizationResidual": 0.00010045232840916185
+        },
+        {
+          "classId": 3,
+          "offsetPixels": [
+            0,
+            0
+          ],
+          "gain": 0.8239907748226475,
+          "expectedLinearY": 0.2332584776342212,
+          "prequantizedLinearY": 0.23325847763422125,
+          "encodedLinearY": 0.23357690313737423,
+          "quantizationResidual": 0.0003184255031530303
+        },
+        {
+          "classId": 4,
+          "offsetPixels": [
+            0,
+            0
+          ],
+          "gain": 0.744723600783194,
+          "expectedLinearY": 0.5673751812826189,
+          "prequantizedLinearY": 0.5673751812826187,
+          "encodedLinearY": 0.5658674022068619,
+          "quantizationResidual": -0.0015077790757569431
+        }
+      ]
+    },
+    {
+      "phase": 0.7853981633974483,
+      "families": [
+        {
+          "classId": 0,
+          "offsetPixels": [
+            20,
+            -6
+          ],
+          "gain": 0.8517251105747995,
+          "expectedLinearY": 0.27778897919287093,
+          "prequantizedLinearY": 0.27778897919287077,
+          "encodedLinearY": 0.2769775743539956,
+          "quantizationResidual": -0.0008114048388753181
+        },
+        {
+          "classId": 1,
+          "offsetPixels": [
+            -2,
+            -15
+          ],
+          "gain": 0.894254945016289,
+          "expectedLinearY": 0.22181498160457183,
+          "prequantizedLinearY": 0.22181498160457183,
+          "encodedLinearY": 0.22182523267131857,
+          "quantizationResidual": 1.0251066746735926e-05
+        },
+        {
+          "classId": 2,
+          "offsetPixels": [
+            -21,
+            -4
+          ],
+          "gain": 0.8821652902328655,
+          "expectedLinearY": 0.29543085907885724,
+          "prequantizedLinearY": 0.29543085907885724,
+          "encodedLinearY": 0.29562812716311504,
+          "quantizationResidual": 0.00019726808425779563
+        },
+        {
+          "classId": 3,
+          "offsetPixels": [
+            -11,
+            13
+          ],
+          "gain": 0.8209046309804608,
+          "expectedLinearY": 0.2332584776342212,
+          "prequantizedLinearY": 0.23325847763422125,
+          "encodedLinearY": 0.23410184603690143,
+          "quantizationResidual": 0.0008433684026802335
+        },
+        {
+          "classId": 4,
+          "offsetPixels": [
+            14,
+            12
+          ],
+          "gain": 0.74782049057177,
+          "expectedLinearY": 0.5673751812826189,
+          "prequantizedLinearY": 0.5673751812826187,
+          "encodedLinearY": 0.5683299779743386,
+          "quantizationResidual": 0.000954796691719717
+        }
+      ]
+    },
+    {
+      "phase": 1.5707963267948966,
+      "families": [
+        {
+          "classId": 0,
+          "offsetPixels": [
+            28,
+            -20
+          ],
+          "gain": 0.8443744543991223,
+          "expectedLinearY": 0.27778897919287093,
+          "prequantizedLinearY": 0.27778897919287093,
+          "encodedLinearY": 0.2786391035475747,
+          "quantizationResidual": 0.000850124354703774
+        },
+        {
+          "classId": 1,
+          "offsetPixels": [
+            -18,
+            -25
+          ],
+          "gain": 0.8776686636850141,
+          "expectedLinearY": 0.22181498160457183,
+          "prequantizedLinearY": 0.22181498160457186,
+          "encodedLinearY": 0.22179385434928384,
+          "quantizationResidual": -2.112725528799486e-05
+        },
+        {
+          "classId": 2,
+          "offsetPixels": [
+            -39,
+            4
+          ],
+          "gain": 0.8740449563418254,
+          "expectedLinearY": 0.29543085907885724,
+          "prequantizedLinearY": 0.2954308590788573,
+          "encodedLinearY": 0.29518816818263754,
+          "quantizationResidual": -0.00024269089621969941
+        },
+        {
+          "classId": 3,
+          "offsetPixels": [
+            -6,
+            28
+          ],
+          "gain": 0.8128316898024531,
+          "expectedLinearY": 0.2332584776342212,
+          "prequantizedLinearY": 0.2332584776342212,
+          "encodedLinearY": 0.2333400037858125,
+          "quantizationResidual": 8.15261515912935e-05
+        },
+        {
+          "classId": 4,
+          "offsetPixels": [
+            35,
+            13
+          ],
+          "gain": 0.7424985439974674,
+          "expectedLinearY": 0.5673751812826189,
+          "prequantizedLinearY": 0.5673751812826189,
+          "encodedLinearY": 0.5660425348129482,
+          "quantizationResidual": -0.0013326464696706841
+        }
+      ]
+    },
+    {
+      "phase": 2.356194490192345,
+      "families": [
+        {
+          "classId": 0,
+          "offsetPixels": [
+            20,
+            -34
+          ],
+          "gain": 0.8404826950079325,
+          "expectedLinearY": 0.27778897919287093,
+          "prequantizedLinearY": 0.27778897919287093,
+          "encodedLinearY": 0.2772234020188078,
+          "quantizationResidual": -0.0005655771740631366
+        },
+        {
+          "classId": 1,
+          "offsetPixels": [
+            -39,
+            -24
+          ],
+          "gain": 0.8761618885282036,
+          "expectedLinearY": 0.22181498160457183,
+          "prequantizedLinearY": 0.2218149816045719,
+          "encodedLinearY": 0.22161577667167304,
+          "quantizationResidual": -0.00019920493289879437
+        },
+        {
+          "classId": 2,
+          "offsetPixels": [
+            -44,
+            19
+          ],
+          "gain": 0.8738008951770594,
+          "expectedLinearY": 0.29543085907885724,
+          "prequantizedLinearY": 0.29543085907885724,
+          "encodedLinearY": 0.29504274120132834,
+          "quantizationResidual": -0.00038811787752890403
+        },
+        {
+          "classId": 3,
+          "offsetPixels": [
+            12,
+            36
+          ],
+          "gain": 0.8064415576975128,
+          "expectedLinearY": 0.2332584776342212,
+          "prequantizedLinearY": 0.23325847763422125,
+          "encodedLinearY": 0.23259641277000942,
+          "quantizationResidual": -0.0006620648642117755
+        },
+        {
+          "classId": 4,
+          "offsetPixels": [
+            52,
+            3
+          ],
+          "gain": 0.7407407407407407,
+          "expectedLinearY": 0.5673751812826189,
+          "prequantizedLinearY": 0.5673751812826189,
+          "encodedLinearY": 0.5673751812826189,
+          "quantizationResidual": 0.0
+        }
+      ]
+    },
+    {
+      "phase": 3.141592653589793,
+      "families": [
+        {
+          "classId": 0,
+          "offsetPixels": [
+            0,
+            -40
+          ],
+          "gain": 0.8354963197865091,
+          "expectedLinearY": 0.27778897919287093,
+          "prequantizedLinearY": 0.27778897919287077,
+          "encodedLinearY": 0.27786359726979676,
+          "quantizationResidual": 7.461807692582534e-05
+        },
+        {
+          "classId": 1,
+          "offsetPixels": [
+            -53,
+            -12
+          ],
+          "gain": 0.8874958372408915,
+          "expectedLinearY": 0.22181498160457183,
+          "prequantizedLinearY": 0.22181498160457178,
+          "encodedLinearY": 0.2218383808935871,
+          "quantizationResidual": 2.3399289015263447e-05
+        },
+        {
+          "classId": 2,
+          "offsetPixels": [
+            -33,
+            32
+          ],
+          "gain": 0.8777252613265358,
+          "expectedLinearY": 0.29543085907885724,
+          "prequantizedLinearY": 0.29543085907885724,
+          "encodedLinearY": 0.2954101689630026,
+          "quantizationResidual": -2.0690115854649083e-05
+        },
+        {
+          "classId": 3,
+          "offsetPixels": [
+            33,
+            32
+          ],
+          "gain": 0.8009910499367724,
+          "expectedLinearY": 0.2332584776342212,
+          "prequantizedLinearY": 0.2332584776342212,
+          "encodedLinearY": 0.23322633890698655,
+          "quantizationResidual": -3.21387272346485e-05
+        },
+        {
+          "classId": 4,
+          "offsetPixels": [
+            53,
+            -12
+          ],
+          "gain": 0.7407407407407407,
+          "expectedLinearY": 0.5673751812826189,
+          "prequantizedLinearY": 0.5673751812826189,
+          "encodedLinearY": 0.5673751812826189,
+          "quantizationResidual": 0.0
+        }
+      ]
+    },
+    {
+      "phase": 3.9269908169872414,
+      "families": [
+        {
+          "classId": 0,
+          "offsetPixels": [
+            -20,
+            -34
+          ],
+          "gain": 0.8304180390638345,
+          "expectedLinearY": 0.27778897919287093,
+          "prequantizedLinearY": 0.27778897919287077,
+          "encodedLinearY": 0.27843383079471384,
+          "quantizationResidual": 0.0006448516018429107
+        },
+        {
+          "classId": 1,
+          "offsetPixels": [
+            -52,
+            3
+          ],
+          "gain": 0.891148831647319,
+          "expectedLinearY": 0.22181498160457183,
+          "prequantizedLinearY": 0.22181498160457183,
+          "encodedLinearY": 0.22171236347921708,
+          "quantizationResidual": -0.00010261812535475312
+        },
+        {
+          "classId": 2,
+          "offsetPixels": [
+            -12,
+            36
+          ],
+          "gain": 0.8715417852742476,
+          "expectedLinearY": 0.29543085907885724,
+          "prequantizedLinearY": 0.29543085907885724,
+          "encodedLinearY": 0.2954280060713749,
+          "quantizationResidual": -2.8530074823174267e-06
+        },
+        {
+          "classId": 3,
+          "offsetPixels": [
+            44,
+            19
+          ],
+          "gain": 0.7944313290040346,
+          "expectedLinearY": 0.2332584776342212,
+          "prequantizedLinearY": 0.23325847763422125,
+          "encodedLinearY": 0.23254366234818646,
+          "quantizationResidual": -0.0007148152860347312
+        },
+        {
+          "classId": 4,
+          "offsetPixels": [
+            39,
+            -24
+          ],
+          "gain": 0.7407414715129113,
+          "expectedLinearY": 0.5673751812826189,
+          "prequantizedLinearY": 0.5673751812826187,
+          "encodedLinearY": 0.5673748113008987,
+          "quantizationResidual": -3.6998172014968134e-07
+        }
+      ]
+    },
+    {
+      "phase": 4.71238898038469,
+      "families": [
+        {
+          "classId": 0,
+          "offsetPixels": [
+            -28,
+            -20
+          ],
+          "gain": 0.8325541613141231,
+          "expectedLinearY": 0.27778897919287093,
+          "prequantizedLinearY": 0.27778897919287093,
+          "encodedLinearY": 0.2777190875492133,
+          "quantizationResidual": -6.98916436576158e-05
+        },
+        {
+          "classId": 1,
+          "offsetPixels": [
+            -35,
+            13
+          ],
+          "gain": 0.8863366585971996,
+          "expectedLinearY": 0.22181498160457183,
+          "prequantizedLinearY": 0.22181498160457183,
+          "encodedLinearY": 0.22192138001420608,
+          "quantizationResidual": 0.00010639840963425073
+        },
+        {
+          "classId": 2,
+          "offsetPixels": [
+            6,
+            28
+          ],
+          "gain": 0.8672130658013815,
+          "expectedLinearY": 0.29543085907885724,
+          "prequantizedLinearY": 0.29543085907885724,
+          "encodedLinearY": 0.2958419414936949,
+          "quantizationResidual": 0.00041108241483767127
+        },
+        {
+          "classId": 3,
+          "offsetPixels": [
+            39,
+            4
+          ],
+          "gain": 0.7972551986480619,
+          "expectedLinearY": 0.2332584776342212,
+          "prequantizedLinearY": 0.23325847763422125,
+          "encodedLinearY": 0.23394450857609342,
+          "quantizationResidual": 0.0006860309418722232
+        },
+        {
+          "classId": 4,
+          "offsetPixels": [
+            18,
+            -25
+          ],
+          "gain": 0.7418802753777255,
+          "expectedLinearY": 0.5673751812826189,
+          "prequantizedLinearY": 0.5673751812826187,
+          "encodedLinearY": 0.5665105568143032,
+          "quantizationResidual": -0.0008646244683157001
+        }
+      ]
+    },
+    {
+      "phase": 5.497787143782138,
+      "families": [
+        {
+          "classId": 0,
+          "offsetPixels": [
+            -20,
+            -6
+          ],
+          "gain": 0.845378933081156,
+          "expectedLinearY": 0.27778897919287093,
+          "prequantizedLinearY": 0.27778897919287093,
+          "encodedLinearY": 0.27833957657342534,
+          "quantizationResidual": 0.0005505973805544073
+        },
+        {
+          "classId": 1,
+          "offsetPixels": [
+            -14,
+            12
+          ],
+          "gain": 0.8934144279116687,
+          "expectedLinearY": 0.22181498160457183,
+          "prequantizedLinearY": 0.2218149816045719,
+          "encodedLinearY": 0.22171649121061474,
+          "quantizationResidual": -9.84903939570958e-05
+        },
+        {
+          "classId": 2,
+          "offsetPixels": [
+            11,
+            13
+          ],
+          "gain": 0.8760260661225275,
+          "expectedLinearY": 0.29543085907885724,
+          "prequantizedLinearY": 0.29543085907885724,
+          "encodedLinearY": 0.2952508144379047,
+          "quantizationResidual": -0.00018004464095255912
+        },
+        {
+          "classId": 3,
+          "offsetPixels": [
+            21,
+            -4
+          ],
+          "gain": 0.8120262296877231,
+          "expectedLinearY": 0.2332584776342212,
+          "prequantizedLinearY": 0.2332584776342212,
+          "encodedLinearY": 0.23350902816037392,
+          "quantizationResidual": 0.0002505505261527208
+        },
+        {
+          "classId": 4,
+          "offsetPixels": [
+            2,
+            -15
+          ],
+          "gain": 0.7407421429239757,
+          "expectedLinearY": 0.5673751812826189,
+          "prequantizedLinearY": 0.5673751812826189,
+          "encodedLinearY": 0.567374512164345,
+          "quantizationResidual": -6.691182738993717e-07
+        }
+      ]
+    }
+  ],
+  "viewWeightedMeans": [
+    {
+      "receiver": "fold",
+      "classId": 0,
+      "pixels": 32157,
+      "flatEncodedY": 0.14852734487095626,
+      "firstCollageEncodedY": 0.15125082230262343,
+      "chartBalancedEncodedY": 0.13812313959729056,
+      "balancedMinusFlat": -0.010404205273665701
+    },
+    {
+      "receiver": "fold",
+      "classId": 1,
+      "pixels": 51334,
+      "flatEncodedY": 0.1438913543053151,
+      "firstCollageEncodedY": 0.15688682342184296,
+      "chartBalancedEncodedY": 0.14825656184963162,
+      "balancedMinusFlat": 0.004365207544316518
+    },
+    {
+      "receiver": "fold",
+      "classId": 2,
+      "pixels": 17206,
+      "flatEncodedY": 0.1643096464451118,
+      "firstCollageEncodedY": 0.18156973358190642,
+      "chartBalancedEncodedY": 0.16729774239307474,
+      "balancedMinusFlat": 0.0029880959479629265
+    },
+    {
+      "receiver": "fold",
+      "classId": 3,
+      "pixels": 2100,
+      "flatEncodedY": 0.1739009441599764,
+      "firstCollageEncodedY": 0.2051831117837527,
+      "chartBalancedEncodedY": 0.18339247757149954,
+      "balancedMinusFlat": 0.009491533411523145
+    },
+    {
+      "receiver": "fold",
+      "classId": 4,
+      "pixels": 0,
+      "flatEncodedY": null,
+      "firstCollageEncodedY": null,
+      "chartBalancedEncodedY": null,
+      "balancedMinusFlat": null
+    },
+    {
+      "receiver": "plane",
+      "classId": 0,
+      "pixels": 32256,
+      "flatEncodedY": 0.18245071944772123,
+      "firstCollageEncodedY": 0.2278223228918908,
+      "chartBalancedEncodedY": 0.2020243077635328,
+      "balancedMinusFlat": 0.019573588315811574
+    },
+    {
+      "receiver": "plane",
+      "classId": 1,
+      "pixels": 25145,
+      "flatEncodedY": 0.16011249008966585,
+      "firstCollageEncodedY": 0.145589420369487,
+      "chartBalancedEncodedY": 0.13777218980366493,
+      "balancedMinusFlat": -0.022340300286000925
+    },
+    {
+      "receiver": "plane",
+      "classId": 2,
+      "pixels": 19865,
+      "flatEncodedY": 0.19810466457599193,
+      "firstCollageEncodedY": 0.22395271864721056,
+      "chartBalancedEncodedY": 0.20445632896399377,
+      "balancedMinusFlat": 0.006351664388001832
+    },
+    {
+      "receiver": "plane",
+      "classId": 3,
+      "pixels": 48466,
+      "flatEncodedY": 0.16487636542439288,
+      "firstCollageEncodedY": 0.1827291185621979,
+      "chartBalancedEncodedY": 0.16154140089151475,
+      "balancedMinusFlat": -0.0033349645328781263
+    },
+    {
+      "receiver": "plane",
+      "classId": 4,
+      "pixels": 7167,
+      "flatEncodedY": 0.3175922031800017,
+      "firstCollageEncodedY": 0.3913413073660023,
+      "chartBalancedEncodedY": 0.30633123075078905,
+      "balancedMinusFlat": -0.011260972429212646
+    }
+  ],
+  "all8x5PrequantizedMeansExactWithin": 1e-12,
+  "encodedRgbAndGifMeansNotExact": true,
+  "visibleObjectMeansNotMatched": true,
+  "notPerceivedBrightnessEquality": true,
+  "geometryCameraLightMaskFieldsFixed": true,
+  "allOriginalInputsUnchanged": true,
+  "limits": [
+    "This control changes gains inside each field, not mask geometry. No clipping is permitted.",
+    "The chart mean does not pin a view-weighted visible mean; fold/receiver visibility and shadow still select different samples.",
+    "RGB8/GIF quantization and human brightness perception are separate. No equal-perception or physical projection claim."
+  ]
+}

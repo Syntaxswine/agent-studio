@@ -1,0 +1,339 @@
+{
+  "title": "A Room for Blue",
+  "private": true,
+  "publicSelected": false,
+  "geometryChanged": false,
+  "undercoatRegeneratedFromOwnVectors": true,
+  "paintLightAndViewFixedPerPose": true,
+  "objectPixelsIdenticalAcrossGrounds": true,
+  "composedGround": {
+    "id": "kept",
+    "label": "The room I kept",
+    "baseRgb": [
+      164,
+      137,
+      113
+    ],
+    "coordinates": "Normalized picture plane, not object UVs, geometry, light or source skin.",
+    "polygons": [
+      {
+        "rgb": [
+          123,
+          148,
+          151
+        ],
+        "points": [
+          [
+            0.58,
+            -0.05
+          ],
+          [
+            1.03,
+            0.02
+          ],
+          [
+            1.08,
+            0.77
+          ],
+          [
+            0.88,
+            0.72
+          ],
+          [
+            0.8,
+            0.54
+          ],
+          [
+            0.71,
+            0.52
+          ],
+          [
+            0.64,
+            0.32
+          ]
+        ]
+      },
+      {
+        "rgb": [
+          147,
+          127,
+          143
+        ],
+        "points": [
+          [
+            -0.05,
+            0.73
+          ],
+          [
+            0.14,
+            0.69
+          ],
+          [
+            0.25,
+            0.78
+          ],
+          [
+            0.52,
+            0.86
+          ],
+          [
+            0.61,
+            1.04
+          ],
+          [
+            -0.05,
+            1.04
+          ]
+        ]
+      },
+      {
+        "rgb": [
+          173,
+          151,
+          128
+        ],
+        "points": [
+          [
+            -0.03,
+            0.1
+          ],
+          [
+            0.21,
+            0.12
+          ],
+          [
+            0.4,
+            0.19
+          ],
+          [
+            0.63,
+            0.25
+          ],
+          [
+            0.61,
+            0.32
+          ],
+          [
+            0.36,
+            0.27
+          ],
+          [
+            0.18,
+            0.24
+          ],
+          [
+            -0.03,
+            0.29
+          ]
+        ]
+      }
+    ]
+  },
+  "nineUniformDraftsByteIdentical": true,
+  "bodyOrManufacturingClaim": false,
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "sourceObjExactlyPriorSelection": true,
+  "productionObjExactlyPriorSelection": true,
+  "originalCoatMeanRgbCode": [
+    150.2808494567871,
+    138.30406188964844,
+    142.04372787475586
+  ],
+  "roundedRememberedGroundRgb": [
+    150,
+    138,
+    142
+  ],
+  "grounds": [
+    {
+      "id": "remembered",
+      "label": "The coat remembered",
+      "rgb": [
+        150,
+        138,
+        142
+      ],
+      "weightedRgbCodeBrightness": 140.84
+    },
+    {
+      "id": "warm",
+      "label": "A warm room",
+      "rgb": [
+        164,
+        137,
+        113
+      ],
+      "weightedRgbCodeBrightness": 141.0074
+    },
+    {
+      "id": "cool",
+      "label": "A cool room",
+      "rgb": [
+        119,
+        146,
+        158
+      ],
+      "weightedRgbCodeBrightness": 141.12619999999998
+    }
+  ],
+  "poses": [
+    {
+      "pose": {
+        "id": "front",
+        "eye": [
+          0.16,
+          -1,
+          0.35
+        ]
+      },
+      "glazeStats": {
+        "glazeRegionPixels": 27620,
+        "responseAboveHalfPixels": 8477,
+        "meanMaskedResponse": 0.3794376186384997
+      },
+      "oneIdenticalNativeMaskAndForegroundAcrossGrounds": true,
+      "views": [
+        {
+          "groundId": "remembered",
+          "image": "front-remembered.png",
+          "imageSha256": "62bebda24677b604711e2b8f4f8955ca9d682eb83774d6e67662d16745542cd4",
+          "foregroundRgbSha256": "4d2936295ed5143f707cb6a57dc40d73f9b1a595bb345c910d59f9e181aac388",
+          "foregroundPixels": 85181,
+          "maximumForegroundRgbDelta": 0
+        },
+        {
+          "groundId": "warm",
+          "image": "front-warm.png",
+          "imageSha256": "f639958a8fae6f739e75a8aa8a4b152f2ac01ed862a11b3c1273c4eb6492284b",
+          "foregroundRgbSha256": "4d2936295ed5143f707cb6a57dc40d73f9b1a595bb345c910d59f9e181aac388",
+          "foregroundPixels": 85181,
+          "maximumForegroundRgbDelta": 0
+        },
+        {
+          "groundId": "cool",
+          "image": "front-cool.png",
+          "imageSha256": "7e6bd01d885c22a64860fa5507668757d22dc16364b74b08bb61b8be15cdd233",
+          "foregroundRgbSha256": "4d2936295ed5143f707cb6a57dc40d73f9b1a595bb345c910d59f9e181aac388",
+          "foregroundPixels": 85181,
+          "maximumForegroundRgbDelta": 0
+        },
+        {
+          "groundId": "kept",
+          "image": "front-kept.png",
+          "imageSha256": "0c3289138af689cc4aca1111594e59e1ba35fb11ae3f36b1d3ecb7bd66529548",
+          "foregroundRgbSha256": "4d2936295ed5143f707cb6a57dc40d73f9b1a595bb345c910d59f9e181aac388",
+          "foregroundPixels": 85181,
+          "maximumForegroundRgbDelta": 0
+        }
+      ]
+    },
+    {
+      "pose": {
+        "id": "corner",
+        "eye": [
+          -0.75,
+          -0.65,
+          0.35
+        ]
+      },
+      "glazeStats": {
+        "glazeRegionPixels": 16334,
+        "responseAboveHalfPixels": 6033,
+        "meanMaskedResponse": 0.34617889249374084
+      },
+      "oneIdenticalNativeMaskAndForegroundAcrossGrounds": true,
+      "views": [
+        {
+          "groundId": "remembered",
+          "image": "corner-remembered.png",
+          "imageSha256": "60847e43317854fa28e8da8e97afb163caf368d766efbe1950487f9a035381d3",
+          "foregroundRgbSha256": "6e46b22e0f387d45d2a82f218394c1089e53f7660b28794a5ee615831b3a0b32",
+          "foregroundPixels": 56000,
+          "maximumForegroundRgbDelta": 0
+        },
+        {
+          "groundId": "warm",
+          "image": "corner-warm.png",
+          "imageSha256": "a06d3e89fb5b6c201aa10051d384f8345982da42f8d3da9a1197e5f3bbc37a3b",
+          "foregroundRgbSha256": "6e46b22e0f387d45d2a82f218394c1089e53f7660b28794a5ee615831b3a0b32",
+          "foregroundPixels": 56000,
+          "maximumForegroundRgbDelta": 0
+        },
+        {
+          "groundId": "cool",
+          "image": "corner-cool.png",
+          "imageSha256": "0ef6ce8dfde76fe3bbefa46a110e80a369f49c5bab6b5e9e206a9b11ccbc2572",
+          "foregroundRgbSha256": "6e46b22e0f387d45d2a82f218394c1089e53f7660b28794a5ee615831b3a0b32",
+          "foregroundPixels": 56000,
+          "maximumForegroundRgbDelta": 0
+        },
+        {
+          "groundId": "kept",
+          "image": "corner-kept.png",
+          "imageSha256": "92ee76f0bb4f8577d8819d4f1e1f3627d193cbed8aae506d5316cc091dc15b1d",
+          "foregroundRgbSha256": "6e46b22e0f387d45d2a82f218394c1089e53f7660b28794a5ee615831b3a0b32",
+          "foregroundPixels": 56000,
+          "maximumForegroundRgbDelta": 0
+        }
+      ]
+    },
+    {
+      "pose": {
+        "id": "high",
+        "eye": [
+          0.4,
+          -0.55,
+          0.85
+        ]
+      },
+      "glazeStats": {
+        "glazeRegionPixels": 24141,
+        "responseAboveHalfPixels": 10466,
+        "meanMaskedResponse": 0.3958449170721377
+      },
+      "oneIdenticalNativeMaskAndForegroundAcrossGrounds": true,
+      "views": [
+        {
+          "groundId": "remembered",
+          "image": "high-remembered.png",
+          "imageSha256": "1259f6be124aa9ae54ce3097e622d31250fcb9291f79368adb7538b571e83940",
+          "foregroundRgbSha256": "4d987f3a0ffd33ed97dcf8ad3f72491d4d5bc0700da5bc4f8bd7d264c06e8edd",
+          "foregroundPixels": 82142,
+          "maximumForegroundRgbDelta": 0
+        },
+        {
+          "groundId": "warm",
+          "image": "high-warm.png",
+          "imageSha256": "ccf71bcf2cc6d9972e6c34506d1693e25ff452cd7760c258b64a01b7dc190693",
+          "foregroundRgbSha256": "4d987f3a0ffd33ed97dcf8ad3f72491d4d5bc0700da5bc4f8bd7d264c06e8edd",
+          "foregroundPixels": 82142,
+          "maximumForegroundRgbDelta": 0
+        },
+        {
+          "groundId": "cool",
+          "image": "high-cool.png",
+          "imageSha256": "7712b794f52497cb482501e676eca4bfaaf9fa4b4cd8646b466138c9fa03e750",
+          "foregroundRgbSha256": "4d987f3a0ffd33ed97dcf8ad3f72491d4d5bc0700da5bc4f8bd7d264c06e8edd",
+          "foregroundPixels": 82142,
+          "maximumForegroundRgbDelta": 0
+        },
+        {
+          "groundId": "kept",
+          "image": "high-kept.png",
+          "imageSha256": "048470043fb6fb14abaa5a6fd533e852fd158a124b3ee9d64ec4c7479a04d6cb",
+          "foregroundRgbSha256": "4d987f3a0ffd33ed97dcf8ad3f72491d4d5bc0700da5bc4f8bd7d264c06e8edd",
+          "foregroundPixels": 82142,
+          "maximumForegroundRgbDelta": 0
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The grounds are uniform RGB fields, not physical rooms, reflected illumination or a calibrated display.",
+    "Equal object pixels are an encoding fact; changes in their appearance are a personal visual observation, not a measured human response.",
+    "The remembered ground is an arithmetic chart-pixel mean, not physical waste paint or surface-area/pigment weighting.",
+    "OBJ/MTL includes the own diffuse undercoat only. The chosen nonphysical view glaze is retained in Python; no physical optical or fabrication claim.",
+    "No saved raster/photo, outside artwork, game source, stock material or remote input is used."
+  ]
+}

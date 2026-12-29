@@ -1,0 +1,16 @@
+{
+  "result": "pass",
+  "regeneratedFilesByteIdentical": 73,
+  "ownCopiedSourceInputsVerified": 13,
+  "baselineNativeViewsMatchEarlierSelection": true,
+  "middleSpreadMatchesEarlierAmountStudy": true,
+  "sourceProductionTriangles": [
+    13824,
+    4608
+  ],
+  "sampledGridDifferencesBelowM": 0.0003,
+  "finiteTurnUsesOnePalette": true,
+  "olderPrivatePolicy": "Compare all87 older saved files when those pieces are locally available. The portable proof only certifies its copied sources.",
+  "private": true,
+  "publicSelected": false
+}

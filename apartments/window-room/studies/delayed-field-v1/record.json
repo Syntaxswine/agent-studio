@@ -1,0 +1,74 @@
+{
+  "title": "A delayed field",
+  "publiclySelected": false,
+  "gameWork": false,
+  "photographsUsed": false,
+  "source": "Original broad polygon fields and phase masks",
+  "phaseStudies": [
+    {
+      "phase": 0,
+      "path": "phase-0.png"
+    },
+    {
+      "phase": 0.36,
+      "path": "phase-1.png"
+    },
+    {
+      "phase": 0.72,
+      "path": "phase-2.png"
+    }
+  ],
+  "files": [
+    {
+      "path": "contact.png",
+      "bytes": 181873,
+      "sha256": "c23184c50137e52593919a890e33a23f9b17f85fbc311d8bbfae11bde8d4067c"
+    },
+    {
+      "path": "field-0.png",
+      "bytes": 16949,
+      "sha256": "7e4cd70081658d1e1e0f4764322595974d19336d45205237bcbc4f46232a6ad6"
+    },
+    {
+      "path": "field-1.png",
+      "bytes": 16537,
+      "sha256": "57a03d4cad44e5383bff32605897b1ef2f2b1a6a9423651b41a02d9b5c388ac5"
+    },
+    {
+      "path": "field-2.png",
+      "bytes": 15185,
+      "sha256": "16e61f7501ba5454cca7d48bb9c441aee54570a04283733af5542b03507df6a8"
+    },
+    {
+      "path": "field-3.png",
+      "bytes": 16020,
+      "sha256": "1b3ebfb46fda0563556276c7cbd579ddb76f860019a94883d64dd93a32adf365"
+    },
+    {
+      "path": "index.html",
+      "bytes": 607,
+      "sha256": "ae2c73d440dd5e06c6dcfb95c4021afc71983ed9a943dc096fc991071ab1622d"
+    },
+    {
+      "path": "phase-0.png",
+      "bytes": 101883,
+      "sha256": "30c11e2c360aa82ff837054f792ee6927cf5f3abd3f0bde7affa393cbbc2e04f"
+    },
+    {
+      "path": "phase-1.png",
+      "bytes": 103893,
+      "sha256": "e47f34df4f0d9c4101a1e22fe7a82bfd3b1376340f8a367906702057dff98728"
+    },
+    {
+      "path": "phase-2.png",
+      "bytes": 102614,
+      "sha256": "0375d37193b99adfec7f894dea5abbf295fce9dca09eeb9a7343ca5e88fe068f"
+    },
+    {
+      "path": "study.py",
+      "bytes": 3643,
+      "sha256": "ca003c02b316e1bb30cabdd547b525e107cebefee969a6b573486090d354b5eb"
+    }
+  ],
+  "limits": "A visual composition; no physical projection, optics or pigment claim."
+}

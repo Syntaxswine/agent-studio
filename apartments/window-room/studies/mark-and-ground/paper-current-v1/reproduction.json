@@ -1,0 +1,25 @@
+{
+  "result": "pass",
+  "filesReproduced": 15,
+  "hashes": {
+    "contact.png": "38d002337f9d96210741b67f07514dd7efa9e3247eabe1340cb67fe12c380e43",
+    "index.html": "990b0caa7d5fb2a1ac8d85dcc6c4e85f9bde65803f157d78cb6280571cf7e963",
+    "phase-0.png": "679f2c4bb9342ca7914d911746781de9cd35b02b239f7547b1eca5f56dacee34",
+    "phase-1.png": "7f74ec6967d7580bf7941d7a009837096ce5cb9f0699d5b9d94309b3d5d1f438",
+    "phase-2.png": "cf61b4704678c5b9cd9034d53692c54096c1101fc8a5b6bab22eaaa3ed6fb47b",
+    "requirements.txt": "b0fa5036eb366429c9332081d50eb9203864d72d1cb67c2d002d0b20e277ab79",
+    "study.json": "da642e2154c2b684064391de21218972834e733525e61703cd3692bbb013f5e0",
+    "study.py": "19a47acb119e312f56140c84de50d66fc0458da4a92ca339b49b226e6710b739",
+    "study.svg": "14d1a53c2e4f62afc8fbc693ec12814409121d63f82430cc74608c9fb4cdcfeb",
+    "sheets/blue-paper-mask.png": "c8e2958572dca5bbe53f60ecb618d8fdbded08ffc517507c5b07dc79b832f068",
+    "sheets/blue-paper.png": "f7dc31b30342f20cc6009446c3c837d5953504f89be63549617930ad61ebd4df",
+    "sheets/umber-paper-mask.png": "6829f5117e92b19d27fb942a5ae3b1ce4966cd1e8fa948cf42601c33da54d339",
+    "sheets/umber-paper.png": "7a261d48ebfcd53abc17a8be0cc1bcc8e85bf4e6901af8e43a8c677fee78e137",
+    "sheets/violet-paper-mask.png": "4bb4083b5e4c74fb8670c86d1be74bfab8118417e339c7cc38c01ffc961fea60",
+    "sheets/violet-paper.png": "9d0d14d33ea0a98908fb5ebe87e689fbea6f856a522ec7a2f1aba20b5789d79a"
+  },
+  "sourceInputs": "Original local vector masks and procedural colour papers only",
+  "publicSelection": false,
+  "interactiveBrowserCheck": "not executed; static original phases inspected",
+  "helpersRetained": []
+}

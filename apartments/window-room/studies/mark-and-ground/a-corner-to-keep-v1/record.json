@@ -1,0 +1,75 @@
+{
+  "title": "A Corner to Keep",
+  "status": "Open original sculpt study; first silhouette, not a finished selection",
+  "private": true,
+  "publicSelected": false,
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "sourceBounds": {
+    "min": [
+      -0.09239660611588875,
+      -0.0668968461060236,
+      0.0
+    ],
+    "max": [
+      0.14760339388411126,
+      0.06060701120738562,
+      0.22940912675586161
+    ]
+  },
+  "productionBounds": {
+    "min": [
+      -0.09236671985206435,
+      -0.06689281434777768,
+      0.0
+    ],
+    "max": [
+      0.14759476131553428,
+      0.060605686128133454,
+      0.2293935920484951
+    ]
+  },
+  "actualSourceWidthM": 0.24,
+  "actualProductionWidthM": 0.23996148116759863,
+  "seamNormalErrors": [
+    2.886579864025407e-15,
+    2.886579864025407e-15
+  ],
+  "views": [
+    {
+      "name": "front",
+      "eye": [
+        0.16,
+        -1,
+        0.35
+      ],
+      "visiblePixels": 84439,
+      "imageSha256": "115f44b77dfb7650e3c2a5f5ef35c1308769aaad5c65cf4f5ac5a25dd2d10acd"
+    },
+    {
+      "name": "shoulder",
+      "eye": [
+        0.8,
+        -0.55,
+        0.44
+      ],
+      "visiblePixels": 76162,
+      "imageSha256": "3f084837f1c57dced84c591997058a85ea86bf7453ff0d6e0f0262c54227da54"
+    },
+    {
+      "name": "other-side",
+      "eye": [
+        -0.75,
+        -0.65,
+        0.35
+      ],
+      "visiblePixels": 54086,
+      "imageSha256": "addb563cce996f3cdb9dde73da86321a172d39925003a16ae8c95f00aa1324fb"
+    }
+  ],
+  "limits": [
+    "New original geometry. It is not the unchanged fold used in the glaze/size controls.",
+    "Same original digital paint sources and nonphysical glaze rule, not copied raster imagery.",
+    "No manufacturing, support, self-intersection or physical handling proof. The broad shoulder remains a design to evaluate."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "title": "A Place for the Light",
+  "kind": "original independently chosen UV/material study selected for public sharing",
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "productionFraction": 0.3333333333333333,
+  "productionVerticesSha256": "7cf4a9dfd752a739fa51da71b71ddb9bb973a74f30cfdf49535844b0df0c0acd",
+  "sourceOutsideWidthM": 0.3,
+  "productionOutsideWidthM": 0.2998484101617811,
+  "maximumBoundsDeviationM": 0.00012591975206380088,
+  "geometryChanged": false,
+  "uvChanged": false,
+  "exportAdapter": "Uses the public Window Crossings outward face winding and periodic outward shading normals; positions/UVs/triangle counts unchanged",
+  "normalJoinMaximumDifferences": [
+    7.566863802210833e-15,
+    7.724723638524722e-15
+  ],
+  "topology": [
+    {
+      "weldedEulerCharacteristic": 0,
+      "allWeldedEdgesHaveTwoFaces": true,
+      "signedVolumeM3": 0.00033985934565306485,
+      "minimumFaceNormalAlignment": 0.9747272872960021
+    },
+    {
+      "weldedEulerCharacteristic": 0,
+      "allWeldedEdgesHaveTwoFaces": true,
+      "signedVolumeM3": 0.00034012778231971874,
+      "minimumFaceNormalAlignment": 0.9743452107743604
+    }
+  ],
+  "paint": {
+    "size": [
+      1025,
+      513
+    ],
+    "identifiedUJoinBeforeEndpointCopyMaximumCodeDifference": 0,
+    "vJoinBeforeEndpointCopyMaximumCodeDifference": 0,
+    "selectedUJoinMaximumCodeDifference": 0,
+    "selectedVJoinMaximumCodeDifference": 0,
+    "borderPolicy": "Explicit duplicated U/V endpoint texels; u=1 maps to u=0,v+1/2; material clamps chart edges",
+    "method": "49-view-direction window positions over an unoccluded fixed-direction surface-normal field, then RGB glaze; not physical exposure or chemical memory"
+  },
+  "skinSha256": "4bbaae5331a1a3c97176ffc8739429d3349086565abe7d9cba10c94fdcb831de",
+  "cameraAnimationFrames": 32,
+  "changingParameter": "Camera azimuth only; baked paint and world light remain fixed",
+  "photoInputUsed": false,
+  "imageGenInputUsed": false,
+  "limits": [
+    "Invented RGB surface glaze from an unoccluded directional-normal field, not a measured exposure, optics or chemical response",
+    "No manufacturing, balance, collision, ray-tracing, self-shadow or self-reflection proof",
+    "Editable source uses the adjacent public study.py module and requirements.txt; supplied pictures need no runtime"
+  ],
+  "publicSelection": true,
+  "publicSourceBaseCommit": "8b2c357dfc9643c85dfcd033318118d1359d47f5",
+  "geometrySource": "study.py:model and study.py:close_normals",
+  "sourceSha256": {
+    "study.py": "a89d281ca1eac38a5fd33e00bc51d03172222eb3889629c2c3e58a2d4388e5ba",
+    "light_kept.py": "9cc6efe48c02056605bd7c3609a0e1e63bccd4049f90a2276eceaf06439d72a3"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0"
+  },
+  "fontNote": "Uses available system fonts; text layout may vary on another system",
+  "artifacts": {
+    "light-kept-source.obj": "b8a667c8a6464386b2bfaf32f82974495d9882b9236973b1056ecda1710c8661",
+    "light-kept-production.obj": "2bdbea97db946de72f9e54531394e5685442a2300cd0311fafdcde7cf3d47583",
+    "light-kept.mtl": "ff9f9c88bdcb603fae709c34fc37e1f838f91ec173e3c42363bb2713ffe5defe",
+    "light-kept-skin.png": "4bbaae5331a1a3c97176ffc8739429d3349086565abe7d9cba10c94fdcb831de",
+    "light-kept.png": "dc7c13111f3c164c69377bc110f0bf0d2c9692375eacb6fd3ce99ba20baa94a9",
+    "light-kept.gif": "df1bce6d6564c3009532032f6979fc66035fc0fa19fa7e100ec814dabbf4da28"
+  }
+}

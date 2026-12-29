@@ -1,0 +1,23 @@
+{
+  "result": "pass",
+  "savedForegroundPixelsIdentical": true,
+  "onlyBackgroundChanged": true,
+  "actualObjectPixelMutationRefused": true,
+  "relativeLinks": 10,
+  "reproducedFiles": {
+    "study.py": "a7be979a2c984e34453451f1cfe588a17d9f8529e668c76954c02f139be62a4a",
+    "source.obj": "8372ac0792f31194d8a098d1e4608c2a556776657e45e24cd7eaf9871938b8a4",
+    "production.obj": "fa4ea3147c604c0903ede9443cc3bb33512b0d3ac6ce0e42cebb3260a29dac3b",
+    "dark.png": "535a634188d32268050c8d281f00d2ff2cf075e9ff4696eab852ac2441f2e54b",
+    "near.png": "476d6fe9f589867eac47ecbd6ad8f12cab341a05521adc69df3f717fc6c8bdbe",
+    "pale.png": "9b6fce808a2674706b608b0fb4e16c589269c50dfbf218ce64b97f760ea889c6",
+    "lost-at-the-turn.png": "b703a759afc4cf3990d8f05d801a52328fc6eb5d54f9c3788f88b599c5e94152",
+    "record.json": "c682f3c25d7c2784fbe9160043318737cfc5a5ffd9547e290985ae6d9dc68843",
+    "README.md": "e6f807fca73e0fe7a450725ff9630a4e0874e2904846fa68e20c6a2c3d3cfef2",
+    "index.html": "824ee622ae30fce23e7e691094c1c4b431064146fb7886d55399e19e160c21d5"
+  },
+  "private": true,
+  "publicSelected": false,
+  "gameInput": false,
+  "retainedHelpers": []
+}

@@ -1,0 +1,38 @@
+"""Room for Undercolour: authored broad openings in an original blue coat."""
+from pathlib import Path
+import hashlib,importlib.util,json,subprocess,sys
+import numpy as np
+from PIL import Image,ImageDraw
+HERE=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('own_width_basis',HERE/'width_study.py');width=importlib.util.module_from_spec(spec);spec.loader.exec_module(width)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+    cjson=json.loads((HERE/'chosen-vector-source.json').read_text(encoding='utf-8'));outline=np.array(cjson['outline']);data=width.ribbon_data();centres=data['centres'];left=outline[:80];right=outline[80:][::-1]
+    def at(s,f):
+        x=s*79;i=min(78,int(x));a=x-i;c=centres[i]*(1-a)+centres[i+1]*a;edge=(left if f>=0 else right);p=edge[i]*(1-a)+edge[i+1]*a;return c+abs(f)*(p-c)
+    paths=[[(.18,1.04),(.24,1.04),(.31,1.04),(.29,.4),(.235,.1),(.205,.5)],[(.47,-1.04),(.53,-1.04),(.62,-1.04),(.59,-.35),(.55,-.2),(.515,-.65)],[(.73,.5),(.79,.65),(.82,.1),(.765,-.05)]];gaps=[np.array([at(s,f) for s,f in path]) for path in paths]
+    origin=json.loads((HERE/'origin.json').read_text());strokes=json.loads((HERE/'strokes.json').read_text())['strokes'];palette=np.array(origin['paletteRgbCode'],float);ground=np.array(origin['rememberedResidueRgbCode'],float);base,base_svg,_,_=width.prior.painted_tile(strokes,palette,ground,True,True);plain,mask=width.coat(base,outline);cutmask=mask.copy();d=ImageDraw.Draw(cutmask);cutunion=Image.new('L',base.size);ud=ImageDraw.Draw(cutunion)
+    for gap in gaps:
+        for du in [-1,0,1]:
+            for dq in [-1,0,1]:
+                ps=[((u+du)*512,(q+dq)*512) for u,q in gap];d.polygon(ps,fill=0);ud.polygon(ps,fill=255)
+    alpha=Image.fromarray(np.rint(np.array(cutmask)*.82).astype(np.uint8));layer=Image.new('RGBA',base.size,(95,132,153,0));layer.putalpha(alpha);opened=Image.alpha_composite(base.convert('RGBA'),layer).convert('RGB');changed=np.any(np.array(plain)!=np.array(opened),axis=2);allowed=(np.array(cutunion)>0)&(np.array(mask)>0);assert changed.sum()>100 and not np.any(changed&~allowed);assert np.array_equal(np.array(opened)[allowed],np.array(base)[allowed])
+    svg=[base_svg.replace('</svg>',''),'<defs><mask id="broad-blue-openings" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">']
+    for polygon,colour in [(outline,'white')]+[(g,'black') for g in gaps]:
+        for du in [-1,0,1]:
+            for dq in [-1,0,1]:svg.append('<polygon points="'+' '.join(f'{(u+du)*512:.6f},{(q+dq)*512:.6f}' for u,q in polygon)+'" fill="'+colour+'"/>')
+    svg+=['</mask></defs><rect width="512" height="512" fill="#5f8499" opacity=".82" mask="url(#broad-blue-openings)"/></svg>'];(HERE/'coat-opened.svg').write_text('\n'.join(svg)+'\n',encoding='utf-8',newline='\n');opened.save(HERE/'coat-opened.png');plain.save(HERE/'coat-unbroken.png');dense,mesh=width.prior.meshes();pictures=[];masks=[];hashes={}
+    for key,tile in [('unbroken',plain),('opened',opened)]:
+        views=[]
+        for name,eye in [('front',[.16,-1,.35]),('shoulder',[.8,-.55,.44])]:
+            im,visible,colours=width.prior.native_picture(mesh,tile,ground,eye);im.save(HERE/f'{name}-{key}.png');views.append(im);masks.append(hashlib.sha256(visible.tobytes()).hexdigest());hashes[name+'-'+key]=sha(HERE/f'{name}-{key}.png')
+        pictures.append(views)
+    assert masks[0]==masks[2] and masks[1]==masks[3];origin_data=json.loads((HERE/'provenance.json').read_text(encoding='utf-8'));assert hashes['front-unbroken']==origin_data['priorSelectedImageHashes']['front-chosen.png'] and hashes['shoulder-unbroken']==origin_data['priorSelectedImageHashes']['shoulder-chosen.png']
+    W,H=width.prior.fold.W,width.prior.fold.H;sheet=Image.new('RGB',(2*W,2*H+260),(232,225,208));draw=ImageDraw.Draw(sheet);draw.text((24,20),'ROOM FOR UNDERCOLOUR',font=width.font(38),fill=(54,59,52));draw.text((26,77),'Three broad unequal openings let the earlier paint stay present inside the blue mark.',font=width.font(23),fill=(80,85,74))
+    for col,views in enumerate(pictures):
+        draw.text((col*W+22,126),['The chosen unbroken coat','The earlier colour returns'][col],font=width.font(23),fill=(54,59,52))
+        for row,im in enumerate(views):sheet.paste(im,(col*W,175+row*H))
+    sheet.save(HERE/'room-for-undercolour.png');contact=Image.new('RGB',(1024,660),(232,225,208));d=ImageDraw.Draw(contact);d.text((20,18),'ONE COAT / THREE AUTHORED OPENINGS',font=width.font(28),fill=(54,59,52));contact.paste(plain,(0,80));contact.paste(opened,(512,80));contact.save(HERE/'coat-comparison.png')
+    trace=dict(title='Room for Undercolour',source='The Width We Carry / chosen asymmetric blue vector coat',authoredGapsInStationAndSideFraction=paths,actualChartGapPolygons=[g.tolist() for g in gaps],changedPixels=int(changed.sum()),everyChangedPixelInsideAuthoredGapAndOriginalBlueMask=True,allRevealedPixelsExactlyPriorUndercoat=True,unbrokenNativeViewsByteIdenticalToPriorSelection=True,geometryAndViewMasksFixed=True,geometrySourceTriangles=13824,geometryProductionTriangles=4608,authoredSourceWidthM=.30,measuredSourceWidthM=float(np.ptp(dense[0][:,0])),measuredProductionWidthM=float(np.ptp(mesh[0][:,0])),paintQuantityIntentionallyChanges=True,private=True,publicSelected=False,photographInputs=[],savedRasterInputs=[],gameInputs=[],limits=['Broad masks are editable vector art, not a physical bristle/solvent/pigment simulation.','Opening the coat intentionally removes parts of the earlier full-width ribbon; no constant surviving paint width is claimed.','Original undercoat is regenerated from own vector sources, not sampled from a saved image.'])
+    (HERE/'paint-trace.json').write_text(json.dumps(trace,indent=2)+'\n',encoding='utf-8',newline='\n');(HERE/'index.html').write_text('''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Room for Undercolour</title><style>body{max-width:1700px;margin:auto;padding:28px;background:#e8e1d0;color:#363b34;font:24px/1.65 Georgia}img{width:100%;height:auto}p{max-width:1350px}a{color:#5b6155}@media print{body{font-size:12pt}}</style><h1>Room for Undercolour</h1><p>A broad mark can leave room for what came before it.</p><a href="room-for-undercolour.png"><img src="room-for-undercolour.png" alt="Same folded form and chosen blue coat before and after three broad asymmetric openings reveal earlier paint"></a><p>I kept the chosen uneven width and opened three unequal spaces in it. The earlier paint returns through those spaces exactly. I like the longer opening where the blue turns into the shoulder; it gives the edge another direction without making the whole mark disappear.</p><a href="coat-comparison.png"><img src="coat-comparison.png" alt="Original unbroken and opened vector coat charts"></a><p><a href="coat-opened.svg">Editable coat SVG</a> | <a href="paint-trace.json">Actual layer controls</a> | <a href="study.py">Editable program</a> | <a href="reflection.md">Reflection</a> | <a href="check.py">Reproduction check</a></p><p>Private original work, not selected for public Studio publication. Same300mm authored fold and original undercoat. No photographs, outside artwork, saved raster inputs or game assets. Digital paint masks and illustrative light, not physical pigment or a manufacturing object. No server/account/CDN; browser layout unclaimed.</p></html>\n''',encoding='utf-8',newline='\n');print(json.dumps({k:v for k,v in trace.items() if k not in ['authoredGapsInStationAndSideFraction','actualChartGapPolygons']}))
+if __name__=='__main__':main()

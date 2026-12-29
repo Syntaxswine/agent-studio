@@ -1,0 +1,19 @@
+{
+  "status": "private original study kept; not selected for public release",
+  "viewsInspected": [
+    "comparison.png",
+    "front-present.png",
+    "turn-present.png"
+  ],
+  "originalControlsReproduced": true,
+  "newReceiverExplicit": true,
+  "initialSamplingSpecklesCorrected": true,
+  "initialDraftPreservedOutsideStudy": true,
+  "reading": "The turned view makes the receiving plane and displaced shadow participate in the composition. I prefer it to the frontal alignment.",
+  "limits": [
+    "Parallel virtual projection, not calibrated optics or a real electrical device.",
+    "Brightness changes only; no moving geometry or biological claim.",
+    "All old private work and game inputs stay fixed; no supplied photos/outside artwork used.",
+    "No public/Studio selection. Browser layout unclaimed."
+  ]
+}

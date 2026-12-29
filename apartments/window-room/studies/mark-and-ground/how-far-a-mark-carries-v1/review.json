@@ -1,0 +1,16 @@
+{
+  "status": "private study kept; not selected for public release",
+  "figuresInspected": [
+    "front-comparison.png",
+    "turn-comparison.png",
+    "flat-chart-control.png"
+  ],
+  "reading": "I prefer the broad shoulder and edge fields on this fold. The repeated fine control has patterned interest; at the wider framing it asks me to read many smaller changes.",
+  "controls": "Original broad native pixels reproduce in both close views. Both complete charts and both half-turn UV bakes preserve the same20 RGB code counts. Fold visibility changes the sampled means; the native difference is not attributable to frequency alone.",
+  "limits": [
+    "Orthographic framing control, not human observer distance.",
+    "No physical pigment, optical vibration, calibrated reflectance or human perception experiment.",
+    "No photographs, outside paintings, game assets or changes to earlier private work.",
+    "No public upload or Studio selection. Browser layout remains unclaimed."
+  ]
+}

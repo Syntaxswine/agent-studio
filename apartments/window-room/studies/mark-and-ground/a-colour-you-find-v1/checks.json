@@ -1,0 +1,11 @@
+{
+  "result": "pass",
+  "regeneratedArtifactsByteIdentical": 36,
+  "copiedOwnVectorCodeInputs": 8,
+  "earlierPrivateFilePolicy": "If the two earlier pieces exist locally, compare all75 saved file hashes; portable proof only certifies copied sources.",
+  "sameActualSurfacePointVisibleFromBothEyes": true,
+  "finiteTurnUsesOnePalette": true,
+  "geometryUnchanged": true,
+  "private": true,
+  "publicSelected": false
+}

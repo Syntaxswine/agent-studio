@@ -1,0 +1,919 @@
+{
+  "title": "What the Brush Carries",
+  "private": true,
+  "publicSelected": false,
+  "paletteRgbCode": [
+    [
+      191,
+      133,
+      86
+    ],
+    [
+      108,
+      135,
+      145
+    ],
+    [
+      151,
+      115,
+      151
+    ],
+    [
+      218,
+      199,
+      157
+    ]
+  ],
+  "inheritedGroundRgbCode": [
+    156.05129546425863,
+    140.848548569072,
+    145.26173192496276
+  ],
+  "canvas": [
+    512,
+    512
+  ],
+  "primaryCarry": 0.5,
+  "sweepCarry": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1
+  ],
+  "rule": "Before each pass, brush=(1-carry)*selected stock+carry*previous brush; initial brush is inherited ground. Actual masks and nominal stock choices stay fixed. Deposited-colour collection includes all passes, even covered layers.",
+  "units": "Quantized actual alpha-coverage in the private chart; no physical mass, pigment/solvent or native surface-area claim.",
+  "originalHelperSource": {
+    "path": "what-the-brush-leaves-v1/study.py",
+    "sha256": "f49b9fa5b0d999fb8d8c1f1b9eb4c43709ab316109af54d1f858a44f04a78ff9",
+    "selectedFunctions": [
+      {
+        "name": "decode",
+        "sourceSha256": "7b532fed6664cf9b29d29a5cfc8688a4915473e1951ea2fedae682854517d4dc"
+      },
+      {
+        "name": "encode",
+        "sourceSha256": "1191f8fca36f9c85777fd8f2cc033bfb926f687faf7eb01060f724e3e6c8422d"
+      },
+      {
+        "name": "rgb",
+        "sourceSha256": "bdb9ab20cba8e84de9429445e0d00418942c7c6668a2814ad8611a9e637959b7"
+      },
+      {
+        "name": "outline",
+        "sourceSha256": "82f2a71b20dd081d0d57ab803986ee15f5db31d42e5e553f7fff120197bc39e5"
+      },
+      {
+        "name": "alpha_mask",
+        "sourceSha256": "dccba4e5a0a4cfabb7768099bdfbf1ea036ab25fe9831152a62d78f717d48c6a"
+      },
+      {
+        "name": "mixture",
+        "sourceSha256": "d3fc5eab1949648981908c48af3bcbab9a9b6c8c6838eadd43ff4de5198d7341"
+      }
+    ]
+  },
+  "unchangedGeometry": {
+    "path": "production.obj",
+    "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+    "priorPath": "what-the-brush-leaves-v1/production.obj"
+  },
+  "renderer": {
+    "path": "renderer_basis.py",
+    "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+  },
+  "zeroCarryControls": [
+    {
+      "name": "forward",
+      "originalPath": "what-the-brush-leaves-v1/forward.png",
+      "fileSha256": "6a368fa820f68142fb7f753508fc60fbcbe0599d22bc4811d560e46bf6a2b282",
+      "decodedPixelSha256": "6c0625ed2f72751d073a9415c15d6c8d32681e942acb4fe41b072db143a32e0d"
+    },
+    {
+      "name": "reverse",
+      "originalPath": "what-the-brush-leaves-v1/reverse.png",
+      "fileSha256": "bd70d9380c46cafc48893a38f5f878f2402e7d43ca65717fd2269b570c27e2bd",
+      "decodedPixelSha256": "e81eaa3476908d98ce9b9238ad50332a5181c80f299079c26522e2a95b5400d9"
+    }
+  ],
+  "frozenEarlierPrivateFiles": [
+    {
+      "path": "where-the-edges-fall-v1/an-edge-in-the-same-budget.png",
+      "sha256": "c7c8da88b554b49995744f59c38f1e95b6b7bd52c78ad28c987f3fb67f8514be"
+    },
+    {
+      "path": "where-the-edges-fall-v1/artist-review.json",
+      "sha256": "feb589cf46034f374b368692da184f8f273f8ed77fc20c5c47e5c3ab9d420d03"
+    },
+    {
+      "path": "where-the-edges-fall-v1/bundle.py",
+      "sha256": "c762e9b3a6e0b408782c3c7fb3af75b95741908e27178463b548da8fa139585a"
+    },
+    {
+      "path": "where-the-edges-fall-v1/candidate-crease.png",
+      "sha256": "c4244bd35b28e1f426b56c731b4c58d6af46ceb8ab29bf1bd1b191e5cbc221f7"
+    },
+    {
+      "path": "where-the-edges-fall-v1/candidate-painted.png",
+      "sha256": "f3099e032dceac4b51e83485a45e4b18ee3f9691765d33c4d5cbfdb72bdb29bc"
+    },
+    {
+      "path": "where-the-edges-fall-v1/check.py",
+      "sha256": "9819c95df868714338d41fed7047c9fa246e482b89c67da41dfd6d9a5e93ddbc"
+    },
+    {
+      "path": "where-the-edges-fall-v1/checks.json",
+      "sha256": "0baa661236709ce6e73a21dcb026e99f3c6d92acfb49226a3abbe9843decd7f7"
+    },
+    {
+      "path": "where-the-edges-fall-v1/chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "path": "where-the-edges-fall-v1/corner_basis.py",
+      "sha256": "fd1b8f367cffa2caaaba356156cda92322f6cadc52a1f12ad1ca3da05d6e90e1"
+    },
+    {
+      "path": "where-the-edges-fall-v1/crease-0.png",
+      "sha256": "dff9c4921ef0f6247e2c3830ce30694f54e5b6698f7444c577b1380b2527e2b2"
+    },
+    {
+      "path": "where-the-edges-fall-v1/crease-0p25.png",
+      "sha256": "eaef7cd58cee1aaf65647e5a6e5debf55049158eef1da26eac2753a38434c33b"
+    },
+    {
+      "path": "where-the-edges-fall-v1/crease-0p5.png",
+      "sha256": "73bdcf48e6ad3a9041488543ddfd2bd60630de76e3997787c2adf2e7ff50aea2"
+    },
+    {
+      "path": "where-the-edges-fall-v1/crease-0p75.png",
+      "sha256": "5fc8261ced9172d220f58439cd6a687ddb10fe77a5bcfcd419c20dcc74925dd8"
+    },
+    {
+      "path": "where-the-edges-fall-v1/fold_basis.py",
+      "sha256": "46b201f5372c978d8ce897b50ec8d691007fb6438d15f36b6f08670752423c93"
+    },
+    {
+      "path": "where-the-edges-fall-v1/glaze-origin.json",
+      "sha256": "5d6ba82fd3aa8bcfafdc7793bd2670666ead05e12c51854f138d97b18ee2113d"
+    },
+    {
+      "path": "where-the-edges-fall-v1/glaze-source-original.py",
+      "sha256": "9c8e269dc85dc0f0fb1ec59c1ab31de50cce14e60877c5c14a290c32aa5c6581"
+    },
+    {
+      "path": "where-the-edges-fall-v1/glaze.json",
+      "sha256": "c3f9e9586710e1a0fd1aee2158bd98296cd7632081a2d190e14bb0d96f19266a"
+    },
+    {
+      "path": "where-the-edges-fall-v1/glaze_study.py",
+      "sha256": "e33138fdf8eb7ebc4b84de7eade0f9b870142f7432e2af469dc971c876347b75"
+    },
+    {
+      "path": "where-the-edges-fall-v1/index.html",
+      "sha256": "7d08219fce4e8f4ecd65ddba1ae6f27b4685db4a1852d7664cc06de8abf0572e"
+    },
+    {
+      "path": "where-the-edges-fall-v1/materials.mtl",
+      "sha256": "37a43148368a2d8e7b6c14600fc777fc4c71d04eb9fc61af53d4317c629492b9"
+    },
+    {
+      "path": "where-the-edges-fall-v1/native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "path": "where-the-edges-fall-v1/neutral-0.png",
+      "sha256": "c314a557090b59a67394fd74da8909feb30f47e3e51dd123fbfbee93d1eb250a"
+    },
+    {
+      "path": "where-the-edges-fall-v1/neutral-0p25.png",
+      "sha256": "6c7d9f52b4caf050b1707ea6810c6f7c892c0d6ccfd0977d1df9cc50e14a8ea2"
+    },
+    {
+      "path": "where-the-edges-fall-v1/neutral-0p5.png",
+      "sha256": "87426242cdf89a51b24a4e0bd6065e793053349a8afb9284415272b411a6c18b"
+    },
+    {
+      "path": "where-the-edges-fall-v1/neutral-0p75.png",
+      "sha256": "9045c3140d875a9884a3659d8b3076eaf0881c557bb9eac6676f66b3dfbf9bdd"
+    },
+    {
+      "path": "where-the-edges-fall-v1/origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "path": "where-the-edges-fall-v1/original-painted.png",
+      "sha256": "60847e43317854fa28e8da8e97afb163caf368d766efbe1950487f9a035381d3"
+    },
+    {
+      "path": "where-the-edges-fall-v1/original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "path": "where-the-edges-fall-v1/phase-scan.json",
+      "sha256": "5f6c2a0d491318b7c7d28500873785d94b362171e4c013058687392b740d66ba"
+    },
+    {
+      "path": "where-the-edges-fall-v1/phase-scan.svg",
+      "sha256": "2976743748ed17042f97ef028bc45775f6b4ef8c4a5a195668c4d8155c168cd7"
+    },
+    {
+      "path": "where-the-edges-fall-v1/prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "path": "where-the-edges-fall-v1/production-0.obj",
+      "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5"
+    },
+    {
+      "path": "where-the-edges-fall-v1/production-0p25.obj",
+      "sha256": "0ccde5b1156662b85d94592e43c5a07c2743cf9df10d6ef35b413010b0bce019"
+    },
+    {
+      "path": "where-the-edges-fall-v1/production-0p5.obj",
+      "sha256": "6b8acca1a985f29346853134e2628d8a11b7e69178462aef2f8c8e81750abdc1"
+    },
+    {
+      "path": "where-the-edges-fall-v1/production-0p75.obj",
+      "sha256": "763030fe3732e80f3696b7fcadd75bec09c398984ffb339cb36dafe2ca2712ff"
+    },
+    {
+      "path": "where-the-edges-fall-v1/production-candidate.obj",
+      "sha256": "794c074bdea3c92853049422410b5d206e3bfc029ba1ec247494b99510dc59b5"
+    },
+    {
+      "path": "where-the-edges-fall-v1/provenance.json",
+      "sha256": "c8d1182114f6909cbe84c67eed940754b362f98beeda9682386f6ed1451c6f31"
+    },
+    {
+      "path": "where-the-edges-fall-v1/record.json",
+      "sha256": "c3f685375f5e0033fae98f9ea6c392bafdf68a0068b8c382591fb9c629dc8b30"
+    },
+    {
+      "path": "where-the-edges-fall-v1/reflection.md",
+      "sha256": "157b63af1356d4f0217d1fa2f891ae2f926093a40f06b53883d1eef3a0dff35b"
+    },
+    {
+      "path": "where-the-edges-fall-v1/requirements.txt",
+      "sha256": "172e9ac1e2fee27cbad9a1ac0d62b903960e8c86e287f1c8f9851def49c70afd"
+    },
+    {
+      "path": "where-the-edges-fall-v1/scan.py",
+      "sha256": "424be8ff2ecc808d844c8df4533afd3b5c224307c50493f211bdc6c4c60ca8fe"
+    },
+    {
+      "path": "where-the-edges-fall-v1/selection.json",
+      "sha256": "2a9066b543595d7b10522a7f3f1d067880c93ba16e5529fa8afdad5419399ba5"
+    },
+    {
+      "path": "where-the-edges-fall-v1/selection.py",
+      "sha256": "321f1072c5c2451586637d99153b0778949f23e9a3dde543701efb382672c161"
+    },
+    {
+      "path": "where-the-edges-fall-v1/source.obj",
+      "sha256": "53d1c84ea3df5070188d57b60249712a0f5b9e447f38167f506f969f65f30575"
+    },
+    {
+      "path": "where-the-edges-fall-v1/strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "path": "where-the-edges-fall-v1/study.py",
+      "sha256": "fabf7ca56397055d4e8a9ca3886e200f9f052e883a409324048340702cf39ff7"
+    },
+    {
+      "path": "where-the-edges-fall-v1/undercoat-regenerated.png",
+      "sha256": "90fb3a87362435c9803178e5f1be22c82da2e4189a64bfbc05e6c53662df62f5"
+    },
+    {
+      "path": "where-the-edges-fall-v1/undercolour-vector-source.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    },
+    {
+      "path": "where-the-edges-fall-v1/where-the-edges-fall.png",
+      "sha256": "c04729ef59d438b13f2659c26263960e34c2857dc7814e352e1c99ae710530f8"
+    },
+    {
+      "path": "where-the-edges-fall-v1/width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "path": "a-room-for-blue-v1/a-room-for-blue.png",
+      "sha256": "424f9d793ed09bd5f4057103228d0ee1ae5180187d663f9ba90c53caf1f14f4a"
+    },
+    {
+      "path": "a-room-for-blue-v1/artist-review.json",
+      "sha256": "04f9f6629028894aa00f7e5fa5e38a7c4fd2b501935ad0256d9419b901c37f50"
+    },
+    {
+      "path": "a-room-for-blue-v1/bundle.py",
+      "sha256": "6d328f13928e5e31de4f87dc3551b253006a08df2bb78256dbd40523f3d0079b"
+    },
+    {
+      "path": "a-room-for-blue-v1/check.py",
+      "sha256": "ffd1ac51a3f4ce97c4f7d5556e3a53fe90d8eb3cb1d08447cfb62bdbd40231e7"
+    },
+    {
+      "path": "a-room-for-blue-v1/checks.json",
+      "sha256": "6f821c3fa4986ebf5504b3a9c29c86a379845992cc4104e8e90edb9a0670d6fe"
+    },
+    {
+      "path": "a-room-for-blue-v1/chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "path": "a-room-for-blue-v1/composed-ground.svg",
+      "sha256": "247188b1f6898a68d00cd6b12e5fa05301047a913ec82f86a5ab75d932b4f59a"
+    },
+    {
+      "path": "a-room-for-blue-v1/corner-cool.png",
+      "sha256": "0ef6ce8dfde76fe3bbefa46a110e80a369f49c5bab6b5e9e206a9b11ccbc2572"
+    },
+    {
+      "path": "a-room-for-blue-v1/corner-kept.png",
+      "sha256": "92ee76f0bb4f8577d8819d4f1e1f3627d193cbed8aae506d5316cc091dc15b1d"
+    },
+    {
+      "path": "a-room-for-blue-v1/corner-remembered.png",
+      "sha256": "60847e43317854fa28e8da8e97afb163caf368d766efbe1950487f9a035381d3"
+    },
+    {
+      "path": "a-room-for-blue-v1/corner-silhouette.png",
+      "sha256": "61216258bb24e7d2ec99c11ab16d3b8e045b34d868d690351379edd81701b810"
+    },
+    {
+      "path": "a-room-for-blue-v1/corner-warm.png",
+      "sha256": "a06d3e89fb5b6c201aa10051d384f8345982da42f8d3da9a1197e5f3bbc37a3b"
+    },
+    {
+      "path": "a-room-for-blue-v1/corner_basis.py",
+      "sha256": "fd1b8f367cffa2caaaba356156cda92322f6cadc52a1f12ad1ca3da05d6e90e1"
+    },
+    {
+      "path": "a-room-for-blue-v1/draft-comparison-identities.json",
+      "sha256": "c1a9b236d6c1eb16282ac35799a01e959816667f25c0ab88deaf937d1fb05f9c"
+    },
+    {
+      "path": "a-room-for-blue-v1/fold_basis.py",
+      "sha256": "46b201f5372c978d8ce897b50ec8d691007fb6438d15f36b6f08670752423c93"
+    },
+    {
+      "path": "a-room-for-blue-v1/front-cool.png",
+      "sha256": "7e6bd01d885c22a64860fa5507668757d22dc16364b74b08bb61b8be15cdd233"
+    },
+    {
+      "path": "a-room-for-blue-v1/front-kept.png",
+      "sha256": "0c3289138af689cc4aca1111594e59e1ba35fb11ae3f36b1d3ecb7bd66529548"
+    },
+    {
+      "path": "a-room-for-blue-v1/front-remembered.png",
+      "sha256": "62bebda24677b604711e2b8f4f8955ca9d682eb83774d6e67662d16745542cd4"
+    },
+    {
+      "path": "a-room-for-blue-v1/front-silhouette.png",
+      "sha256": "5d8e56aca5cba0df4bf4241ded07435e15114416f0c4815f1739fc38eaf7d61c"
+    },
+    {
+      "path": "a-room-for-blue-v1/front-warm.png",
+      "sha256": "f639958a8fae6f739e75a8aa8a4b152f2ac01ed862a11b3c1273c4eb6492284b"
+    },
+    {
+      "path": "a-room-for-blue-v1/glaze-origin.json",
+      "sha256": "5d6ba82fd3aa8bcfafdc7793bd2670666ead05e12c51854f138d97b18ee2113d"
+    },
+    {
+      "path": "a-room-for-blue-v1/glaze-source-original.py",
+      "sha256": "9c8e269dc85dc0f0fb1ec59c1ab31de50cce14e60877c5c14a290c32aa5c6581"
+    },
+    {
+      "path": "a-room-for-blue-v1/glaze.json",
+      "sha256": "c3f9e9586710e1a0fd1aee2158bd98296cd7632081a2d190e14bb0d96f19266a"
+    },
+    {
+      "path": "a-room-for-blue-v1/glaze_study.py",
+      "sha256": "e33138fdf8eb7ebc4b84de7eade0f9b870142f7432e2af469dc971c876347b75"
+    },
+    {
+      "path": "a-room-for-blue-v1/grounds.json",
+      "sha256": "9476a96dddfeff64f1759af6ae1d69b7f1620ee7953c0c19f58073420f863b1e"
+    },
+    {
+      "path": "a-room-for-blue-v1/high-cool.png",
+      "sha256": "7712b794f52497cb482501e676eca4bfaaf9fa4b4cd8646b466138c9fa03e750"
+    },
+    {
+      "path": "a-room-for-blue-v1/high-kept.png",
+      "sha256": "048470043fb6fb14abaa5a6fd533e852fd158a124b3ee9d64ec4c7479a04d6cb"
+    },
+    {
+      "path": "a-room-for-blue-v1/high-remembered.png",
+      "sha256": "1259f6be124aa9ae54ce3097e622d31250fcb9291f79368adb7538b571e83940"
+    },
+    {
+      "path": "a-room-for-blue-v1/high-silhouette.png",
+      "sha256": "dfc08b5a97e6e3332b84339d161594f3924d2730825873c7917fd143514d548b"
+    },
+    {
+      "path": "a-room-for-blue-v1/high-warm.png",
+      "sha256": "ccf71bcf2cc6d9972e6c34506d1693e25ff452cd7760c258b64a01b7dc190693"
+    },
+    {
+      "path": "a-room-for-blue-v1/index.html",
+      "sha256": "90fb8a7e4aba5239e14cb63900e834bd94e377a8641f02bd8a9546d4d6f8eb73"
+    },
+    {
+      "path": "a-room-for-blue-v1/materials.mtl",
+      "sha256": "37a43148368a2d8e7b6c14600fc777fc4c71d04eb9fc61af53d4317c629492b9"
+    },
+    {
+      "path": "a-room-for-blue-v1/native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "path": "a-room-for-blue-v1/one-blue-three-rooms.png",
+      "sha256": "266bbd9b364e1f0c0b9586cf29681c920a164bdd863ad50251ed347777521a94"
+    },
+    {
+      "path": "a-room-for-blue-v1/origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "path": "a-room-for-blue-v1/original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "path": "a-room-for-blue-v1/prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "path": "a-room-for-blue-v1/production.obj",
+      "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5"
+    },
+    {
+      "path": "a-room-for-blue-v1/provenance.json",
+      "sha256": "e6ab90b4a812e83b7faa4c5d066765c0e93f51d8421a8dd33733e323307cff38"
+    },
+    {
+      "path": "a-room-for-blue-v1/record.json",
+      "sha256": "a126d210bb6c0ceb5ec2c4561f3bbaa06641af72a81e4e53158bef08084f35fb"
+    },
+    {
+      "path": "a-room-for-blue-v1/reflection.md",
+      "sha256": "2034656f9cb8a42123e353079002932a1fc665b8f0dc68dee2fe6fe2a04a4e05"
+    },
+    {
+      "path": "a-room-for-blue-v1/requirements.txt",
+      "sha256": "172e9ac1e2fee27cbad9a1ac0d62b903960e8c86e287f1c8f9851def49c70afd"
+    },
+    {
+      "path": "a-room-for-blue-v1/source.obj",
+      "sha256": "53d1c84ea3df5070188d57b60249712a0f5b9e447f38167f506f969f65f30575"
+    },
+    {
+      "path": "a-room-for-blue-v1/strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "path": "a-room-for-blue-v1/study.py",
+      "sha256": "de7d07a2e69e54643d6d0f5d4db425c9ab08be4e744ca830bf638cbd7ddec69f"
+    },
+    {
+      "path": "a-room-for-blue-v1/undercoat-regenerated.png",
+      "sha256": "90fb3a87362435c9803178e5f1be22c82da2e4189a64bfbc05e6c53662df62f5"
+    },
+    {
+      "path": "a-room-for-blue-v1/undercolour-vector-source.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    },
+    {
+      "path": "a-room-for-blue-v1/width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "path": "a-small-turn-v1/a-small-turn.gif",
+      "sha256": "b82bb2448413b8017a34b7190da4a5cb9f564ffb86c5bed1c3391c8820df4ff1"
+    },
+    {
+      "path": "a-small-turn-v1/a-small-turn.png",
+      "sha256": "5565629ce82317fcec70608db6f30979bb1f9432cc6500b0b5c59b8a3107c097"
+    },
+    {
+      "path": "a-small-turn-v1/artist-review.json",
+      "sha256": "6822bda2d6b75e1be2247977c632fc7de6bc75d77c960fcd7f0bd9f8cdd7e13e"
+    },
+    {
+      "path": "a-small-turn-v1/at-the-small-turn.png",
+      "sha256": "765a63b0a11ad008b60e375707f84107b18e286c9501439bda9ec5c85d76f622"
+    },
+    {
+      "path": "a-small-turn-v1/bundle.py",
+      "sha256": "2257f84893471165d8178557086c56e68fdd83b44257aa3dcf3675a8336f7571"
+    },
+    {
+      "path": "a-small-turn-v1/check.py",
+      "sha256": "08743f930e579d83bf677c2708b77e8517016a9806557544ff26e53addafcd36"
+    },
+    {
+      "path": "a-small-turn-v1/checks.json",
+      "sha256": "cccd9cf841adc2300e4a27e636cb89c22bc7126d1f9d306f5023fd998316c705"
+    },
+    {
+      "path": "a-small-turn-v1/chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "path": "a-small-turn-v1/corner-base.png",
+      "sha256": "addb563cce996f3cdb9dde73da86321a172d39925003a16ae8c95f00aa1324fb"
+    },
+    {
+      "path": "a-small-turn-v1/corner-deep.png",
+      "sha256": "e2ad4ea8dfd81ac3e1ac142ec13355908063e2885e29a58f33e5009ff8a2f621"
+    },
+    {
+      "path": "a-small-turn-v1/corner-small.png",
+      "sha256": "29b8f60ee8852fdd9db179190a06bb69af48de059cb04e4ca2080ac38fcb9166"
+    },
+    {
+      "path": "a-small-turn-v1/corner_basis.py",
+      "sha256": "fd1b8f367cffa2caaaba356156cda92322f6cadc52a1f12ad1ca3da05d6e90e1"
+    },
+    {
+      "path": "a-small-turn-v1/detail-broad-neutral.png",
+      "sha256": "470eebae8be3e40c0d0105629547e0a539cf37463e2b779b16b4cfbe7ca2a3c8"
+    },
+    {
+      "path": "a-small-turn-v1/detail-broad-painted.png",
+      "sha256": "a5e84deda01d404fa1b21f0dbdd40c63ede576be5329b65074c3ed81a102f4c5"
+    },
+    {
+      "path": "a-small-turn-v1/detail-middle-neutral.png",
+      "sha256": "83172acd4a7a78098658695cc6a6efbc5706b1a284e7fcf782c1f018e9227308"
+    },
+    {
+      "path": "a-small-turn-v1/detail-middle-painted.png",
+      "sha256": "be880777974a0e8aae36c525a64d64c33a0ad39d1f40b33d0ba0c59138029c0d"
+    },
+    {
+      "path": "a-small-turn-v1/detail-narrow-neutral.png",
+      "sha256": "59ffe718e99f4553e647f644d58eca2a3545bd8697ecff455d21d2663ecfb800"
+    },
+    {
+      "path": "a-small-turn-v1/detail-narrow-painted.png",
+      "sha256": "e4e11acf5aa867722afc7911cc69d6040720ab91be50d819071a03cdcb9fa524"
+    },
+    {
+      "path": "a-small-turn-v1/detail-record.json",
+      "sha256": "29ff7d85c122e69410ad7c594874213cf53eecfb8c0c90583964337d4b098a07"
+    },
+    {
+      "path": "a-small-turn-v1/detail.py",
+      "sha256": "06af6e94bb618b536fe04d63d61699a88d1a4d32cfb62ea669c2cc2fe7d2c214"
+    },
+    {
+      "path": "a-small-turn-v1/front-base.png",
+      "sha256": "115f44b77dfb7650e3c2a5f5ef35c1308769aaad5c65cf4f5ac5a25dd2d10acd"
+    },
+    {
+      "path": "a-small-turn-v1/front-deep.png",
+      "sha256": "f8be137dcdc526a371e9e578c5f9ef5dfd13dffb5679e48cd5daea1d77cc825d"
+    },
+    {
+      "path": "a-small-turn-v1/front-small.png",
+      "sha256": "956ec1225ec36b5c19fc23e6b7065dcb8f5d77a292adf0742f49582cf6514301"
+    },
+    {
+      "path": "a-small-turn-v1/glaze-origin.json",
+      "sha256": "5d6ba82fd3aa8bcfafdc7793bd2670666ead05e12c51854f138d97b18ee2113d"
+    },
+    {
+      "path": "a-small-turn-v1/glaze-source-original.py",
+      "sha256": "9c8e269dc85dc0f0fb1ec59c1ab31de50cce14e60877c5c14a290c32aa5c6581"
+    },
+    {
+      "path": "a-small-turn-v1/glaze.json",
+      "sha256": "c3f9e9586710e1a0fd1aee2158bd98296cd7632081a2d190e14bb0d96f19266a"
+    },
+    {
+      "path": "a-small-turn-v1/glaze_study.py",
+      "sha256": "e33138fdf8eb7ebc4b84de7eade0f9b870142f7432e2af469dc971c876347b75"
+    },
+    {
+      "path": "a-small-turn-v1/high-base.png",
+      "sha256": "664ab12111989e8f036adde20279ab79bca35f68ded40be2de07ab99aa02c9ae"
+    },
+    {
+      "path": "a-small-turn-v1/high-deep.png",
+      "sha256": "5658451fb341eb1444eb4e9a6646dba9813f611049bb544f1e558a1964274548"
+    },
+    {
+      "path": "a-small-turn-v1/high-small.png",
+      "sha256": "454b35104b5af8474a17dc879783e2b53feaa4f083184248fa72de143a4bf64d"
+    },
+    {
+      "path": "a-small-turn-v1/index.html",
+      "sha256": "2280ff6644ef265d51bc332d0f09d263a047ae10a36dbff799866f26c93a841f"
+    },
+    {
+      "path": "a-small-turn-v1/materials.mtl",
+      "sha256": "37a43148368a2d8e7b6c14600fc777fc4c71d04eb9fc61af53d4317c629492b9"
+    },
+    {
+      "path": "a-small-turn-v1/native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "path": "a-small-turn-v1/origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "path": "a-small-turn-v1/original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "path": "a-small-turn-v1/prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "path": "a-small-turn-v1/production-base.obj",
+      "sha256": "acf2bfb1c8b80f4391025986f001611c7be287337d15c0e601b2156e5679036c"
+    },
+    {
+      "path": "a-small-turn-v1/production-deep.obj",
+      "sha256": "04c0643079cf302bcbbaf38955bff8beb27e12c66eb076ce834b86d6487483f4"
+    },
+    {
+      "path": "a-small-turn-v1/production-small.obj",
+      "sha256": "f3c41d9de09980efc567294ce15c92bf176ed6e6e013d48214af8e1f71fc63e1"
+    },
+    {
+      "path": "a-small-turn-v1/production-spread-broad.obj",
+      "sha256": "9a34c762b630b95a75ae5c2ff6e7b6f4308c3c6acba4c39e210087798f3fee45"
+    },
+    {
+      "path": "a-small-turn-v1/production-spread-narrow.obj",
+      "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5"
+    },
+    {
+      "path": "a-small-turn-v1/provenance.json",
+      "sha256": "2ecb758d11807b7f74f7b914afba864b407e188932e9f557efa83b40148e4b49"
+    },
+    {
+      "path": "a-small-turn-v1/record.json",
+      "sha256": "9bc6d400f9c65183b3c6824ff2ea47a1839da1c6f497cda98a9a004a484b2601"
+    },
+    {
+      "path": "a-small-turn-v1/reflection.md",
+      "sha256": "e53c77bf1a31981a8558ff1a211a2bbc50dad28eb3eebec050eaf7add1647c16"
+    },
+    {
+      "path": "a-small-turn-v1/requirements.txt",
+      "sha256": "172e9ac1e2fee27cbad9a1ac0d62b903960e8c86e287f1c8f9851def49c70afd"
+    },
+    {
+      "path": "a-small-turn-v1/selected-corner.png",
+      "sha256": "6db055612c1331bc38b8fa668703c75f0c4750d7f6ebd51f1ac3ce10cdf826b9"
+    },
+    {
+      "path": "a-small-turn-v1/selected-front.png",
+      "sha256": "4d4339db9f82a7c9acd95df90c2b33f12ceaa14b715a262cd64e9a366ea7e603"
+    },
+    {
+      "path": "a-small-turn-v1/selected-high.png",
+      "sha256": "235b6ffb290dad9079ce91c9f290d0a1c06fa5d84609a1cbca21a1af7abd50c9"
+    },
+    {
+      "path": "a-small-turn-v1/selected-turn-keyframes.png",
+      "sha256": "d624e9b9e1e070c964dd49b8e5c4695c2e6188fd7dafded3dbcbe9a9f4d881cd"
+    },
+    {
+      "path": "a-small-turn-v1/selection.json",
+      "sha256": "37d2d39158898e2ed07de9f2c54fcc7ce53fd37ce1f182f8a8126b9307cdd1eb"
+    },
+    {
+      "path": "a-small-turn-v1/selection.py",
+      "sha256": "f8a9e7fcaeba9ff8f86ddaf609f86d3c07b5a8d75718abdd32507ee55881838d"
+    },
+    {
+      "path": "a-small-turn-v1/source-base.obj",
+      "sha256": "06fe701c1a62bd93b7f57eda47caba600713896942b9f203f4e5f535a066c03f"
+    },
+    {
+      "path": "a-small-turn-v1/source-deep.obj",
+      "sha256": "e845b2507b1694dee3137fcc5c32d39e8911224705e8fb9d81e4c53c54a9bbbd"
+    },
+    {
+      "path": "a-small-turn-v1/source-small.obj",
+      "sha256": "b43b6f567678e31e94a575cbc4d3354a491f451ad93197ca543a34ab81f48e57"
+    },
+    {
+      "path": "a-small-turn-v1/source-spread-broad.obj",
+      "sha256": "102bfddf00e0b3e97063a79d4159b254617ffa6527ef2c615712b51cd41727cd"
+    },
+    {
+      "path": "a-small-turn-v1/source-spread-narrow.obj",
+      "sha256": "53d1c84ea3df5070188d57b60249712a0f5b9e447f38167f506f969f65f30575"
+    },
+    {
+      "path": "a-small-turn-v1/spread-broad-neutral.png",
+      "sha256": "abb8f352334225dbb95bd62b1fa1bcd7d43babbef264f36f168891cbe05206d6"
+    },
+    {
+      "path": "a-small-turn-v1/spread-broad-painted.png",
+      "sha256": "e70994b35d643f6f7fdad82f97388dcf39f60e180694d101ee91c761b458db9b"
+    },
+    {
+      "path": "a-small-turn-v1/spread-middle-neutral.png",
+      "sha256": "169f82bddc572ca7b59eac082fc5801d0504ec7e1737d6d56ae9724668eab731"
+    },
+    {
+      "path": "a-small-turn-v1/spread-middle-painted.png",
+      "sha256": "29b8f60ee8852fdd9db179190a06bb69af48de059cb04e4ca2080ac38fcb9166"
+    },
+    {
+      "path": "a-small-turn-v1/spread-narrow-neutral.png",
+      "sha256": "dfdc88f9c308d6908de55b7319d42533b9cca2e242a321a295bb973c0a83ddc7"
+    },
+    {
+      "path": "a-small-turn-v1/spread-narrow-painted.png",
+      "sha256": "6db055612c1331bc38b8fa668703c75f0c4750d7f6ebd51f1ac3ce10cdf826b9"
+    },
+    {
+      "path": "a-small-turn-v1/spread-record.json",
+      "sha256": "45d621ae5b910b0f6588dc5fa1cb914b63b2b5ea8d08f0ec95f2db94b1a223b3"
+    },
+    {
+      "path": "a-small-turn-v1/spread.py",
+      "sha256": "fa2711faefa1adca9395b22f41fb54150f6422e25e3a6b9f7bd437ad3f98f17b"
+    },
+    {
+      "path": "a-small-turn-v1/strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "path": "a-small-turn-v1/study.py",
+      "sha256": "46b201f5372c978d8ce897b50ec8d691007fb6438d15f36b6f08670752423c93"
+    },
+    {
+      "path": "a-small-turn-v1/the-fold-i-kept.png",
+      "sha256": "f8c027b1da65164dbe47d418fe700e3e2ee3fa58f8d5a6ade350e57446870619"
+    },
+    {
+      "path": "a-small-turn-v1/the-inner-turn.png",
+      "sha256": "aa9bd9fa2aa4311b14703321fa1da55e218c093593e7bf9c50090540fe251bfe"
+    },
+    {
+      "path": "a-small-turn-v1/the-spread-of-a-fold.png",
+      "sha256": "454d73b83b479b761d605dedbfe1d761e6c566c26431e9efecc0c63f446ce678"
+    },
+    {
+      "path": "a-small-turn-v1/turn-record.json",
+      "sha256": "f4e48d6805e143615ea8527baad8afa04cf18c9964a2af71b3094c2265353d63"
+    },
+    {
+      "path": "a-small-turn-v1/turn.py",
+      "sha256": "c81b061567c93268bc215bf8b8405f097face4c4519e5992f9273704b02a8aec"
+    },
+    {
+      "path": "a-small-turn-v1/undercoat-regenerated.png",
+      "sha256": "90fb3a87362435c9803178e5f1be22c82da2e4189a64bfbc05e6c53662df62f5"
+    },
+    {
+      "path": "a-small-turn-v1/undercolour-vector-source.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    },
+    {
+      "path": "a-small-turn-v1/width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/bundle.py",
+      "sha256": "0229c6518e3dde44742e7a0f771864edf39a80178014a8ff03b53ae1117dee32"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/carry-forward-front.png",
+      "sha256": "1f982bfe73274ca9d6fa7e882341265f14d57b9f8f213ec3173bab90452558ab"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/carry-forward-turn.png",
+      "sha256": "c872ee0cb9eae1a35bbb3dfe6fd43fc8d4810583112755f64dfa7b2576311c72"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/carry-forward-uv.png",
+      "sha256": "230f081104a239fb8ffa89be602e1bc6a94d9da0eac203f3d6c8db97332698a9"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/carry-forward.png",
+      "sha256": "7548b59caeaaad51392cf42ac26aeca9f5caa0fba1f0bb7d9c9fd9054b588dce"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/check.py",
+      "sha256": "dd911cd70c6ca98b0fd16a3a05133070f6b7dd7737c8e1914f2709d94ec5d71d"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/forward-front.png",
+      "sha256": "a87c1d20891f9dc8d5ded3b6233247b67137438943bb57c920cf01bdaa23740a"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/forward-turn.png",
+      "sha256": "12ee854903eccad50a04ccd7a2f930e7c0a0beff89ce0680ed7661d96fee98bf"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/forward-uv.png",
+      "sha256": "f7f2ee0b766bfd505c5e99d62d06b1bd38399c82243a7b81b49a1f37b6290a9b"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/forward.png",
+      "sha256": "6a368fa820f68142fb7f753508fc60fbcbe0599d22bc4811d560e46bf6a2b282"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/index.html",
+      "sha256": "28f16003d489df4bd767b778367c7fcaa2da82e4d12fba50a777355cc6f06a91"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/materials.mtl",
+      "sha256": "346ccaab4c7c3c92adf6f35164c266c44d3721c205d709ec5e0cd2a544e355f6"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/native-front.png",
+      "sha256": "3d30eacc3727f215b1afabfe8167218e0a1f893161ffa57f10d58213f3cb46eb"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/native-record.json",
+      "sha256": "044dfd266ca8b8d0d7ad2fe53ceab3daefc592ca4fb4bad2d05d2a2fdd28e1f3"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/native-turn.png",
+      "sha256": "0f328e50d4920c0f8f75485f206d6fc8a7ac8987fd210c25c8fd4e32c227d1f3"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/native.html",
+      "sha256": "b76ba155a463a49bee55f6f301970c915f5513a6e2690408dfa407736b33c4eb"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/native.py",
+      "sha256": "29ea06a9da926fce1f92ff0db6fb53de740b995c46bfe5fde6248a97366a38d6"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/origin.json",
+      "sha256": "3eac13c32df782b8207085d8cced6e4d004403e683988e9a6af9cb6e78c81f26"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/production.obj",
+      "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/record.json",
+      "sha256": "45d436f20e4e791f102269c01db61804aefddc0f2b38f325278dbc1ac69ec3f0"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/reflection.txt",
+      "sha256": "4adc938f2abbb31d1dd9497062a08a63f5b586f192098da39fbb514ebdd63839"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/renderer_basis.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/requirements.txt",
+      "sha256": "172e9ac1e2fee27cbad9a1ac0d62b903960e8c86e287f1c8f9851def49c70afd"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/reverse-front.png",
+      "sha256": "6df4bfb61d8d9c308258a6aa699d1a7932b2dbae2b35acf8f15434a71ab82fd1"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/reverse-turn.png",
+      "sha256": "989d75230c4e520e5df1f3a9a7258c6e4d954e7ad51f549cf27d8726b6f2c28c"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/reverse-uv.png",
+      "sha256": "4fd0c24ad08c623c510362c43955092b5038a1f0c1c9d37ad609eb1ea79e5fe2"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/reverse.png",
+      "sha256": "bd70d9380c46cafc48893a38f5f878f2402e7d43ca65717fd2269b570c27e2bd"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/review.json",
+      "sha256": "2dc86114e1290adf5ff5c87224eb19319b4cb1512020763de5fa9933df43e1af"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/study.py",
+      "sha256": "f49b9fa5b0d999fb8d8c1f1b9eb4c43709ab316109af54d1f858a44f04a78ff9"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/what-the-brush-leaves.png",
+      "sha256": "d2a0741a6fb71fabdfe6cccce5859bf046119a80d30195f1f8cc5d672b908d1a"
+    },
+    {
+      "path": "what-the-brush-leaves-v1/where-order-shows.png",
+      "sha256": "00e1fefaf35b5ffb0f56aa2d62450750088cb2f7177a441b2106fa51944fee60"
+    }
+  ],
+  "inputPolicy": "Own earlier vector/palette/geometry only. Prior raster pixel digests are controls, not generation inputs. No supplied photos, outside artwork or game payload. Parents are provenance/preservation only, not runtime dependencies."
+}

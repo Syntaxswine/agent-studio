@@ -1,0 +1,193 @@
+{
+  "title": "One Picture / Two Sizes",
+  "private": true,
+  "publicSelected": false,
+  "middleEyePngsByteIdentical": true,
+  "fixedEyeSeparationChangesBothSideViews": true,
+  "records": [
+    {
+      "scale": 1.0,
+      "authoredSourceWidthM": 0.29999999999999993,
+      "actualProductionWidthM": 0.2998868009727892,
+      "fixedChosenVirtualEyeSeparationM": 0.064,
+      "middleEyeToTargetM": 0.587281874401041,
+      "views": [
+        {
+          "label": "left",
+          "eye": [
+            0.06851616287680296,
+            -0.5557243340223995,
+            0.33
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.15
+          ],
+          "visiblePixels": 86139,
+          "imageSha256": "58e0ce4e26413c3331e5bc0612fd62e59ca4f9c73e259eef5f0f2bcac95799ef",
+          "glazeStats": {
+            "glazeRegionPixels": 33861,
+            "responseAboveHalfPixels": 22846,
+            "meanMaskedResponse": 0.5570974328693813
+          }
+        },
+        {
+          "label": "middle",
+          "eye": [
+            0.1,
+            -0.55,
+            0.33
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.15
+          ],
+          "visiblePixels": 85220,
+          "imageSha256": "effbee883adf74d141ae139dd1245596fdd244d14de348151b1589906ebb88cf",
+          "glazeStats": {
+            "glazeRegionPixels": 33458,
+            "responseAboveHalfPixels": 22174,
+            "meanMaskedResponse": 0.5532309115010896
+          }
+        },
+        {
+          "label": "right",
+          "eye": [
+            0.13148383712319706,
+            -0.5442756659776006,
+            0.33
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.15
+          ],
+          "visiblePixels": 84325,
+          "imageSha256": "e19a1ee09baab7e2b9ed2602dbf62f1d2b1fa53432d27ba1aa8d24254ed5ea0e",
+          "glazeStats": {
+            "glazeRegionPixels": 33075,
+            "responseAboveHalfPixels": 21486,
+            "meanMaskedResponse": 0.5461943043829702
+          }
+        }
+      ],
+      "sameCorrespondingSurfaceProbe": [
+        {
+          "response": 0.6645702086424138,
+          "rgb": [
+            113,
+            137,
+            136
+          ],
+          "firstHitDistanceErrorM": 4.440892098500626e-16
+        },
+        {
+          "response": 0.3391527510925272,
+          "rgb": [
+            96,
+            125,
+            131
+          ],
+          "firstHitDistanceErrorM": 2.220446049250313e-16
+        }
+      ]
+    },
+    {
+      "scale": 0.5,
+      "authoredSourceWidthM": 0.14999999999999997,
+      "actualProductionWidthM": 0.1499434004863946,
+      "fixedChosenVirtualEyeSeparationM": 0.064,
+      "middleEyeToTargetM": 0.2936409372005205,
+      "views": [
+        {
+          "label": "left",
+          "eye": [
+            0.01851616287680296,
+            -0.2807243340223995,
+            0.165
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.075
+          ],
+          "visiblePixels": 87134,
+          "imageSha256": "59ac3819c3952c6f53e8bd2fb91e35a9e74ee349f043e731994a1ff578b81929",
+          "glazeStats": {
+            "glazeRegionPixels": 34268,
+            "responseAboveHalfPixels": 23777,
+            "meanMaskedResponse": 0.5579905718244679
+          }
+        },
+        {
+          "label": "middle",
+          "eye": [
+            0.05,
+            -0.275,
+            0.165
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.075
+          ],
+          "visiblePixels": 85220,
+          "imageSha256": "effbee883adf74d141ae139dd1245596fdd244d14de348151b1589906ebb88cf",
+          "glazeStats": {
+            "glazeRegionPixels": 33458,
+            "responseAboveHalfPixels": 22174,
+            "meanMaskedResponse": 0.5532309115010896
+          }
+        },
+        {
+          "label": "right",
+          "eye": [
+            0.08148383712319704,
+            -0.26927566597760055,
+            0.165
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.075
+          ],
+          "visiblePixels": 83430,
+          "imageSha256": "fc897558768cafe34aed8380fe264193343695d977b15b8d66ee86df650b7269",
+          "glazeStats": {
+            "glazeRegionPixels": 32675,
+            "responseAboveHalfPixels": 20678,
+            "meanMaskedResponse": 0.5366802574044048
+          }
+        }
+      ],
+      "sameCorrespondingSurfaceProbe": [
+        {
+          "response": 0.7512845415761475,
+          "rgb": [
+            121,
+            138,
+            137
+          ],
+          "firstHitDistanceErrorM": 5.551115123125783e-17
+        },
+        {
+          "response": 0.19565783785273655,
+          "rgb": [
+            90,
+            119,
+            128
+          ],
+          "firstHitDistanceErrorM": 1.6653345369377348e-16
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The whole private form and paint scale together; no constant physical brush width is claimed.",
+    "The middle camera, its target and the form scale together. The virtual eye separation deliberately does not scale.",
+    "This is a chosen digital geometry/camera comparison, not a measured human observer, stereoscopic apparatus or perception test.",
+    "No game mesh or authored room component is scaled; the study uses only the separate original private fold."
+  ]
+}

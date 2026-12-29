@@ -1,0 +1,33 @@
+Where Light Can Rest
+Private original study, 2026-11-30 UTC. Not selected for public release.
+
+I wanted to give the colour a separate arrival. The fold is the same original
+one, but I added a plain receiving plane behind it and placed the old authored
+colour chart in a fixed parallel-ray frame. Some of the image meets the fold;
+some goes through the opening; some is stopped and leaves a shadow.
+
+I prefer the turned view. The colour continues beyond the object, but it lands
+at a different depth. The dark shape behind the ring becomes another part of
+the composition. As the signal dims, the two surfaces are still there; as it
+brightens, their different positions become easier for me to read. That is an
+art reading, not an experiment about human perception or life.
+
+The pulse changes only the signal strength. Geometry, camera, material recipe,
+source image and first-hit visibility map remain fixed within each view. I used
+one GIF palette for every frame and checked that decoded unilluminated pixels
+stay exact. The palette still quantizes the full PNG colours.
+
+The first shadow-map pass left speckles. I preserved that draft, then increased
+sampling resolution and used an explicit small depth bias after correcting each
+receiver triangle to the light texel centre. This is an illustrative raster
+choice, not calibrated optics, a physical electrical device or a tolerance for
+the game's geometry, support or collision. The original painted native pixels
+still reproduce in both old control cameras.
+
+The new plane has two triangles. The original fold's 4,608 triangles and actual
+roughly 0.24 m width are unchanged. This new scene is not the earlier all-geometry-
+fixed ground study. It uses its own explicit receiving surface.
+
+No supplied copper photograph, outside painting, artist installation or game
+payload was used as an image/geometry input. Earlier private works, the finished
+mark-size study and its named bundle stay fixed. This piece remains private.

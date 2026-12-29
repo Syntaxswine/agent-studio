@@ -1,0 +1,371 @@
+{
+  "title": "A Colour Kept",
+  "kind": "Private original native geometry / digital paint-history study",
+  "geometry": {
+    "sourceTriangles": 13824,
+    "productionTriangles": 4608,
+    "widthSourceM": 0.3,
+    "productionVerticesSha256": "a107ba2056731673fd207e3546f8575be1e443799d7b398d3f5d16473cc75bc5"
+  },
+  "canvases": [
+    {
+      "canvas": 1,
+      "baseHueDegrees": 34.0,
+      "hueOffsetsDegrees": [
+        0,
+        150,
+        210
+      ],
+      "groundFrom": "My previous Room for a Fold native painted-area study",
+      "groundRgbCode": [
+        164.86689448126504,
+        153.49492100595475,
+        149.1706585661366
+      ],
+      "uncontaminatedPaletteRgbCode": [
+        [
+          178.5,
+          165.35049999999998,
+          148.155
+        ],
+        [
+          137.088,
+          161.4592,
+          163.20000000000002
+        ],
+        [
+          134.80999999999997,
+          132.6,
+          165.75
+        ],
+        [
+          221.85,
+          214.1592,
+          204.102
+        ]
+      ],
+      "paintedPaletteRgbCode": [
+        [
+          177,
+          164,
+          148
+        ],
+        [
+          140,
+          161,
+          162
+        ],
+        [
+          138,
+          135,
+          164
+        ],
+        [
+          215,
+          207,
+          198
+        ]
+      ],
+      "historyShare": 0.12,
+      "paintedAreaFractions": [
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933
+      ],
+      "unroundedResidueRgbCode": [
+        158.02076244380902,
+        160.18386610286242,
+        164.34148850489
+      ],
+      "maximumQuantizationErrorCode": 0.24910375228435555,
+      "nextResidueRgbCode": [
+        157.7772326600814,
+        160.35864056681015,
+        164.59059225717436
+      ],
+      "maxCodeChangeAgainstNoHistoryPalette": 7.0,
+      "imageSha256": "ca2672af2c5b8617540a544398ecf7f42a069e7d6da52ad51f85d706f0a81aa7"
+    },
+    {
+      "canvas": 2,
+      "baseHueDegrees": 176.0,
+      "hueOffsetsDegrees": [
+        0,
+        150,
+        210
+      ],
+      "groundFrom": "previous canvas residue",
+      "groundRgbCode": [
+        157.7772326600814,
+        160.35864056681015,
+        164.59059225717436
+      ],
+      "uncontaminatedPaletteRgbCode": [
+        [
+          148.155,
+          178.5,
+          176.47699999999998
+        ],
+        [
+          163.20000000000002,
+          137.088,
+          151.88479999999998
+        ],
+        [
+          165.75,
+          146.965,
+          132.6
+        ],
+        [
+          204.102,
+          221.85,
+          220.6668
+        ]
+      ],
+      "paintedPaletteRgbCode": [
+        [
+          149,
+          176,
+          175
+        ],
+        [
+          163,
+          140,
+          153
+        ],
+        [
+          165,
+          149,
+          136
+        ],
+        [
+          199,
+          214,
+          214
+        ]
+      ],
+      "historyShare": 0.12,
+      "paintedAreaFractions": [
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933
+      ],
+      "unroundedResidueRgbCode": [
+        165.3742773961634,
+        160.63939725033418,
+        161.45609630818922
+      ],
+      "maximumQuantizationErrorCode": 0.2755522682557512,
+      "nextResidueRgbCode": [
+        165.5905922571742,
+        160.67288302333566,
+        161.18054403993347
+      ],
+      "maxCodeChangeAgainstNoHistoryPalette": 8.0,
+      "imageSha256": "2b6f9270ccf02ceb58341a0b8df7f111007629d335a49eaf8b314d014cc5f8eb"
+    },
+    {
+      "canvas": 3,
+      "baseHueDegrees": 292.0,
+      "hueOffsetsDegrees": [
+        0,
+        150,
+        210
+      ],
+      "groundFrom": "previous canvas residue",
+      "groundRgbCode": [
+        165.5905922571742,
+        160.67288302333566,
+        161.18054403993347
+      ],
+      "uncontaminatedPaletteRgbCode": [
+        [
+          174.454,
+          148.155,
+          178.5
+        ],
+        [
+          153.62560000000002,
+          163.20000000000002,
+          137.088
+        ],
+        [
+          132.6,
+          165.75,
+          144.755
+        ],
+        [
+          219.48360000000002,
+          204.102,
+          221.85
+        ]
+      ],
+      "paintedPaletteRgbCode": [
+        [
+          173,
+          150,
+          176
+        ],
+        [
+          155,
+          163,
+          140
+        ],
+        [
+          137,
+          165,
+          147
+        ],
+        [
+          213,
+          199,
+          215
+        ]
+      ],
+      "historyShare": 0.12,
+      "paintedAreaFractions": [
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933
+      ],
+      "unroundedResidueRgbCode": [
+        161.5868690981564,
+        165.72175543975388,
+        160.16354834415264
+      ],
+      "maximumQuantizationErrorCode": 0.08347277960044153,
+      "nextResidueRgbCode": [
+        161.6095493256236,
+        165.80522821935432,
+        160.2211198913434
+      ],
+      "maxCodeChangeAgainstNoHistoryPalette": 7.0,
+      "imageSha256": "aaa70186236ffffad71f0cffe5f0c554695301059161979d521e19b0fc2e31c5"
+    },
+    {
+      "canvas": 4,
+      "baseHueDegrees": 78.0,
+      "hueOffsetsDegrees": [
+        0,
+        150,
+        210
+      ],
+      "groundFrom": "previous canvas residue",
+      "groundRgbCode": [
+        161.6095493256236,
+        165.80522821935432,
+        160.2211198913434
+      ],
+      "uncontaminatedPaletteRgbCode": [
+        [
+          169.39649999999997,
+          178.5,
+          148.155
+        ],
+        [
+          137.088,
+          142.31040000000002,
+          163.20000000000002
+        ],
+        [
+          159.12000000000003,
+          132.6,
+          165.75
+        ],
+        [
+          216.5256,
+          221.85,
+          204.102
+        ]
+      ],
+      "paintedPaletteRgbCode": [
+        [
+          168,
+          177,
+          150
+        ],
+        [
+          140,
+          145,
+          163
+        ],
+        [
+          159,
+          137,
+          165
+        ],
+        [
+          210,
+          215,
+          199
+        ]
+      ],
+      "historyShare": 0.12,
+      "paintedAreaFractions": [
+        0.21463596218014677,
+        0.3509527719979124,
+        0.29539146593804755,
+        0.1390197998838933
+      ],
+      "unroundedResidueRgbCode": [
+        161.57829233394781,
+        159.1717630351275,
+        165.66754386391483
+      ],
+      "maximumQuantizationErrorCode": 0.22466154820824613,
+      "nextResidueRgbCode": [
+        161.35363078573957,
+        159.23660505413318,
+        165.80522821935432
+      ],
+      "maxCodeChangeAgainstNoHistoryPalette": 7.0,
+      "imageSha256": "59e27a383925766bededd329a84edf230b26fa738457564c119a40d4ba328006"
+    }
+  ],
+  "controls": {
+    "exactHistoryChain": true,
+    "noHistoryPaletteDiffersInEveryCanvas": true,
+    "geometryCameraAndLightFixed": true
+  },
+  "method": "Face-centre paint RGB-code samples weighted by native production triangle area. Next ground uses that mean; next palette mixes12% of it with newly authored low-saturation HSV hues H,H+150,H+210.",
+  "limits": [
+    "RGB-code arithmetic, not physical pigment mixing, solvent chemistry, linear-light colour science or calibrated perception.",
+    "Face-centre area sampling is a chosen digital approximation where paint boundaries cross triangles.",
+    "Native form/camera/light are fixed; foreground pixels intentionally change with paint."
+  ],
+  "inputs": {
+    "nativeCode": {
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    "program": {
+      "path": "study.py",
+      "sha256": "cb84f10dabaa6394a53391d435bc0147a3ba2425e9cede2f7b366bff7b392df1"
+    },
+    "origin": {
+      "path": "origin.json",
+      "sha256": "b4e64c34e6fe242a1588af04efb295c9147706d90ddbd2d07a644d28d0f774fe"
+    },
+    "rasterImages": [],
+    "photographs": [],
+    "externalArtwork": [],
+    "gamePayload": []
+  },
+  "runtimeObserved": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "private": true,
+  "publicSelected": false,
+  "outputs": {
+    "canvas-1.png": "ca2672af2c5b8617540a544398ecf7f42a069e7d6da52ad51f85d706f0a81aa7",
+    "canvas-2.png": "2b6f9270ccf02ceb58341a0b8df7f111007629d335a49eaf8b314d014cc5f8eb",
+    "canvas-3.png": "aaa70186236ffffad71f0cffe5f0c554695301059161979d521e19b0fc2e31c5",
+    "canvas-4.png": "59e27a383925766bededd329a84edf230b26fa738457564c119a40d4ba328006",
+    "a-colour-kept.png": "3663b7f0b9f7967d5f72c040d66e00bdebe67aba3b1144671f041baca20bb471"
+  }
+}

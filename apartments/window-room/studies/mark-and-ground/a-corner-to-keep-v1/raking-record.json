@@ -1,0 +1,52 @@
+{
+  "result": "pass",
+  "views": [
+    {
+      "name": "low",
+      "eye": [
+        0.16,
+        -1,
+        0.05
+      ],
+      "imageSha256": "b1e2122755baf06897a62210ac7ba1e7af297f4a074f8ac0b158fcd22b1d92f3",
+      "visiblePixels": 75763,
+      "chosenResponseStats": {
+        "visiblePixels": 75763,
+        "glazeRegionPixels": 26010,
+        "responseAboveHalfPixels": 8483,
+        "meanMaskedResponse": 0.41576865878926567,
+        "viewDirection": [
+          0.15722585379014045,
+          -0.9826615861883777,
+          -0.09826615861883777
+        ]
+      }
+    },
+    {
+      "name": "high",
+      "eye": [
+        0.4,
+        -0.55,
+        0.85
+      ],
+      "imageSha256": "664ab12111989e8f036adde20279ab79bca35f68ded40be2de07ab99aa02c9ae",
+      "visiblePixels": 81483,
+      "chosenResponseStats": {
+        "visiblePixels": 81483,
+        "glazeRegionPixels": 25044,
+        "responseAboveHalfPixels": 10861,
+        "meanMaskedResponse": 0.3953961218099843,
+        "viewDirection": [
+          0.409852415662848,
+          -0.563547071536416,
+          0.7172417274099839
+        ]
+      }
+    }
+  ],
+  "earlierCheckpointFilesUnchanged": 24,
+  "sameOriginalGeometryAndVectorPaint": true,
+  "private": true,
+  "publicSelected": false,
+  "status": "Additional views of an open sculpt"
+}

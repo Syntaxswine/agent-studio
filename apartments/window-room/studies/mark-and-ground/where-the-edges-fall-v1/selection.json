@@ -1,0 +1,18 @@
+{
+  "title": "An Edge in the Same Budget",
+  "private": true,
+  "publicSelected": false,
+  "selectedPhase": 0.6875,
+  "selectionStatus": "Private candidate beside unchanged earlier selection; not global optimality or a replacement of the saved old piece.",
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "coarseSourceProbePhaseZeroM": 0.00027033225379826287,
+  "denserProbePhaseZeroM": 0.00030351721685787546,
+  "denserProbeCandidateM": 0.0002954144470307854,
+  "denserProbeVertices": 57625,
+  "seamCoordinateMaxErrorM": 2.1254433480578376e-16,
+  "oneIntervalCycleErrorM": 0.0,
+  "sourceObjSha256": "53d1c84ea3df5070188d57b60249712a0f5b9e447f38167f506f969f65f30575",
+  "productionObjSha256": "794c074bdea3c92853049422410b5d206e3bfc029ba1ec247494b99510dc59b5",
+  "limitation": "Only longitudinal correspondence at25 section parameters and finite analytic probes. No all-surface/Hausdorff/manufacturing/body/physical or game claim."
+}

@@ -1,0 +1,38 @@
+How Far a Mark Carries
+Private original study, 2026-11-30 UTC. Not selected for public release.
+
+The previous study asked what happens when the colour around a fold changes.
+Here I have kept that ground fixed and moved the question into the size of the
+marks. I reused my broad, seven-pass half-carry coat. The fine control is a 5x
+periodic rearrangement of that exact chart, so every colour code keeps exactly
+the same number of chart texels. The half-turn UV bake also preserves those
+counts. Neither coat acquires more of a colour in this arithmetic sense.
+
+I prefer the broad coat on this particular shape. In the wider framing, the
+warm shoulder still gives me a direction to follow. The fine control has more
+small changes and a patterned surface of its own. I would not call it merely
+bad painting: it could belong to a different kind of object. Here it distracts
+me from the long fold. The second viewpoint makes the placement of the broad
+fields matter more to me, because a different portion comes into view.
+
+The controlled quantities are deliberately narrow. Matching a chart histogram
+does not give matching visible colour areas on a folded surface. UV sampling,
+geometry and occlusion select differently from each coat. I recorded the
+unshaded texture-sample means separately rather than calling the rendered
+mixtures identical. The native difference cannot be attributed to mark size
+alone: changed arrangement also changes which colours this camera sees. The
+complete flat-chart control removes that fold-dependent visibility selection.
+The simple retained light rule is illustrative, not a
+physical paint or calibrated reflectance model.
+
+"Far" in the filenames means a 2.25x wider orthographic frame with the geometry
+unchanged. It is not a recovered human viewing distance. The unchanged native
+fold is about 0.24m across. Its scale, the apparent size in the picture and the
+size of its marks are separate choices.
+
+No supplied copper photograph, outside painting or game asset entered this
+study. The old private sources and named bundles stay fixed. This new piece has
+a self-contained replay and remains private; publication would be a separate
+choice. A failed attempt to use the game-worktree helper correctly refused the
+outside path before running anything; the study then used its own private
+worktree's existing short foreground helper.

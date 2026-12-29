@@ -1,0 +1,271 @@
+{
+  "title": "At the Edge of a Colour",
+  "private": true,
+  "publicSelected": false,
+  "newGeometry": false,
+  "foldTriangles": 4608,
+  "receiverTriangles": 2,
+  "fixedGeometrySha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+  "chartSize": [
+    512,
+    512
+  ],
+  "broadMasksUnchanged": true,
+  "edgeBandWidthChartPixels": 21,
+  "method": "Original image luminance is weighted near the boundary or inside each fixed colour field. Neutral linear-RGB deltas have equal per-family RMS and zero per-family mean before RGB8 quantization.",
+  "families": [
+    {
+      "family": 0,
+      "maskPixels": 96016,
+      "addedLinearRgbRms": 0.02538,
+      "edgeWeightMean": 0.5245162162515398,
+      "interiorWeightMean": 0.47548378374846023,
+      "sourceImage": {
+        "path": "fragments/image-0.png",
+        "sha256": "87e65750763f84209f217cbb51c136f0490ea2bb1447a53804d63ddd33656e76"
+      },
+      "prequantizedFamilyRgbMean": [
+        0.32393215428229843,
+        0.2639776428955583,
+        0.2787284348116651
+      ]
+    },
+    {
+      "family": 1,
+      "maskPixels": 65262,
+      "addedLinearRgbRms": 0.02538,
+      "edgeWeightMean": 0.4308148572781446,
+      "interiorWeightMean": 0.5691851427218554,
+      "sourceImage": {
+        "path": "fragments/image-1.png",
+        "sha256": "9fa76b3ab99da78ae56aa696a79500080b4db9b8ec553dd644436415c60e1806"
+      },
+      "prequantizedFamilyRgbMean": [
+        0.3074927262466233,
+        0.18824922791492085,
+        0.30202465650911076
+      ]
+    },
+    {
+      "family": 2,
+      "maskPixels": 44187,
+      "addedLinearRgbRms": 0.02538,
+      "edgeWeightMean": 0.5507990328093126,
+      "interiorWeightMean": 0.44920096719068736,
+      "sourceImage": {
+        "path": "fragments/image-2.png",
+        "sha256": "de9b1bc653b8fbbbdd609859210f9181e58ba24b30fac4701ba102e4b73967b2"
+      },
+      "prequantizedFamilyRgbMean": [
+        0.4938020368534423,
+        0.2525307385164884,
+        0.13626816976198414
+      ]
+    },
+    {
+      "family": 3,
+      "maskPixels": 35505,
+      "addedLinearRgbRms": 0.02538,
+      "edgeWeightMean": 0.49834505496326115,
+      "interiorWeightMean": 0.5016549450367389,
+      "sourceImage": {
+        "path": "fragments/image-3.png",
+        "sha256": "12ee854903eccad50a04ccd7a2f930e7c0a0beff89ce0680ed7661d96fee98bf"
+      },
+      "prequantizedFamilyRgbMean": [
+        0.17330050707804898,
+        0.24604508115531953,
+        0.2831488613170224
+      ]
+    },
+    {
+      "family": 4,
+      "maskPixels": 21174,
+      "addedLinearRgbRms": 0.011180864992448013,
+      "edgeWeightMean": 0.3790755217738366,
+      "interiorWeightMean": 0.6209244782261634,
+      "sourceImage": {
+        "path": "fragments/image-4.png",
+        "sha256": "a87c1d20891f9dc8d5ded3b6233247b67137438943bb57c920cf01bdaa23740a"
+      },
+      "prequantizedFamilyRgbMean": [
+        0.6790442369595117,
+        0.5578962186534595,
+        0.33245153634627717
+      ]
+    }
+  ],
+  "maxQuantizedFamilyRgbMeanResidual": 0.0013227614316205782,
+  "views": [
+    {
+      "pose": "front",
+      "camera": {
+        "pose": "front",
+        "eyeNativeM": [
+          0.1476140205,
+          -1.003312717,
+          0.364694068
+        ],
+        "targetNativeM": [
+          0.027614020499999996,
+          -0.003312717000000003,
+          0.114694068
+        ],
+        "orthographicHeightM": 0.3739225860452174,
+        "drawable": [
+          690,
+          840
+        ],
+        "geometrySha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+        "visiblePixels": 113844,
+        "sameFootprintForAllFourCoats": true,
+        "footprintSha256": "07dac41abe28a83aca2e7d8046b75defb5d16d3db864ffb80070a8ad82717147",
+        "differencesOnlyOnExistingFootprint": true,
+        "forwardReverseChangedVisiblePixels": 19113,
+        "images": [
+          {
+            "image": "r0-forward-front.png",
+            "sha256": "a87c1d20891f9dc8d5ded3b6233247b67137438943bb57c920cf01bdaa23740a",
+            "bakedUvTexture": "r0-forward-uv.png",
+            "textureSha256": "f7f2ee0b766bfd505c5e99d62d06b1bd38399c82243a7b81b49a1f37b6290a9b"
+          },
+          {
+            "image": "r0-reverse-front.png",
+            "sha256": "6df4bfb61d8d9c308258a6aa699d1a7932b2dbae2b35acf8f15434a71ab82fd1",
+            "bakedUvTexture": "r0-reverse-uv.png",
+            "textureSha256": "4fd0c24ad08c623c510362c43955092b5038a1f0c1c9d37ad609eb1ea79e5fe2"
+          },
+          {
+            "image": "r50-forward-front.png",
+            "sha256": "b2fb772e66b727b9d94b77d90bb707394c5ed985842b4d555dae672dd7693b38",
+            "bakedUvTexture": "r50-forward-uv.png",
+            "textureSha256": "6dbdda57d31f15de71ece395f921119861e6b4b40f23e6cf8961dc67604022e5"
+          },
+          {
+            "image": "r50-reverse-front.png",
+            "sha256": "0fafdfcc964ba03b671da1bf7b5c2469f71577f2c897714cea034441e5e1c8d2",
+            "bakedUvTexture": "r50-reverse-uv.png",
+            "textureSha256": "40d390739b2d45604cffca8e05adb9687cda2c3ac86c2e84a133cd2074e12b52"
+          }
+        ],
+        "comparison": {
+          "path": "native-front.png",
+          "sha256": "da226b3b398ca6145e4d4d7f70a0dd6dc9ae2946cf494db7bdc66b9df6554dfd"
+        }
+      },
+      "changedEdgeVsInteriorPixels": 434815,
+      "singleFamilyIsolation": true,
+      "onlyIlluminatedPixelsChange": true,
+      "images": [
+        {
+          "path": "front-solid.png",
+          "sha256": "de9b1bc653b8fbbbdd609859210f9181e58ba24b30fac4701ba102e4b73967b2"
+        },
+        {
+          "path": "front-edge.png",
+          "sha256": "00577adc2df8d1fe82af17845b507fc0eeed69f61b2d9d82ff93a7cfffc0ce8d"
+        },
+        {
+          "path": "front-interior.png",
+          "sha256": "87290c6449118169ccbcd3ca152c18a5e8309022de5bc9b4642a24d1adc68f7a"
+        }
+      ]
+    },
+    {
+      "pose": "turn",
+      "camera": {
+        "pose": "turn",
+        "eyeNativeM": [
+          0.6776140205,
+          -0.753312717,
+          0.41469406799999997
+        ],
+        "targetNativeM": [
+          0.027614020499999996,
+          -0.003312717000000003,
+          0.114694068
+        ],
+        "orthographicHeightM": 0.3739225860452174,
+        "drawable": [
+          690,
+          840
+        ],
+        "geometrySha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+        "visiblePixels": 110761,
+        "sameFootprintForAllFourCoats": true,
+        "footprintSha256": "914b2bc89fa83f25649473dedd0071aaf37854c5401e09a119cd8b83e0d7aa33",
+        "differencesOnlyOnExistingFootprint": true,
+        "forwardReverseChangedVisiblePixels": 17659,
+        "images": [
+          {
+            "image": "r0-forward-turn.png",
+            "sha256": "12ee854903eccad50a04ccd7a2f930e7c0a0beff89ce0680ed7661d96fee98bf",
+            "bakedUvTexture": "r0-forward-uv.png",
+            "textureSha256": "f7f2ee0b766bfd505c5e99d62d06b1bd38399c82243a7b81b49a1f37b6290a9b"
+          },
+          {
+            "image": "r0-reverse-turn.png",
+            "sha256": "989d75230c4e520e5df1f3a9a7258c6e4d954e7ad51f549cf27d8726b6f2c28c",
+            "bakedUvTexture": "r0-reverse-uv.png",
+            "textureSha256": "4fd0c24ad08c623c510362c43955092b5038a1f0c1c9d37ad609eb1ea79e5fe2"
+          },
+          {
+            "image": "r50-forward-turn.png",
+            "sha256": "51e40685432c7aae29da006e4ad635e916991a6af7d0d817f2e2814612781e2c",
+            "bakedUvTexture": "r50-forward-uv.png",
+            "textureSha256": "6dbdda57d31f15de71ece395f921119861e6b4b40f23e6cf8961dc67604022e5"
+          },
+          {
+            "image": "r50-reverse-turn.png",
+            "sha256": "fece53e04ff9540f37e85747b664a8c6ee6c2079abbef725016de86a4bf462bb",
+            "bakedUvTexture": "r50-reverse-uv.png",
+            "textureSha256": "40d390739b2d45604cffca8e05adb9687cda2c3ac86c2e84a133cd2074e12b52"
+          }
+        ],
+        "comparison": {
+          "path": "native-turn.png",
+          "sha256": "b33038ea213d631d83cad20d7f5ebdb8985dfc8dfe5ddb842e9aab83362baacf"
+        }
+      },
+      "changedEdgeVsInteriorPixels": 225933,
+      "singleFamilyIsolation": true,
+      "onlyIlluminatedPixelsChange": true,
+      "images": [
+        {
+          "path": "turn-solid.png",
+          "sha256": "9fa76b3ab99da78ae56aa696a79500080b4db9b8ec553dd644436415c60e1806"
+        },
+        {
+          "path": "turn-edge.png",
+          "sha256": "0c723d010d431c911ce9515b38a99612f4d0b9cf5a2602a794c78c7307341098"
+        },
+        {
+          "path": "turn-interior.png",
+          "sha256": "e855c6900f79ef23ec423f5c9f26a7fda3d8f88749d93be88c022903fc51b86e"
+        }
+      ]
+    }
+  ],
+  "negativeCases": [
+    {
+      "case": "zero-edge-band",
+      "result": "refused"
+    },
+    {
+      "case": "foreign-colour-family",
+      "result": "refused"
+    },
+    {
+      "case": "altered-original-fragment",
+      "result": "refused"
+    }
+  ],
+  "earlierPrivateManifestEntries": 1407,
+  "parentAuditPolicy": "Verify every earlier file when original context is present. Portable replay needs only these fixed self-contained inputs; parent audit remains a separate original-context check.",
+  "limits": [
+    "All five images and the fold are original earlier private work. No photographs, outside artwork or game input.",
+    "Family chart means and added-signal RMS are held, not view-weighted brightness, perceived brightness or full output histogram.",
+    "Images remain broad-field collage; this is not a calibrated optical/electrical apparatus or new geometry.",
+    "Private study, not selected for public release."
+  ]
+}

@@ -1,0 +1,1 @@
+Retained unselected first draft. The blue ribbon mostly faced away from both chosen views, making the native width comparison hard to read. It is source work, not the selected view or a failed numerical width result. Use the parent index for the revised shoulder-facing path.

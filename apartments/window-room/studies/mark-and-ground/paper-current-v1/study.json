@@ -1,0 +1,72 @@
+{
+  "title": "Paper current",
+  "status": "Private original study",
+  "sources": [
+    {
+      "id": "umber-paper",
+      "rgb": [
+        155,
+        112,
+        78
+      ],
+      "maskPixels": 300279,
+      "sourceImage": "umber-paper.png",
+      "mask": "umber-paper-mask.png"
+    },
+    {
+      "id": "blue-paper",
+      "rgb": [
+        92,
+        123,
+        128
+      ],
+      "maskPixels": 191262,
+      "sourceImage": "blue-paper.png",
+      "mask": "blue-paper-mask.png"
+    },
+    {
+      "id": "violet-paper",
+      "rgb": [
+        135,
+        109,
+        136
+      ],
+      "maskPixels": 203628,
+      "sourceImage": "violet-paper.png",
+      "mask": "violet-paper-mask.png"
+    }
+  ],
+  "stillStates": [
+    {
+      "phase": 0,
+      "alphas": [
+        0.655,
+        0.8065544456622767,
+        0.5034455543377232
+      ],
+      "path": "phase-0.png"
+    },
+    {
+      "phase": 0.3333333333333333,
+      "alphas": [
+        0.8065544456622767,
+        0.5034455543377232,
+        0.6549999999999999
+      ],
+      "path": "phase-1.png"
+    },
+    {
+      "phase": 0.6666666666666666,
+      "alphas": [
+        0.5034455543377232,
+        0.6549999999999999,
+        0.8065544456622769
+      ],
+      "path": "phase-2.png"
+    }
+  ],
+  "method": "Independent procedural source image per broad asymmetric mask; slow phase only changes digital opacity",
+  "physicalLightModel": false,
+  "gameInputsUsed": false,
+  "publicSelection": false
+}

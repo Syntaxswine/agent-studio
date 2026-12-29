@@ -1,0 +1,54 @@
+{
+  "title": "The Size of a Mark",
+  "geometryPositionsFixed": true,
+  "geometryNormalsAndFacesFixed": true,
+  "cameraLightPaletteAndVectorRecipeFixed": true,
+  "uvRepetitionIntentionallyChanges": true,
+  "oneChartControlByteIdenticalToSelectedCoat": true,
+  "views": [
+    {
+      "repeatsPerChartAxis": 1,
+      "mathematicalWholeChartCopies": 1,
+      "authoredMarksPerWholeChart": 7,
+      "geometryPositionsSha256": "7d9c208849d12c3e8a3e7345c6b87237fc717c459c9bceb81c1bb1d8898ee794",
+      "visibleMaskSha256": "431e4f67e617799f03534204690dc16e9cac09096d09a033604da99ddd73100b",
+      "imageSha256": "bfbbd83dbec5ea08d65c2368e36956674aa15764a72e9cfc20c8dcebc147c83b"
+    },
+    {
+      "repeatsPerChartAxis": 2,
+      "mathematicalWholeChartCopies": 4,
+      "authoredMarksPerWholeChart": 28,
+      "geometryPositionsSha256": "7d9c208849d12c3e8a3e7345c6b87237fc717c459c9bceb81c1bb1d8898ee794",
+      "visibleMaskSha256": "431e4f67e617799f03534204690dc16e9cac09096d09a033604da99ddd73100b",
+      "imageSha256": "7b18a2fe570b745c49137f76111642dd19ba24407e587240b094fec7a0aa2c3b"
+    },
+    {
+      "repeatsPerChartAxis": 4,
+      "mathematicalWholeChartCopies": 16,
+      "authoredMarksPerWholeChart": 112,
+      "geometryPositionsSha256": "7d9c208849d12c3e8a3e7345c6b87237fc717c459c9bceb81c1bb1d8898ee794",
+      "visibleMaskSha256": "431e4f67e617799f03534204690dc16e9cac09096d09a033604da99ddd73100b",
+      "imageSha256": "93ca893806a5c6c0c4077964229c69ac9bd7b6ab8412b2a1ddd50b0d0e29b23e"
+    }
+  ],
+  "inputs": {
+    "mark_scale.py": "9d5f950d94fdb14efcd08e3af7a3bb6eac1ada0db4d95596dffa543a34415452",
+    "study.py": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec",
+    "native_form.py": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348",
+    "original_fold.py": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d",
+    "origin.json": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149",
+    "strokes.json": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+  },
+  "outputs": {
+    "the-size-of-a-mark.png": "43a534dea06301dd8864480d922b606ed4c91e7a9412d24dca66e37f65970f33",
+    "mark-repeat-1.png": "bfbbd83dbec5ea08d65c2368e36956674aa15764a72e9cfc20c8dcebc147c83b",
+    "mark-repeat-2.png": "7b18a2fe570b745c49137f76111642dd19ba24407e587240b094fec7a0aa2c3b",
+    "mark-repeat-4.png": "93ca893806a5c6c0c4077964229c69ac9bd7b6ab8412b2a1ddd50b0d0e29b23e"
+  },
+  "limits": [
+    "Chart-copy counts describe the authored periodic pattern, not a measured physical brush count or equal paint quantity.",
+    "RGB-code/illustrative rendering, not physical pigment, perception, body-touch or manufacturing evidence."
+  ],
+  "private": true,
+  "publicSelected": false
+}

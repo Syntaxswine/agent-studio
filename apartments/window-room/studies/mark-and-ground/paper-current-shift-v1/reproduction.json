@@ -1,0 +1,54 @@
+{
+  "result": "pass",
+  "files": 14,
+  "hashes": {
+    "contact.png": "dae8f47a117fee4042ef8fcb87c67308dd306eee809476e12a7cb0d362d91c85",
+    "index.html": "86d0a77245069d0969c986dd6dc0b9f5a0bb6041a27087096d79b891897d47ef",
+    "phase-0.png": "3dc15647601501d3466e063927278d9aa4d936a6d21aaae9899b90df7f0e7046",
+    "phase-1.png": "f4f6db152e5c0dcb0e27aa1ca3081ce1f47671bc89192b618aa43b01bcafff52",
+    "phase-2.png": "74bd48c791664d6f89ba3838a9a0147130fcd96690dbc8fd0dd38e6fceff107a",
+    "requirements.txt": "050ca6e9a899db8c7f868683cb92af35383daed88b2c8cfe74c92ca2169325f3",
+    "study.json": "444afd38800cae4846546edcdd3b6cf7d757036bdb7db4ac37d35f3664b6a1b9",
+    "study.py": "62b3e64a750101d8f45264261545a46c2836353411df6455d0408a2b5d7d2ef5",
+    "sheets/blue-paper-mask.png": "c8e2958572dca5bbe53f60ecb618d8fdbded08ffc517507c5b07dc79b832f068",
+    "sheets/blue-paper.png": "f7dc31b30342f20cc6009446c3c837d5953504f89be63549617930ad61ebd4df",
+    "sheets/umber-paper-mask.png": "6829f5117e92b19d27fb942a5ae3b1ce4966cd1e8fa948cf42601c33da54d339",
+    "sheets/umber-paper.png": "7a261d48ebfcd53abc17a8be0cc1bcc8e85bf4e6901af8e43a8c677fee78e137",
+    "sheets/violet-paper-mask.png": "4bb4083b5e4c74fb8670c86d1be74bfab8118417e339c7cc38c01ffc961fea60",
+    "sheets/violet-paper.png": "9d0d14d33ea0a98908fb5ebe87e689fbea6f856a522ec7a2f1aba20b5789d79a"
+  },
+  "privateInputOrigins": [
+    {
+      "path": "paper-current-v1/sheets/blue-paper-mask.png",
+      "copy": "sheets/blue-paper-mask.png",
+      "sha256": "c8e2958572dca5bbe53f60ecb618d8fdbded08ffc517507c5b07dc79b832f068"
+    },
+    {
+      "path": "paper-current-v1/sheets/blue-paper.png",
+      "copy": "sheets/blue-paper.png",
+      "sha256": "f7dc31b30342f20cc6009446c3c837d5953504f89be63549617930ad61ebd4df"
+    },
+    {
+      "path": "paper-current-v1/sheets/umber-paper-mask.png",
+      "copy": "sheets/umber-paper-mask.png",
+      "sha256": "6829f5117e92b19d27fb942a5ae3b1ce4966cd1e8fa948cf42601c33da54d339"
+    },
+    {
+      "path": "paper-current-v1/sheets/umber-paper.png",
+      "copy": "sheets/umber-paper.png",
+      "sha256": "7a261d48ebfcd53abc17a8be0cc1bcc8e85bf4e6901af8e43a8c677fee78e137"
+    },
+    {
+      "path": "paper-current-v1/sheets/violet-paper-mask.png",
+      "copy": "sheets/violet-paper-mask.png",
+      "sha256": "4bb4083b5e4c74fb8670c86d1be74bfab8118417e339c7cc38c01ffc961fea60"
+    },
+    {
+      "path": "paper-current-v1/sheets/violet-paper.png",
+      "copy": "sheets/violet-paper.png",
+      "sha256": "9d0d14d33ea0a98908fb5ebe87e689fbea6f856a522ec7a2f1aba20b5789d79a"
+    }
+  ],
+  "helpersRetained": [],
+  "publicSelection": false
+}

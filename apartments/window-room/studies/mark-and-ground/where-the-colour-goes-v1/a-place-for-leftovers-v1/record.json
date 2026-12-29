@@ -1,0 +1,105 @@
+{
+  "title": "A Place for Leftovers",
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608,
+  "productionFraction": 0.3333333333333333,
+  "sourceBounds": {
+    "min": [
+      -0.1394584688135366,
+      -0.0999341710216275,
+      0.0
+    ],
+    "max": [
+      0.16054153118646336,
+      0.05275710877011911,
+      0.270583062216484
+    ]
+  },
+  "productionBounds": {
+    "min": [
+      -0.1393452697863258,
+      -0.0999341710216275,
+      4.0632937058710615e-05
+    ],
+    "max": [
+      0.16054153118646336,
+      0.05275710877011911,
+      0.270583062216484
+    ]
+  },
+  "rememberedResidueRgbCode": [
+    156.05129546425863,
+    140.848548569072,
+    145.26173192496276
+  ],
+  "groundRgbCode": [
+    156,
+    141,
+    145
+  ],
+  "newPaletteRgbCode": [
+    [
+      191,
+      133,
+      86
+    ],
+    [
+      108,
+      135,
+      145
+    ],
+    [
+      151,
+      115,
+      151
+    ],
+    [
+      218,
+      199,
+      157
+    ]
+  ],
+  "foregroundPixelHashes": [
+    "e13ef26e6e6f3a1e7989d4b1cb0f28d9b565e3097c8119b334e795a18dd542b9",
+    "08c99fd9304944c10c66476e188d67ceef5dcad5c7321e667b8d27ea54cf9c7f",
+    "81dcd6d17a7eb63a0dc62e0926368c50ed05b68b5057980377591a8171508866"
+  ],
+  "sameGeometryCameraLightAndGround": true,
+  "broadBreakOpacityRange": [
+    0.03000122534100642,
+    0.82
+  ],
+  "inputs": {
+    "program": {
+      "path": "study.py",
+      "sha256": "4cb396c15b15179301bfd6b157981b158edf3551f41fd175eb6aa7130830aacd"
+    },
+    "nativeFunctions": {
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    "origin": {
+      "path": "origin.json",
+      "sha256": "6ccee9e6cf98c9c73a5e02dfe4a560e2cf39b3956b3ae98d4524a6b2a6785e18"
+    },
+    "rasterInputs": [],
+    "photographs": [],
+    "externalArtwork": [],
+    "gamePayload": []
+  },
+  "limits": [
+    "Chosen RGB-code opacity and illustrative shading, not physical pigment, solvent or calibrated perception.",
+    "The new fold inherits a numerical residue from one earlier original piece; it is not a simulation of accumulated brush-washing waste.",
+    "Source and simplified bounds are recorded separately. No exact-source-silhouette or manufacturing guarantee."
+  ],
+  "private": true,
+  "publicSelected": false,
+  "outputs": {
+    "stage-1.png": "8f3334be3db82645515e59732bd608cf3ac125004095d4d2c3c3f8a43a04a0e7",
+    "stage-2.png": "e467c4c2e3fe2e8dcfc84720da43b77bcba7a630710a3519dc895f003efcecca",
+    "stage-3.png": "0eb9d7269e8b297c20278be374f386ffc945d35a04c4efc0164368918e992b25",
+    "a-place-for-leftovers.png": "4b9d303cd40194ceef238eb4c9d004759d406f0ba0d98a9f0a2c56225db8cd23",
+    "source.obj": "afcf49a46d29125468da41e3cc28cc2ac97f75b9c031bfccf603a22274c3d2b2",
+    "production.obj": "6b252212949cb55ad385800a2649ee2aa17a726677957f2a78259eec3d666213"
+  }
+}

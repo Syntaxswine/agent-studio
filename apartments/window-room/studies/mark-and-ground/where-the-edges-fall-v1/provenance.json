@@ -1,0 +1,1115 @@
+{
+  "title": "Where the Edges Fall",
+  "private": true,
+  "publicSelected": false,
+  "copiedOwnInputs": [
+    {
+      "copied": "corner_basis.py",
+      "sha256": "fd1b8f367cffa2caaaba356156cda92322f6cadc52a1f12ad1ca3da05d6e90e1"
+    },
+    {
+      "copied": "glaze_study.py",
+      "sha256": "e33138fdf8eb7ebc4b84de7eade0f9b870142f7432e2af469dc971c876347b75"
+    },
+    {
+      "copied": "glaze-source-original.py",
+      "sha256": "9c8e269dc85dc0f0fb1ec59c1ab31de50cce14e60877c5c14a290c32aa5c6581"
+    },
+    {
+      "copied": "glaze-origin.json",
+      "sha256": "5d6ba82fd3aa8bcfafdc7793bd2670666ead05e12c51854f138d97b18ee2113d"
+    },
+    {
+      "copied": "width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "copied": "prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "copied": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "copied": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "copied": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "copied": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "copied": "chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "copied": "undercolour-vector-source.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    },
+    {
+      "copied": "glaze.json",
+      "sha256": "c3f9e9586710e1a0fd1aee2158bd98296cd7632081a2d190e14bb0d96f19266a"
+    },
+    {
+      "copied": "fold_basis.py",
+      "sha256": "46b201f5372c978d8ce897b50ec8d691007fb6438d15f36b6f08670752423c93"
+    }
+  ],
+  "olderPrivateFiles": [
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "a-corner-to-keep.png",
+      "sha256": "8e628670e3b5f222c0f8e572d9d4c44a68a5cc01a85eca533226d9ba216dc9e1"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "checks.json",
+      "sha256": "16441f9d5aeefb0a0de51d5d06dded1dfb845ee82a02e97bbcb684966533c553"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "front.png",
+      "sha256": "115f44b77dfb7650e3c2a5f5ef35c1308769aaad5c65cf4f5ac5a25dd2d10acd"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "glaze-origin.json",
+      "sha256": "5d6ba82fd3aa8bcfafdc7793bd2670666ead05e12c51854f138d97b18ee2113d"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "glaze-source-original.py",
+      "sha256": "9c8e269dc85dc0f0fb1ec59c1ab31de50cce14e60877c5c14a290c32aa5c6581"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "glaze.json",
+      "sha256": "c3f9e9586710e1a0fd1aee2158bd98296cd7632081a2d190e14bb0d96f19266a"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "glaze_study.py",
+      "sha256": "e33138fdf8eb7ebc4b84de7eade0f9b870142f7432e2af469dc971c876347b75"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "high.png",
+      "sha256": "664ab12111989e8f036adde20279ab79bca35f68ded40be2de07ab99aa02c9ae"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "index.html",
+      "sha256": "1c2e51497ae1739240d212331c14f8d394d445f398885906a28993e294abd5ca"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "low.png",
+      "sha256": "b1e2122755baf06897a62210ac7ba1e7af297f4a074f8ac0b158fcd22b1d92f3"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "origin-current.json",
+      "sha256": "cb4a5416c7cc53facb17ec3c0cdc7a5f01b578fa8756846471d8eb529890b01c"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "other-side.png",
+      "sha256": "addb563cce996f3cdb9dde73da86321a172d39925003a16ae8c95f00aa1324fb"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "production.obj",
+      "sha256": "273fdcbfc1608a3d7d56edadcdf0662a979618ec58cdfb5b57a3c311368e5524"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "raking-record.json",
+      "sha256": "785c2d50681dff38d891579d9ac4b8ad7886d5e0f30a533242387a52ed4e6e0c"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "raking-views.png",
+      "sha256": "f009def6c27ca88626999cae83f539931d48cbd703cc8d5dc30cff9412e97fc2"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "raking.html",
+      "sha256": "60cc6abc8548e39ada69b889dd7961aa39f0ed2332a8ae5d236f97d73cbcd906"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "raking.py",
+      "sha256": "78f9a0a4b2ad2aa5937472aa8ae347d0454eb2b85d8120755fac440e000578e7"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "record.json",
+      "sha256": "68d7d5b266ea2e5b0700eba2de260cb6f10e84c14b1dca5237005636a6be817f"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "reflection.md",
+      "sha256": "9b1c852749c38d1f1dc04a177682e72e477f97f486c780d7757c05376b0aef38"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "sculpt.py",
+      "sha256": "fd1b8f367cffa2caaaba356156cda92322f6cadc52a1f12ad1ca3da05d6e90e1"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "shoulder.png",
+      "sha256": "3f084837f1c57dced84c591997058a85ea86bf7453ff0d6e0f0262c54227da54"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "source.obj",
+      "sha256": "2dc26cfb7b3dee57382ddf61fb7c930d28b83a73e9f7648323c5c1045bbb0403"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "undercolour-vector-source.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    },
+    {
+      "folder": "a-corner-to-keep-v1",
+      "path": "width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "a-colour-you-find.png",
+      "sha256": "1a44c9af1a85ab7bc24904e4192c4e1d5831bffe1c2334c7d44e23fc014038c9"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "a-size-cue-returns.png",
+      "sha256": "3d9ed51a478bab1a7864fa61ef9050672f11b0f9cb7a3441aefd421981463cc4"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "artist-review.json",
+      "sha256": "f268acbea636242043d4928f61925da14239b12ebaefb33dbf71ca7369ddfe02"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "bundle.py",
+      "sha256": "8d62fccfd3a7322d8d1d37d2f3a05d7031a4db432524eb6aa2da9872164eb1eb"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "check.py",
+      "sha256": "a0b3a5f9470368c0c7e98919917297a7554c117ab4b9f86642924cd5ad341654"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "checks.json",
+      "sha256": "098611a729030c55ae9340e0c9f8f9bb5a87594a805e8f2ec635185187fa46f9"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "glaze-regions.png",
+      "sha256": "7b8ea4f6f514f5ab4583409f7991cca7213a786037d4b1b9689de65e57ee3ee0"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "glaze-regions.svg",
+      "sha256": "8b3b6df98f5ea5e7e8bf1c5d0e859d5351174a2dc72d8d75f194ea05c000067f"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "glaze.json",
+      "sha256": "c3f9e9586710e1a0fd1aee2158bd98296cd7632081a2d190e14bb0d96f19266a"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "half-scale-left.png",
+      "sha256": "59ac3819c3952c6f53e8bd2fb91e35a9e74ee349f043e731994a1ff578b81929"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "half-scale-middle.png",
+      "sha256": "effbee883adf74d141ae139dd1245596fdd244d14de348151b1589906ebb88cf"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "half-scale-right.png",
+      "sha256": "fc897558768cafe34aed8380fe264193343695d977b15b8d66ee86df650b7269"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "index.html",
+      "sha256": "4c4a2729abcbedb63b776c3554bf6106fed41eda7845c73116a2428ed4e67d55"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "near-left-glaze.png",
+      "sha256": "58e0ce4e26413c3331e5bc0612fd62e59ca4f9c73e259eef5f0f2bcac95799ef"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "near-left-undercoat.png",
+      "sha256": "fc1ee20ea29111ae87e01f37329815b3565106729cfac96e95528138a420f7f3"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "near-middle-glaze.png",
+      "sha256": "effbee883adf74d141ae139dd1245596fdd244d14de348151b1589906ebb88cf"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "near-middle-undercoat.png",
+      "sha256": "ccf2462ebf34d8adb9bc83511ad45cb511fd0e65b43fe51a3f3f5573c0461fe6"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "near-right-glaze.png",
+      "sha256": "e19a1ee09baab7e2b9ed2602dbf62f1d2b1fa53432d27ba1aa8d24254ed5ea0e"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "near-right-undercoat.png",
+      "sha256": "5914a6337d159004a79f842a22b92d3b60b368d99b6f45eec5e9e932a16919ce"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "near-view.json",
+      "sha256": "250703142db5025ef267f3b6e5c366a90dc71fcde736c2f0b89fb331ef855d6e"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "near_view.py",
+      "sha256": "487c4452905bb8c6048c9ca550b8938d289bc02326832529c59ef33946bf3556"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "nearer-to-the-fold.png",
+      "sha256": "31174599a897bc1b5e627d01c82ba8b0e815d0834a597b3658ea13a758bd6d3d"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "one-picture-two-sizes.png",
+      "sha256": "0da40b6585d2427bac945945f8b739158254ac0c36ecc141f0a63db81e428fbe"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "one-pose-two-coats.png",
+      "sha256": "dbb02871f660edcdc76eecbc0af5841435d10b8ea95a21120a052e3a1ad3f77f"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "provenance.json",
+      "sha256": "5d6ba82fd3aa8bcfafdc7793bd2670666ead05e12c51854f138d97b18ee2113d"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "record.json",
+      "sha256": "cc81f8c3db44c9231471e0e6248fe3057cee6bb07580da6a5764750cb3feaf35"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "reflection.md",
+      "sha256": "43ca0f54f05be874c10293f1b363ec30394072553eab53bdaa905aec6537d080"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "relative-size.json",
+      "sha256": "b994dea2e56ff29922828c96f48525e420cd9f996791749b7d806562101927ce"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "relative_size.py",
+      "sha256": "39b7733cba8cb96c858f6f80e239cd0b55dad56643268bc438cb636af56b298b"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "requirements.txt",
+      "sha256": "b0fa5036eb366429c9332081d50eb9203864d72d1cb67c2d002d0b20e277ab79"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "study.py",
+      "sha256": "9c8e269dc85dc0f0fb1ec59c1ab31de50cce14e60877c5c14a290c32aa5c6581"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "turn.json",
+      "sha256": "54b55e198bbfad98af4bf83dd103bcf073731010c4a0b649c6b115d5e49293a5"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "turn.py",
+      "sha256": "d1c27f906378a6caebe9249300d19bc4fd2a3e5b632284a5f248dd9ce8220b6f"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "turning-colour.gif",
+      "sha256": "f1802671c273ab3ff1a229d6423a4f2646f22c7901dc5fb2fe909f87568014f3"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "turning-keyframes.png",
+      "sha256": "588c0678efb78ea5cfd6c40b4f78f656f220e752d54a9e90356ec4f51f2c129b"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "two-places-to-look-from.png",
+      "sha256": "99e46e5e528b489d8d41da02a667c9d9d0f5798ed487e9e2a2636d2093993e17"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "undercoat-regenerated.png",
+      "sha256": "90fb3a87362435c9803178e5f1be22c82da2e4189a64bfbc05e6c53662df62f5"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "undercolour-vector-source.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+000-glaze.png",
+      "sha256": "04d47e868663cb42117c1643f24ea76729fa154242902c3a41c89a36491d3a19"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+000-undercoat.png",
+      "sha256": "1c57fe1722886537b51b03e2d256ab9528bb5ff8f97349095edc265c1cdc0ec9"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+024-glaze.png",
+      "sha256": "ee287fd8960ead4cbe51ba54adac7a1c2edb0124b6a6bb10ea404943bff32676"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+024-undercoat.png",
+      "sha256": "8e07c15dec0373093e0010ad7f44c283499406e4794eb4a33986195a1db892db"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+048-glaze.png",
+      "sha256": "050a4aa48c9b5fa5b8483c98aa7758e6172c4ac407fdb1bf575a7559a2eb8f84"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+048-undercoat.png",
+      "sha256": "5c98c05ae65acf616716d3a18f286c0132e979dac312279fec6de375483752a8"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+072-glaze.png",
+      "sha256": "6c7575c9ae462e0a17f35a123435e482798a236f8aa6612ddf19ed24795be427"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+072-undercoat.png",
+      "sha256": "11368ef695926f176273113532850ac8701b195aa4779db8d47895535d5fa068"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+096-glaze.png",
+      "sha256": "8a0e5a07d1e1e84f892dde153207df130666c5cd001a2bd09eb8c2246e3b7513"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw-+096-undercoat.png",
+      "sha256": "97d7e70360aace4b21965a9d48514747a9a44bb011880d6ac90081a7f5a15305"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw--024-glaze.png",
+      "sha256": "2d7e425e9d63debeebdfeeee543e33a84669f8661300f2640f7904c5a91c0ce8"
+    },
+    {
+      "folder": "a-colour-you-find-v1",
+      "path": "yaw--024-undercoat.png",
+      "sha256": "20ad9cf1961730ed881c1836ea4f49d8fc557579faee494d239ac57c8c9dd968"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "a-small-turn.gif",
+      "sha256": "b82bb2448413b8017a34b7190da4a5cb9f564ffb86c5bed1c3391c8820df4ff1"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "a-small-turn.png",
+      "sha256": "5565629ce82317fcec70608db6f30979bb1f9432cc6500b0b5c59b8a3107c097"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "artist-review.json",
+      "sha256": "6822bda2d6b75e1be2247977c632fc7de6bc75d77c960fcd7f0bd9f8cdd7e13e"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "at-the-small-turn.png",
+      "sha256": "765a63b0a11ad008b60e375707f84107b18e286c9501439bda9ec5c85d76f622"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "bundle.py",
+      "sha256": "2257f84893471165d8178557086c56e68fdd83b44257aa3dcf3675a8336f7571"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "check.py",
+      "sha256": "08743f930e579d83bf677c2708b77e8517016a9806557544ff26e53addafcd36"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "checks.json",
+      "sha256": "cccd9cf841adc2300e4a27e636cb89c22bc7126d1f9d306f5023fd998316c705"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "corner-base.png",
+      "sha256": "addb563cce996f3cdb9dde73da86321a172d39925003a16ae8c95f00aa1324fb"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "corner-deep.png",
+      "sha256": "e2ad4ea8dfd81ac3e1ac142ec13355908063e2885e29a58f33e5009ff8a2f621"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "corner-small.png",
+      "sha256": "29b8f60ee8852fdd9db179190a06bb69af48de059cb04e4ca2080ac38fcb9166"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "corner_basis.py",
+      "sha256": "fd1b8f367cffa2caaaba356156cda92322f6cadc52a1f12ad1ca3da05d6e90e1"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "detail-broad-neutral.png",
+      "sha256": "470eebae8be3e40c0d0105629547e0a539cf37463e2b779b16b4cfbe7ca2a3c8"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "detail-broad-painted.png",
+      "sha256": "a5e84deda01d404fa1b21f0dbdd40c63ede576be5329b65074c3ed81a102f4c5"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "detail-middle-neutral.png",
+      "sha256": "83172acd4a7a78098658695cc6a6efbc5706b1a284e7fcf782c1f018e9227308"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "detail-middle-painted.png",
+      "sha256": "be880777974a0e8aae36c525a64d64c33a0ad39d1f40b33d0ba0c59138029c0d"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "detail-narrow-neutral.png",
+      "sha256": "59ffe718e99f4553e647f644d58eca2a3545bd8697ecff455d21d2663ecfb800"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "detail-narrow-painted.png",
+      "sha256": "e4e11acf5aa867722afc7911cc69d6040720ab91be50d819071a03cdcb9fa524"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "detail-record.json",
+      "sha256": "29ff7d85c122e69410ad7c594874213cf53eecfb8c0c90583964337d4b098a07"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "detail.py",
+      "sha256": "06af6e94bb618b536fe04d63d61699a88d1a4d32cfb62ea669c2cc2fe7d2c214"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "front-base.png",
+      "sha256": "115f44b77dfb7650e3c2a5f5ef35c1308769aaad5c65cf4f5ac5a25dd2d10acd"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "front-deep.png",
+      "sha256": "f8be137dcdc526a371e9e578c5f9ef5dfd13dffb5679e48cd5daea1d77cc825d"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "front-small.png",
+      "sha256": "956ec1225ec36b5c19fc23e6b7065dcb8f5d77a292adf0742f49582cf6514301"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "glaze-origin.json",
+      "sha256": "5d6ba82fd3aa8bcfafdc7793bd2670666ead05e12c51854f138d97b18ee2113d"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "glaze-source-original.py",
+      "sha256": "9c8e269dc85dc0f0fb1ec59c1ab31de50cce14e60877c5c14a290c32aa5c6581"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "glaze.json",
+      "sha256": "c3f9e9586710e1a0fd1aee2158bd98296cd7632081a2d190e14bb0d96f19266a"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "glaze_study.py",
+      "sha256": "e33138fdf8eb7ebc4b84de7eade0f9b870142f7432e2af469dc971c876347b75"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "high-base.png",
+      "sha256": "664ab12111989e8f036adde20279ab79bca35f68ded40be2de07ab99aa02c9ae"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "high-deep.png",
+      "sha256": "5658451fb341eb1444eb4e9a6646dba9813f611049bb544f1e558a1964274548"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "high-small.png",
+      "sha256": "454b35104b5af8474a17dc879783e2b53feaa4f083184248fa72de143a4bf64d"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "index.html",
+      "sha256": "2280ff6644ef265d51bc332d0f09d263a047ae10a36dbff799866f26c93a841f"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "materials.mtl",
+      "sha256": "37a43148368a2d8e7b6c14600fc777fc4c71d04eb9fc61af53d4317c629492b9"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "production-base.obj",
+      "sha256": "acf2bfb1c8b80f4391025986f001611c7be287337d15c0e601b2156e5679036c"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "production-deep.obj",
+      "sha256": "04c0643079cf302bcbbaf38955bff8beb27e12c66eb076ce834b86d6487483f4"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "production-small.obj",
+      "sha256": "f3c41d9de09980efc567294ce15c92bf176ed6e6e013d48214af8e1f71fc63e1"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "production-spread-broad.obj",
+      "sha256": "9a34c762b630b95a75ae5c2ff6e7b6f4308c3c6acba4c39e210087798f3fee45"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "production-spread-narrow.obj",
+      "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "provenance.json",
+      "sha256": "2ecb758d11807b7f74f7b914afba864b407e188932e9f557efa83b40148e4b49"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "record.json",
+      "sha256": "9bc6d400f9c65183b3c6824ff2ea47a1839da1c6f497cda98a9a004a484b2601"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "reflection.md",
+      "sha256": "e53c77bf1a31981a8558ff1a211a2bbc50dad28eb3eebec050eaf7add1647c16"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "requirements.txt",
+      "sha256": "172e9ac1e2fee27cbad9a1ac0d62b903960e8c86e287f1c8f9851def49c70afd"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "selected-corner.png",
+      "sha256": "6db055612c1331bc38b8fa668703c75f0c4750d7f6ebd51f1ac3ce10cdf826b9"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "selected-front.png",
+      "sha256": "4d4339db9f82a7c9acd95df90c2b33f12ceaa14b715a262cd64e9a366ea7e603"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "selected-high.png",
+      "sha256": "235b6ffb290dad9079ce91c9f290d0a1c06fa5d84609a1cbca21a1af7abd50c9"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "selected-turn-keyframes.png",
+      "sha256": "d624e9b9e1e070c964dd49b8e5c4695c2e6188fd7dafded3dbcbe9a9f4d881cd"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "selection.json",
+      "sha256": "37d2d39158898e2ed07de9f2c54fcc7ce53fd37ce1f182f8a8126b9307cdd1eb"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "selection.py",
+      "sha256": "f8a9e7fcaeba9ff8f86ddaf609f86d3c07b5a8d75718abdd32507ee55881838d"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "source-base.obj",
+      "sha256": "06fe701c1a62bd93b7f57eda47caba600713896942b9f203f4e5f535a066c03f"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "source-deep.obj",
+      "sha256": "e845b2507b1694dee3137fcc5c32d39e8911224705e8fb9d81e4c53c54a9bbbd"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "source-small.obj",
+      "sha256": "b43b6f567678e31e94a575cbc4d3354a491f451ad93197ca543a34ab81f48e57"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "source-spread-broad.obj",
+      "sha256": "102bfddf00e0b3e97063a79d4159b254617ffa6527ef2c615712b51cd41727cd"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "source-spread-narrow.obj",
+      "sha256": "53d1c84ea3df5070188d57b60249712a0f5b9e447f38167f506f969f65f30575"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "spread-broad-neutral.png",
+      "sha256": "abb8f352334225dbb95bd62b1fa1bcd7d43babbef264f36f168891cbe05206d6"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "spread-broad-painted.png",
+      "sha256": "e70994b35d643f6f7fdad82f97388dcf39f60e180694d101ee91c761b458db9b"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "spread-middle-neutral.png",
+      "sha256": "169f82bddc572ca7b59eac082fc5801d0504ec7e1737d6d56ae9724668eab731"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "spread-middle-painted.png",
+      "sha256": "29b8f60ee8852fdd9db179190a06bb69af48de059cb04e4ca2080ac38fcb9166"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "spread-narrow-neutral.png",
+      "sha256": "dfdc88f9c308d6908de55b7319d42533b9cca2e242a321a295bb973c0a83ddc7"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "spread-narrow-painted.png",
+      "sha256": "6db055612c1331bc38b8fa668703c75f0c4750d7f6ebd51f1ac3ce10cdf826b9"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "spread-record.json",
+      "sha256": "45d621ae5b910b0f6588dc5fa1cb914b63b2b5ea8d08f0ec95f2db94b1a223b3"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "spread.py",
+      "sha256": "fa2711faefa1adca9395b22f41fb54150f6422e25e3a6b9f7bd437ad3f98f17b"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "study.py",
+      "sha256": "46b201f5372c978d8ce897b50ec8d691007fb6438d15f36b6f08670752423c93"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "the-fold-i-kept.png",
+      "sha256": "f8c027b1da65164dbe47d418fe700e3e2ee3fa58f8d5a6ade350e57446870619"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "the-inner-turn.png",
+      "sha256": "aa9bd9fa2aa4311b14703321fa1da55e218c093593e7bf9c50090540fe251bfe"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "the-spread-of-a-fold.png",
+      "sha256": "454d73b83b479b761d605dedbfe1d761e6c566c26431e9efecc0c63f446ce678"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "turn-record.json",
+      "sha256": "f4e48d6805e143615ea8527baad8afa04cf18c9964a2af71b3094c2265353d63"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "turn.py",
+      "sha256": "c81b061567c93268bc215bf8b8405f097face4c4519e5992f9273704b02a8aec"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "undercoat-regenerated.png",
+      "sha256": "90fb3a87362435c9803178e5f1be22c82da2e4189a64bfbc05e6c53662df62f5"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "undercolour-vector-source.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    },
+    {
+      "folder": "a-small-turn-v1",
+      "path": "width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "a-room-for-blue.png",
+      "sha256": "424f9d793ed09bd5f4057103228d0ee1ae5180187d663f9ba90c53caf1f14f4a"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "artist-review.json",
+      "sha256": "04f9f6629028894aa00f7e5fa5e38a7c4fd2b501935ad0256d9419b901c37f50"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "bundle.py",
+      "sha256": "6d328f13928e5e31de4f87dc3551b253006a08df2bb78256dbd40523f3d0079b"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "check.py",
+      "sha256": "ffd1ac51a3f4ce97c4f7d5556e3a53fe90d8eb3cb1d08447cfb62bdbd40231e7"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "checks.json",
+      "sha256": "6f821c3fa4986ebf5504b3a9c29c86a379845992cc4104e8e90edb9a0670d6fe"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "chosen-vector-source.json",
+      "sha256": "050a1a26d0742459e5d79e5f532387d778b585336d45fd60de0e6d8bf5cc5c8a"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "composed-ground.svg",
+      "sha256": "247188b1f6898a68d00cd6b12e5fa05301047a913ec82f86a5ab75d932b4f59a"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "corner-cool.png",
+      "sha256": "0ef6ce8dfde76fe3bbefa46a110e80a369f49c5bab6b5e9e206a9b11ccbc2572"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "corner-kept.png",
+      "sha256": "92ee76f0bb4f8577d8819d4f1e1f3627d193cbed8aae506d5316cc091dc15b1d"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "corner-remembered.png",
+      "sha256": "60847e43317854fa28e8da8e97afb163caf368d766efbe1950487f9a035381d3"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "corner-silhouette.png",
+      "sha256": "61216258bb24e7d2ec99c11ab16d3b8e045b34d868d690351379edd81701b810"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "corner-warm.png",
+      "sha256": "a06d3e89fb5b6c201aa10051d384f8345982da42f8d3da9a1197e5f3bbc37a3b"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "corner_basis.py",
+      "sha256": "fd1b8f367cffa2caaaba356156cda92322f6cadc52a1f12ad1ca3da05d6e90e1"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "draft-comparison-identities.json",
+      "sha256": "c1a9b236d6c1eb16282ac35799a01e959816667f25c0ab88deaf937d1fb05f9c"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "fold_basis.py",
+      "sha256": "46b201f5372c978d8ce897b50ec8d691007fb6438d15f36b6f08670752423c93"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "front-cool.png",
+      "sha256": "7e6bd01d885c22a64860fa5507668757d22dc16364b74b08bb61b8be15cdd233"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "front-kept.png",
+      "sha256": "0c3289138af689cc4aca1111594e59e1ba35fb11ae3f36b1d3ecb7bd66529548"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "front-remembered.png",
+      "sha256": "62bebda24677b604711e2b8f4f8955ca9d682eb83774d6e67662d16745542cd4"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "front-silhouette.png",
+      "sha256": "5d8e56aca5cba0df4bf4241ded07435e15114416f0c4815f1739fc38eaf7d61c"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "front-warm.png",
+      "sha256": "f639958a8fae6f739e75a8aa8a4b152f2ac01ed862a11b3c1273c4eb6492284b"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "glaze-origin.json",
+      "sha256": "5d6ba82fd3aa8bcfafdc7793bd2670666ead05e12c51854f138d97b18ee2113d"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "glaze-source-original.py",
+      "sha256": "9c8e269dc85dc0f0fb1ec59c1ab31de50cce14e60877c5c14a290c32aa5c6581"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "glaze.json",
+      "sha256": "c3f9e9586710e1a0fd1aee2158bd98296cd7632081a2d190e14bb0d96f19266a"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "glaze_study.py",
+      "sha256": "e33138fdf8eb7ebc4b84de7eade0f9b870142f7432e2af469dc971c876347b75"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "grounds.json",
+      "sha256": "9476a96dddfeff64f1759af6ae1d69b7f1620ee7953c0c19f58073420f863b1e"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "high-cool.png",
+      "sha256": "7712b794f52497cb482501e676eca4bfaaf9fa4b4cd8646b466138c9fa03e750"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "high-kept.png",
+      "sha256": "048470043fb6fb14abaa5a6fd533e852fd158a124b3ee9d64ec4c7479a04d6cb"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "high-remembered.png",
+      "sha256": "1259f6be124aa9ae54ce3097e622d31250fcb9291f79368adb7538b571e83940"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "high-silhouette.png",
+      "sha256": "dfc08b5a97e6e3332b84339d161594f3924d2730825873c7917fd143514d548b"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "high-warm.png",
+      "sha256": "ccf71bcf2cc6d9972e6c34506d1693e25ff452cd7760c258b64a01b7dc190693"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "index.html",
+      "sha256": "90fb8a7e4aba5239e14cb63900e834bd94e377a8641f02bd8a9546d4d6f8eb73"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "materials.mtl",
+      "sha256": "37a43148368a2d8e7b6c14600fc777fc4c71d04eb9fc61af53d4317c629492b9"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "native_form.py",
+      "sha256": "f8673cac24153f2de81f8d8b33e990667be8bd9f8f49e7866a55b02480a83348"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "one-blue-three-rooms.png",
+      "sha256": "266bbd9b364e1f0c0b9586cf29681c920a164bdd863ad50251ed347777521a94"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "origin.json",
+      "sha256": "875df486351c9ab5b0a114e75f24edb1a58aa8a8548bdb341b093770f3d75149"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "original_fold.py",
+      "sha256": "eb3ae422a1e61e34e3dde17c9486b433d4c7e329dded776a398ad935a308a68d"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "prior_study.py",
+      "sha256": "e55407d83c2b77079b700eaf05dd556a2c94a3088f4cfbb5ad6c7e19d47fffec"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "production.obj",
+      "sha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "provenance.json",
+      "sha256": "e6ab90b4a812e83b7faa4c5d066765c0e93f51d8421a8dd33733e323307cff38"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "record.json",
+      "sha256": "a126d210bb6c0ceb5ec2c4561f3bbaa06641af72a81e4e53158bef08084f35fb"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "reflection.md",
+      "sha256": "2034656f9cb8a42123e353079002932a1fc665b8f0dc68dee2fe6fe2a04a4e05"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "requirements.txt",
+      "sha256": "172e9ac1e2fee27cbad9a1ac0d62b903960e8c86e287f1c8f9851def49c70afd"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "source.obj",
+      "sha256": "53d1c84ea3df5070188d57b60249712a0f5b9e447f38167f506f969f65f30575"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "study.py",
+      "sha256": "de7d07a2e69e54643d6d0f5d4db425c9ab08be4e744ca830bf638cbd7ddec69f"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "undercoat-regenerated.png",
+      "sha256": "90fb3a87362435c9803178e5f1be22c82da2e4189a64bfbc05e6c53662df62f5"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "undercolour-vector-source.json",
+      "sha256": "9f04046416949a2d413b16f3067f13ceebe72ed8e31cb83b526912a000131661"
+    },
+    {
+      "folder": "a-room-for-blue-v1",
+      "path": "width_study.py",
+      "sha256": "689d8dae11c1f0a24d997d15a45e0516170ba7f86c711bdd865b21efffbc4c6c"
+    }
+  ],
+  "earlierSelectedSourceObjSha256": "53d1c84ea3df5070188d57b60249712a0f5b9e447f38167f506f969f65f30575",
+  "earlierSelectedProductionObjSha256": "5853ba8f8636f7b5c4482a70a95447c5c2f603fb9c9021461cc5fe856686d8e5",
+  "phaseMeaning": "Fraction of one production longitudinal sampling interval; not a world rotation or a changed analytic sculpt.",
+  "sourceTriangles": 13824,
+  "productionTriangles": 4608
+}

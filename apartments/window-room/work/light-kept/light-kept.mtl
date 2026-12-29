@@ -1,0 +1,5 @@
+newmtl glaze
+Kd 1 1 1
+Ns 24
+illum 2
+map_Kd -clamp on light-kept-skin.png

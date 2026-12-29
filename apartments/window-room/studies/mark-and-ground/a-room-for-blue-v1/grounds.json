@@ -1,0 +1,184 @@
+{
+  "title": "A Room for Blue",
+  "grounds": [
+    {
+      "id": "remembered",
+      "label": "The coat remembered",
+      "rgb": [
+        150,
+        138,
+        142
+      ]
+    },
+    {
+      "id": "warm",
+      "label": "A warm room",
+      "rgb": [
+        164,
+        137,
+        113
+      ]
+    },
+    {
+      "id": "cool",
+      "label": "A cool room",
+      "rgb": [
+        119,
+        146,
+        158
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "id": "front",
+      "eye": [
+        0.16,
+        -1,
+        0.35
+      ]
+    },
+    {
+      "id": "corner",
+      "eye": [
+        -0.75,
+        -0.65,
+        0.35
+      ]
+    },
+    {
+      "id": "high",
+      "eye": [
+        0.4,
+        -0.55,
+        0.85
+      ]
+    }
+  ],
+  "preferredGround": "kept",
+  "preferredPose": "corner",
+  "mixingPolicy": "Remembered plum-grey is the rounded arithmetic RGB mean of the original 512-square vector coat. Warm/cool grounds are chosen surrounding fields with similar weighted RGB code brightness, not physical paint mixtures or calibrated light.",
+  "selectedComposedGround": {
+    "id": "kept",
+    "label": "The room I kept",
+    "baseRgb": [
+      164,
+      137,
+      113
+    ],
+    "coordinates": "Normalized picture plane, not object UVs, geometry, light or source skin.",
+    "polygons": [
+      {
+        "rgb": [
+          123,
+          148,
+          151
+        ],
+        "points": [
+          [
+            0.58,
+            -0.05
+          ],
+          [
+            1.03,
+            0.02
+          ],
+          [
+            1.08,
+            0.77
+          ],
+          [
+            0.88,
+            0.72
+          ],
+          [
+            0.8,
+            0.54
+          ],
+          [
+            0.71,
+            0.52
+          ],
+          [
+            0.64,
+            0.32
+          ]
+        ]
+      },
+      {
+        "rgb": [
+          147,
+          127,
+          143
+        ],
+        "points": [
+          [
+            -0.05,
+            0.73
+          ],
+          [
+            0.14,
+            0.69
+          ],
+          [
+            0.25,
+            0.78
+          ],
+          [
+            0.52,
+            0.86
+          ],
+          [
+            0.61,
+            1.04
+          ],
+          [
+            -0.05,
+            1.04
+          ]
+        ]
+      },
+      {
+        "rgb": [
+          173,
+          151,
+          128
+        ],
+        "points": [
+          [
+            -0.03,
+            0.1
+          ],
+          [
+            0.21,
+            0.12
+          ],
+          [
+            0.4,
+            0.19
+          ],
+          [
+            0.63,
+            0.25
+          ],
+          [
+            0.61,
+            0.32
+          ],
+          [
+            0.36,
+            0.27
+          ],
+          [
+            0.18,
+            0.24
+          ],
+          [
+            -0.03,
+            0.29
+          ]
+        ]
+      }
+    ]
+  }
+}

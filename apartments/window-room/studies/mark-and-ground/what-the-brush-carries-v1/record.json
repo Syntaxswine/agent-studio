@@ -1,0 +1,3203 @@
+{
+  "title": "What the Brush Carries",
+  "private": true,
+  "publicSelected": false,
+  "rule": "Before each pass, brush=(1-carry)*selected stock+carry*previous brush; initial brush is inherited ground. Actual masks and nominal stock choices stay fixed. Deposited-colour collection includes all passes, even covered layers.",
+  "units": "Quantized actual alpha-coverage in the private chart; no physical mass, pigment/solvent or native surface-area claim.",
+  "primaryCarry": 0.5,
+  "basis": [
+    "ochre",
+    "blue",
+    "violet",
+    "cream",
+    "inherited ground carried in brush"
+  ],
+  "nominalAlphaUnitsBySelectedStock": [
+    12472824,
+    13955526,
+    13546820,
+    6339432
+  ],
+  "zeroCarryReproducesPreviousPixels": true,
+  "fullCarryRetainsGround": true,
+  "rows": [
+    {
+      "carry": 0,
+      "orders": {
+        "forward": {
+          "trace": [
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.14995978981060856,
+                0.24228112246555486,
+                0.2831487404299921
+              ],
+              "deliveredRgbCode": [
+                108,
+                135,
+                145
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.5209955732043543,
+                0.23455058216100522,
+                0.09305896284668745
+              ],
+              "deliveredRgbCode": [
+                191,
+                133,
+                86
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.30946892281750854,
+                0.1714411007328226,
+                0.30946892281750854
+              ],
+              "deliveredRgbCode": [
+                151,
+                115,
+                151
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.7011018919329731,
+                0.5711248294648731,
+                0.33716361504833037
+              ],
+              "deliveredRgbCode": [
+                218,
+                199,
+                157
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.5209955732043543,
+                0.23455058216100522,
+                0.09305896284668745
+              ],
+              "deliveredRgbCode": [
+                191,
+                133,
+                86
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.14995978981060856,
+                0.24228112246555486,
+                0.2831487404299921
+              ],
+              "deliveredRgbCode": [
+                108,
+                135,
+                145
+              ]
+            },
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.30946892281750854,
+                0.1714411007328226,
+                0.30946892281750854
+              ],
+              "deliveredRgbCode": [
+                151,
+                115,
+                151
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            12472824.0,
+            13955526.0,
+            13546820.0,
+            6339432.0,
+            0.0
+          ],
+          "collectionBasisWeights": [
+            0.26930651374268527,
+            0.3013202186213324,
+            0.2924956582807297,
+            0.1368776093552526,
+            0.0
+          ],
+          "collectionLinearRgb": [
+            0.37197688532434375,
+            0.26449017928303836,
+            0.2470482911117972
+          ],
+          "collectionRgbCode": [
+            164,
+            141,
+            136
+          ],
+          "visibleBasisMass": [
+            37834.85883167108,
+            41318.079018175515,
+            52679.839630911185,
+            21720.58020761246,
+            108590.64231162977
+          ],
+          "visibleReconstructionMaximumError": 5.551115123125783e-17,
+          "brushEndWeights": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "image": "r0-forward.png",
+          "imageSha256": "6a368fa820f68142fb7f753508fc60fbcbe0599d22bc4811d560e46bf6a2b282",
+          "decodedPixelSha256": "6c0625ed2f72751d073a9415c15d6c8d32681e942acb4fe41b072db143a32e0d"
+        },
+        "reverse": {
+          "trace": [
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.30946892281750854,
+                0.1714411007328226,
+                0.30946892281750854
+              ],
+              "deliveredRgbCode": [
+                151,
+                115,
+                151
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.14995978981060856,
+                0.24228112246555486,
+                0.2831487404299921
+              ],
+              "deliveredRgbCode": [
+                108,
+                135,
+                145
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.5209955732043543,
+                0.23455058216100522,
+                0.09305896284668745
+              ],
+              "deliveredRgbCode": [
+                191,
+                133,
+                86
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.7011018919329731,
+                0.5711248294648731,
+                0.33716361504833037
+              ],
+              "deliveredRgbCode": [
+                218,
+                199,
+                157
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.30946892281750854,
+                0.1714411007328226,
+                0.30946892281750854
+              ],
+              "deliveredRgbCode": [
+                151,
+                115,
+                151
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.5209955732043543,
+                0.23455058216100522,
+                0.09305896284668745
+              ],
+              "deliveredRgbCode": [
+                191,
+                133,
+                86
+              ]
+            },
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "deliveredLinearRgb": [
+                0.14995978981060856,
+                0.24228112246555486,
+                0.2831487404299921
+              ],
+              "deliveredRgbCode": [
+                108,
+                135,
+                145
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            12472824.0,
+            13955526.0,
+            13546820.0,
+            6339432.0,
+            0.0
+          ],
+          "collectionBasisWeights": [
+            0.26930651374268527,
+            0.3013202186213324,
+            0.2924956582807297,
+            0.1368776093552526,
+            0.0
+          ],
+          "collectionLinearRgb": [
+            0.37197688532434375,
+            0.26449017928303836,
+            0.2470482911117972
+          ],
+          "collectionRgbCode": [
+            164,
+            141,
+            136
+          ],
+          "visibleBasisMass": [
+            45773.09785467129,
+            42153.47520202638,
+            42038.25099076524,
+            23588.533640907346,
+            108590.64231162977
+          ],
+          "visibleReconstructionMaximumError": 5.551115123125783e-17,
+          "brushEndWeights": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "image": "r0-reverse.png",
+          "imageSha256": "bd70d9380c46cafc48893a38f5f878f2402e7d43ca65717fd2269b570c27e2bd",
+          "decodedPixelSha256": "e81eaa3476908d98ce9b9238ad50332a5181c80f299079c26522e2a95b5400d9"
+        }
+      },
+      "changedChartPixels": 33466,
+      "maximumRgbCodeDifference": 90,
+      "meanMaximumRgbCodeDifference": 5.252937316894531,
+      "collectionLinearRgbOrderDistance": 0.0
+    },
+    {
+      "carry": 0.2,
+      "orders": {
+        "forward": {
+          "trace": [
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.0,
+                0.8,
+                0.0,
+                0.0,
+                0.2
+              ],
+              "deliveredLinearRgb": [
+                0.18650629257500484,
+                0.24697120080726898,
+                0.28337268850709807
+              ],
+              "deliveredRgbCode": [
+                120,
+                136,
+                145
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.8,
+                0.16000000000000003,
+                0.0,
+                0.0,
+                0.04000000000000001
+              ],
+              "deliveredLinearRgb": [
+                0.4540977170784844,
+                0.237034705890258,
+                0.1311217079787696
+              ],
+              "deliveredRgbCode": [
+                180,
+                134,
+                101
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.16000000000000003,
+                0.03200000000000001,
+                0.8,
+                0.0,
+                0.008000000000000002
+              ],
+              "deliveredLinearRgb": [
+                0.3383946816697037,
+                0.18455982176430968,
+                0.2737994798497608
+              ],
+              "deliveredRgbCode": [
+                157,
+                119,
+                143
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.03200000000000001,
+                0.006400000000000002,
+                0.16000000000000003,
+                0.8,
+                0.0016000000000000005
+              ],
+              "deliveredLinearRgb": [
+                0.6285604498803192,
+                0.4938118279247604,
+                0.32449078800861647
+              ],
+              "deliveredRgbCode": [
+                208,
+                186,
+                154
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.8064,
+                0.0012800000000000005,
+                0.03200000000000001,
+                0.16000000000000003,
+                0.00032000000000000013
+              ],
+              "deliveredLinearRgb": [
+                0.5425085485395473,
+                0.28640283131375627,
+                0.13934532787907325
+              ],
+              "deliveredRgbCode": [
+                194,
+                146,
+                104
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.16128,
+                0.8002560000000001,
+                0.006400000000000002,
+                0.03200000000000001,
+                6.400000000000002e-05
+              ],
+              "deliveredLinearRgb": [
+                0.22846954155639632,
+                0.25110546423519514,
+                0.25438805791980834
+              ],
+              "deliveredRgbCode": [
+                131,
+                137,
+                138
+              ]
+            },
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.032256,
+                0.16005120000000003,
+                0.80128,
+                0.006400000000000002,
+                1.2800000000000006e-05
+              ],
+              "deliveredLinearRgb": [
+                0.2932690465652861,
+                0.18737397343329712,
+                0.2984527498379685
+              ],
+              "deliveredRgbCode": [
+                147,
+                120,
+                149
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            12954310.241280004,
+            13443520.416256003,
+            11988946.406400003,
+            5757452.032000001,
+            2170372.9040640006
+          ],
+          "collectionBasisWeights": [
+            0.27970250594574914,
+            0.29026526917484907,
+            0.25885888874528173,
+            0.1243118106034896,
+            0.04686152553063072
+          ],
+          "collectionLinearRgb": [
+            0.37210638211266256,
+            0.26375937941803423,
+            0.24356052605566772
+          ],
+          "collectionRgbCode": [
+            164,
+            140,
+            135
+          ],
+          "visibleBasisMass": [
+            41096.63118422776,
+            40184.202617522074,
+            46130.52817922953,
+            19933.28237250289,
+            114799.35564651778
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.032256,
+            0.16005120000000003,
+            0.80128,
+            0.006400000000000002,
+            1.2800000000000006e-05
+          ],
+          "image": "r20-forward.png",
+          "imageSha256": "5149136964e5473bd265f0a6c28f516f235de2af2ec3d75b9fb43d8c8b83b4d2",
+          "decodedPixelSha256": "8e07f0d14a9a2145252cb893cb295883e7e039046073dba70c0021fa698e3853"
+        },
+        "reverse": {
+          "trace": [
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.8,
+                0.0,
+                0.2
+              ],
+              "deliveredLinearRgb": [
+                0.3141135989805248,
+                0.19029918342108315,
+                0.3044288344171112
+              ],
+              "deliveredRgbCode": [
+                152,
+                121,
+                150
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.0,
+                0.8,
+                0.16000000000000003,
+                0.0,
+                0.04000000000000001
+              ],
+              "deliveredLinearRgb": [
+                0.18279055164459182,
+                0.23188473465666054,
+                0.28740475922741593
+              ],
+              "deliveredRgbCode": [
+                118,
+                132,
+                146
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.8,
+                0.16000000000000003,
+                0.03200000000000001,
+                0.0,
+                0.008000000000000002
+              ],
+              "deliveredLinearRgb": [
+                0.4533545688924018,
+                0.23401741266013631,
+                0.13192812212283317
+              ],
+              "deliveredRgbCode": [
+                179,
+                133,
+                102
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.16000000000000003,
+                0.03200000000000001,
+                0.006400000000000002,
+                0.8,
+                0.0016000000000000005
+              ],
+              "deliveredLinearRgb": [
+                0.6515524273248589,
+                0.5037033461039258,
+                0.2961165164632309
+              ],
+              "deliveredRgbCode": [
+                211,
+                188,
+                148
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.03200000000000001,
+                0.006400000000000002,
+                0.80128,
+                0.16000000000000003,
+                0.00032000000000000013
+              ],
+              "deliveredLinearRgb": [
+                0.37788562371897866,
+                0.23789354980704325,
+                0.30679844154665303
+              ],
+              "deliveredRgbCode": [
+                165,
+                134,
+                150
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.8064,
+                0.0012800000000000005,
+                0.160256,
+                0.03200000000000001,
+                6.400000000000002e-05
+              ],
+              "deliveredLinearRgb": [
+                0.49237358330727915,
+                0.23521917569021283,
+                0.13580685858668057
+              ],
+              "deliveredRgbCode": [
+                186,
+                133,
+                103
+              ]
+            },
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.16128,
+                0.8002560000000001,
+                0.0320512,
+                0.006400000000000002,
+                1.2800000000000006e-05
+              ],
+              "deliveredLinearRgb": [
+                0.21844254850994269,
+                0.24086873311048645,
+                0.2536803640613298
+              ],
+              "deliveredRgbCode": [
+                129,
+                135,
+                138
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            12777396.48,
+            11948612.096,
+            13643159.2192,
+            7219150.400000001,
+            726283.8048
+          ],
+          "collectionBasisWeights": [
+            0.27588267907386965,
+            0.2579880119880983,
+            0.2945757629354129,
+            0.15587201634594638,
+            0.015681529656672858
+          ],
+          "collectionLinearRgb": [
+            0.3880828164019152,
+            0.27090591653306423,
+            0.24689651779465321
+          ],
+          "collectionRgbCode": [
+            167,
+            142,
+            136
+          ],
+          "visibleBasisMass": [
+            47202.61421668589,
+            36217.075553977884,
+            42505.31315830973,
+            26346.02868435218,
+            109872.96838667433
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.16128,
+            0.8002560000000001,
+            0.0320512,
+            0.006400000000000002,
+            1.2800000000000006e-05
+          ],
+          "image": "r20-reverse.png",
+          "imageSha256": "63ad74116f488989ffd2e1e1d5e60421088fe0138359fee3af524024f54e1907",
+          "decodedPixelSha256": "810724d3ad20e62db95d0d973a7a35a1dc09280bb933b5a03f9f7d93a919b97c"
+        }
+      },
+      "changedChartPixels": 175612,
+      "maximumRgbCodeDifference": 65,
+      "meanMaximumRgbCodeDifference": 8.295654296875,
+      "collectionLinearRgbOrderDistance": 0.01781707849839274
+    },
+    {
+      "carry": 0.4,
+      "orders": {
+        "forward": {
+          "trace": [
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.0,
+                0.6,
+                0.0,
+                0.0,
+                0.4
+              ],
+              "deliveredLinearRgb": [
+                0.22305279533940106,
+                0.25166127914898306,
+                0.28359663658420403
+              ],
+              "deliveredRgbCode": [
+                130,
+                137,
+                145
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.6,
+                0.24,
+                0.0,
+                0.0,
+                0.16000000000000003
+              ],
+              "deliveredLinearRgb": [
+                0.401818462058373,
+                0.2413948609561964,
+                0.16927403234169408
+              ],
+              "deliveredRgbCode": [
+                170,
+                135,
+                114
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.24,
+                0.096,
+                0.6,
+                0.0,
+                0.06400000000000002
+              ],
+              "deliveredLinearRgb": [
+                0.34640873851385434,
+                0.1994226048221721,
+                0.25339096662718275
+              ],
+              "deliveredRgbCode": [
+                159,
+                123,
+                138
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.096,
+                0.038400000000000004,
+                0.24,
+                0.6,
+                0.025600000000000008
+              ],
+              "deliveredLinearRgb": [
+                0.5592246305653257,
+                0.42244393960779264,
+                0.3036545556798713
+              ],
+              "deliveredRgbCode": [
+                197,
+                174,
+                150
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.6384,
+                0.015360000000000002,
+                0.096,
+                0.24,
+                0.010240000000000004
+              ],
+              "deliveredLinearRgb": [
+                0.5362871961487428,
+                0.30970792513972023,
+                0.177297199979961
+              ],
+              "deliveredRgbCode": [
+                193,
+                151,
+                117
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.25536,
+                0.606144,
+                0.038400000000000004,
+                0.096,
+                0.0040960000000000015
+              ],
+              "deliveredLinearRgb": [
+                0.30449075234586226,
+                0.269251843535221,
+                0.24080812424997966
+              ],
+              "deliveredRgbCode": [
+                150,
+                142,
+                135
+              ]
+            },
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.102144,
+                0.24245760000000002,
+                0.61536,
+                0.038400000000000004,
+                0.0016384000000000008
+              ],
+              "deliveredLinearRgb": [
+                0.3074776546288501,
+                0.21056539785378198,
+                0.28200460339049704
+              ],
+              "deliveredRgbCode": [
+                151,
+                127,
+                145
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            12540669.096959999,
+            12591320.582784,
+            10193347.1424,
+            5163137.855999999,
+            5826127.321856
+          ],
+          "collectionBasisWeights": [
+            0.27077138862080685,
+            0.271865028285982,
+            0.220089274272507,
+            0.11147969826017287,
+            0.12579461056053123
+          ],
+          "collectionLinearRgb": [
+            0.369959834087529,
+            0.26420611448340936,
+            0.24363307646126892
+          ],
+          "collectionRgbCode": [
+            164,
+            140,
+            135
+          ],
+          "visibleBasisMass": [
+            41062.54061164486,
+            38484.45468338332,
+            38793.74544077509,
+            17964.604155570934,
+            125838.6551086258
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.102144,
+            0.24245760000000002,
+            0.61536,
+            0.038400000000000004,
+            0.0016384000000000008
+          ],
+          "image": "r40-forward.png",
+          "imageSha256": "a4f2d4d2d3a57cc855243af832dbc2773540569508db3f84e2ae95474167bb6e",
+          "decodedPixelSha256": "19ecdc3859cfe62f6529eb447e979acc64ce23191a63ab2f4b118af08c6a957f"
+        },
+        "reverse": {
+          "trace": [
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.6,
+                0.0,
+                0.4
+              ],
+              "deliveredLinearRgb": [
+                0.31875827514354105,
+                0.2091572661093437,
+                0.2993887460167139
+              ],
+              "deliveredRgbCode": [
+                153,
+                126,
+                149
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.0,
+                0.6,
+                0.24,
+                0.0,
+                0.16000000000000003
+              ],
+              "deliveredLinearRgb": [
+                0.21747918394378157,
+                0.2290315799230704,
+                0.2896447426646808
+              ],
+              "deliveredRgbCode": [
+                128,
+                132,
+                147
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.6,
+                0.24,
+                0.096,
+                0.0,
+                0.06400000000000002
+              ],
+              "deliveredLinearRgb": [
+                0.3995890175001252,
+                0.23234298126583133,
+                0.1716932747738848
+              ],
+              "deliveredRgbCode": [
+                170,
+                132,
+                115
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.24,
+                0.096,
+                0.038400000000000004,
+                0.6,
+                0.025600000000000008
+              ],
+              "deliveredLinearRgb": [
+                0.5804967421598339,
+                0.4356120901852563,
+                0.2709754789385522
+              ],
+              "deliveredRgbCode": [
+                200,
+                176,
+                142
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.096,
+                0.038400000000000004,
+                0.61536,
+                0.24,
+                0.010240000000000004
+              ],
+              "deliveredLinearRgb": [
+                0.4178800505544387,
+                0.2771094965137961,
+                0.29407154526592594
+              ],
+              "deliveredRgbCode": [
+                173,
+                144,
+                148
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.6384,
+                0.015360000000000002,
+                0.24614400000000003,
+                0.096,
+                0.0040960000000000015
+              ],
+              "deliveredLinearRgb": [
+                0.47974936414438807,
+                0.25157414790212157,
+                0.17346399581438288
+              ],
+              "deliveredRgbCode": [
+                184,
+                137,
+                116
+              ]
+            },
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.25536,
+                0.606144,
+                0.09845760000000002,
+                0.038400000000000004,
+                0.0016384000000000008
+              ],
+              "deliveredLinearRgb": [
+                0.2818756195441204,
+                0.2459983326401815,
+                0.23927484258374843
+              ],
+              "deliveredRgbCode": [
+                145,
+                136,
+                134
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            12604291.0656,
+            10351507.86624,
+            13299258.506496,
+            7719089.663999999,
+            2340454.8976640003
+          ],
+          "collectionBasisWeights": [
+            0.2721450799814711,
+            0.22350419563661586,
+            0.287150443536058,
+            0.1666664363001543,
+            0.050533844545700736
+          ],
+          "collectionLinearRgb": [
+            0.397829537551906,
+            0.2758277974898603,
+            0.2480336461988609
+          ],
+          "collectionRgbCode": [
+            169,
+            143,
+            136
+          ],
+          "visibleBasisMass": [
+            46671.28708724336,
+            31946.77972081905,
+            42043.087423963225,
+            28087.582700807383,
+            113395.26306716696
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.25536,
+            0.606144,
+            0.09845760000000002,
+            0.038400000000000004,
+            0.0016384000000000008
+          ],
+          "image": "r40-reverse.png",
+          "imageSha256": "9733f84903a9bf32e935091ea6a077ae82d4772a8825878760f1dd1bc27c8014",
+          "decodedPixelSha256": "d892fe1a733004cf909eb7cf58ab973c3fdfe03a8abee90aa5f9bdf4c894652b"
+        }
+      },
+      "changedChartPixels": 175612,
+      "maximumRgbCodeDifference": 44,
+      "meanMaximumRgbCodeDifference": 9.599849700927734,
+      "collectionLinearRgbOrderDistance": 0.030514732525620234
+    },
+    {
+      "carry": 0.5,
+      "orders": {
+        "forward": {
+          "trace": [
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.0,
+                0.5,
+                0.0,
+                0.0,
+                0.5
+              ],
+              "deliveredLinearRgb": [
+                0.24132604672159919,
+                0.2540063183198401,
+                0.283708610622757
+              ],
+              "deliveredRgbCode": [
+                135,
+                138,
+                145
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.5,
+                0.25,
+                0.0,
+                0.0,
+                0.25
+              ],
+              "deliveredLinearRgb": [
+                0.38116080996297674,
+                0.24427845024042266,
+                0.18838378673472223
+              ],
+              "deliveredRgbCode": [
+                166,
+                136,
+                120
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.25,
+                0.125,
+                0.5,
+                0.0,
+                0.125
+              ],
+              "deliveredLinearRgb": [
+                0.34531486639024267,
+                0.20785977548662263,
+                0.2489263547761154
+              ],
+              "deliveredRgbCode": [
+                159,
+                126,
+                137
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.125,
+                0.0625,
+                0.25,
+                0.5,
+                0.0625
+              ],
+              "deliveredLinearRgb": [
+                0.5232083791616078,
+                0.38949230247574784,
+                0.29304498491222286
+              ],
+              "deliveredRgbCode": [
+                191,
+                168,
+                147
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.5625,
+                0.03125,
+                0.125,
+                0.25,
+                0.03125
+              ],
+              "deliveredLinearRgb": [
+                0.5221019761829812,
+                0.31202144231837653,
+                0.19305197387945516
+              ],
+              "deliveredRgbCode": [
+                191,
+                152,
+                122
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.28125,
+                0.515625,
+                0.0625,
+                0.125,
+                0.015625
+              ],
+              "deliveredLinearRgb": [
+                0.33603088299679484,
+                0.2771512823919657,
+                0.23810035715472364
+              ],
+              "deliveredRgbCode": [
+                157,
+                144,
+                134
+              ]
+            },
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.140625,
+                0.2578125,
+                0.53125,
+                0.0625,
+                0.0078125
+              ],
+              "deliveredLinearRgb": [
+                0.3227499029071517,
+                0.22429619156239414,
+                0.2737846399861161
+              ],
+              "deliveredRgbCode": [
+                154,
+                130,
+                143
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            11895924.75,
+            11904466.375,
+            9161197.5,
+            4775575.0,
+            8577438.375
+          ],
+          "collectionBasisWeights": [
+            0.2568504151239387,
+            0.257034841301238,
+            0.19780365380231488,
+            0.10311164932390005,
+            0.18519944044860842
+          ],
+          "collectionLinearRgb": [
+            0.36748310459800915,
+            0.2645337312662421,
+            0.2453072684946656
+          ],
+          "collectionRgbCode": [
+            163,
+            141,
+            136
+          ],
+          "visibleBasisMass": [
+            39438.8272589728,
+            36893.08986291095,
+            34659.02101499423,
+            16638.20239907728,
+            134514.85946404474
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.140625,
+            0.2578125,
+            0.53125,
+            0.0625,
+            0.0078125
+          ],
+          "image": "r50-forward.png",
+          "imageSha256": "763846e3868907deca1983ce3b1c4b01640f6cef8eb3c0b26e269a22eed7df97",
+          "decodedPixelSha256": "3548361fcf8d79673c04e8d1f4e9973b8ee510b3363fd0b1d999a4e02572d412"
+        },
+        "reverse": {
+          "trace": [
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.5,
+                0.0,
+                0.5
+              ],
+              "deliveredLinearRgb": [
+                0.3210806132250492,
+                0.218586307453474,
+                0.29686870181651526
+              ],
+              "deliveredRgbCode": [
+                154,
+                129,
+                148
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.0,
+                0.5,
+                0.25,
+                0.0,
+                0.25
+              ],
+              "deliveredLinearRgb": [
+                0.23552020151782888,
+                0.23043371495951442,
+                0.2900087211232537
+              ],
+              "deliveredRgbCode": [
+                133,
+                132,
+                147
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.5,
+                0.25,
+                0.125,
+                0.0,
+                0.125
+              ],
+              "deliveredLinearRgb": [
+                0.3782578873610916,
+                0.23249214856025982,
+                0.19153384198497053
+              ],
+              "deliveredRgbCode": [
+                165,
+                132,
+                121
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.25,
+                0.125,
+                0.0625,
+                0.5,
+                0.0625
+              ],
+              "deliveredLinearRgb": [
+                0.5396798896470323,
+                0.40180848901256644,
+                0.2643487285166504
+              ],
+              "deliveredRgbCode": [
+                194,
+                170,
+                141
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.125,
+                0.0625,
+                0.53125,
+                0.25,
+                0.03125
+              ],
+              "deliveredLinearRgb": [
+                0.42457440623227044,
+                0.28662479487269454,
+                0.2869088256670795
+              ],
+              "deliveredRgbCode": [
+                174,
+                146,
+                146
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.5625,
+                0.03125,
+                0.265625,
+                0.125,
+                0.015625
+              ],
+              "deliveredLinearRgb": [
+                0.4727849897183124,
+                0.2605876885168499,
+                0.18998389425688347
+              ],
+              "deliveredRgbCode": [
+                183,
+                140,
+                121
+              ]
+            },
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.28125,
+                0.515625,
+                0.1328125,
+                0.0625,
+                0.0078125
+              ],
+              "deliveredLinearRgb": [
+                0.31137238976446047,
+                0.2514344054912024,
+                0.2365663173434378
+              ],
+              "deliveredRgbCode": [
+                151,
+                137,
+                134
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            12190724.4375,
+            9670187.46875,
+            12893773.984375,
+            7673289.875,
+            3886626.234375
+          ],
+          "collectionBasisWeights": [
+            0.2632155715707111,
+            0.2087934917102386,
+            0.2783954396148109,
+            0.16567755186582409,
+            0.08391794523841531
+          ],
+          "collectionLinearRgb": [
+            0.3986752121138215,
+            0.2769747138974843,
+            0.24948458822362768
+          ],
+          "collectionRgbCode": [
+            169,
+            144,
+            137
+          ],
+          "visibleBasisMass": [
+            45179.12759419454,
+            30321.447476541824,
+            41220.124723849614,
+            27976.000470972704,
+            117447.29973444132
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.28125,
+            0.515625,
+            0.1328125,
+            0.0625,
+            0.0078125
+          ],
+          "image": "r50-reverse.png",
+          "imageSha256": "a1c6085f2ac2d2a3b22baa38fcde11e1726e90c33b370257c57dbeba96e3e719",
+          "decodedPixelSha256": "c3ab16353931fbe8b7c0dc30bedc2af7572857fbaf2fce25c3df193b94b115f3"
+        }
+      },
+      "changedChartPixels": 175612,
+      "maximumRgbCodeDifference": 33,
+      "meanMaximumRgbCodeDifference": 9.656925201416016,
+      "collectionLinearRgbOrderDistance": 0.033840443558364366
+    },
+    {
+      "carry": 0.6,
+      "orders": {
+        "forward": {
+          "trace": [
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.0,
+                0.4,
+                0.0,
+                0.0,
+                0.6
+              ],
+              "deliveredLinearRgb": [
+                0.25959929810379734,
+                0.25635135749069715,
+                0.28382058466131
+              ],
+              "deliveredRgbCode": [
+                139,
+                139,
+                145
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.4,
+                0.24,
+                0.0,
+                0.0,
+                0.36
+              ],
+              "deliveredLinearRgb": [
+                0.3641578081440201,
+                0.2476310473588204,
+                0.20751593593546097
+              ],
+              "deliveredRgbCode": [
+                163,
+                136,
+                126
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.24,
+                0.144,
+                0.4,
+                0.0,
+                0.216
+              ],
+              "deliveredLinearRgb": [
+                0.3422822540134155,
+                0.21715506870842127,
+                0.24829713068828002
+              ],
+              "deliveredRgbCode": [
+                158,
+                128,
+                137
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.144,
+                0.08639999999999999,
+                0.24,
+                0.4,
+                0.1296
+              ],
+              "deliveredLinearRgb": [
+                0.4858101091812385,
+                0.358742973011002,
+                0.28384372443230016
+              ],
+              "deliveredRgbCode": [
+                185,
+                161,
+                145
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.4864,
+                0.05183999999999999,
+                0.144,
+                0.24,
+                0.07776
+              ],
+              "deliveredLinearRgb": [
+                0.4998842947904848,
+                0.3090660166710033,
+                0.20752981979805507
+              ],
+              "deliveredRgbCode": [
+                187,
+                151,
+                126
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.29184,
+                0.43110400000000004,
+                0.08639999999999999,
+                0.144,
+                0.046655999999999996
+              ],
+              "deliveredLinearRgb": [
+                0.3599144927985343,
+                0.28235205898882393,
+                0.2377773880508299
+              ],
+              "deliveredRgbCode": [
+                162,
+                145,
+                134
+              ]
+            },
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.17510399999999998,
+                0.2586624,
+                0.45184,
+                0.08639999999999999,
+                0.027993599999999997
+              ],
+              "deliveredLinearRgb": [
+                0.339736264806124,
+                0.23798767568642337,
+                0.26645400195750135
+              ],
+              "deliveredRgbCode": [
+                158,
+                134,
+                141
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            10869721.82784,
+            10930264.552704,
+            7981188.646399999,
+            4270767.744,
+            12262659.229055999
+          ],
+          "collectionBasisWeights": [
+            0.23469319304179706,
+            0.2360003990254305,
+            0.1723255366935896,
+            0.09221212230216293,
+            0.2647687489370199
+          ],
+          "collectionLinearRgb": [
+            0.36373070150253595,
+            0.2647915795159422,
+            0.24834890160561646
+          ],
+          "collectionRgbCode": [
+            162,
+            141,
+            137
+          ],
+          "visibleBasisMass": [
+            36423.092048233826,
+            34376.58137794061,
+            30008.086612447525,
+            14893.58460013841,
+            146442.65536123962
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.17510399999999998,
+            0.2586624,
+            0.45184,
+            0.08639999999999999,
+            0.027993599999999997
+          ],
+          "image": "r60-forward.png",
+          "imageSha256": "58620c1225b6724a81e2db876dc8a55a7f0290b145d8113ca709a54baec90614",
+          "decodedPixelSha256": "1e388d11f70f2b2977b67b30d307064420c7df90edc11dfd935582c3552c2de0"
+        },
+        "reverse": {
+          "trace": [
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.4,
+                0.0,
+                0.6
+              ],
+              "deliveredLinearRgb": [
+                0.32340295130655733,
+                0.22801534879760427,
+                0.29434865761631657
+              ],
+              "deliveredRgbCode": [
+                154,
+                131,
+                148
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.0,
+                0.4,
+                0.24,
+                0.0,
+                0.36
+              ],
+              "deliveredLinearRgb": [
+                0.2540256867081778,
+                0.23372165826478453,
+                0.2898686907417868
+              ],
+              "deliveredRgbCode": [
+                138,
+                133,
+                147
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.4,
+                0.24,
+                0.144,
+                0.0,
+                0.216
+              ],
+              "deliveredLinearRgb": [
+                0.36081364130664845,
+                0.23405322782327279,
+                0.21114479958374704
+              ],
+              "deliveredRgbCode": [
+                162,
+                133,
+                127
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.24,
+                0.144,
+                0.08639999999999999,
+                0.4,
+                0.1296
+              ],
+              "deliveredLinearRgb": [
+                0.4969289415571783,
+                0.36888186847991294,
+                0.2615523257695804
+              ],
+              "deliveredRgbCode": [
+                187,
+                164,
+                140
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.144,
+                0.08639999999999999,
+                0.45184,
+                0.24,
+                0.07776
+              ],
+              "deliveredLinearRgb": [
+                0.42194493406131034,
+                0.28990556138107676,
+                0.2807189645887516
+              ],
+              "deliveredRgbCode": [
+                174,
+                147,
+                144
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.4864,
+                0.05183999999999999,
+                0.271104,
+                0.144,
+                0.046655999999999996
+              ],
+              "deliveredLinearRgb": [
+                0.4615651897185279,
+                0.26776356969304815,
+                0.205654963891926
+              ],
+              "deliveredRgbCode": [
+                181,
+                141,
+                125
+              ]
+            },
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.29184,
+                0.43110400000000004,
+                0.1626624,
+                0.08639999999999999,
+                0.027993599999999997
+              ],
+              "deliveredLinearRgb": [
+                0.3369230297553602,
+                0.25757059080205086,
+                0.23665247450715243
+              ],
+              "deliveredRgbCode": [
+                157,
+                139,
+                134
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            11406808.435199998,
+            8956179.14112,
+            12229591.004671998,
+            7307863.392000001,
+            6414160.027008
+          ],
+          "collectionBasisWeights": [
+            0.24628967847332464,
+            0.19337700756059611,
+            0.26405475760478303,
+            0.15778745960075402,
+            0.13849109676054217
+          ],
+          "collectionLinearRgb": [
+            0.3957313574825627,
+            0.27680660901246945,
+            0.2519595035291435
+          ],
+          "collectionRgbCode": [
+            169,
+            144,
+            137
+          ],
+          "visibleBasisMass": [
+            42319.23090897348,
+            28644.629332076984,
+            39637.98199555228,
+            26729.32745497886,
+            124812.8303084184
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.29184,
+            0.43110400000000004,
+            0.1626624,
+            0.08639999999999999,
+            0.027993599999999997
+          ],
+          "image": "r60-reverse.png",
+          "imageSha256": "c25c98c4050d99ea555736278c7c1d65465835e38751d0529fc473aae0e95c5b",
+          "decodedPixelSha256": "0a282e1d009fe4669aeaf526b18c975506c459dad0395fd09f83ce472e29c464"
+        }
+      },
+      "changedChartPixels": 175612,
+      "maximumRgbCodeDifference": 23,
+      "meanMaximumRgbCodeDifference": 9.327507019042969,
+      "collectionLinearRgbOrderDistance": 0.03437207243103943
+    },
+    {
+      "carry": 0.8,
+      "orders": {
+        "forward": {
+          "trace": [
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.0,
+                0.19999999999999996,
+                0.0,
+                0.0,
+                0.8
+              ],
+              "deliveredLinearRgb": [
+                0.2961458008681936,
+                0.26104143583241124,
+                0.28404453273841596
+              ],
+              "deliveredRgbCode": [
+                148,
+                140,
+                145
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.19999999999999996,
+                0.15999999999999998,
+                0.0,
+                0.0,
+                0.6400000000000001
+              ],
+              "deliveredLinearRgb": [
+                0.34111575533542576,
+                0.25574326509813006,
+                0.24584741876007027
+              ],
+              "deliveredRgbCode": [
+                158,
+                138,
+                136
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.15999999999999998,
+                0.12799999999999997,
+                0.19999999999999996,
+                0.0,
+                0.5120000000000001
+              ],
+              "deliveredLinearRgb": [
+                0.3347863888318423,
+                0.23888283222506856,
+                0.25857171957155795
+              ],
+              "deliveredRgbCode": [
+                156,
+                134,
+                139
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.12799999999999997,
+                0.10239999999999999,
+                0.15999999999999998,
+                0.19999999999999996,
+                0.40960000000000013
+              ],
+              "deliveredLinearRgb": [
+                0.4080494894520685,
+                0.30533123167302945,
+                0.2742900986669124
+              ],
+              "deliveredRgbCode": [
+                171,
+                150,
+                143
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.30239999999999995,
+                0.08191999999999999,
+                0.12799999999999997,
+                0.15999999999999998,
+                0.32768000000000014
+              ],
+              "deliveredLinearRgb": [
+                0.43063870620252565,
+                0.29117510177062467,
+                0.23804387150286743
+              ],
+              "deliveredRgbCode": [
+                175,
+                147,
+                134
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.24191999999999997,
+                0.26553599999999994,
+                0.10239999999999999,
+                0.12799999999999997,
+                0.2621440000000001
+              ],
+              "deliveredLinearRgb": [
+                0.3745029229241422,
+                0.2813963059096107,
+                0.24706484528829237
+              ],
+              "deliveredRgbCode": [
+                165,
+                145,
+                136
+              ]
+            },
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.19353599999999999,
+                0.21242879999999997,
+                0.28191999999999995,
+                0.10239999999999999,
+                0.2097152000000001
+              ],
+              "deliveredLinearRgb": [
+                0.36149612290281546,
+                0.2594052648742531,
+                0.2595456607941356
+              ],
+              "deliveredRgbCode": [
+                162,
+                139,
+                139
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            7195892.421119999,
+            7485024.128895998,
+            4873224.326399999,
+            2704825.408,
+            24055635.715584002
+          ],
+          "collectionBasisWeights": [
+            0.15536984256325898,
+            0.16161261903742577,
+            0.10522004110928124,
+            0.05840113681641915,
+            0.5193963604736148
+          ],
+          "collectionLinearRgb": [
+            0.35148904652479074,
+            0.2650111340654054,
+            0.2601200514504342
+          ],
+          "collectionRgbCode": [
+            160,
+            141,
+            139
+          ],
+          "visibleBasisMass": [
+            24524.884834728215,
+            24247.743865373843,
+            18093.669702274503,
+            9447.12722011534,
+            185830.5743775081
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.19353599999999999,
+            0.21242879999999997,
+            0.28191999999999995,
+            0.10239999999999999,
+            0.2097152000000001
+          ],
+          "image": "r80-forward.png",
+          "imageSha256": "4610060bb1667a732b56ba8793dc3cc134237ea50afb974e8f38d88fd1b2dcef",
+          "decodedPixelSha256": "42c22ca5d5783f2bf2d5fef104ff7186060253b6f0842ea00d097acf493048a2"
+        },
+        "reverse": {
+          "trace": [
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.19999999999999996,
+                0.0,
+                0.8
+              ],
+              "deliveredLinearRgb": [
+                0.32804762746957356,
+                0.24687343148586482,
+                0.28930856921591924
+              ],
+              "deliveredRgbCode": [
+                155,
+                136,
+                146
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.0,
+                0.19999999999999996,
+                0.15999999999999998,
+                0.0,
+                0.6400000000000001
+              ],
+              "deliveredLinearRgb": [
+                0.2924300599377806,
+                0.24595496968180286,
+                0.2880766034587338
+              ],
+              "deliveredRgbCode": [
+                147,
+                136,
+                146
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.19999999999999996,
+                0.15999999999999998,
+                0.12799999999999997,
+                0.0,
+                0.5120000000000001
+              ],
+              "deliveredLinearRgb": [
+                0.33814316259109534,
+                0.2436740921776433,
+                0.24907307533632456
+              ],
+              "deliveredRgbCode": [
+                157,
+                135,
+                137
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.15999999999999998,
+                0.12799999999999997,
+                0.10239999999999999,
+                0.19999999999999996,
+                0.40960000000000013
+              ],
+              "deliveredLinearRgb": [
+                0.41073490845947086,
+                0.30916423963508927,
+                0.2666911832787257
+              ],
+              "deliveredRgbCode": [
+                172,
+                151,
+                141
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.12799999999999997,
+                0.10239999999999999,
+                0.28191999999999995,
+                0.15999999999999998,
+                0.32768000000000014
+              ],
+              "deliveredLinearRgb": [
+                0.39048171133107845,
+                0.2816196118546359,
+                0.27524673118648224
+              ],
+              "deliveredRgbCode": [
+                168,
+                145,
+                143
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.30239999999999995,
+                0.08191999999999999,
+                0.22553599999999996,
+                0.12799999999999997,
+                0.2621440000000001
+              ],
+              "deliveredLinearRgb": [
+                0.4165844837057336,
+                0.27220580591590976,
+                0.23880917751852332
+              ],
+              "deliveredRgbCode": [
+                173,
+                142,
+                134
+              ]
+            },
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.24191999999999997,
+                0.26553599999999994,
+                0.18042879999999997,
+                0.10239999999999999,
+                0.2097152000000001
+              ],
+              "deliveredLinearRgb": [
+                0.3632595449267086,
+                0.26622086922583876,
+                0.24767709010081707
+              ],
+              "deliveredRgbCode": [
+                162,
+                141,
+                136
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            7952921.1647999985,
+            6568969.81184,
+            9193704.969471997,
+            5128811.455999999,
+            17470194.597888004
+          ],
+          "collectionBasisWeights": [
+            0.17171520041994529,
+            0.14183366645016188,
+            0.1985055376158041,
+            0.11073854107609517,
+            0.3772070544379935
+          ],
+          "collectionLinearRgb": [
+            0.3752963855246849,
+            0.2721528601259998,
+            0.262136040513676
+          ],
+          "collectionRgbCode": [
+            165,
+            142,
+            140
+          ],
+          "visibleBasisMass": [
+            29598.998938623597,
+            21974.708622676706,
+            30807.672468843433,
+            18911.811464513645,
+            160850.80850534263
+          ],
+          "visibleReconstructionMaximumError": 1.1102230246251565e-16,
+          "brushEndWeights": [
+            0.24191999999999997,
+            0.26553599999999994,
+            0.18042879999999997,
+            0.10239999999999999,
+            0.2097152000000001
+          ],
+          "image": "r80-reverse.png",
+          "imageSha256": "9c076507c269ad9051363aae00836f45b006574232a99b24c9c2c4d396bb581b",
+          "decodedPixelSha256": "b347bd484ae0ec43ad2c696c3a7d0d3677185b49cb88c00cd96cd527027ba2dd"
+        }
+      },
+      "changedChartPixels": 175612,
+      "maximumRgbCodeDifference": 15,
+      "meanMaximumRgbCodeDifference": 6.332508087158203,
+      "collectionLinearRgbOrderDistance": 0.024937077881812188
+    },
+    {
+      "carry": 1,
+      "orders": {
+        "forward": {
+          "trace": [
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            46314602.0
+          ],
+          "collectionBasisWeights": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "collectionLinearRgb": [
+            0.33269230363258984,
+            0.2657315141741254,
+            0.2842684808155219
+          ],
+          "collectionRgbCode": [
+            156,
+            141,
+            145
+          ],
+          "visibleBasisMass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            262144.0
+          ],
+          "visibleReconstructionMaximumError": 0.0,
+          "brushEndWeights": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "image": "r100-forward.png",
+          "imageSha256": "c203b51184746aafee65fecb489f6277737b2c1492b7ef58cf211c573fa9239f",
+          "decodedPixelSha256": "514840cab870be4462b1e6bcd6ff6b44f24419fab37eb3ce01d028f8392862e1"
+        },
+        "reverse": {
+          "trace": [
+            {
+              "strokeId": 6,
+              "stroke": "violet-broken-shadow",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d1c2f21622c108f477e4c7f5ffa4ca4133a839b50840c29f1d7eaff270533ced",
+              "quantizedAlphaUnits": 2338400,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 5,
+              "stroke": "blue-overlap",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "63e4c2d1c0e2eae0867f6075751a31f5685a38f7af735267c33190d4bb7e3028",
+              "quantizedAlphaUnits": 5484856,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 4,
+              "stroke": "warm-short-return",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "9c425608f8fc0f82b1587238933c484927668cebf53d247f89f6492b45c77b69",
+              "quantizedAlphaUnits": 3096408,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 3,
+              "stroke": "cream-edge",
+              "nominalPaletteIndex": 3,
+              "maskSha256": "93c80afe00c6413d6baf47a144defb82e028dae7461bf0d59b890101258aa676",
+              "quantizedAlphaUnits": 6339432,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 2,
+              "stroke": "violet-open-pocket",
+              "nominalPaletteIndex": 2,
+              "maskSha256": "d967acd135248acc3ada51acbff11284e9c7f12b226ffdac396dfd0b61d552d0",
+              "quantizedAlphaUnits": 11208420,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 1,
+              "stroke": "ochre-lower-turn",
+              "nominalPaletteIndex": 0,
+              "maskSha256": "fdd9042257ba2bec4dfe9af6d7d2af9497dde1bb4866b6ab5b15049fb57c6d23",
+              "quantizedAlphaUnits": 9376416,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            },
+            {
+              "strokeId": 0,
+              "stroke": "cool-long-shoulder",
+              "nominalPaletteIndex": 1,
+              "maskSha256": "5ccbf3839b9cb31fdf29e9e3c1ef7c0520454fd505ca1dc685b2ffb5144d5baa",
+              "quantizedAlphaUnits": 8470670,
+              "deliveredBasisWeights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "deliveredLinearRgb": [
+                0.33269230363258984,
+                0.2657315141741254,
+                0.2842684808155219
+              ],
+              "deliveredRgbCode": [
+                156,
+                141,
+                145
+              ]
+            }
+          ],
+          "nominalAlphaUnitsBySelectedStock": [
+            12472824,
+            13955526,
+            13546820,
+            6339432
+          ],
+          "collectionBasisMass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            46314602.0
+          ],
+          "collectionBasisWeights": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "collectionLinearRgb": [
+            0.33269230363258984,
+            0.2657315141741254,
+            0.2842684808155219
+          ],
+          "collectionRgbCode": [
+            156,
+            141,
+            145
+          ],
+          "visibleBasisMass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            262144.0
+          ],
+          "visibleReconstructionMaximumError": 0.0,
+          "brushEndWeights": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "image": "r100-reverse.png",
+          "imageSha256": "c203b51184746aafee65fecb489f6277737b2c1492b7ef58cf211c573fa9239f",
+          "decodedPixelSha256": "514840cab870be4462b1e6bcd6ff6b44f24419fab37eb3ce01d028f8392862e1"
+        }
+      },
+      "changedChartPixels": 0,
+      "maximumRgbCodeDifference": 0,
+      "meanMaximumRgbCodeDifference": 0.0,
+      "collectionLinearRgbOrderDistance": 0.0
+    }
+  ],
+  "sources": [
+    {
+      "path": "origin.json",
+      "sha256": "ff0e51af756cdf6b5d42c81dc458d95f88adcf293695dcf1d69a5f77683e7926"
+    },
+    {
+      "path": "strokes.json",
+      "sha256": "6b900a61f79c31e942d70bfa2e4d5dcd6f2aa75f47befcabf7ab7f2080e81da7"
+    },
+    {
+      "path": "memory.py",
+      "sha256": "a8e6e8c66bb292f57f2cdc301b6871fdf716797c138052dcb8487d5750c3aa63"
+    },
+    {
+      "path": "colour_basis.py",
+      "sha256": "5318efd40d6845c4cd23f89886d97b71a662f94659f4a9369f94f350e47787e6"
+    }
+  ],
+  "figures": [
+    {
+      "path": "carry-sweep.png",
+      "sha256": "7e479f40edf88dfdb874aeb1f45d25a5592311c609ff7efe9942403fa452ba27"
+    },
+    {
+      "path": "half-carry.png",
+      "sha256": "99eb34b2589d067511c51865fea71945cdae352448613ed858cf8101ad4e2035"
+    }
+  ],
+  "limits": [
+    "Stock choices and nominal alpha doses stay fixed; actual delivered colours change.",
+    "Collection includes inherited ground present in the brush, not the original ground coating.",
+    "Linear-light RGB and chart alpha-area are chosen arithmetic, not real pigment/solvent, mass or surface area.",
+    "RGB code differences are not calibrated perceptual distances.",
+    "Private original work; no photographs, outside paintings or game assets."
+  ]
+}

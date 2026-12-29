@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "sameNativeViewBytesAfterProvenanceCaptionOnlyChanges": true,
+  "allCheckpointFilesRegeneratedWithoutDrift": 23,
+  "finishedGlazeFilesUnchanged": 57,
+  "ownCopiedSourceInputsVerified": 11,
+  "status": "open private sculpt checkpoint",
+  "private": true,
+  "publicSelected": false
+}

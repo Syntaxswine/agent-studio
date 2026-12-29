@@ -1,0 +1,227 @@
+{
+  "title": "A Small Turn",
+  "private": true,
+  "publicSelected": false,
+  "method": "Periodic local XYZ displacement on my original raw corner model. One common baseline scale/bottom for every variant; no per-variant resize or floor correction.",
+  "rawBump": "exp((cos(2pi*u-2.15)-1)/.10); transverse phase q=2pi*(v+.5u) preserves the original half-turn seam",
+  "commonScale": 0.10788030746606757,
+  "commonRawBottom": -1.046897392512186,
+  "baselineNativeViewBytesMatchEarlierSelection": true,
+  "geometryChanges": true,
+  "paintCameraLightAndBackgroundFixed": true,
+  "variants": [
+    {
+      "key": "base",
+      "rawCreaseAmount": 0.0,
+      "maximumDenseDisplacementM": 0.0,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "sourceBounds": {
+        "min": [
+          -0.09239660611588875,
+          -0.0668968461060236,
+          0.0
+        ],
+        "max": [
+          0.14760339388411126,
+          0.06060701120738562,
+          0.22940912675586161
+        ]
+      },
+      "productionBounds": {
+        "min": [
+          -0.09236671985206435,
+          -0.06689281434777768,
+          0.0
+        ],
+        "max": [
+          0.14759476131553428,
+          0.060605686128133454,
+          0.2293935920484951
+        ]
+      },
+      "actualSourceWidthM": 0.24,
+      "actualProductionWidthM": 0.23996148116759863,
+      "periodicNormalErrors": [
+        2.886579864025407e-15,
+        2.886579864025407e-15
+      ],
+      "views": [
+        {
+          "name": "front",
+          "eye": [
+            0.16,
+            -1,
+            0.35
+          ],
+          "visiblePixels": 84439,
+          "imageSha256": "115f44b77dfb7650e3c2a5f5ef35c1308769aaad5c65cf4f5ac5a25dd2d10acd"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            -0.75,
+            -0.65,
+            0.35
+          ],
+          "visiblePixels": 54086,
+          "imageSha256": "addb563cce996f3cdb9dde73da86321a172d39925003a16ae8c95f00aa1324fb"
+        },
+        {
+          "name": "high",
+          "eye": [
+            0.4,
+            -0.55,
+            0.85
+          ],
+          "visiblePixels": 81483,
+          "imageSha256": "664ab12111989e8f036adde20279ab79bca35f68ded40be2de07ab99aa02c9ae"
+        }
+      ]
+    },
+    {
+      "key": "small",
+      "rawCreaseAmount": 0.14,
+      "maximumDenseDisplacementM": 0.012795887005104558,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "sourceBounds": {
+        "min": [
+          -0.09239666515826134,
+          -0.06774825529495006,
+          -9.03212833867462e-11
+        ],
+        "max": [
+          0.14760339451815663,
+          0.06060701026459444,
+          0.22936503701206926
+        ]
+      },
+      "productionBounds": {
+        "min": [
+          -0.09236678351715841,
+          -0.06774825529495006,
+          -9.03212833867462e-11
+        ],
+        "max": [
+          0.14759476184556328,
+          0.06060568532563249,
+          0.22936503701206926
+        ]
+      },
+      "actualSourceWidthM": 0.24000005967641797,
+      "actualProductionWidthM": 0.23996154536272168,
+      "periodicNormalErrors": [
+        7.93809462606987e-15,
+        7.827072323607354e-15
+      ],
+      "views": [
+        {
+          "name": "front",
+          "eye": [
+            0.16,
+            -1,
+            0.35
+          ],
+          "visiblePixels": 85554,
+          "imageSha256": "956ec1225ec36b5c19fc23e6b7065dcb8f5d77a292adf0742f49582cf6514301"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            -0.75,
+            -0.65,
+            0.35
+          ],
+          "visiblePixels": 56971,
+          "imageSha256": "29b8f60ee8852fdd9db179190a06bb69af48de059cb04e4ca2080ac38fcb9166"
+        },
+        {
+          "name": "high",
+          "eye": [
+            0.4,
+            -0.55,
+            0.85
+          ],
+          "visiblePixels": 82935,
+          "imageSha256": "454b35104b5af8474a17dc879783e2b53feaa4f083184248fa72de143a4bf64d"
+        }
+      ]
+    },
+    {
+      "key": "deep",
+      "rawCreaseAmount": 0.28,
+      "maximumDenseDisplacementM": 0.025591774010209112,
+      "sourceTriangles": 13824,
+      "productionTriangles": 4608,
+      "sourceBounds": {
+        "min": [
+          -0.09239672420063393,
+          -0.069463005009936,
+          -1.8064254281925215e-10
+        ],
+        "max": [
+          0.147603395152202,
+          0.06060700932180326,
+          0.22969619043209166
+        ]
+      },
+      "productionBounds": {
+        "min": [
+          -0.09236684718225247,
+          -0.069463005009936,
+          -1.8064254281925215e-10
+        ],
+        "max": [
+          0.1475947623755923,
+          0.060605684523131524,
+          0.22968698964069686
+        ]
+      },
+      "actualSourceWidthM": 0.24000011935283594,
+      "actualProductionWidthM": 0.23996160955784476,
+      "periodicNormalErrors": [
+        6.994405055138486e-15,
+        7.105427357601002e-15
+      ],
+      "views": [
+        {
+          "name": "front",
+          "eye": [
+            0.16,
+            -1,
+            0.35
+          ],
+          "visiblePixels": 88158,
+          "imageSha256": "f8be137dcdc526a371e9e578c5f9ef5dfd13dffb5679e48cd5daea1d77cc825d"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            -0.75,
+            -0.65,
+            0.35
+          ],
+          "visiblePixels": 60183,
+          "imageSha256": "e2ad4ea8dfd81ac3e1ac142ec13355908063e2885e29a58f33e5009ff8a2f621"
+        },
+        {
+          "name": "high",
+          "eye": [
+            0.4,
+            -0.55,
+            0.85
+          ],
+          "visiblePixels": 85342,
+          "imageSha256": "5658451fb341eb1444eb4e9a6646dba9813f611049bb544f1e558a1964274548"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Artistic deformation, not physical bending, mineral growth or manufacturing.",
+    "Actual widths/heights differ slightly and are recorded; no silhouette/constant-width or support guarantee is claimed.",
+    "OBJ UVs export(u,v+.5u) for the original periodic undercoat. The simple MTL contains that diffuse coat only; the chosen view-dependent glaze remains in the Python source.",
+    "No physical self-intersection, bristle/pigment optics, body fit, collision or game reuse claim."
+  ]
+}

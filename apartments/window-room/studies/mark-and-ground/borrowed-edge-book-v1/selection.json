@@ -1,0 +1,25 @@
+{
+  "title": "Borrowed Edge / private studies",
+  "studies": [
+    {
+      "directory": "borrowed-edge-v1",
+      "recordSha256": "0550638b57cc801647db8940adf5e466d3d190b9da50afefc6775d06ba6070c5",
+      "programSha256": "bbd724c22e16926de47974241647aa6456b6c2936ce2a119bf77c3c83adf3ba5"
+    },
+    {
+      "directory": "borrowed-edge-raked-v1",
+      "recordSha256": "be4b382733c31deeda0b776ed6dc986ab7a62628a3037168b8e0ccc0ab957bbf",
+      "programSha256": "d28a3224672daf8c4b29458165bd2a296898740cc500119ee14cb8db72c65ebc"
+    },
+    {
+      "directory": "opening-held-low-v1",
+      "recordSha256": "d19a067d6671a462d49fe6bfb9c51a636befbdab68afe55ec5ef81934fa2d1c0",
+      "programSha256": "0a030fc7e460a1b90bfaf8e6cd2b5cae69c79bd3fa8b21d8c68eb9c4fe49d816"
+    }
+  ],
+  "selectedNewForm": "opening-held-low-v1",
+  "selectedGround": "passing",
+  "private": true,
+  "publicSelected": false,
+  "gameInput": false
+}

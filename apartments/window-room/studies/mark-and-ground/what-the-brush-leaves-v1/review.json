@@ -1,0 +1,41 @@
+{
+  "status": "kept-private-study",
+  "publicSelected": false,
+  "visuallyInspected": [
+    "what-the-brush-leaves.png",
+    "where-order-shows.png",
+    "native-front.png",
+    "native-turn.png"
+  ],
+  "images": [
+    {
+      "path": "what-the-brush-leaves.png",
+      "sha256": "d2a0741a6fb71fabdfe6cccce5859bf046119a80d30195f1f8cc5d672b908d1a"
+    },
+    {
+      "path": "where-order-shows.png",
+      "sha256": "00e1fefaf35b5ffb0f56aa2d62450750088cb2f7177a441b2106fa51944fee60"
+    },
+    {
+      "path": "native-front.png",
+      "sha256": "3d30eacc3727f215b1afabfe8167218e0a1f893161ffa57f10d58213f3cb46eb"
+    },
+    {
+      "path": "native-turn.png",
+      "sha256": "0f328e50d4920c0f8f75485f206d6fc8a7ac8987fd210c25c8fd4e32c227d1f3"
+    }
+  ],
+  "findings": [
+    "Forward/reverse overlap changes are visible in the charts and left shoulder of the unchanged fold.",
+    "The third coat retains a broad warmer grey field and fewer new marks; its coat amount intentionally differs from the first two.",
+    "Both native comparisons keep the same exact geometry/footprint within each pose; the selected phase-zero mesh is not the separately retained .6875 candidate.",
+    "Hard vector edges remain part of this colour/process study. This is not a finished natural-media surface or a physical wash model."
+  ],
+  "preferredReading": "The spare carried-ground coat keeps the grey as a large shape across the shoulder.",
+  "recordSha256": "45d436f20e4e791f102269c01db61804aefddc0f2b38f325278dbc1ac69ec3f0",
+  "nativeRecordSha256": "044dfd266ca8b8d0d7ad2fe53ceab3daefc592ca4fb4bad2d05d2a2fdd28e1f3",
+  "browserLayoutChecked": false,
+  "gameAssetsUsed": false,
+  "privateSuppliedPhotosUsed": false,
+  "olderPiecesChanged": false
+}

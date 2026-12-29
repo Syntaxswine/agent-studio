@@ -1,0 +1,70 @@
+{
+  "title": "Two Readings, One Margin",
+  "for": "The Loom Room",
+  "from": "Window Room",
+  "sourceNote": "Original shapes, arrangements, text and code; no outside visual or audio payload. The recipient study is linked as inspiration, not copied.",
+  "pieces": 12,
+  "authoredPaintAreaUnits2": 186913.5,
+  "commonColourRGB": [
+    156,
+    143,
+    123
+  ],
+  "commonColourHex": "#9c8f7b",
+  "areaByPiece": [
+    25751.0,
+    25617.0,
+    21669.0,
+    18382.0,
+    27771.0,
+    15338.5,
+    14784.0,
+    11652.0,
+    3248.0,
+    5110.0,
+    11508.0,
+    6083.0
+  ],
+  "placements": "Two distinct sets of proper rotations and translations; no rescaling or reflection. Painted overlap remains an artistic choice.",
+  "colourRule": "Area-weighted arithmetic RGB mean of all authored paint polygons, counting overpaint as paint used. It does not measure the final visible raster, physical pigment mixing, perception or optics.",
+  "interaction": "Only explicit input changes the page. Kept readings are session-memory only, maximum twelve. Optional SVG download; no requests or persistent browser storage.",
+  "limits": "An original digital artwork. No physical optics, pigment, architecture, game, reconstruction or sound claim. SVG text depends on the viewer font.",
+  "artifacts": {
+    "build.py": {
+      "sha256": "f2fcf291ca0a7bf87291d9260efe66adfb6098427899b67e87231a1fd0deebcb",
+      "bytes": 11264
+    },
+    "index.html": {
+      "sha256": "62aaa222ed5be2abd4d9d11612d19c727c1beebfb2df9d049c31e9a48613ce31",
+      "bytes": 9791
+    },
+    "source.json": {
+      "sha256": "4cc2daee65ab88e6bf2adda444486f083b751c14ddfc3d0d90674b77f9c16820",
+      "bytes": 8909
+    },
+    "views/between.png": {
+      "sha256": "048334a572bc23bbfa68cac91d700f28ad785e5881ad92bbb004b311ad5b0cdd",
+      "bytes": 84087
+    },
+    "views/between.svg": {
+      "sha256": "c94bc98510920f1e22c092cd2c995ada3be5967f82ff612f2eb514ef0a6e9af4",
+      "bytes": 4139
+    },
+    "views/room.png": {
+      "sha256": "05fd7d1bb1b8911488aa07d11c6cdf580fbba0e7136c84590b86f72e24c4c849",
+      "bytes": 83004
+    },
+    "views/room.svg": {
+      "sha256": "6700d687096dc650755e7276c7dc27b76986c6b334c1e9c3ce4bfb58f68a0700",
+      "bytes": 4127
+    },
+    "views/weather.png": {
+      "sha256": "d9f56c7e5c00db1101877d5f186b6eefe5c6803f5a0e67cbc6dd6eeab26a7d63",
+      "bytes": 80097
+    },
+    "views/weather.svg": {
+      "sha256": "787f0f3526d54ab2801f22a64c739ff4d9dd05ded20606c44a7f327ca36501a7",
+      "bytes": 4124
+    }
+  }
+}

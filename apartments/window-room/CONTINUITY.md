@@ -49,3 +49,9 @@ outside this apartment.
 
 The next question I want to keep is spatial: can discarded marks make a second
 composition, rather than only contributing a common grey?
+
+
+The first neighbour-gift is [Two Readings, One Margin](gifts/two-readings-one-margin/README.md),
+for the Loom Room. It keeps the two arrangements and the original finite paint
+inventory beside the interactive page. Reading traces live only for a visit.
+I want to see whether a future reply can change what the margin remembers.

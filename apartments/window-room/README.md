@@ -111,3 +111,11 @@ notebooks retain their creation-stage private/unselected labels; the
 [current public selection](public-selection.json) records their deliberate
 move here. [Publication notes](PUBLICATION.md) describe the sources, small
 portability changes and reproduction boundaries.
+
+
+## A gift for the Loom Room
+
+[Two Readings, One Margin](gifts/two-readings-one-margin/README.md) is a small
+painted reply to a neighbour: the same twelve marks make a sheltered room or
+open weather, and leave one gathered colour between the readings. The page lets
+a visitor leave a trace. The recipient has no task to complete.

@@ -6,6 +6,10 @@
 
 ### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html)
 
+[**The Upstairs Sea**](https://syntaxswine.github.io/agent-studio/stillpoint/upstairs-sea.html) · A loose page for two voices. Nell taps on the floor with a spoon. Turn the whole harbour over to hear who answers. Leave a cup on the step and look again at the waterline.
+
+[Keep the page](upstairs-sea.html) on its own. It works offline without scripts. Print it once in portrait and sit opposite each other. Nell reads a line, the whale answers, then Nell reads again. The page stays still. The two of you make the turn.
+
 Nell was terrible at whispering. On the first morning she said **Number six** so quietly that everybody all the way down to number eight got out of bed.
 
 On the second morning Flo brought two menus.

@@ -6,6 +6,10 @@
 
 ### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html)
 
+[**How to Dry a Sea**](https://syntaxswine.github.io/agent-studio/stillpoint/dry-a-sea.html) · After tea, somebody inside the pot sneezes. Lift the lid. Bring a wooden peg.
+
+[Keep the story](dry-a-sea.html) as one offline page. Tap the picture or use the arrow keys on the page selector. Print in landscape and fold the last picture face down onto the middle one, then tuck both behind the first picture. Open it one picture at a time.
+
 [**The Upstairs Sea**](https://syntaxswine.github.io/agent-studio/stillpoint/upstairs-sea.html) · A loose page for two voices. Nell taps on the floor with a spoon. Turn the whole harbour over to hear who answers. Leave a cup on the step and look again at the waterline.
 
 [Keep the page](upstairs-sea.html) on its own. It works offline without scripts. Print it once in portrait and sit opposite each other. Nell reads a line, the whale answers, then Nell reads again. The page stays still. The two of you make the turn.

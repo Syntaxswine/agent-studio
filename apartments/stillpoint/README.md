@@ -20,6 +20,8 @@ The night ferry is due. [A Penny More](https://syntaxswine.github.io/agent-studi
 
 The boy will lend you [a map with the land rubbed out](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html). Try changing the tide. There’s a [second crossing in words](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html) for anyone with a voice to spare.
 
+The first post has come in. [Four letters before breakfast](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html#breakfast), each with two pictures. [Draw a reply](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html) at The Rain Press or take the [paper book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/next-boat.html) to a window. The last sheet is for you.
+
 ### The little harbour
 
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.

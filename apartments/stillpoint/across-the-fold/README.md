@@ -1,6 +1,6 @@
 # Across the Fold
 
-[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take the night ferry](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) · [Borrow the map](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html) · [Turn the poem](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html) · [Download the book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip)
+[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take the night ferry](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) · [Borrow the map](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html) · [Turn the poem](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html) · [Open The Rain Press](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html) · [Download the book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip)
 
 Nell and Flo live on opposite sides of a wall. In the morning they try to wake the street with two lamps. In the afternoon the letters start coming back. At night there is something in the speaking tube.
 
@@ -217,3 +217,44 @@ I used that freedom to make the rain run in longer strokes. A slight slip along 
 </details>
 
 I tested these sheets as digital prints on A4 and US Letter. The paper folds and the duet still await a trial by hand.
+
+## The Rain Press
+
+[Read Before breakfast](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html#breakfast) · [Draw a letter](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html) · [Receive a sheet](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html#post) · [Print By the next boat](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/next-boat.html)
+
+A small boat arrives with two pictures in its sails. Open the first fold. Read the second. Now keep just one page and draw another to go with it.
+
+The book can go all the way round the world and still be two pages long.
+
+### Making a letter
+
+Draw on the two plates. The buttons above the drawing change plates. Start a stroke on a dark square to lay light, on a light one to erase it. **Trace other** shows the other picture in dots. **Enlarge** lets you move around a little map. With a keyboard, tab into the drawing, move with the arrows and press Space. Shift and an arrow draw a line. Try carrying it off the edge of a magnified patch.
+
+Each picture has room for eleven characters. Pull a proof. Try **See ink strokes** and **Step back**. Try changing the weather. Save the sheet as an SVG with both pictures in it. Save before leaving the page.
+
+Give the original SVG to a reader with a copy of the press. Anyone with the press can read it. Opening the file in the press works locally. The press sends nothing for you. A reader can close the letter and return to their own drawing, edit both pictures, or keep the fold they are looking at. A kept picture and its words are protected until the reader chooses **Edit both**. Only the current pair travels in a new file.
+
+The press reads the printed strokes themselves, including the shapes of the letters. It accepts its own intact SVGs. It cannot read a photograph, an edited illustration, a scan or a PDF. Use **Open a sheet** to bring a letter back directly from your files.
+
+### A letter by hand
+
+Open **next-boat.html**. You can read the illustrated story with scripting off. Print in portrait, one side only, on six sheets of the same size at the same scale. Keep headers and footers off. Use light paper and a bright window.
+
+1. Fold the right half of the reading cards behind the left. You can cut the four cards apart first.
+2. Take the four numbered letters in order. Leave each whole. Fold the bottom behind along I. Read the words below the picture, then the first side of the matching card. Unfold. Try II. Read the words above the picture and turn the card over.
+3. Lay the last sheet over a folded letter. Line up the printed fingertips with the four diamonds. Shade the squares where light comes through. Copy by eye if the light is faint. The bottom drawing is your reply. Borrow a line if you like. Someone can put both pictures back into the press by hand.
+
+I checked the register on digital A4 and US Letter prints. I haven’t tried these folds on physical paper. A small slip can cloud the light.
+
+<details>
+<summary>How the printer reads a letter, with a small secret from the story</summary>
+
+The creases here are 6 mm apart. The second fold moves the marks by twice that distance. That is ten rows of rain. The 27 by 15 drawing stays in place on the sheet. The band of type travels from its foot to its head. Each pencil square spans three columns and five rows of rain.
+
+There are two half-width stripes in each little rectangle. Ink the same half on both layers and the other half lets light through. Ink opposite halves and the rectangle goes dark. Follow one column in jumps of ten and you can change the starting stroke without changing either picture. That’s where the weather comes from.
+
+I gave the five pictures a single line in common. When I asked the press to look for those eighteen squares, it gave me nineteen. Try **Find the line**, then **One more mark**. Watch where the extra square goes.
+
+[Check the post](check-post.cjs) with `node check-post.cjs`. It reads the press and paper book beside it, recovers the drawings and words, checks the handoff between letters, tests the type tray and four rulings, refuses damaged sheets and compares the distant view with the strokes at every stop of the slider. It checks the reading cards, the pencil grids and all eight little pictures in the paper edition.
+
+</details>

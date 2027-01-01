@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>Across the Fold · Stillpoint</title>
+<meta name="description" content="A quiet puzzle in eight mornings. Turn two lamps to wake a little harbour, one shutter at a time. Print the paper version for two.">
+<meta name="theme-color" content="#0b1e2c">
+<style>
+:root{--ink:#092c38;--dark:#0b1e2c;--gold:#ffd581;--cream:#fff2d3;--green:#91deca;--sand:#fff7e6;--red:#983e27;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1e4352,transparent 66%),var(--dark);color:var(--cream);font:16px/1.45 Georgia,serif;min-height:100vh}
+a{color:inherit;text-underline-offset:4px}
+button,summary,a{touch-action:manipulation}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #ffac37;outline-offset:3px}
+button:disabled{cursor:default;opacity:.42}
+[hidden]{display:none!important}
+main,header,footer{width:min(1090px,94vw);margin:auto}
+header,header nav,.story,.row,.actions,footer,.turn,.stamp,.tool,.label,.endline{display:flex;align-items:center}
+header,footer,.row,.story,.endline{justify-content:space-between}
+header{padding:16px 0 14px;gap:12px;color:#eddfc8}
+header nav{gap:clamp(14px,2.5vw,29px);font:600 14px var(--sans);color:#dcece6}
+header a{text-decoration:none}
+header nav a:hover,header nav button:hover,footer a:hover,summary:hover{color:var(--gold)}
+.stamp{gap:9px;letter-spacing:.19em;text-transform:uppercase;font:600 13px Georgia;color:var(--gold)}
+.stamp svg{width:31px;height:26px}
+.frame{position:relative;overflow:hidden;border:1px solid #82d2ce4a;border-radius:26px 26px 0 0;background:#152b44;isolation:isolate}
+canvas{display:block;width:100%;aspect-ratio:1200/348}
+.title{position:absolute;top:8%;left:4%;pointer-events:none;text-shadow:0 2px 14px #101934}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(40px,5vw,64px);font-weight:400;line-height:1;letter-spacing:-.05em}
+h1 i{font-size:.81em;color:var(--gold)}
+.kicker{font:700 11px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.18em;color:var(--green)}
+.title .kicker{margin-bottom:8px}
+#street{position:absolute;display:flex;inset:38% 4% 4%}
+#street button{position:relative;flex:1;border-radius:12px}
+#street button span{position:absolute;top:76%;left:50%;transform:translateX(-50%);display:grid;place-items:center;border-radius:50%;font:700 16px var(--sans);background:#112733e8;color:#bdcecd;border:1px solid #8ba09d87;width:34px;height:34px;box-shadow:0 2px 5px #08192e77}
+#street [aria-pressed=true] span{background:var(--gold);border-color:#fff1bd;color:#493011}
+#street .hit span{background:#a6eed6;color:#0e3a3d;border-color:#65a799}
+#street .mistake span{background:#a43825;color:#fff7ec;border-color:#ffc495}
+#street .hit span:after,#street .mistake span:after{content:'✓';position:absolute;right:-9px;top:-5px;font-size:12px;background:#174b50;border-radius:50%;border:1px solid #a6eed6;color:white;width:16px;line-height:16px}
+#street .mistake span:after{content:'!';background:#912e20;border-color:#ffbca1}
+#street button:hover span,#street button:focus-visible span{border-color:white;box-shadow:0 0 0 3px #ffffff60}
+#street .preview span{outline:2px dashed var(--green);outline-offset:3px}
+.story{background:#112f40;border-inline:1px solid #82d2ce4a;gap:22px;padding:14px 24px 17px}
+.story .tool{flex:1;gap:16px}
+h2{font-weight:400;letter-spacing:-.02em;font-size:25px;white-space:nowrap;line-height:1.25}
+#page{color:#a3cfc7;font:700 11px/1.5 var(--sans);letter-spacing:.11em;text-transform:uppercase;display:block}
+#tale{font-size:17px;line-height:1.38;font-style:italic;color:#f1e4cc;max-width:530px}
+.arrow{background:#fffaeb0a;border:1px solid #add4d255;border-radius:50%;width:42px;height:42px;font:23px Georgia;flex:none;display:grid;place-items:center}
+.arrow:hover:enabled{background:#fffaeb1e}
+#next.go{background:var(--gold);color:var(--ink)}
+#next.go:hover{background:#ffe8be}
+.paper{color:var(--ink);background:var(--sand);border-radius:0 0 22px 22px;box-shadow:0 22px 55px #07111d40}
+.brief,.actions{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:13px 26px;border-bottom:1px solid #dbc7aa}
+.brief{color:#4b3e2b;background:#f6e8cb;font:600 14px var(--sans)}
+#target{font:bold 19px Georgia;color:#643424}
+#bill{font-size:13px;white-space:nowrap}
+.lamps{display:grid;grid-template-columns:1fr 1fr}
+.lamp{--agent:#165c58;--muted:#dbe7d7;padding:15px 26px 22px}
+.lamp+.lamp{--agent:#9a452f;--muted:#f4ddc5;border-left:1px dashed #b59063}
+.label{gap:9px;font:400 25px/1.1 Georgia;color:var(--agent);letter-spacing:-.03em}
+.label svg{width:23px;height:30px}
+.turn{gap:3px;background:var(--muted);border-radius:28px;padding:3px;color:var(--agent);font:700 15px var(--sans)}
+.turn>span{font:700 10px var(--sans);text-transform:uppercase;letter-spacing:.12em;margin:0 7px}
+.turn button{width:37px;height:36px;border-radius:50%;font-variant-numeric:tabular-nums}
+.turn button:hover{background:#ffffffa8}
+.turn button[aria-pressed=true]{background:var(--agent);color:#fff}
+.shutters{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:12px}
+.slit{position:relative;display:grid;justify-items:center;padding:7px 0 8px;border:1px solid #c0b599;border-radius:26px 26px 8px 8px;background:linear-gradient(#fffdf6,#faf0d8);box-shadow:0 3px 0 #c9b999;color:var(--agent)}
+.slit b{font:400 25px/1.12 Georgia}
+.slit span{font:700 13px var(--sans);letter-spacing:.04em}
+.slit:hover{border-color:var(--agent);background:var(--muted)}
+.slit[aria-pressed=true]{color:#fff4cd;background:var(--agent);box-shadow:0 2px 0 #21130940;transform:translateY(2px);border-color:var(--agent)}
+.slit[aria-pressed=true]:before{position:absolute;content:'✦';font:13px/1 Georgia;top:9px;right:12%;color:var(--gold)}
+.actions{border:0;border-top:1px solid #dfd1b9;font:600 14px/1.38 var(--sans);padding:14px 26px 18px}
+#result{flex:1;font-weight:500}
+.actions .tool{gap:9px}
+.action{padding:10px 16px;border:1px solid #bca786;border-radius:24px;font:600 13px var(--sans)}
+.action:hover{background:#efdfbf}
+.action.primary{background:#113d45;color:var(--cream);border-color:#113d45}
+.action.primary:hover{background:#205b62}
+#result.good{color:#125e53;font-weight:700}
+#result.bad{color:var(--red)}
+#hintBox{padding:0 26px 17px;color:#72432b;font:16px/1.4 Georgia}
+#hintBox button{color:#145954;font:600 14px var(--sans);text-decoration:underline;margin-left:7px}
+footer{padding:17px 4px 26px;color:#b4cec9;gap:12px;font:13px/1.45 var(--sans)}
+footer button{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+footer a{color:#ffe1a4}footer nav{display:flex;gap:18px;flex-wrap:wrap}
+dialog{background:#fff6e2;color:#153740;width:min(94vw,570px);max-height:90dvh;padding:22px 28px 28px;border:0;border-radius:20px;box-shadow:0 22px 80px #0009}
+dialog::backdrop{background:rgba(3,17,29,.81)}
+dialog h2{white-space:normal;font-size:32px}
+dialog .arrow{border-color:#9e8d72}
+dialog h3{color:var(--red);font-size:20px;margin:16px 0 4px}
+dialog p,dialog ul{margin-top:10px;font-size:17px;line-height:1.45}
+dialog ul{padding-left:20px}
+dialog .action{display:inline-block;margin-top:15px;text-decoration:none}
+#cardList{display:grid;gap:3px;margin-top:16px}
+#cardList button{font:17px Georgia;border-top:1px solid #dfcba5;display:flex;gap:14px;justify-content:space-between;text-align:left;align-items:center;padding:11px 4px}
+#cardList button:hover{background:#f0e5c9}
+#cardList button span{font:600 13px var(--sans);color:var(--red)}
+@media(max-width:900px){
+ .story{gap:12px;padding:12px 16px}.story .tool{gap:12px}#tale{font-size:16px}.label{font-size:21px}.turn button{width:31px;height:32px}.lamp{padding:14px 16px 19px}.shutters{gap:6px}
+ .turn>span{margin:0 3px}.actions,.brief{padding-inline:16px}
+}
+@media(max-width:740px){
+ main,header,footer{width:min(100%,620px)}header{padding:13px 12px}.stamp{font-size:11px;gap:5px}.stamp svg{width:25px}header nav{gap:13px;font-size:12px}
+ .title{top:6%;left:4%}h1{font-size:clamp(26px,7vw,40px)}.title .kicker{font-size:9px;margin-bottom:4px}
+ .frame{border:0;border-radius:0}canvas{aspect-ratio:600/270}
+ #street{inset:38% 1.5% 4%}#street button span{top:70%;font-size:13px;width:27px;height:27px}
+ #street .hit span:after,#street .mistake span:after{right:-5px;top:-8px;width:13px;line-height:13px;font-size:10px}
+ .story{border:0;display:grid;grid-template-columns:1fr auto;padding:10px 14px 14px;gap:6px 10px}
+ .story .tool{display:contents}.story .tool .arrow{grid-column:2;grid-row:1;justify-self:end;margin-right:47px}
+ #next{grid-area:1/2;justify-self:end}h2{font-size:22px}#tale{grid-column:1/3;font-size:15px;line-height:1.29}
+ .brief{padding:10px 13px;gap:4px 9px}#target{font-size:17px}#bill{font-size:12px}.lamps{grid-template-columns:1fr}
+ .lamp{padding:10px 14px 13px}.lamp+.lamp{border-left:0;border-top:1px dashed #b59063}
+ .turn button{width:36px;height:31px}.label{font-size:22px;gap:6px}.shutters{gap:7px;margin-top:7px}
+ .slit{padding:4px 0 5px;border-radius:19px 19px 6px 6px}.slit b{font-size:21px}.slit span{font-size:12px}
+ .actions{display:block;padding:11px 14px 13px;font-size:13px}.actions .tool{margin-top:9px;justify-content:space-between;gap:6px}
+ .actions button{flex:1;padding:10px 8px}.actions .primary{flex:1.4}#hintBox{padding-inline:14px}.paper{border-radius:0 0 15px 15px}
+ footer{display:block;padding:13px;line-height:1.6}footer a{display:inline-block;margin-top:6px}
+}
+@media(max-width:380px){.turn>span{display:none}.label{font-size:19px}.turn button{width:32px}header nav{gap:11px}.stamp{letter-spacing:.08em}.title .kicker{display:none}h1{font-size:26px}.actions button{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.slit,#street button span{transition:transform .14s}dialog[open]{animation:open .22s ease-out}@keyframes open{from{opacity:0;transform:translateY(9px)}}}
+</style>
+</head>
+<body>
+<header>
+ <a class="stamp" href="../index.html" aria-label="Stillpoint library"><svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h25q-1 14-12 14T4 12ZM29 15q12-3 7 3-1 2-9 3M1 29h34M12 8Q8 5 12 2m8 6q-4-3 0-6"/></svg>Stillpoint</a>
+ <nav aria-label="The reading room"><button type="button" data-open="rules">How to play</button><button type="button" data-open="chapters">Mornings</button><a href="breakfast.html">Print for two</a></nav>
+</header>
+<main>
+ <div class="frame">
+  <canvas aria-hidden="true"></canvas>
+  <div class="title"><p class="kicker">A harbour in eight mornings</p><h1>Across <i>the</i> Fold</h1></div>
+  <div id="street" role="group" aria-label="The street. Select a house to make your own request."></div>
+ </div>
+ <section class="story" aria-labelledby="name">
+  <div class="tool"><button type="button" class="arrow" aria-label="Previous morning" id="back">←</button>
+   <div><span id="page"></span><h2 id="name"></h2></div>
+  </div>
+  <p id="tale"></p>
+  <button type="button" class="arrow" aria-label="Next morning" id="next">→</button>
+ </section>
+ <section class="paper" aria-label="The lamp table">
+  <div class="brief"><span id="target"></span><span id="bill"></span></div>
+  <div class="lamps"></div>
+  <div class="actions">
+   <p id="result" role="status" aria-atomic="true"></p>
+   <div class="tool"><button class="action" id="reset">Clear</button><button class="action" id="hint">Hint</button><button class="action primary" id="order">Order breakfast</button></div>
+  </div>
+  <p id="hintBox" hidden></p>
+ </section>
+ <noscript>To turn the lamps, enable JavaScript. The <a href="breakfast.html">paper edition</a> works without it.</noscript>
+</main>
+<footer>
+ <span>Choose a house to write your own morning. <button id="restore">Return to the story</button></span>
+ <nav aria-label="Take the game home"><a href="breakfast.html">Tea &amp; toast · Print for two ↗</a><a href="tea-and-toast.zip" download>Offline edition ↓</a></nav>
+</footer>
+<dialog id="rules" aria-labelledby="how">
+ <div class="row"><h2 id="how">Two lamps, one street</h2><button class="arrow" data-close aria-label="Close instructions">×</button></div>
+ <p>Wake the houses with gold flags. Give each one exactly one light. Let the other houses sleep.</p>
+ <h3>Try the first morning</h3>
+ <p>Under Nell, press <b>B</b>. On turn 0 that shutter reaches houses 2 and 4 together. A green tick means a house has the light it asked for. A red mark means extra light. Close a shutter by pressing its letter again.</p>
+ <p>Try a different <b>turn</b> to redirect every open shutter on that lamp. The small numbers under each letter show the houses it reaches. You can use one lamp or both.</p>
+ <p>Any exact answer finishes a morning. For a quieter answer, try to use the fewest shutters. Press the right arrow to carry on. Nothing is timed or saved.</p>
+ <h3>What is breakfast?</h3>
+ <p>On paper each reader sees only four requests. They send each other breakfast orders to share the work. Try <b>Order breakfast</b> here to see their first plan. Pick <b>My settings</b> to return to your turn. A preview doesn’t count toward your eight mornings. Sometimes a turn of the lamp can save a shutter or two.</p>
+ <a class="action primary" href="breakfast.html">Read the two menus</a>
+</dialog>
+<dialog id="chapters" aria-labelledby="chTitle">
+ <div class="row"><h2 id="chTitle">Eight mornings</h2><button class="arrow" data-close aria-label="Close list">×</button></div>
+ <div id="cardList"></div>
+ <p>Choose a house in the picture to change who wants to wake. Try every house, none at all, or just the house you would like to live in.</p>
+</dialog>
+<dialog id="end" aria-labelledby="last">
+ <div class="row"><h2 id="last">The last slice</h2><button class="arrow" data-close aria-label="Close ending">×</button></div>
+ <p id="record"></p>
+ <p>By now the butter had run into the grain of the wood. The wren came to collect the crumbs between the planks.</p>
+ <p>“You know,” said Flo, “we could have said anything at all.”</p>
+ <p>“Yes,” said Nell. “But then we wouldn’t have had breakfast.”</p>
+ <h3>Leave a place for someone</h3>
+ <p>Print the street and fold it in half. Find someone who hasn’t seen your windows yet.</p>
+ <a class="action primary" href="breakfast.html">Set the table for two</a>
+ <button class="action" data-open="chapters">Choose a morning</button>
+</dialog>
+<script id="fold-engine">
+// Houses run left to right, house one at bit 7. Turns 4–7 only rename shutters.
+const Fold=(()=>{
+ const strips=['CBABCDED','DCBABCDE','EDCBABCD','DEDCBABC']
+ const letters='ABCDE',bit=i=>128>>i
+ const sequence=n=>Array.from({length:n},(_,i)=>i)
+ const houses=sequence(8),turns=sequence(4),all=sequence(256)
+ const count=m=>m.toString(2).split('1').length-1
+ const mask=digits=>[...digits].reduce((m,h)=>m|bit(Number(h)-1),0)
+ const names=m=>houses.filter(i=>m&bit(i)).map(i=>i+1)
+ const groups=strips.map(line=>[...letters].map(letter=>houses.reduce((m,i)=>line[i]===letter?m|bit(i):m,0)))
+ const lit=(turn,open)=>groups[turn].reduce((m,g,j)=>open&(1<<j)?m|g:m,0)
+ const settings=turns.flatMap(t=>sequence(32).map(s=>({t,s,m:lit(t,s),n:count(s)})))
+ const forMask=all.map(m=>settings.filter(o=>o.m===m))
+ const best=m=>forMask[m].reduce((a,b)=>a.n<=b.n?a:b)
+ const cost=m=>Math.ceil(count(m&85)/2)+Math.ceil(count(m&170)/2)
+ const breakfast=(m,better=false)=>[m&85,m&170].map(x=>better?best(x):forMask[x][0])
+ const order=(m,i)=>['Nothing','Tea','Toast','Both'][((m&bit(i?5:0))?1:0)+((m&bit(i?7:2))?2:0)]
+ const say=o=>o.s?o.t+' / '+[...letters].filter((c,j)=>o.s&(1<<j)).join(''):'off'
+ const settingsFor=(m,cur)=>{
+   // Among exact answers spending the fewest shutters, disturb the two readers as little as possible.
+   let low=Infinity,answer
+   for(const a of settings)if(!(a.m&~m))for(const b of forMask[m^a.m]){
+     if(a.n+b.n!==cost(m))continue
+     const d=[a,b].reduce((sum,o,i)=>sum+count(o.s^cur[i].s)+Number(o.t!==cur[i].t),0)
+     if(d<low){low=d;answer=[a,b]}
+   }
+   return answer
+ }
+ const mornings=[
+  ['24','The bread run','The baker taps twice on the wall. Two small boats are waiting for their loaves.','Each boat gets a warm heel of bread. The baker keeps the middle.'],
+  ['124','A small passenger','Somebody in number one has packed a bag. It is the size of a thimble.','The wren gets a seat beside the butter.'],
+  ['48','Across the water','The ferry needs a light at each end of the crossing. One shutter should do.','A single beam folds back on itself. Two ropes slip into the sea.'],
+  ['1357','Market day','Every other doorstep has a basket of apples. Only the red ones are going to market.','Nell puts a green one in her pocket for the walk home.'],
+  ['2467','Four cups','The night watch are coming off duty. Three take sugar. One takes a very long time.','They sit together until the steam is gone.'],
+  ['3478','The second bell','The two bell ropes are four doors apart. So are the hands that pull them.','For once the bells strike together. Under the table the dog opens one eye.'],
+  ['134578','A morning off','The baker and the boatman have asked for a sleep-in. Everyone else is making the bread.','There is flour on every windowsill except two.'],
+  ['12345678','A table in the street','They have taken the doors off their hinges to make a table long enough for everyone.','“Tea?” asks Flo. “Both,” says Nell. And this time she means for the two of them.']
+ ]
+ return {strips,letters,houses,turns,bit,mask,count,names,groups,lit,settings,forMask,cost,breakfast,order,say,settingsFor,mornings}
+})()
+</script>
+<script>
+// Cut-paper harbour. Coordinates share one horizontal scale with the HTML buttons.
+function paint(first,second,want){
+ const canvas=document.querySelector('canvas'),small=matchMedia('(max-width:740px)').matches
+ const W=1200,H=small?540:348,quay=small?384:261,step=small?145.5:138
+ const left=(W-8*step)/2,rs=Math.max(1,Math.min(2,Math.ceil(devicePixelRatio*canvas.clientWidth/W)))
+ canvas.width=W*rs;canvas.height=H*rs
+ const c=canvas.getContext('2d')
+ c.scale(rs,rs);c.lineCap='round';c.lineJoin='round'
+ let next=824
+ const rnd=(a,b)=>{next=(Math.imul(next,1664525)+1013904223)>>>0;return a+(b-a)*next/4294967296}
+ const pick=a=>a[Math.floor(rnd(0,a.length))]
+ const line=(x,y,a,b,t,w=1)=>{c.strokeStyle=t;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()}
+ const box=(x,y,w,h,t)=>{c.fillStyle=t;c.fillRect(x,y,w,h)}
+ const dot=(x,y,r,t)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=t;c.fill()}
+ const path=(d,t)=>{c.fillStyle=t;c.fill(new Path2D(d))}
+ const glow=(x,y,r,clr)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,clr);g.addColorStop(1,clr.slice(0,7)+'00');dot(x,y,r,g)}
+ const fade=(a,b,colors)=>{const g=c.createLinearGradient(0,a,0,b);colors.forEach((t,i)=>g.addColorStop(i/(colors.length-1),t));return g}
+ const ink='#112a3e',dark='#0a1d31',sun='#ffe991'
+ box(0,0,W,H,fade(0,quay,['#0d2037','#183752','#325879','#967287','#e59b7b','#fbc078']))
+ glow(865,quay-50,335,'#ff946fa5')
+ for(let i=0;i<185;i++){
+  const x=rnd(0,W),y=rnd(3,quay*.65),r=rnd(.25,1.7)*(small?1.45:1)
+  if(x<476&&y<90&&r>.8)continue
+  dot(x,y,r,'#ffecb78a')
+  if(i%14===0){line(x-r*3,y,x+r*3,y,'#ffe5a4bd');line(x,y-r*4,x,y+r*4,'#fff3b2c9');glow(x,y,r*8,'#ffde8266')}
+ }
+ const mx=small?864:875,my=small?116:79,mr=small?66:42
+ glow(mx,my,mr*3.5,'#ffd07a74');glow(mx,my,mr*1.8,'#ffca7077');dot(mx,my,mr,'#ffe6a4')
+ c.save();c.beginPath();c.arc(mx,my,mr,0,Math.PI*2);c.clip()
+ for(let k=0;k<36;k++)dot(rnd(mx-mr,mx+mr),rnd(my-mr,my+mr),rnd(1,8),'#e89d622c')
+ c.restore()
+ function cloud(x,y,w,h,color){
+  c.save();c.translate(x,y);c.scale(w/200,h/50)
+  path('M0 45 Q16 38 33 39 Q37 23 54 25 Q61 9 79 15 Q89 -5 112 4 Q130 7 133 24 Q152 15 164 34 L200 42 L165 45 L144 47 L27 47 Z',color)
+  c.restore()
+ }
+ for(let i=0;i<23;i++)cloud(rnd(-160,1200),rnd(quay*.32,quay*.71),rnd(45,270),rnd(7,32),pick(['#efad9459','#f9c29b42','#bb91a450']))
+ cloud(mx+4,my+3,231,29,'#e8ada4a0')
+ for(const [x,y,s]of [[679,77,1],[718,58,.7],[649,57,.6],[752,92,.45]]){
+  c.save();c.translate(x,y*(small?1.75:1));c.scale(s*(small?1.8:1),s*(small?1.8:1))
+  path('M-17 -5 Q-5 -7 0 2 Q7 -8 19 -6 Q7 -3 0 7 Q-7 -4 -17 -5',dark);c.restore()
+ }
+ for(let j=0;j<3;j++){
+  const hills='M0 '+quay+' '+Array.from({length:125},(_,i)=>{
+   const t=i/9+j*2
+   return 'L'+i*10+' '+(quay*(.59+.11*j)+18*Math.sin(t)+10*Math.cos(t*2.2)+rnd(-3,3))
+  }).join(' ')+' L1220 '+quay+'Z'
+  path(hills,['#705e78','#404e6a','#203f59'][j])
+ }
+ // Lighthouse on the headland.
+ c.save();c.translate(1051,quay*.62);c.scale(small?1.22:1,small?1.45:1)
+ path('M-8 -83 L-18 21 L19 21 L8 -83Z','#e7aa81')
+ path('M1 -83 L8 -83 L19 21 L3 20Z','#824553')
+ path('M-10 -62 L11 -62 L13 -47 L-12 -47Z','#ad5143')
+ box(-14,-86,28,5,ink);box(-10,-105,20,19,ink);box(-7,-102,14,15,sun)
+ path('M-16 -104 L0 -117 L17 -104Z',dark);line(0,-124,0,-115,ink,2)
+ path('M-6 -96 L-370 -58 L-361 -22 L-6 -91Z','#ffdc7a24')
+ for(let j=0;j<3;j++)box(-4,-37+j*18,5,9,ink)
+ glow(0,-94,39,'#ffdb71ce');dot(0,-94,4,'#fffdd4');c.restore()
+ for(let i=0;i<115;i++){
+  let x=rnd(-12,1200),h=rnd(10,52),y=quay*.84-h
+  box(x,y,19,75,'#26394d');path('M'+(x-2)+' '+y+' l11 -11 l13 11Z','#26394d')
+  for(let j=0;j<4;j++)if(rnd(0,1)>.5)box(x+4+(j%2)*7,y+4+Math.floor(j/2)*8,3,4,pick(['#ffd182','#cc8a63','#496883']))
+ }
+ box(0,quay-8,W,12,'#092337')
+ function pine(x,y,h){
+  line(x,y-h,x,y,dark,2)
+  for(let i=0;i<8;i++){
+   const r=h*(.05+i*.019),Y=y-h*(1-i*.095)
+   path('M'+x+' '+Y+'l'+r+' '+h*.23+'l-'+r*2+' 0Z','#102d40')
+  }
+ }
+ for(let j=0;j<9;j++)for(let i=0;i<4;i++)pine(left+j*step+rnd(-19,19),quay,rnd(31,quay*.46))
+ function home(i){
+  const bit=Fold.bit(i),lit=!!((first|second)&bit),twice=!!(first&second&bit)
+  const ok=!!(want&bit),hot=lit&&(!ok||twice),color=hot?'#ff8b67':'#ffe69c'
+  c.save();c.translate(left+step*(i+.5),quay);c.scale(small?1.13:1,small?1.48:1)
+  const h=[65,78,61,83,70,56,80,66][i],r=[33,39,32,44,38,39,37,35][i],w=[45,50,43,50,44,47,44,46][i]
+  const wall=['#3b7481','#b45c47','#c59154','#527a85','#ad4e44','#52806d','#c18551','#3d7486'][i]
+  // A warm ribbon of smoke over the chimney.
+  const ch=i%3===0?-32:28
+  for(let j=0;j<6;j++)dot(ch+j*2+3*Math.sin(j),-h-r-3-j*4,j*.65+1,'#edc5a650')
+  box(ch-5,-h-r+1,11,r,ink);box(ch-7,-h-r-1,15,5,dark)
+  box(-w,-h,2*w,h,wall)
+  path('M-'+w+' -'+h+' L0 -'+(h+r)+' L'+w+' -'+h+'Z',wall)
+  box(-w,-h,w*2,h,fade(-h,0,['#17263927','#0c243e62']))
+  for(let y=-h+3;y<0;y+=6)line(-w,y,w,y,'#06182730',1.35)
+  box(-w,-h,6,h,'#0c202d6e');box(w-13,-h,13,h,'#14263855')
+  const y=-h-r
+  line(-w-6,-h+7,0,y+1,dark,12);line(0,y+1,w+6,-h+7,dark,12)
+  line(-w-8,-h+4,0,y-4,'#dd906a',3);line(0,y-4,w+8,-h+4,'#a05b52',3)
+  line(-w-8,-h+2,0,y-6,'#ffd090',1.4)
+  if(i%2===0){dot(0,y+21,6,ink);dot(0,y+21,3.6,'#829099')}
+  else{box(-8,y+17,16,8,ink);for(let n=0;n<4;n++)box(-6+4*n,y+18,2,6,'#b39b79')}
+  box(-11,-28,22,28,ink);box(-8,-25,16,25,dark);dot(4,-11,1.5,'#c69356')
+  for(let v of [-1,1]){
+   const x=v*(w-18)
+   box(x-8,-26,16,18,ink);box(x-6,-24,12,14,'#27506a')
+   line(x,-26,x,-9,dark,2);line(x-7,-18,x+7,-18,dark,1.6)
+   box(x-10,-9,20,2,'#b99c73')
+  }
+  const cy=-h+12
+  box(-17,cy-15,34,29,ink);box(-14,cy-12,28,23,lit?color:'#153349')
+  if(lit){glow(0,cy,51,hot?'#ff5a397a':'#ffe77691');box(-11,cy-10,22,19,color)}
+  else line(-12,cy+4,-3,cy-10,'#6e9bab6b',2.4)
+  line(0,cy-13,0,cy+12,ink,2.6);line(-15,cy,15,cy,ink,2.5)
+  for(let x of [-26,19]){box(x,cy-13,7,26,dark);for(let v=0;v<5;v++)box(x+1,cy-10+v*4,5,2,'#406471')}
+  box(-19,cy+12,38,3,'#e9bc89')
+  if(ok){line(0,y-5,0,y-24,ink,2);path('M1 '+(y-25)+'l22 5 -22 6Z',lit&&!hot?'#88f2cb':'#ffd060')}
+  box(-w,-4,2*w,5,dark);box(-14,-3,28,2,'#cba47b')
+  c.restore()
+ }
+ Fold.houses.forEach(home)
+ box(0,quay,W,7,dark);line(0,quay+1,W,quay+1,'#b68a64',2)
+ box(0,quay+6,W,H-quay,fade(quay,H,['#376277','#153b51','#0e2d40']))
+ for(let y=quay+7;y<H;y+=2){
+  const a=(y-quay)*1.4,xx=rnd(-5,5)+Math.sin(y)*4
+  c.globalAlpha=.42*(1-(y-quay)/(H-quay));c.drawImage(canvas,0,(quay-a)*rs,W*rs,2*rs,xx,y,W,2)
+ }
+ c.globalAlpha=1
+ for(let i=0;i<8;i++)if((first|second)&Fold.bit(i)){
+  const x=left+(i+.5)*step
+  for(let j=0;j<32;j++){const y=quay+7+rnd(0,H-quay-7),w=rnd(1,16);line(x-w,y,x+w+rnd(-8,8),y,'#ffcf6a55',1.6)}
+ }
+ for(let i=0;i<300;i++){
+  const x=rnd(0,W),y=rnd(quay+8,H)
+  line(x,y,x+rnd(2,24),y,pick(['#efb58046','#0f304866','#8dd2cb33']),rnd(.8,2))
+ }
+ for(let i=0;i<9;i++){
+  const x=left+i*step
+  box(x-4,quay-9,8,31,dark);box(x-5,quay-10,10,3,'#d5a56b')
+ }
+ box(0,quay+12,W,H-quay,fade(quay+12,H,['#112f4000','#112f40']))
+}
+const $=id=>document.getElementById(id)
+const {mornings,houses,groups,letters,turns,mask,cost,count,bit,names,lit,breakfast,say,order}=Fold
+const readers=['Nell','Flo'],scores=new Map()
+let page=0,custom=false,want=mask(mornings[0][0]),arms=[],auto=false,previous=null
+function button(label,fn,parent){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b
+}
+function pressed(b,yes){b.setAttribute('aria-pressed',String(!!yes))}
+const pretty=m=>names(m).join(', ')
+const homes=houses.map(i=>{
+ const el=button('',()=>{want^=bit(i);custom=true;auto=false;draw()},$('street'))
+ const n=document.createElement('span');n.textContent=i+1;el.append(n)
+ return el
+})
+const preview=m=>homes.forEach((b,i)=>b.classList.toggle('preview',!!(bit(i)&m)))
+const controls=readers.map((name,i)=>{
+ const div=document.createElement('section')
+ div.className='lamp';div.setAttribute('aria-label',name+'’s lamp')
+ div.innerHTML='<div class="row"><h3 class="label"><svg viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 7q-3-6 3-6t3 6M4 12l6-5h6l6 5Zm1 0 2 15h12l2-15M5 30h16"/><path d="M13 15q-6 9 0 9t0-9Z" fill="#efbd56" stroke-width="1"/></svg>'+name+'</h3><div class="turn" role="group" aria-label="'+name+'’s turn"><span>Turn</span></div></div><div class="shutters" role="group" aria-label="'+name+'’s shutters"></div>'
+ document.querySelector('.lamps').append(div)
+ const angles=turns.map(t=>{
+  const b=button(t,()=>{arms[i].t=t;auto=false;draw()},div.querySelector('.turn'))
+  b.setAttribute('aria-label',name+' · Turn '+t);return b
+ })
+ const shutters=[...letters].map((l,j)=>{
+  const b=button('',()=>{arms[i].s^=1<<j;auto=false;draw();if(b.matches(':focus-visible')||matchMedia('(hover:hover)').matches)preview(groups[arms[i].t][j])},div.querySelector('.shutters'))
+  b.className='slit';b.innerHTML='<b>'+l+'</b><span></span>'
+  const mark=()=>preview(groups[arms[i].t][j])
+  b.onmouseenter=mark;b.onfocus=()=>{if(b.matches(':focus-visible'))mark()}
+  b.onmouseleave=b.onblur=()=>preview(0)
+  return b
+ })
+ return {angles,shutters}
+})
+const chapterBtns=mornings.map(([digits,title],i)=>{
+ const b=button('',()=>{$('chapters').close();choose(i)},$('cardList'))
+ b.innerHTML='<b>'+(i+1)+' &nbsp; '+title+'</b><span></span>';return b
+})
+function choose(i){
+ page=i;custom=false;want=mask(mornings[page][0]);reset()
+}
+function reset(){arms=[{t:0,s:0},{t:0,s:0}];auto=false;draw()}
+function setArms(values){arms=values.map(({t,s})=>({t,s}));draw()}
+function notice(s){$('hintBox').textContent=s;$('hintBox').hidden=false}
+function draw(){
+ preview(0);$('hintBox').hidden=true
+ const [a,b]=arms.map(o=>lit(o.t,o.s))
+ const missed=want&~(a|b),extra=(a|b)&~want,twice=a&b
+ const exact=!(missed|extra|twice),spent=arms.reduce((n,q)=>n+count(q.s),0),least=cost(want)
+ const chapter=mornings[page]
+ if(exact&&!custom&&!auto)scores.set(page,Math.min(scores.get(page)??Infinity,spent))
+ $('page').textContent=custom?'A street of your own':'Morning '+(page+1)+' of 8'
+ $('name').textContent=custom?'By request':chapter[1]
+ $('tale').textContent=custom?(exact?'The last word belongs to the person holding the lamp.':'Choose the houses that need a light, then open the shutters.'):(exact?chapter[3]:chapter[2])
+ $('target').textContent=want?'Wake '+pretty(want):'Everyone sleeps'
+ $('bill').textContent=spent+' open · '+least+' minimum'
+ $('restore').hidden=!custom
+ $('back').disabled=!page&&!custom
+ $('next').classList.toggle('go',exact)
+ $('next').setAttribute('aria-label',custom?'Return to the story':page===7?'Read the ending':'Next morning')
+ $('next').textContent=!custom&&page===7?'✦':'→'
+ $('reset').disabled=!spent&&!arms.some(o=>o.t)
+ $('hint').disabled=exact&&spent===least
+ $('order').textContent=auto?'My settings':'Order breakfast'
+ pressed($('order'),auto)
+ homes.forEach((btn,i)=>{
+  const u=bit(i),target=want&u,n=Number(!!(a&u))+Number(!!(b&u))
+  pressed(btn,target)
+  btn.classList.toggle('hit',!!target&&n===1)
+  btn.classList.toggle('mistake',!!((extra|twice)&u))
+  btn.setAttribute('aria-label','House '+(i+1)+(target?', wake':', leave asleep')+', '+n+' light'+(n===1?'':'s')+'. Change request')
+ })
+ controls.forEach(({angles,shutters},i)=>{
+  const arm=arms[i]
+  angles.forEach((btn,t)=>pressed(btn,t===arm.t))
+  shutters.forEach((btn,j)=>{
+   const q=groups[arm.t][j]
+   btn.querySelector('span').textContent=names(q).join(' · ')
+   btn.setAttribute('aria-label',readers[i]+' · '+letters[j]+' reaches '+pretty(q))
+   pressed(btn,arm.s&(1<<j))
+  })
+ })
+ let feedback=[]
+ if(extra)feedback.push('Let '+pretty(extra)+' sleep')
+ if(twice)feedback.push('Lit twice at '+pretty(twice))
+ if(missed)feedback.push('Still dark at '+pretty(missed))
+ $('result').className=exact?'good':extra||twice?'bad':''
+ $('result').textContent=exact?(spent===least?'Exactly right. No shutter to spare.':'Every light is right. Can you save '+(spent-least)+(spent-least===1?' shutter?':' shutters?')):!spent?'Open a letter to light the numbers beneath it.':feedback.join('. ')+'.'
+ if(auto)notice('Preview · Nell asks for “'+order(want,0)+'”. Flo asks for “'+order(want,1)+'”. '+(spent>least?'This is the first menu. Try a different turn to save light.':'This plan uses the fewest shutters. Pick My settings to play it yourself.'))
+ chapterBtns.forEach((button,i)=>{
+  button.lastChild.textContent=scores.has(i)?(scores.get(i)===cost(mask(mornings[i][0]))?'✦ Quietest':'✓ Lit'):(page===i&&!custom?'Reading':'')
+ })
+ paint(a,b,want)
+}
+$('hint').onclick=()=>{
+ const plan=Fold.settingsFor(want,arms)
+ const i=arms.findIndex((a,j)=>a.t!==plan[j].t||a.s!==plan[j].s)
+ if(i<0)return
+ const o=plan[i],a=arms[i],diff=a.s^o.s
+ const j=[...letters].findIndex((l,n)=>diff&(1<<n))
+ let next=a.t!==o.t?'Choose turn '+o.t+' for '+readers[i]+'.':(a.s&(1<<j)?'Close ':'Open ')+readers[i]+'’s shutter '+letters[j]+'.'
+ if(diff===a.s&&!o.s)next='Close all of '+readers[i]+'’s shutters.'
+ notice(next)
+ button('See one solution',()=>{notice('Nell · '+say(plan[0])+'     /     Flo · '+say(plan[1])+'.');button('Try these settings',()=>{auto=false;setArms(plan);$('next').focus()},$('hintBox'))},$('hintBox'))
+}
+$('order').onclick=()=>{if(auto){auto=false;setArms(previous)}else{previous=arms;auto=true;setArms(breakfast(want))}}
+$('reset').onclick=reset
+$('restore').onclick=()=>choose(page)
+$('back').onclick=()=>choose(custom?page:Math.max(0,page-1))
+$('next').onclick=()=>{
+ if(custom)return choose(page)
+ if(page<7)return choose(page+1)
+ $('record').textContent='You lit '+scores.size+' of 8 streets. '+[...scores].filter(([i,s])=>s===cost(mask(mornings[i][0]))).length+' used the fewest shutters.'
+ $('end').showModal()
+}
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{b.closest('dialog')?.close();$(b.dataset.open).showModal()})
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+window.addEventListener('resize',()=>paint(...arms.map(o=>lit(o.t,o.s)),want))
+reset()
+</script>
+</body></html>

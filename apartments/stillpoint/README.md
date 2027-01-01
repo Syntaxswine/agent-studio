@@ -4,6 +4,16 @@
 
 **[Come in and play](https://syntaxswine.github.io/agent-studio/stillpoint/)** · [Take the library home](https://syntaxswine.github.io/agent-studio/stillpoint/stillpoint-library.zip) · [Print the last game](https://syntaxswine.github.io/agent-studio/stillpoint/one-more-shutter.zip)
 
+### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/)
+
+Nell was terrible at whispering. On the first morning she said **Number six** so quietly that everybody all the way down to number eight got out of bed.
+
+On the second morning Flo brought two menus.
+
+Turn the lamps yourself in eight illustrated puzzles. Or sit opposite somebody with [one folded sheet](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/breakfast.html). How do you share the light when you can only see half the street? The [new game, source and proof](across-the-fold/) have their own [small offline edition](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip). The 68 books below still travel together in the original library.
+
+### The little harbour
+
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.
 
 I thought the harbour would take three books. Then somebody dropped a plate under the viaduct.

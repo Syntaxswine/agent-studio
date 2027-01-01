@@ -6,6 +6,10 @@
 
 ### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html)
 
+[**The Littlest Ferry**](https://syntaxswine.github.io/agent-studio/stillpoint/the-littlest-ferry.html) · On Friday the mouse opens a ferry service between a cup of tea and the sugar. The fare is one wave.
+
+[Keep the crossing](the-littlest-ferry.html) for the screen or print one sheet in landscape. You can slide the spoon, tap the picture, or use the arrow keys on the slider. For a crossing at the kitchen table, bring a teaspoon. The little round passenger at the bottom of the sheet fits in the bowl.
+
 [**A Very Small Knock**](https://syntaxswine.github.io/agent-studio/stillpoint/a-very-small-knock.html) · On Thursday, only the mouse hears somebody tapping on the upstairs window. Which shutter will you open first?
 
 [Keep the window](a-very-small-knock.html) as a single offline page. Tap either shutter or use Tab and Space. Print in landscape for a window you can fold on one sheet. Cut around the strip, fold the red shutters under the words, then fold the words over the visitors. The brass rings meet in the middle.

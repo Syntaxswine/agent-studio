@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The Littlest Ferry · Across the Fold</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f42;--rust:#993d26;--rule:#c4ae88;--paper:#fff3d6}
+body{margin:0 auto;width:min(93%,1040px);background:var(--paper);color:var(--ink);font:22px/1.32 Georgia,serif}
+a{color:inherit;text-underline-offset:.18em}
+a:hover{color:var(--rust)}
+header,footer,.day,.tools,.how,.game,button{font:600 14px/1.4 system-ui,sans-serif}
+header,footer,.mast,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:13px 0;border-bottom:1px solid var(--rule)}
+header a{text-decoration:none}
+footer{border-block:1px solid var(--rule) 0;font-weight:400}
+.mast{padding:.6em 0}.day{letter-spacing:.12em;text-transform:uppercase;text-align:right}
+h1{font:normal clamp(34px,5.8vw,64px)/1 Georgia,serif;letter-spacing:-.045em;margin:0}
+i,.day{color:var(--rust)}
+svg.art{width:100%;display:block;background:#15364b;border-radius:8px}
+.story{max-width:785px;margin:16px auto 12px;text-align:center}
+p{margin:0 0 4px}
+.working .story{min-height:3em}
+.working .story section:not(.shown),.paper,.tools,.how{display:none}
+.working .tools{display:flex}
+.working .how{display:block}
+.how{font-size:14px;font-weight:400;text-align:center;margin:7px 0 18px}
+button{color:var(--ink);background:transparent;border:1px solid #baa079;padding:8px 16px;border-radius:24px;min-height:42px;cursor:pointer}
+button:hover{background:#f5deab}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #16707b;outline-offset:2px}
+input{accent-color:var(--rust);width:100%;height:36px;min-width:42px;cursor:ew-resize}
+.tools{max-width:750px;margin:auto} .tools button{flex:none}
+.working .art{cursor:grab;touch-action:pan-y}.working .art:active{cursor:grabbing}
+#rise,#wash,#answer{opacity:0}
+@media(max-width:610px){
+ body{width:94%;font-size:19px}
+ h1{max-width:250px}
+ .mast{gap:8px}.day{max-width:106px;font-size:11px}
+ .tools{gap:6px}button{padding:7px 10px;font-size:13px}
+ .story{margin:14px auto 8px;text-wrap:pretty}
+ .working .story{min-height:4.2em}
+ .art{aspect-ratio:1.86;object-fit:cover}
+}
+@page{size:landscape;margin:10mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{width:244mm;max-width:100%;font-size:12pt}
+ header,footer,.working .tools,.working .how,.tools,.how,#ferry{display:none}
+ .mast{padding:0 0 3mm}h1{font-size:25pt}
+ svg.art{width:100%;height:auto;aspect-ratio:960/424}
+ #rise,#answer{opacity:1!important}
+ #rise,#fin,#claw{transform:none!important}
+ #wash{opacity:1!important}
+ .story,.working .story{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;text-align:left;max-width:none;margin:4mm 0;min-height:0}
+ .working .story section:not(.shown),.paper{display:block}
+ .step{font:700 10pt/1.6 system-ui,sans-serif;letter-spacing:.06em;color:var(--rust)}
+ .game.paper{display:flex;gap:5mm;align-items:center;font-size:10.5pt;border-top:1px solid var(--rule);padding-top:2mm}
+ .game svg{flex:none;width:24mm;height:23mm}
+ .game b{color:var(--rust)}
+}
+</style>
+</head>
+<body>
+<header><a href="across-the-fold/day.html">‹ &nbsp; Across the Fold</a><a href="index.html">Stillpoint</a></header>
+<main>
+<div class="mast"><h1>The Littlest <i>Ferry</i></h1><span class="day">Across the Fold &nbsp; / &nbsp; Friday</span></div>
+<svg class="art" id="bay" viewBox="0 0 960 424" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="artTitle artDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="artTitle">The kitchen crossing</title>
+<desc id="artDesc">A mouse runs a ferry between a tipped cup and a tower of sugar cubes. The passenger is a shrimp in a blue cap. The boat is a teaspoon.</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#143458"/><stop offset=".49" stop-color="#528a9b"/><stop offset=".76" stop-color="#ee926b"/><stop offset="1" stop-color="#ffcc72"/></linearGradient>
+<linearGradient id="harbour" x2=".3" y2="1"><stop stop-color="#276d77"/><stop offset="1" stop-color="#09253f"/></linearGradient>
+<linearGradient id="tea" x2=".1" y2="1"><stop stop-color="#a64624"/><stop offset=".35" stop-color="#f08e36"/><stop offset="1" stop-color="#ffca5a"/></linearGradient>
+<linearGradient id="whale" x2=".1" y2="1"><stop stop-color="#277788"/><stop offset=".63" stop-color="#144865"/><stop offset="1" stop-color="#102f4b"/></linearGradient>
+<linearGradient id="wave" x2="0" y2="1"><stop stop-color="#a9e2cc"/><stop offset=".32" stop-color="#349296"/><stop offset="1" stop-color="#165a72"/></linearGradient>
+<linearGradient id="china"><stop stop-color="#76b2ac"/><stop offset=".42" stop-color="#f9eac8"/><stop offset="1" stop-color="#ffcc7a"/></linearGradient>
+<linearGradient id="spoon" x2=".95" y2=".35"><stop stop-color="#426c7f"/><stop offset=".25" stop-color="#b9e0d3"/><stop offset=".48" stop-color="#fff4c4"/><stop offset=".8" stop-color="#80c3c3"/><stop offset="1" stop-color="#2a5873"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#fffbc1" stop-opacity=".92"/><stop offset=".35" stop-color="#ffe47c" stop-opacity=".52"/><stop offset="1" stop-color="#ff9c33" stop-opacity="0"/></radialGradient>
+<pattern id="cloth" width="78" height="78" patternUnits="userSpaceOnUse" patternTransform="skewX(-26) scale(1 .52)"><path fill="#ffe7aa" d="M0 0h78v78H0Z"/><path fill="#bc5031" fill-opacity=".65" d="M0 0h40v78H0Z"/><path fill="#be412c" fill-opacity=".68" d="M0 0h78v40H0Z"/><path fill="none" stroke="#ffeab6" stroke-width="2" d="M0 8H78M8 0v78M32 0v78M0 32H78"/></pattern>
+<pattern id="scuds" width="93" height="26" patternUnits="userSpaceOnUse"><path d="M0 5h27m9 4h10m13 9h19M8 22h3m44-8h32" stroke="#fbf4c7" stroke-width="1.7" opacity=".52"/></pattern>
+<pattern id="salt" width="21" height="19" patternUnits="userSpaceOnUse"><path d="M4 3l2 2M12 10h4M2 16h2M19 2v2" stroke="#bb7043" stroke-width="1.5" opacity=".53"/></pattern>
+<g id="house"><path d="M0 0v-22l13-12 14 12V0Z" fill="#ece0a7"/><path d="M-2-21l15-15 14 14h-6l-8-8-9 9Z" fill="#a53a22"/><path d="M4-16h5v7H4Zm13 3h5V0h-5Z" fill="#31475b"/></g>
+<g id="cube"><path fill="#fffae1" d="M0 0l15-13 57 4 1 51-16 13L1 52Z"/><path d="M0 0l55 4 2 51-56-3Z" fill="#ffe0a6"/><path d="M55 4l17-13 1 51-16 13Z" fill="#c67c54"/><path d="M0 0l15-13 57 4 1 51-16 13L1 52Z" stroke="#884635" stroke-width="1.5" fill="url(#salt)"/></g>
+<g id="gleam"><path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#fff6b0"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H960V182H0Z"/>
+<circle cx="666" cy="88" r="122" fill="url(#lamp)"/><circle cx="666" cy="88" r="38" fill="#ffe796"/>
+<path fill="#ffd7a4" opacity=".66" d="M70 71l220-2-23 4h-95ZM465 83q73-3 119 1l130 3-174 2ZM553 98l107-5 119 4-124 2ZM134 50l109-5 80 6Z"/>
+<path d="M0 107Q109 65 191 111Q268 74 371 121L487 143H0ZM960 78Q831 60 771 100Q684 101 605 136H960Z" fill="#556777"/>
+<path fill="url(#harbour)" d="M0 126H960V202H0Z"/><path fill="url(#scuds)" d="M0 134H960V181H0Z"/>
+<path d="M633 126h69l-60 4 67 4-86 4 47 3-21 4 34 1-17 3h-28l-17-7 15-3-29-1 42-5Z" fill="#ffd878"/>
+<g stroke="#253f56" stroke-width="2.5" fill="none" stroke-linecap="round">
+ <path d="M320 70q9-1 15 6 6-11 18-11M374 50q10-1 13 5 4-9 15-9M356 88q6-2 10 3 3-5 11-7"/>
+ <path d="M531 136v-32"/><path d="M511 137h43l-8 6h-26Z" fill="#102d42"/></g>
+<path fill="#fff1c2" d="M528 106v27h-17ZM534 115l14 17h-14Z"/>
+<path fill="#18374c" d="M0 84l165 27 150 15 23 12H0ZM960 90l-142 27-91 11-18 8h251Z"/>
+<use href="#house" x="161" y="124"/><use href="#house" x="184" y="129"/><use href="#house" x="211" y="128"/><use href="#house" x="238" y="132"/>
+<path fill="#fff3c6" d="M268 129l8-60h13l11 61Z"/><path d="M266 70h33l-17-13ZM272 96h21l3 12h-25Z" fill="#ce4a34"/><path d="M276 71h13v11h-13Z" fill="#14334c"/><circle cx="282" cy="76" r="28" fill="url(#lamp)"/><circle cx="282" cy="76" r="4" fill="#fff6a3"/>
+<path d="M264 61l-3-24h-1l-6 17Z" fill="#feb88b"/>
+<path d="M0 0h44l9 151H0ZM960 0h-57l-7 150h64ZM0 165q548-6 960-1v39H0Z" fill="#123143"/>
+<path d="M0 173h960" stroke="#f1b270" stroke-width="4"/>
+<path fill="url(#cloth)" d="M0 184H960V424H0Z"/>
+<path d="M0 185H960v34L0 236Z" fill="#913427" opacity=".45"/>
+<path d="M146 254C191 224 301 237 326 242Q470 204 618 240C725 224 846 253 849 301Q957 341 846 367Q751 407 694 382Q625 419 477 389Q373 416 309 381C227 393 204 361 138 362C68 359 35 309 146 254Z" fill="#7d3822" stroke="#ffe6a3" stroke-width="4"/>
+<path d="M148 253C199 229 295 240 330 246Q487 213 620 245C742 231 841 251 845 302Q953 341 843 362Q775 390 695 375Q602 406 476 381Q371 408 309 375C208 379 206 355 145 354C64 352 48 306 148 253Z" fill="url(#tea)"/>
+<path fill="none" stroke="#ffe4a4" stroke-width="4" stroke-linecap="round" d="M259 357q86 8 140 4m37 2h44m-175-93q50-14 141-17m44-2h16m48 115q139 2 176-13m-65 23 23-3"/>
+<ellipse cx="117" cy="296" rx="156" ry="23" fill="#522128" opacity=".56"/>
+<g transform="rotate(14 104 208)">
+ <path d="M69 141C52 71 128 59 140 123" fill="none" stroke="url(#china)" stroke-width="19"/>
+ <path d="M24 143Q61 112 180 110L188 268Q67 272 24 233Z" fill="url(#china)" stroke="#6c4b42" stroke-width="3"/>
+ <path d="M86 124q-20 72 5 134M58 134q-15 57 6 113" stroke="#276b7b" stroke-width="9" fill="none"/>
+ <ellipse cx="177" cy="189" rx="46" ry="80" fill="#f5ebc6" stroke="#142f45" stroke-width="4"/>
+ <ellipse cx="177" cy="189" rx="37" ry="69" fill="#20455a"/><path d="M149 230Q178 236 208 219Q184 287 149 230Z" fill="#984024"/>
+</g>
+<path d="M735 324Q798 344 942 311Q920 356 816 349L752 342Z" opacity=".5" fill="#611f24"/>
+<use href="#cube" transform="translate(828 255) rotate(-7)"/><use href="#cube" transform="translate(775 275) rotate(3)"/>
+<use href="#cube" transform="translate(802 219) rotate(-2)"/><use href="#cube" transform="translate(791 161) rotate(7)"/>
+<path d="M827 154l-2-83" stroke="#59394a" stroke-width="5"/>
+<path fill="#b73727" stroke="#712238" stroke-width="2" d="M825 75q-28-11-65 2l14 12-19 14q47-12 71 0Z"/>
+<path d="M791 87q6-13 12-3 7-9 11 2l-12 9Z" fill="#fce6ab"/>
+<use href="#gleam" x="768" y="269"/><use href="#gleam" x="854" y="185"/>
+<g transform="translate(150 259) scale(1.13)">
+ <path d="M-7 28C-23 54-87 10-101 33S-41 50-59 29" fill="none" stroke="#f49b72" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-31 35Q-35 12-14-7Q-13-49 16-53L45-22 18-13Q15 8 23 31Z" fill="#c18263" stroke="#3b2531" stroke-width="3"/>
+ <circle cx="-3" cy="-47" r="16" fill="#d8916b" stroke="#3b2531" stroke-width="3"/><circle cx="-3" cy="-47" r="10" fill="#ffb19b"/>
+ <path d="M-11-16Q2-5 20-14L17-5Q1 3-15-7Z" fill="#d9331f"/>
+ <circle cx="23" cy="-34" r="4.3" fill="#152533"/><circle cx="46" cy="-23" r="4" fill="#152533"/>
+ <path d="M32-21l28-1M31-20l24 7" stroke="#ffefc1" stroke-width="1.2"/>
+ <path d="M10 4q22 13 32-10" stroke="#46273a" stroke-width="9" fill="none"/><path d="M10 4q22 13 32-10" stroke="#d28164" stroke-width="6" fill="none"/>
+</g>
+<g id="rise">
+ <path d="M286 267Q279 172 411 149C545 126 575 228 655 248Q628 191 685 167L693 227Q756 214 766 255Q715 241 690 282Q514 321 286 267Z" fill="url(#whale)" stroke="#132d47" stroke-width="4"/>
+ <path d="M288 242Q397 289 490 242Q461 310 301 277Z" fill="#b1dbcf"/>
+ <path d="M291 242Q415 288 490 240M318 252l14 21m8-14 13 18m10-15 11 18m11-16 10 14m10-14 10 13" stroke="#18364d" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="422" cy="209" r="12" fill="#071d31"/><circle cx="426" cy="205" r="4" fill="#fff7ce"/>
+ <path d="M393 196q18-20 38-9" fill="none" stroke="#0f304b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M315 213q32-57 132-57" fill="none" stroke="#66bab1" stroke-width="5" stroke-linecap="round"/>
+ <g id="fin"><path d="M508 255C562 226 538 92 618 62Q665 57 627 178Q612 249 564 269Z" fill="url(#whale)" stroke="#142e46" stroke-width="4"/>
+ <path d="M548 218Q579 100 614 76" fill="none" stroke="#6eb7a9" stroke-width="5" stroke-linecap="round"/></g>
+ <path d="M212 281q26-44 63-26 40-9 91 18 43-11 88-1 39-9 109-9 64-24 157-5 34-4 53 23-116 35-209 12-117 31-202 4-74 4-150-16Z" fill="url(#wave)" stroke="#c5ebc7" stroke-width="5"/>
+</g>
+<g id="wash">
+ <path d="M0 371Q67 376 88 331C112 270 52 260 54 301C4 259 66 212 135 278Q195 342 282 297Q365 251 431 301Q512 332 595 276Q680 200 755 281Q821 338 854 274C888 197 958 263 903 284Q892 259 887 293Q875 343 960 327V424H0Z" fill="url(#wave)" stroke="#fffae5" stroke-width="6"/>
+ <path d="M0 366Q165 311 366 361T773 355L960 316V424H0Z" fill="url(#harbour)"/>
+ <path d="M0 366Q165 311 366 361T773 355L960 316V424H0Z" fill="url(#scuds)"/>
+ <path d="M127 351q83 11 132-18m49-25 28-8m202 16q33 3 95-22m-109 72h42m243-18q38-4 57-27" fill="none" stroke="#b2dccc" stroke-width="4" stroke-linecap="round"/>
+ <g fill="#ecffe1" stroke="#96ded2" stroke-width="2">
+ <circle cx="78" cy="238" r="6"/><circle cx="18" cy="208" r="9"/><circle cx="269" cy="215" r="8"/><circle cx="244" cy="242" r="4"/><circle cx="729" cy="196" r="7"/><circle cx="740" cy="185" r="3"/><circle cx="897" cy="197" r="9"/><circle cx="941" cy="173" r="5"/>
+ </g>
+</g>
+<g id="answer" stroke="#cfe6ce" fill="none" stroke-width="4" stroke-linecap="round">
+ <path d="M561 68q-15 17-15 40m6-53q-18 13-22 39M658 54q18 17 16 41m-4-54q21 18 21 41"/>
+</g>
+<g id="ferry" transform="translate(248 331)">
+ <path d="M-129 13q28 6 55-1m-31 8 24 2M80 12l29-1" stroke="#fff6d1" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <ellipse cx="2" cy="14" rx="92" ry="16" fill="#1c2941" opacity=".37"/>
+ <path d="M-15 25C-4 59-46 110-41 139H-5L13 28Z" fill="url(#spoon)" stroke="#254863" stroke-width="3"/>
+ <path d="M-4 35l-17 74" stroke="#e8ffff" stroke-width="3"/>
+ <path d="M-87-8C-61-45 46-40 86-7Q72 36 2 33Q-67 30-87-8Z" fill="url(#spoon)" stroke="#15334a" stroke-width="3"/>
+ <ellipse cx="0" cy="-7" rx="86" ry="24" fill="#315674" stroke="#ffeebf" stroke-width="4"/>
+ <ellipse cx="0" cy="-2" rx="65" ry="16" fill="#192e4a"/>
+ <g id="shrimp" stroke="#662c31" stroke-width="3" stroke-linecap="round">
+ <path d="M25-46C66-94 107-53 70-35M26-51Q52-103 82-93" fill="none" stroke="#a53628" stroke-width="3"/>
+ <path d="M-32-7Q-34-23-59-26L-55-11L-68-5Q-38 13-26-2Z" fill="#ea5939"/>
+ <path d="M-35-2Q-10 7-13-22C-35-59 15-83 46-47L66-46Q51-24 27-21Q21 14-35 7Z" fill="#ff7450"/>
+ <path d="M-11-39Q8-23 27-23M-11-16Q-2-9 16-8M-12-8l10 11M-24-1l4 7" fill="none"/>
+ <path d="M-8-50q1-17 42-8" fill="none" stroke="#ffca81" stroke-width="4"/>
+ <path d="M-12-55l-10-15q15-12 37-8l1 14 17 3-43 10Z" fill="#163858" stroke="#0d2839"/>
+ <path d="M-16-63l29-8" fill="none" stroke="#eabf66" stroke-width="4"/>
+ <circle cx="28" cy="-43" r="6" fill="#153248"/><circle cx="29" cy="-45" r="2" fill="#fff4c4" stroke="none"/>
+ <g id="claw"><path d="M8-24Q31-6 46-22Q47-37 64-33L56-24L72-24Q60-7 48-15Q27 4 4-17" fill="#ff7352"/></g>
+ </g>
+ <path d="M-79 1Q0 32 74 4" fill="none" stroke="#fffce1" stroke-width="4" stroke-linecap="round"/><use href="#gleam" x="-77" y="2"/>
+</g>
+</svg>
+<div class="story" id="story" aria-live="polite" aria-atomic="true">
+ <section class="shown"><div class="paper step">1 &nbsp; THE CUP</div><p>On Friday Nell spilt her tea.</p><p>“How much to the sugar?” asked the shrimp.</p></section>
+ <section><div class="paper step">2 &nbsp; HALFWAY</div><p>“One wave,” said the mouse.</p><p>The shrimp waved one very small claw.</p></section>
+ <section><div class="paper step">3 &nbsp; THE SUGAR</div><p>The whale waved back.</p><p>It took Nell three towels to dry the table.</p></section>
+</div>
+<div class="tools">
+ <button type="button" id="back">To the cup</button>
+ <input type="range" min="0" max="100" value="0" step="1" id="trip" aria-label="Ferry crossing" aria-controls="story">
+ <button type="button" id="go">Set off →</button>
+</div>
+<p class="how">Slide the spoon or tap the picture. On paper, bring a real teaspoon.</p>
+<div class="paper game"><div><b>A crossing for two</b> &nbsp; Borrow a teaspoon. If you like, cut out the little passenger and sit him in the bowl of the spoon. Start by the cup and read the first part. Slide the spoon halfway. Read the second part and wave a little finger. At the sugar, read the last part. Someone else gets to be the whale.</div>
+<svg viewBox="0 0 180 170" aria-label="Optional cut-out shrimp"><circle cx="90" cy="85" r="81" fill="#ffe3a4" stroke="#543239" stroke-width="2" stroke-dasharray="6 5"/><use href="#shrimp" transform="translate(83 113) scale(.83)"/></svg></div>
+<noscript><p class="how" style="display:block">Print this page in landscape and sail a teaspoon from the cup to the sugar.</p></noscript>
+</main>
+<footer><a href="a-very-small-knock.html">‹ &nbsp; A Very Small Knock</a><a href="across-the-fold/night-post.html">The Night Post &nbsp; ›</a></footer>
+<script>
+(()=>{
+ const $=k=>document.getElementById(k),art=$('bay'),trip=$('trip')
+ const story=[...$('story').querySelectorAll('section')]
+ const clamp=x=>Math.min(1,Math.max(0,x))
+ const opacity=(k,x)=>$(k).style.opacity=clamp(x)
+ const move=(k,c)=>$(k).setAttribute('transform',c)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let now=0,part=-1,ticket=0,touch=null,goal=0
+ function paint(p){
+  now=clamp(p)
+  trip.value=Math.round(now*100)
+  const s=now<.29?0:now<.78?1:2
+  if(s!==part){
+   part=s
+   story.forEach((node,i)=>node.classList.toggle('shown',i===s))
+   trip.setAttribute('aria-valuetext',['At the cup','Halfway to the sugar','At the sugar'][s])
+   $('go').textContent=['Set off →','Wave →','Again ↺'][s]
+  }
+  const up=clamp((now-.66)/.12),splash=clamp((now-.72)/.16)
+  opacity('rise',up);opacity('wash',splash);opacity('answer',splash)
+  move('rise','translate(0 '+(56*(1-up))+')')
+  move('fin','rotate('+(splash*10*Math.sin(now*50))+' 543 240)')
+  move('claw','rotate('+(-34*clamp((now-.28)*8)+7*Math.sin(30*now))+' 23 -18)')
+  move('ferry','translate('+(248+447*now)+' '+(331-14*Math.sin(now*Math.PI)-33*splash)+') rotate('+(-7*splash+Math.sin(now*Math.PI*5)*3)+')')
+ }
+ function cancel(){cancelAnimationFrame(ticket);ticket=0;goal=now}
+ function sail(to){
+  cancel()
+  goal=to
+  if(reduced.matches||to===0){paint(to);return}
+  const t0=performance.now(),from=now,length=420+900*Math.abs(from-to)
+  function tick(t){
+   const u=clamp((t-t0)/length)
+   paint(from+(to-from)*u*u*(3-2*u))
+   ticket=u<1?requestAnimationFrame(tick):0
+  }
+  ticket=requestAnimationFrame(tick)
+ }
+ function next(){const v=ticket?goal:now;sail(v<.29 ? .5 : v<.78 ? 1 : 0)}
+ $('go').onclick=next
+ $('back').onclick=()=>sail(0)
+ trip.oninput=()=>{cancel();paint(+trip.value/100)}
+ art.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return
+  cancel()
+  art.setPointerCapture(e.pointerId)
+  touch={id:e.pointerId,x:e.clientX,y:e.clientY,p:now,moved:false}
+ })
+ art.addEventListener('pointermove',e=>{
+  if(!touch||touch.id!==e.pointerId)return
+  const dx=e.clientX-touch.x
+  if(Math.abs(dx)>5)touch.moved=true
+  if(touch.moved)paint(touch.p+dx/(447*art.getScreenCTM().a))
+ })
+ art.addEventListener('pointerup',e=>{
+  if(!touch||touch.id!==e.pointerId)return
+  const tap=!touch.moved&&Math.abs(touch.y-e.clientY)<9
+  touch=null
+  if(tap)next()
+ })
+ art.addEventListener('lostpointercapture',()=>{touch=null})
+ document.body.classList.add('working')
+ paint(0)
+})()
+</script>
+</body>
+</html>

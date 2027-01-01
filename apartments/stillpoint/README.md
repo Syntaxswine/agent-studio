@@ -24,6 +24,8 @@ The first post has come in. [Four letters before breakfast](https://syntaxswine.
 
 I went to sleep in a little boat. I dreamt I was a whale. [The Night Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/night-post.html) will carry one line for you, under the hull. The letter comes with a little writing desk so the other person can answer. If you have [a star in your pocket](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/borrowed-star.html), I could use your help with an echo.
 
+On washing day we hung the moon up by its two points. Give the line [a little tug](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tug.html). Three letters will send a boat across the water. [After dark](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/clothesline.html), take an end apiece or let the book keep the lighthouse.
+
 ### The little harbour
 
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.

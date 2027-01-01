@@ -6,6 +6,10 @@ Nell and Flo live on opposite sides of a wall. In the morning they try to wake t
 
 The last boat brings a boy with a bucket of herring. He has a ticket to wherever the gulls go at night.
 
+[![A crescent moon pegged to the washing line between the kitchen and the lighthouse.](washing-line.png)](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html#washing)
+
+[Give the line a little tug](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tug.html) · [Read a letter sewn into the hem](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tug.html#peg) · [Take the other end after dark](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/clothesline.html)
+
 Open **day.html** to choose a game. Print the cover in landscape and fold it in a zigzag for three pocket games. You can also play them below the pictures. [Check the two puzzles](check-day.cjs) with `node check-day.cjs`. It compares the printed and on-screen tables with the lamp engine, tries every pair of single shutters and checks Flo’s choices for each letter. The drawing game takes two people and two scraps of paper.
 
 A companion to *One More Shutter*, made for the Stillpoint library. Open **index.html** to play on your own. You can click the houses to make up a street. Nothing is timed, saved or sent anywhere by the game.
@@ -295,5 +299,42 @@ The last four rows have no square four places below them. I left them empty for 
 The two drawings fill 135 by 75 squares. The extra strip carries 540 squares. On screen, all three stops read the strokes on the printable sheet. The moving wave between them is a little piece of theatre. `night-post.html` holds the illustrations, press, words and travelling program. `borrowed-star.html` holds the four impressions and their chart.
 
 Run [the printer’s check](check-night.cjs) with `node check-night.cjs` in this folder. To check a letter you saved, put its path after the command. The check reads the file as text. It compares the bars on the sheet with all three still pictures, sets the line again from the type case, follows the four possible skies through the printed chart and checks the magnified glasses.
+
+</details>
+
+## The Washing Line
+
+### A Little Tug
+
+[Take the kitchen side](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tug.html) · [Make the paper book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tug.html#cut)
+
+A shirt, a moon and a tower. Touch any one of them. Turn the line over and read what came back.
+
+If you know someone else with the book, try sending them just the three circled letters on the kitchen side. They can open the same little letter under **A word between us**. Each letter has a printable keepsake of its own. Read the first half, walk round the string and read the rest.
+
+For two people at one table, print the opening page on one side of a sheet. Cut out the big rectangle and make two snips down to the dots. Fold the outer rows away from you, blank faces together. Hold the book by the middle crease. Let each of the three double leaves fall in front or behind. The reader at the tower sees the other side.
+
+The small letters on the blue side are upside down on purpose. If a word comes in from far away, hold the picture upside down and swing the leaves until you have spelt it. Turn the picture upright for the reply.
+
+For a walk on your own, [begin with PEG](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tug.html#peg). Follow **Next** all the way round. Look for the pink scar over the whale’s eye.
+
+### The Other End
+
+[Play in the window](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/clothesline.html) · [Hang the four cloths](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/clothesline.html#sunday)
+
+Take one red knot apiece and try to light a lamp at each end. You can use the arrow keys or the **Lift** and **Lower** buttons. Alone, try letting the book take the tower. Give it the same call twice, taking in the first answer before you ask again.
+
+The four readings make a little washing of their own. Print them before you start another evening to keep them in the order you found them. Without scripts you can read the verses and print the cloths in the order of the book.
+
+**Print the sheet** is an experiment with light. Try thin paper at a bright window. Fold loosely. The two ends move by less than a millimetre and the screen helps by settling the knots into place. If you want something for less exacting hands, try *A Little Tug*. I’ve tested these sheets as digital prints and simulated folds. I haven’t tried them with real paper or a second pair of hands.
+
+<details>
+<summary>At the print table</summary>
+
+In `tug.html` the twelve pictures on the sheet make a double-sided book with three independently turning leaves. Each one changes a word in the call and a word in the reply. The three little seals have two choices apiece, B or P, E or I, G or T. All eight arrangements make words. The walk from one letter to the next, including the last step home, changes exactly one leaf at a time. The whole book works without scripts.
+
+In `clothesline.html`, look for `Shuttle`, `Lamps`, `Towline` and `Garland`. The first reads the marks on the printable sheet and reflects the far pattern across the crease. It samples how much light comes through each narrow opening. The second reads the small lamps at either end. The third checks the changing letters and the light before you can take in a line. The last sets the two sides of the keepsakes in opposite orders.
+
+Run [the printer’s check](check-tug.cjs) with `node check-tug.cjs` in this folder. It reads both files as text, follows the twelve tiles into the eight letters, checks the walk and compares the printed keepsakes with the words on screen. It also follows the four cloths from the kitchen to the tower.
 
 </details>

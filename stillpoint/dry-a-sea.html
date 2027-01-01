@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>How to Dry a Sea · Across the Fold</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f40;--rust:#a33925;--cream:#fff5d8;--rule:#cbb993;--dusk:#174951}
+body{margin:0;color:var(--ink);background:#fcf1d7;font:19px/1.43 Georgia,"Times New Roman",serif}
+a{color:inherit;text-underline-offset:.26em}
+a:hover{color:var(--rust)}
+header,footer{font:600 14px/1.4 Arial,sans-serif;display:flex;justify-content:space-between;gap:1em;align-items:center;max-width:1300px;width:90%;margin:auto;padding:17px 0;border-bottom:1px solid var(--rule)}
+header a{text-decoration:none}
+footer{border:0;border-top:1px solid var(--rule);font-weight:400}
+footer span{text-align:center}
+main{margin:auto;width:90%;max-width:1300px;display:grid;grid-template-columns:40fr 60fr;align-items:center;gap:4%;min-height:calc(100svh - 116px);padding:clamp(24px,4vh,62px) 0}
+svg{display:block}
+.defs,input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.plate{width:100%;max-width:min(800px,86vh);justify-self:end;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.plate svg{width:100%;aspect-ratio:8/7}
+.epigraph,.counter,.turn,.dots{font:700 13px/1.4 Arial,sans-serif}
+.epigraph,.counter{color:var(--rust);text-transform:uppercase;letter-spacing:.14em}
+h1{font-weight:400;font-size:clamp(52px,7.2vw,109px);letter-spacing:-.065em;line-height:.93;margin:.16em 0 .3em}
+h1 i{color:var(--rust);font-weight:400;letter-spacing:-.052em}
+.story{display:grid;align-content:start;font-size:clamp(19px,1.78vw,28px);min-height:8.3em;max-width:22em;line-height:1.35}
+.story p{margin:.45em 0}
+nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.turn{display:none;align-items:center;justify-content:space-between;gap:15px;color:var(--cream);background:var(--ink);border-radius:30px;padding:13px 21px;font-size:16px;cursor:pointer}
+.turn:hover{background:var(--rust)}
+.turn b{font-size:22px;line-height:1}
+.dots{display:flex;align-items:center}
+.dots label{display:grid;place-items:center;width:38px;height:44px;cursor:pointer}
+.dots span{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;border:1px solid var(--rule)}
+.dots label:hover span{border-color:var(--rust)}
+input:focus-visible~.copy nav{outline:3px solid var(--dusk);outline-offset:5px;border-radius:25px}
+#one:checked~.copy label[for=one] span,#two:checked~.copy label[for=two] span,#three:checked~.copy label[for=three] span{background:var(--rust);border-color:var(--rust);color:white}
+.line{grid-area:1/1;visibility:hidden}
+.plate,.paper{display:none}
+#one:checked~.copy .a,#two:checked~.copy .b,#three:checked~.copy .c,#one:checked~.a,#two:checked~.b,#three:checked~.c{display:block;visibility:visible}
+#one:checked~.copy .turn.a,#two:checked~.copy .turn.b,#three:checked~.copy .turn.c{display:flex}
+.b,.c{--cover:0;--lift:translate(68px,-83px) rotate(13deg);--wisps:0}
+.c{--hung:1;--loose:0;--whale:translate(113px,128px) scale(.73);--ripples:translate(0,24px)}
+.lid{transform-origin:404px 152px;transform:var(--lift,none)}
+.cloth{opacity:var(--hung,0)}
+.flood{opacity:var(--loose,1)}
+.potfront{opacity:var(--cover,1)}
+.wisps{opacity:var(--wisps,1)}
+.whale{transform:var(--whale,none)}
+.ripples{transform:var(--ripples,none)}
+@media(prefers-reduced-motion:no-preference){
+ .plate.b{--lid-motion:open}
+ .plate.c{--line-motion:dry}
+ .lid{animation:var(--lid-motion,none) .55s cubic-bezier(.2,.7,.2,1)}
+ .cloth{animation:var(--line-motion,none) .65s ease-out}
+ @keyframes open{from{transform:translate(0,0) rotate(0)}}
+ @keyframes dry{from{transform:translateY(56px);opacity:.3}}
+}
+@media(max-width:900px){
+ main{gap:20px;grid-template-columns:39fr 61fr}
+ nav{gap:8px}.turn{padding:12px 16px}
+ .story{min-height:9.4em}
+}
+@media(min-width:751px) and (max-width:1024px){
+ nav{gap:6px;flex-wrap:nowrap}.turn{padding:10px;gap:6px;font-size:14px}.dots label{width:31px}
+}
+@media(max-width:750px){
+ header,footer{padding:12px 0;font-size:13px}footer span{display:none}
+ main{display:flex;flex-direction:column;align-items:stretch;gap:13px;width:min(91%,520px);padding:15px 0;position:relative;min-height:0}
+ .copy{display:contents}
+ .top{order:-2}.plate{order:-1;width:100%;max-width:min(100%,54svh);align-self:center}
+ h1{font-size:clamp(34px,10.6vw,60px);margin:.06em 0 0;line-height:1.04}
+ h1 br{display:none}.epigraph,.counter{font-size:11px}
+ .story{font-size:clamp(17px,4.7vw,21px);min-height:7.15em;max-width:none}
+ .story p{margin:.24em 0}.turn{font-size:14px;padding:11px 15px;gap:10px;min-height:44px}
+ nav{justify-content:space-between;gap:4px}.dots label{width:34px}
+}
+@media(max-width:350px){.turn{font-size:13px;padding:10px;gap:6px}.dots label{width:31px}.story{min-height:8.6em}}
+@page{size:landscape;margin:9mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header,footer,main{display:none}
+ body{background:#fff;font-size:12pt}
+ .paper{display:grid;grid-template-columns:repeat(3,1fr);min-height:91vh;break-inside:avoid}
+ .paper section{padding:16mm 4mm 6mm;text-align:center;line-height:1.34}
+ .paper section+section{border-left:.35mm dashed #a18d69}
+ .paper b{font:700 9pt/1.3 Arial,sans-serif;letter-spacing:.08em;color:var(--rust)}
+ .paper svg{margin:6mm auto;width:100%}
+ .paper h2{font:italic 20pt/1.15 Georgia,serif;margin:0 0 3mm}
+ .paper p{margin:2mm 0}
+}
+</style>
+</head>
+<body>
+<header><a href="across-the-fold/day.html">‹ &nbsp; Across the Fold</a><a href="index.html">Stillpoint</a></header>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1">
+ <stop stop-color="#112e48"/><stop offset=".48" stop-color="#336c79"/><stop offset=".75" stop-color="#eba168"/><stop offset="1" stop-color="#ffda8e"/>
+</linearGradient>
+<linearGradient id="red" x2=".27" y2="1">
+ <stop stop-color="#ff9650"/><stop offset=".33" stop-color="#ed653c"/><stop offset="1" stop-color="#ae382c"/>
+</linearGradient>
+<radialGradient id="room" cx=".46" cy=".24" r=".71">
+ <stop stop-color="#fff4ad"/><stop offset=".67" stop-color="#ffc261"/><stop offset="1" stop-color="#d4783e"/>
+</radialGradient>
+<linearGradient id="ocean" x2=".15" y2="1">
+ <stop stop-color="#53b4a5"/><stop offset=".46" stop-color="#257b85"/><stop offset="1" stop-color="#114458"/>
+</linearGradient>
+<pattern id="wave" width="60" height="28" patternUnits="userSpaceOnUse">
+ <path d="M1 2q14 20 29 0M31 2q14 20 29 0M16 16q14 18 29 0" fill="none" stroke="#c6e9c9" stroke-width="2.3" stroke-linecap="round"/>
+</pattern>
+<pattern id="fleck" width="37" height="41" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+ <path d="M3 1l2 2m16 11h1M15 29l2 1m16 7h1M6 23l1-1m23-14h1" stroke="#ffe7a6" stroke-width="1.4"/>
+ <path d="M4 16l2 1m18 8h1m10-7h1M11 36h2M15 7l2 1" stroke="#102f40" stroke-width="1.3"/>
+</pattern>
+<pattern id="checks" width="36" height="36" patternUnits="userSpaceOnUse">
+ <rect width="36" height="36" fill="#e8bc7e"/><path fill="#b3603f" d="M0 0h18v18H0zM18 18h18v18H18z"/>
+</pattern>
+<path id="star" fill="#ffe6a0" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/>
+<g id="house"><path fill="currentColor" d="M0 0v-88l37-40 36 40V0Z"/><path fill="#132e44" d="M-6-86l43-49 43 49-8 3-35-39L1-82Z"/><path fill="#ffcc79" d="M16-72h12v20H16zm28 0h12v20H44zM16-37h12v20H16z"/><path fill="#183849" d="M42-39h17V0H42zM13-63h47v3H13z"/></g>
+<g id="pin"><path d="M-6-23h13L4 17h-9z" fill="#f6bc67" stroke="#763d30" stroke-width="2"/><circle cy="-3" r="4" fill="#ae4930"/><path d="M0 4v12" stroke="#94432a" stroke-width="2"/></g>
+<path id="fish" fill="#f8d891" d="M0 0q11-11 25 0Q11 11 0 0l-9 7V-7Z"/>
+<path id="drop" fill="#59b4aa" d="M0 0Q-11 18 0 19Q11 18 0 0"/>
+<path id="body" d="M241 179Q132 268 229 390Q242 406 271 406H530Q558 406 571 390Q666 273 559 179Z"/>
+<clipPath id="inside"><use href="#body"/></clipPath>
+<clipPath id="border"><rect x="8" y="8" width="784" height="684" rx="58"/></clipPath>
+<path id="laundry" d="M106 406 Q390 480 695 402 L660 619 Q595 620 549 642 Q381 691 246 640 Q171 608 133 619Z"/>
+<symbol id="harbour" viewBox="0 0 800 700">
+<g clip-path="url(#border)">
+ <path fill="url(#sky)" d="M0 0H800V700H0Z"/>
+ <g fill="#ffe0a1"><circle cx="107" cy="153" r="62"/><circle cx="72" cy="58" r="2"/><circle cx="235" cy="77" r="3"/><circle cx="666" cy="87" r="2"/><circle cx="695" cy="171" r="3"/><circle cx="579" cy="43" r="2"/><circle cx="309" cy="38" r="2"/><circle cx="144" cy="69" r="3"/><circle cx="53" cy="247" r="3"/></g>
+ <use href="#star" x="199" y="108"/><use href="#star" x="601" y="109"/><use href="#star" x="729" y="62"/><use href="#star" x="277" y="53"/>
+ <path d="M16 205h115q-21-11-49-9-20-21-38-6-24-4-28 15M591 173h206q-8-11-43-13-25-37-59-10-34-10-49 10-39 0-55 13" fill="#8db5ae" opacity=".8"/>
+ <path d="M35 153q14-8 25 1 1-12 17-17m-2 39q9-6 19 2 3-9 12-10m494-35q12-3 18 4 2-10 15-11" stroke="#16344a" stroke-width="4" fill="none"/>
+ <path d="M0 400Q62 352 128 394Q330 304 517 391Q714 300 820 385V700H0" fill="#285969"/>
+ <use href="#house" transform="translate(-12 523) scale(1.2)" color="#af533b"/><use href="#house" transform="translate(67 519) scale(.88)" color="#346572"/>
+ <use href="#house" transform="translate(615 514) scale(.95)" color="#934634"/><use href="#house" transform="translate(685 539) scale(1.17)" color="#d47b48"/><use href="#house" x="764" y="530" color="#765045"/>
+ <path fill="#17384b" d="M0 497l221 32 407-10 172-24v205H0Z"/>
+ <path d="M0 631q24-13 52 2t48-2 45 0q49 14 117-2t80 1 89-1 119 0 131 1 120 0v80H0Z" fill="#246173"/>
+ <g stroke="#153346" stroke-width="7" stroke-linejoin="round">
+  <path d="M541 239C624 118 721 205 673 292Q643 351 557 365L568 330Q657 304 646 245Q631 208 581 265Z" fill="url(#red)"/>
+  <path d="M230 325Q141 323 128 245L88 241Q123 335 186 368L265 382Z" fill="url(#red)"/>
+  <use href="#body" fill="url(#red)"/>
+ </g>
+ <ellipse cx="108" cy="242" rx="24" ry="6" fill="#582e2f" stroke="#ff9856" stroke-width="3"/>
+ <g class="wisps" fill="none" stroke="#fff1c8" stroke-width="5" stroke-linecap="round"><path d="M104 224c-23-24 22-27 3-55m18 49c-6-16 16-23 8-38"/></g>
+ <g clip-path="url(#inside)">
+ <rect x="245" y="198" width="310" height="200" rx="78" fill="#84392a"/>
+ <rect x="255" y="204" width="290" height="185" rx="71" fill="url(#room)"/>
+ <path d="M258 346h285v45H258Z" fill="url(#checks)"/>
+ <path d="M259 346h283" stroke="#89432f" stroke-width="6"/>
+ <g stroke="#683832" stroke-width="4">
+  <circle cx="477" cy="261" r="33" fill="#346677" stroke-width="8"/>
+  <path d="M450 262h57m-30-30v59M349 203v31" fill="none"/>
+  <path d="M324 237q25-37 51 0z" fill="#ba402a"/>
+  <path d="M271 302h59v45h-59Z" fill="#386e69"/>
+  <path d="M264 300h72m-63 19h56m-32-9h10m-10 20h10"/>
+  <path d="M281 280h26q2 20-13 20t-13-20M307 283q19-5-3 12" fill="#eee4bf"/>
+  <path d="M436 333h93m-80 1v34m67-34v34" stroke-width="7"/>
+  <path d="M451 315h22q0 17-11 17t-11-17M473 318q14-4 0 10" fill="#e65f38"/>
+ </g>
+ <use href="#star" x="460" y="251"/>
+ <circle cx="349" cy="245" r="8" fill="#fff9d3"/>
+ <g stroke="#4b3031" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M376 350c-60 35-70-21-45-15q13 4 1 11" fill="none"/>
+  <path d="M374 358l-8 10h-8m47-10 4 10h9" fill="none"/>
+  <path d="M389 300q-16 5-30 47 19 22 57 5l-9-47Z" fill="#2a7181"/>
+  <path d="M386 312q20 22 53-6m-61 7-17 17" fill="none" stroke-width="8"/>
+  <path d="M390 309q-26-4-15-39 14-28 39 1l22 13q-15 21-46 25Z" fill="#895049"/>
+  <circle cx="372" cy="266" r="19" fill="#935d4f"/><circle cx="372" cy="266" r="11" fill="#ed9981" stroke="none"/>
+  <circle cx="435" cy="284" r="4" fill="#252637"/><circle cx="407" cy="278" r="3" fill="#132c3d"/>
+  <path d="M416 290l28 6m-32-3 23 9" fill="none" stroke-width="2"/>
+  <path d="M375 307q20 7 37-5l2 9-32 7Z" fill="#fcdd85"/>
+  <path d="M382 324l26-3 5 29-26 2Z" stroke="none" fill="#fff2bf"/>
+ </g>
+ <use href="#pin" transform="translate(440 304) rotate(26) scale(.52)"/>
+ <g class="potfront">
+ <use href="#body" fill="url(#red)"/>
+ <path d="M197 220q201 31 409 0m-411 13q190 28 417-1M191 344q207 59 415 0" fill="none" stroke="#ffbc6b" stroke-width="5"/>
+ <path d="M216 275q55 34 132 25m104 0q78 7 132-25" fill="none" stroke="#fff0ba" stroke-width="5"/>
+ <g fill="#ffdc84">
+  <path d="M276 297q-42-2-39 27 29 1 39-27m31 3q-13-32-43-29 5 24 43 29m32 2q-44 0-42 31 30-4 42-31M524 297q42-2 39 27-29 1-39-27m-31 3q13-32 43-29-5 24-43 29m-32 2q44 0 42 31-30-4-42-31"/>
+  <circle cx="400" cy="308" r="47" fill="#b83e2d" stroke="#ffdb86" stroke-width="4"/>
+  <use href="#star" transform="translate(400 308) scale(3.2)"/>
+ </g></g>
+ </g>
+ <g class="lid" stroke="#183547" stroke-width="6">
+  <path d="M233 180Q268 129 391 131L387 112H413L409 131Q531 129 567 180Q402 201 233 180Z" fill="url(#red)"/>
+  <ellipse cx="400" cy="111" rx="27" ry="14" fill="#fbaf52"/>
+  <path d="M276 162q122 15 250 0" stroke="#ffcd70" fill="none"/>
+ </g>
+ <path d="M182 394q210 32 434 0l8 31q-221 39-447 0Z" fill="#803b2e" stroke="#142e42" stroke-width="7"/>
+ <path d="M189 402q206 29 420 0" stroke="#ffd68c" stroke-width="4" fill="none"/>
+ <path d="M202 421l6 166h28l8-158m312 0 7 171h26l12-179" fill="#9f5735" stroke="#143146" stroke-width="6"/>
+ <path d="M0 526q50-38 103 0t103 0 103 0 103 0 103 0 103 0 103 0 103 0v214H0Z" fill="#14384a"/>
+ <g stroke="#172f3a" stroke-width="6">
+  <path d="M30 686L54 334Q68 315 77 334L59 690ZM764 685L745 317Q737 301 723 317L734 682Z" fill="#bb7140"/>
+  <path d="M53 347l24 1m-25 8 25 2m645-26 24-1m-23 10 24-1" stroke="#f7c47a"/>
+ </g>
+ <g class="flood">
+  <path d="M60 359Q409 444 733 348" stroke="#412f32" stroke-width="4" fill="none"/>
+  <path d="M0 416q80 40 150 9t135 6 121-3 133-10 129 5 145-3v296H0Z" fill="url(#ocean)"/>
+  <path d="M0 416q80 40 150 9t135 6 121-3 133-10 129 5 145-3" stroke-width="5" stroke="#b1dfbf" fill="none"/>
+  <path d="M0 494h819v218H0Z" fill="url(#wave)" opacity=".26"/>
+  <use href="#pin" transform="translate(139 375) rotate(8)"/>
+  <use href="#pin" transform="translate(635 372) rotate(-8)"/>
+  <use href="#fish" x="104" y="615"/><use href="#fish" x="70" y="595"/><use href="#fish" x="167" y="636"/>
+  <path d="M28 465q32 15 63 0m29-7q13 7 32 0m496 11q40 15 89-10M32 555h63m561 62q38 10 76-5M357 666h124" stroke="#a3dcb8" fill="none" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <g class="cloth">
+  <path d="M61 358Q86 378 106 406Q390 480 695 402L736 341" stroke="#f2c989" stroke-width="5" fill="none"/>
+  <use href="#laundry" fill="url(#ocean)" stroke="#b6efd4" stroke-width="5"/>
+  <use href="#laundry" fill="url(#wave)" opacity=".48"/>
+  <path d="M123 416Q395 494 679 416M145 605Q184 591 251 630Q391 677 547 628Q599 612 645 607" stroke="#d0edbb" stroke-dasharray="8 7" stroke-width="3" fill="none"/>
+  <path d="M151 438Q192 488 184 563M645 436Q613 512 622 591" stroke="#1e646e" stroke-width="12" fill="none" opacity=".7"/>
+  <use href="#pin" transform="translate(119 410) rotate(-16) scale(1.4)"/><use href="#pin" transform="translate(680 407) rotate(14) scale(1.4)"/>
+  <use href="#pin" transform="translate(307 437) rotate(6)"/><use href="#pin" transform="translate(519 434) rotate(-4)"/>
+  <use href="#drop" x="154" y="635"/><use href="#drop" x="644" y="628"/><use href="#drop" x="577" y="658"/><use href="#drop" x="248" y="656"/>
+  <use href="#fish" x="206" y="586"/><use href="#fish" x="176" y="563"/>
+  <use href="#star" x="596" y="484"/><use href="#star" x="233" y="490"/>
+ </g>
+ <g class="whale">
+  <path d="M514 533Q601 564 611 484Q550 489 544 442Q591 439 622 465Q655 429 706 456Q700 486 645 492Q644 557 582 591Q485 644 308 620Q139 608 148 518Q154 461 228 454Q376 444 514 533Z" fill="#142c47" stroke="#102b3c" stroke-width="5"/>
+  <path d="M150 534Q224 574 283 548Q313 578 365 582Q478 594 584 569Q462 641 299 616Q177 603 150 534Z" fill="#ffdb97"/>
+  <g fill="none" stroke="#a56946" stroke-width="3"><path d="M182 552q20 40 110 55M219 559q31 43 135 52M264 560q56 52 150 47M298 567q43 38 171 36"/></g>
+  <path d="M366 558Q389 603 491 589Q478 546 405 544" fill="#28516a" stroke="#122e42" stroke-width="5"/>
+  <g fill="#38637b"><ellipse cx="419" cy="522" rx="13" ry="6"/><ellipse cx="442" cy="532" rx="8" ry="4"/><ellipse cx="465" cy="524" rx="9" ry="5"/><ellipse cx="342" cy="492" rx="10" ry="6"/><ellipse cx="320" cy="482" rx="6" ry="4"/><ellipse cx="612" cy="531" rx="8" ry="4"/></g>
+  <circle cx="294" cy="519" r="10" fill="#ffdf91"/><circle cx="291" cy="518" r="6" fill="#111e2b"/><circle cx="293" cy="515" r="2" fill="#fff6cc"/>
+  <path d="M270 540q25 4 32 13m-14-57q11-10 23 0" stroke="#d68956" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g class="ripples" stroke="#b1dfbf" stroke-width="5" stroke-linecap="round" fill="none">
+   <path d="M223 609q26-9 49 1t55-1m69 10q65 10 121-13m26-11q29-14 49-9"/>
+  </g>
+ </g>
+ <path fill="url(#fleck)" opacity=".34" d="M0 0H800V700H0Z"/>
+</g>
+<rect x="10" y="10" width="780" height="680" rx="56" stroke="#19384a" stroke-width="5" fill="none"/>
+</symbol>
+</defs></svg>
+<main>
+<input type="radio" name="page" id="one" aria-label="First page, the red teapot" aria-controls="tale" checked>
+<input type="radio" name="page" id="two" aria-label="Second page, lift the lid" aria-controls="tale">
+<input type="radio" name="page" id="three" aria-label="Third page, hang up the sea" aria-controls="tale">
+<section class="copy">
+<div class="top">
+<div class="epigraph">A harbour story &nbsp; · &nbsp; in three pictures</div>
+<h1>How to <i>Dry<br> a Sea</i></h1>
+</div>
+<div id="tale" class="story" aria-live="polite" aria-atomic="true">
+<div class="line a"><div class="counter">I &nbsp; / &nbsp; After tea</div>
+<p>There was a foot of sea in Nell’s kitchen. There was a mile of it in the whale’s.</p>
+<p>“Has <i>anybody</i> got a dry kitchen?”</p>
+<p>The teapot sneezed.</p></div>
+<div class="line b"><div class="counter">II &nbsp; / &nbsp; Inside the pot</div>
+<p>“I have,” said a mouse. “I hang the sea out every Tuesday.”</p>
+<p>She passed Nell a wooden peg.</p>
+<p>“Here. You take the other end.”</p></div>
+<div class="line c"><div class="counter">III &nbsp; / &nbsp; Washing day</div>
+<p>“Shall I get out?” asked the whale.</p>
+<p>“Oh, <i>please</i> stay in,” said the mouse.</p>
+<p>“Last time I tried drying it without you, it shrank.”</p></div>
+</div>
+<nav aria-label="Turn the page">
+<label class="turn a" for="two">Lift the lid <b aria-hidden="true">→</b></label>
+<label class="turn b" for="three">Peg up the sea <b aria-hidden="true">→</b></label>
+<label class="turn c" for="one">Tea again <b aria-hidden="true">↺</b></label>
+<div class="dots"><label for="one"><span>I</span></label><label for="two"><span>II</span></label><label for="three"><span>III</span></label></div>
+</nav>
+</section>
+<label class="plate a" for="two"><svg role="img" aria-label="A red teapot on a flooded kitchen table. A whale floats under a washing line. Lift the lid." viewBox="0 0 800 700"><use href="#harbour"/></svg></label>
+<label class="plate b" for="three"><svg role="img" aria-label="The pot opens onto a lamplit kitchen with a mouse in an apron. Hang up the sea." viewBox="0 0 800 700"><use href="#harbour"/></svg></label>
+<label class="plate c" for="one"><svg role="img" aria-label="The whole sea hangs dripping from four wooden pegs, with the whale and two fish still inside. Go back to tea." viewBox="0 0 800 700"><use href="#harbour"/></svg></label>
+</main>
+<footer><a href="upstairs-sea.html">‹ The Upstairs Sea</a><span>Print one sheet &nbsp; · &nbsp; Fold it like an accordion</span><a href="across-the-fold/night-post.html">The Night Post ›</a></footer>
+<div class="paper" aria-hidden="true">
+<section class="a"><b>I &nbsp; / &nbsp; ACROSS THE FOLD</b>
+<svg viewBox="0 0 800 700"><use href="#harbour"/></svg>
+<h2>How to Dry a Sea</h2>
+<p>There was a foot of sea in Nell’s kitchen. There was a mile of it in the whale’s.</p>
+<p>“Has <i>anybody</i> got a dry kitchen?”</p><p>The teapot sneezed.</p></section>
+<section class="b"><b>II &nbsp; / &nbsp; INSIDE THE POT</b>
+<svg viewBox="0 0 800 700"><use href="#harbour"/></svg>
+<h2>Lift the lid</h2>
+<p>“I have,” said a mouse. “I hang the sea out every Tuesday.”</p><p>She passed Nell a wooden peg.</p><p>“Here. You take the other end.”</p></section>
+<section class="c"><b>III &nbsp; / &nbsp; WASHING DAY</b>
+<svg viewBox="0 0 800 700"><use href="#harbour"/></svg>
+<h2>Hang up the sea</h2>
+<p>“Shall I get out?” asked the whale.</p><p>“Oh, <i>please</i> stay in,” said the mouse.</p><p>“Last time I tried drying it without you, it shrank.”</p></section>
+</div>
+</body>
+</html>

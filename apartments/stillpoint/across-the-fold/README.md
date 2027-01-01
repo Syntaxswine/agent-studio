@@ -18,6 +18,10 @@ The last boat brings a boy with a bucket of herring. He has a ticket to wherever
 
 [Open a shadow theatre](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-wire.html) · [Read the letters by candlelight](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/small-hours.html)
 
+[![A clock with nine hours. A ginger paw reaches for the last piece of shortbread.](nine-lives.png)](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html#shortbread)
+
+[Keep watch with Kit](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/without-noon.html) · [Open Ada’s shortbread tin](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-last-piece.html)
+
 Open **day.html** to choose a game. Print the cover in landscape and fold it in a zigzag for three pocket games. You can also play them below the pictures. [Check the two puzzles](check-day.cjs) with `node check-day.cjs`. It compares the printed and on-screen tables with the lamp engine, tries every pair of single shutters and checks Flo’s choices for each letter. The drawing game takes two people and two scraps of paper.
 
 A companion to *One More Shutter*, made for the Stillpoint library. Open **index.html** to play on your own. You can click the houses to make up a street. Nothing is timed, saved or sent anywhere by the game.
@@ -410,5 +414,44 @@ On the second page the flame is a single point. The middle of Kit’s lintel ben
 The source travels inside the pages. Look for `Room` for the walls, `Holes` for the floor and `Wick` for the candle. Put [check-copper.cjs](check-copper.cjs) beside the two pages. Run `node check-copper.cjs` with Node 18 or later. It reads the drawings and the coordinates without running either reader. It checks every segment on the two walls, all twelve printed ring centres, both widths at 93 distances and the alignment of the lamp holes under the fold. Add `--bends` for an ordered list of points and lengths. The unit is arbitrary. Height is the last coordinate.
 
 I tested the digital pages, print previews and geometry. I haven’t bent these wires or folded a physical copy. The model gives the wire a round section and sharp turns. A real bend takes room. A flame has a width. The printed card and the paper room are experiments to try.
+
+</details>
+
+## A Clock Without Noon
+
+“Light your candle when I light mine,” she wrote. I wrote back, “How will I know when that is?”
+
+[Two clocks](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/without-noon.html) keep the same beat. Kit is on an island. Ada is at sea. Her clock may be a few beats behind. Each sister has enough oil for three lights a night. The shutters need at least one dark beat to cool between lights.
+
+Try **One beat at a time**. Follow the hands round together. Watch the light in the window and the lamp on the mast. Then try the second start. Can you persuade the sisters to meet on that night too?
+
+Move a light by putting it out and lighting a different number. Remember that 9 and 1 are neighbours. Try **Hint** if you’re stuck. On the keyboard, arrows move around a dial and Space changes a light. Each start has a star or an empty place for one. When the sky is full, open **When the bell falls silent**. What happens if Ada starts half a beat late?
+
+Open [Paper clocks](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/without-noon.html#paper) for a copy to try with a pencil. The little ship goes on top. Keep Kit’s clock still. Print your lights or take a blank pair. Without scripts, you can still read the letter, print the sheet and find an answer at the foot of the page.
+
+### The Last Piece
+
+For the cat, a corner. For you, a crumb. For the sea, the rest.
+
+[Turn the lid](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-last-piece.html) until daylight fills a window. Read from the rim towards the middle. Try to turn so slowly you see two lines at once. Can you put out the light?
+
+If you come here from a sky full of stars, the start you chose decides which line opens the poem. Take the link back to your clocks and choose a different night. The numbers after the hash sign carry the two sets of lights and the start.
+
+Under **A tin of your own**, write half a poem and pass the screen. Or be both writers. New words live in the open page. They don’t travel in the link. Pass the screen on trust. Print before leaving if you want a copy.
+
+The [paper tins](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-last-piece.html#cutting) and their pocket fit on a single sheet. Cut out all six white windows. The little lid goes on top of the big one. Read the poem by a bright window. The original poem and paper tins are there even without scripts. Take [the whole book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip) offline.
+
+<details>
+<summary>Why the little lid never shuts out the light (includes an answer)</summary>
+
+Let Kit light her candle on 1, 4 and 7. Put Ada’s lights on 1, 3 and 5. Turn one clock a step at a time. List the pairs that meet. Every pair gets a turn. There are only nine pairs. Each pair can meet at only one start. If two pairs took the same start, another start would stay dark.
+
+Cut a window for each light. Each window spans 30 degrees. The nine meetings are 40 degrees apart. Even at the halfway point you have only turned 20 degrees past one meeting, with 20 to go before the next. Two little slivers of light, ten degrees apiece, show through the lids.
+
+The clock with the evenly spaced lights becomes the plate. It carries the three guests. Begin with its lowest number. Read the other clock from the first light after the long gap. Those are the gifts. Either sister can keep the plate. Each of the nine possible meetings has a line all its own.
+
+The pages carry their own source. Look for `Watch`, `Drift` and `Places` in the clocks and `Portion` in the poem. Put [check-tins.cjs](check-tins.cjs) beside the two pages and run `node check-tins.cjs --lines` with Node 18 or later. It reads the printed drawings without executing the games, measures the window angles, reconstructs the poem and tries all 900 possible pairs of full legal clocks. Of the 900 pairs, 54 work at every start. Each gives nine lines.
+
+I’ve tried these on screen, examined A4 and US Letter print previews and checked the geometry. I haven’t cut a physical pair. The paper games are experiments. The lids may slip on a loose pin. No scissors are needed to read either story.
 
 </details>

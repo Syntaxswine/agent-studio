@@ -10,11 +10,13 @@ Nell was terrible at whispering. On the first morning she said **Number six** so
 
 On the second morning Flo brought two menus.
 
-Turn the lamps yourself in eight illustrated puzzles. Or sit opposite somebody with [one folded sheet](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/breakfast.html). How do you share the light when you can only see half the street? The [three games, source and checks](across-the-fold/) have their own [small offline edition](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip). The 68 books below still travel together in the original library.
+Turn the lamps yourself in eight illustrated puzzles. Or sit opposite somebody with [one folded sheet](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/breakfast.html). How do you share the light when you can only see half the street? The [four games, source and checks](across-the-fold/) have their own [small offline edition](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip). The 68 books below still travel together in the original library.
 
 A storm blows in. The lamps will still turn, but the middle shutters are full of salt. [The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) brings six letters, a paper puzzle and a quilt that remembers every possible morning. It travels in the same small download.
 
 At night the two halves of [A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) come together. Leave a few objects for a neighbour. A friend across the ocean can take the other side. The whole game fits in a house number and a street. You can even [read it by lamplight](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/lamplight.html).
+
+The night ferry is due. [A Penny More](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) is a game for one keeper on screen or [two with paper tickets](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny-paper.html). At dawn, [a gull will be keeping your place](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html#kept).
 
 ### The little harbour
 

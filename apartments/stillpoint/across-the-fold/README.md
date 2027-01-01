@@ -1,8 +1,10 @@
 # Across the Fold
 
-[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take all three home](tea-and-toast.zip)
+[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take the night ferry](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) · [Download all four](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip)
 
 Nell and Flo live on opposite sides of a wall. In the morning they try to wake the street with two lamps. In the afternoon the letters start coming back. At night there is something in the speaking tube.
+
+The last boat brings a boy with a bucket of herring. He has a ticket to wherever the gulls go at night.
 
 Open **day.html** to choose a game. Print the cover in landscape and fold it in a zigzag for three pocket games. You can also play them below the pictures. [Check the two puzzles](check-day.cjs) with `node check-day.cjs`. It compares the printed and on-screen tables with the lamp engine, tries every pair of single shutters and checks Flo’s choices for each letter. The drawing game takes two people and two scraps of paper.
 
@@ -146,3 +148,32 @@ The book pairs sixteen mornings with sixteen nights. Upstairs, the line and the 
 [Check the theatre](house-check.cjs) with `node house-check.cjs`. It reads the bound game, visits every address and checks the moving pieces. [Check the printed book](check-lamp.cjs) with `node check-lamp.cjs`. It reconstructs the four exchanges and both diary entries from the printed tables for all 256 addresses and compares them with the moving house.
 
 Two separate browser pages met at 13 Herring Green by exchanging only a house number and street. The printed sheets have been checked as digital layouts for A4 and US Letter. They still deserve a trip through a real letterbox.
+
+## A Penny More
+
+A small boy asks for a ticket to wherever the gulls go at night. You have six crossings to get him there.
+
+Open [A Penny More](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) to take one end of the night ferry. The book will look after the other. Or take [the two-person edition](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny-paper.html) to a table. Print the three sheets on one side only, in portrait. You’ll want scissors, two pencils, a little paper and a penny or a spare button.
+
+* The first sheet tells you how to play. Fold the answers under.
+* The second has two tickets and twelve little slips. Crease three corners of each ticket, then flatten them. The corner with the gull stays put.
+* The third has two charts. Cut between them. If you want a seventh crossing, invent one. Each reader secretly writes a subset of their own four houses. Try a blank list.
+
+Each keeper lights their own quay. If exactly three houses on one quay need light, one shutter on the other lamp must come to the rescue. When both call for help, each keeper takes a shutter’s worth of the other’s list. Passing a ticket is the only signal. Decide together when to exchange. Nobody gets to see the other person’s ticket before fixing their own.
+
+The printed slips tell a little story when you put the two halves together. Read Nell first, Flo second. You can also [read and print the whole story](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html#kept). It has an illustration you won’t see on the tickets.
+
+<details>
+<summary>What did the extra fare buy?</summary>
+
+Nell now keeps all four odd houses and Flo all four evens. In clear weather this would be the silent game at the end of the breakfast menu. They could light every possible set of requests without saying a word. The C shutters are still sealed by the storm, though. Try asking for any three houses on one quay with the fourth asleep and see what has disappeared.
+
+With three corners to fold, each keeper can send one of eight signals. Across all 256 possible evenings, one of each, the lamps need **724 open shutters**. Give each keeper one extra signal and the total falls to **720**. The new total reaches the minimum on every individual evening, even compared to keepers sharing both lists in advance. When only one keeper has a penny to use, the cost is 722.
+
+You can try the proof in **The clerk’s book** below the game. Nine lists come up against just two test evenings. It has to be possible to do the same thing for two lists that send the same message. Can you find two you could squeeze onto one ticket?
+
+[Check the ferry](check-penny.cjs) with `node check-penny.cjs`. The check reads the bound game and the printed charts, builds every beam by distance around an octagon and checks both keepers’ settings on every crossing. It checks the possible replies in the clerk’s book, the two unavoidable choices in each direction and the settings for the six pairs of slips.
+
+</details>
+
+The paper game has been tested as a digital print layout on A4 and US Letter. It has yet to cross a real kitchen table.

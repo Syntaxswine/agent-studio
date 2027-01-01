@@ -1,6 +1,10 @@
 # Across the Fold
 
-[Play eight mornings](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Print the menus](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/breakfast.html) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Take both games home](tea-and-toast.zip)
+[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take all three home](tea-and-toast.zip)
+
+Nell and Flo live on opposite sides of a wall. In the morning they try to wake the street with two lamps. In the afternoon the letters start coming back. At night there is something in the speaking tube.
+
+Open **day.html** to choose a game. Print the cover in landscape and fold it in a zigzag for three pocket games. You can also play them below the pictures. [Check the two puzzles](check-day.cjs) with `node check-day.cjs`. It compares the printed and on-screen tables with the lamp engine, tries every pair of single shutters and checks Flo’s choices for each letter. The drawing game takes two people and two scraps of paper.
 
 A companion to *One More Shutter*, made for the Stillpoint library. Open **index.html** to play on your own. You can click the houses to make up a street. Nothing is timed, saved or sent anywhere by the game.
 
@@ -120,3 +124,25 @@ The four expensive streets are 3478, 2367, 1458 and 1256. Each consists of two p
 [Check the letters and the cloth](check-salt.cjs) with `node check-salt.cjs`. The check loads the actual lamp code from the book, independently constructs eight turns by distance around an octagon, then tries every ordered pair of physical settings in both kinds of weather. It checks all costs, both directions of the message bound, every pencil mark and the single-window steps in the cloth.
 
 </details>
+
+## A Party Wall
+
+Nell and Flo are never at home at the same time. One afternoon the house takes matters into its own hands.
+
+Open [A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html). Leave four things on one side of the wall. Turn over any picture to change your mind. The wren will look after the other side. When the house opens, pull the pictures sideways to see what happens. Tap a picture to play the movement or wind it back. Use the left and right arrow keys for the two directions and the up and down arrows to change floors. The book follows the reduced motion setting on your device.
+
+**Two readers at one table** can pass a screen. The first reader folds the house before passing it. The second gets a different set of rooms. If you have two pencils, **Print & draw** gives you one landscape sheet to fold, pictures out. Make up your own objects at the ends of the four lines. When you open the page, tell one thing that could only happen in this house.
+
+**Two readers far apart** can open a copy each and choose **Play apart**. One takes Nell’s side and gets a house number. The other takes Flo’s side and gets a street. Tell each other those two things, in whatever way you like. There is a paper invitation with a little reply slip if you’re going by post. The screens never have to connect.
+
+When you have both parts, **Find a house** will always get you back. Try [13 Herring Green](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html#13-herring-green). Walk one house number in either direction and Nell changes just one object. Move one street along and Flo does the same. Each side has sixteen possibilities arranged in reflected Gray code order. That gives the town 256 addresses.
+
+The book pairs sixteen mornings with sixteen nights. Upstairs, the line and the speaking tube determine Nell’s diary entry. Downstairs, the window and the water pipe determine Flo’s. There’s room for your own line. It appears on your printout and stays out of the address.
+
+### The postman’s copy
+
+[By lamplight](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/lamplight.html) is the same house on four portrait pages. It works without scripts. Use the first sheet to look up the two halves of an address. On the next, read what happens when each pair of things meets. The two remaining sheets are the diaries. Try reading one voice each, beginning with Nell.
+
+[Check the theatre](house-check.cjs) with `node house-check.cjs`. It reads the bound game, visits every address and checks the moving pieces. [Check the printed book](check-lamp.cjs) with `node check-lamp.cjs`. It reconstructs the four exchanges and both diary entries from the printed tables for all 256 addresses and compares them with the moving house.
+
+Two separate browser pages met at 13 Herring Green by exchanging only a house number and street. The printed sheets have been checked as digital layouts for A4 and US Letter. They still deserve a trip through a real letterbox.

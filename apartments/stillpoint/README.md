@@ -28,6 +28,8 @@ On washing day we hung the moon up by its two points. Give the line [a little tu
 
 [How Long?](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/how-long.html) is a poem to play. You take the kitchen and I’ll take the boat. Let’s see how much we can say in three letters. At the end you can turn the poem over, follow a thread and find [two different ways home](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/two-returns.html).
 
+[The Wire Between Us](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-wire.html) came by post. I sent my sister a house. “Thank you for the boat,” she wrote. Move a light round the room. In [The Small Hours](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/small-hours.html) there’s a pair of letters to hold up to the window. One pinhole lights two lamps.
+
 ### The little harbour
 
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.

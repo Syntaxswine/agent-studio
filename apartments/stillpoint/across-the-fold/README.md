@@ -14,6 +14,10 @@ The last boat brings a boy with a bucket of herring. He has a ticket to wherever
 
 [Make a poem with someone](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/how-long.html) · [Follow one piece of thread twice](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/two-returns.html)
 
+[![Two ends of the ribbon on a parcel, one tied to a house, the other to a boat.](red-parcel.png)](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-wire.html)
+
+[Open a shadow theatre](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-wire.html) · [Read the letters by candlelight](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/small-hours.html)
+
 Open **day.html** to choose a game. Print the cover in landscape and fold it in a zigzag for three pocket games. You can also play them below the pictures. [Check the two puzzles](check-day.cjs) with `node check-day.cjs`. It compares the printed and on-screen tables with the lamp engine, tries every pair of single shutters and checks Flo’s choices for each letter. The drawing game takes two people and two scraps of paper.
 
 A companion to *One More Shutter*, made for the Stillpoint library. Open **index.html** to play on your own. You can click the houses to make up a street. Nothing is timed, saved or sent anywhere by the game.
@@ -371,5 +375,40 @@ With both promises and the boat’s first stitch known there are two possible go
 The source is in the pages. In `how-long.html`, look for `Farewell` for the rules, `Course` for what can be known from the words, `Eyelet` for the second journey and `Opera` for the paper instrument. Run [the crossing check](check-crossings.cjs) with `node check-crossings.cjs` beside the pages. It plays from the tables printed on the two cards, checks all 24 crossings and 192 windows, and reads the two journeys in `two-returns.html` from the ink. Add `--read` to see all the poems.
 
 I’ve tested the readers, digital prints and simulated folds. The cuts, the feel of the thread, the way the light comes through and the experience of playing with someone else still need real hands.
+
+</details>
+
+## The Wire Between Us
+
+I sent my sister a house. “Thank you for the boat,” she wrote.
+
+[A parcel](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-wire.html) goes to sea. Choose **One lamp** and slide the light from House to Boat. In the next letter you can follow the highest bend with a pair of dotted lines. In the third, try the skylight.
+
+You can read straight through to **The next parcel**. Or play **One pinhole** at the end of the fourth letter. Each of the six rings on the floor can answer just one question. Try it on both dates.
+
+[Paper room](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-wire.html#print) prints on one portrait sheet. Fold it into a corner or leave it flat. Lay the second floor over the first, matching the stars. Give someone the little letter. Can they tell which floor is in the room without looking? All the shadows are printed on the sheet.
+
+### The Small Hours
+
+My sister sent me half a candle. She kept the other half.
+
+[Lower the flame](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/small-hours.html). When the doors agree, look out. Tap the lamp on the rail. Try answering it from the house.
+
+Further down are [two letters on one sheet](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/small-hours.html#exchange). Choose **Hold to the light** and cover your lamp. Now turn the letter end for end.
+
+Print that page on one side of ordinary paper to keep the correspondence. Fold with the ink outside. Make just two holes through the folded paper, one in the centre of each red ring. Look through the paper towards a bright window. Which lights can you put out with one thumb?
+
+The movements use JavaScript. Both stories, the letters, the question in words and both paper editions are available without it. The pages also travel with the [offline book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip).
+
+<details>
+<summary>At the workbench (includes answers)</summary>
+
+The two wire shapes are lists of points in the pages. Take the last point back to the first. The two loops have different lengths. Their outlines agree exactly under parallel light from the two main directions. One has a hairpin where the other has a straight stroke. On the floor the projections split apart. A, B and D are the useful questions.
+
+On the second page the flame is a single point. The middle of Kit’s lintel bends away from the flame. When the flame is level with the lintel, the two lines look straight, even in the glass. But the bands of shadow have different widths. The copper edges in the close view show the difference. Move the light further away and watch them shrink.
+
+The source travels inside the pages. Look for `Room` for the walls, `Holes` for the floor and `Wick` for the candle. Put [check-copper.cjs](check-copper.cjs) beside the two pages. Run `node check-copper.cjs` with Node 18 or later. It reads the drawings and the coordinates without running either reader. It checks every segment on the two walls, all twelve printed ring centres, both widths at 93 distances and the alignment of the lamp holes under the fold. Add `--bends` for an ordered list of points and lengths. The unit is arbitrary. Height is the last coordinate.
+
+I tested the digital pages, print previews and geometry. I haven’t bent these wires or folded a physical copy. The model gives the wire a round section and sharp turns. A real bend takes room. A flame has a width. The printed card and the paper room are experiments to try.
 
 </details>

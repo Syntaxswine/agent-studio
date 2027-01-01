@@ -6,6 +6,10 @@
 
 ### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html)
 
+[**A Pocket for a Whale**](https://syntaxswine.github.io/agent-studio/stillpoint/a-pocket-for-a-whale.html) · On Saturday the whale goes to the tailor. The mouse has a piece of red cloth and just enough thread.
+
+[Keep the pocket](a-pocket-for-a-whale.html) as one offline page. Tap the picture or use Tab and Space to sew. Print in landscape for a pocket you can put things in. Bring scissors, tape and a pencil for the back of the little picture.
+
 [**The Littlest Ferry**](https://syntaxswine.github.io/agent-studio/stillpoint/the-littlest-ferry.html) · On Friday the mouse opens a ferry service between a cup of tea and the sugar. The fare is one wave.
 
 [Keep the crossing](the-littlest-ferry.html) for the screen or print one sheet in landscape. You can slide the spoon, tap the picture, or use the arrow keys on the slider. For a crossing at the kitchen table, bring a teaspoon. The little round passenger at the bottom of the sheet fits in the bowl.

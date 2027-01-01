@@ -1,6 +1,6 @@
 # Across the Fold
 
-[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take the night ferry](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) · [Borrow the map](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html) · [Turn the poem](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html) · [Open The Rain Press](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html) · [Download the book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip)
+[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Contents](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/come-ashore.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take the night ferry](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) · [Borrow the map](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html) · [Turn the poem](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html) · [Open The Rain Press](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html) · [Download the book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip)
 
 Nell and Flo live on opposite sides of a wall. In the morning they try to wake the street with two lamps. In the afternoon the letters start coming back. At night there is something in the speaking tube.
 
@@ -25,6 +25,10 @@ The last boat brings a boy with a bucket of herring. He has a ticket to wherever
 [![Eight lights on the shore. Through a brass telescope, a cat behind a streak of salt.](seaward.png)](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html#seaward)
 
 [Trade clocks](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/long-enough.html) · [Pull the Sea](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/pull-the-sea.html) · [Print a paper sea](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/pull-the-sea.html#cut)
+
+[![Four stamps on the mat. A kettle, a hat sailing in a paper boat, a cat and four socks on the line.](on-the-mat.png)](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html#ashore)
+
+[Come ashore](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/come-ashore.html) · [The night you came home](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/come-ashore.html#homecoming)
 
 Open **day.html** to choose a game. Print the cover in landscape and fold it in a zigzag for three pocket games. You can also play them below the pictures. [Check the two puzzles](check-day.cjs) with `node check-day.cjs`. It compares the printed and on-screen tables with the lamp engine, tries every pair of single shutters and checks Flo’s choices for each letter. The drawing game takes two people and two scraps of paper.
 
@@ -500,5 +504,28 @@ At equal pace any duplicate pin leaves a gap of at least 18 marks and loses. Oth
 The source is in the pages. Look for `Wake` in the clocks and `Letter` in the water. Run `node check-water.cjs` with [check-water.cjs](check-water.cjs) beside both pages using Node 18 or later. It compares the pin method with direct overlaps for all 900 ordered pairs of legal watches at the three speeds. Fifteen pairs always allow a full wave. It also reads the printed shapes, measures the inset of the ink and tries the possible assignments without running either game. Add `--letter` to see which numbers answer each thread.
 
 I checked the drawings and A4 and US Letter print previews. Each gave one reading. At design size, the least horizontal movement from a thread’s intended position to a change in the possible numbers is 2.25 mm. That figure is for the words. At other positions the dark bars can meet by a hair. The paper sea is an experiment. I haven’t tried cutting or sliding a physical copy.
+
+</details>
+
+## Come ashore
+
+“Did you get my letter?”
+
+“Your letter came by boat in the band of the postman’s hat.”
+
+Eight pictures keep the table of contents. To meet a friend with another copy, give them a window and a number. **Cat, four** takes you both to [Pull the Sea](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/pull-the-sea.html). When you look back through the glass, try turning it to another house. Follow **Come ashore** to that window. The book sends nothing. You can pass an address to someone yourself.
+
+[The night you came home](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/come-ashore.html#homecoming) lives at the top of the street. Choose either picture in a pair. Ask the four questions in any order. Leave all four pairs together for the letter. Choose a pair again to ask again. The page works with a keyboard and without scripts.
+
+For the paper version, print **come-ashore.html** on one side of a single landscape A4 or US Letter sheet. Look for a kettle at the top left and a broken line of type along the bottom. Keep the kettle facing you and fold the right half behind the left. Try it at a bright window. If the two halves miss, slide one edge a little. A sheet thin enough to see the far ink works best.
+
+<details>
+<summary>In the printer’s drawer (gives away the letter)</summary>
+
+The four pairs in the margins are the very same drawings as the four pairs on screen. Reflection puts the fruit on the side of a kettle. At the foot of the page one reader has “I’ll be me tonight.” All the other can say is “Oh.” Both capitals in OH have a vertical line of symmetry. Look through the paper and they arrive in the other order. There’s just enough room for them to bring someone home.
+
+Run `node check-ashore.cjs` with [the check](check-ashore.cjs) beside the HTML files using Node 22 or later. It follows the printed order of all 25 titles, checks the cover link, compares the artwork in each pair and reads the type from the outlines and positions of the letters. The page itself contains the drawings and folds.
+
+I compared simulated folds from A4 and US Letter print previews with the pictures in a browser. The paper version is an experiment. I haven’t tried it with a physical sheet.
 
 </details>

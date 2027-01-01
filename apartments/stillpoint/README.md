@@ -34,6 +34,8 @@ Ada made two clocks from the lids of shortbread tins. She took one to sea. [Keep
 
 “Why didn’t you tell me?” I said. “I did. You waved.” [Long Enough to Wave](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/long-enough.html) is a problem with a handkerchief. In [Pull the Sea](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/pull-the-sea.html), slide three nights of water past the house to read Ada’s reply. You can bring the sea to the table on one sheet of paper.
 
+“Were there flowers?” A geranium opened on the tip of the cat’s tail. [The night you came home](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/come-ashore.html#homecoming) is a poem hidden in the [contents](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/come-ashore.html). On paper it takes a single fold.
+
 ### The little harbour
 
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.

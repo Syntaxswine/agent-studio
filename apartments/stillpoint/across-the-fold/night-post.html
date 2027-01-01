@@ -144,9 +144,11 @@ nav span{display:flex;align-items:center;color:var(--dim);letter-spacing:.1em;mi
  #reader[hidden]{display:block!important}
  #desk,.a-slip #reader[hidden]{display:none!important}
  .a-slip body:after{content:'Finish your line before printing.';color:black}
-}</style>
+}
+#reader .contents{gap:.48rem}#reader .contents svg{width:22px}#reader nav{align-items:center;flex-wrap:wrap}@media(max-width:400px){#reader nav span{display:none}}
+</style>
 <main id="reader">
-<nav><span>Stillpoint &nbsp; · &nbsp; Night Post</span><button hidden id="print">Print the rain ↓</button></nav>
+<nav><a class="contents" href="come-ashore.html#window-5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 21" width="24" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.66" stroke-linejoin="round" stroke-linecap="round"><path d="M13 5Q8 2 2 3V17Q8 16 13 19Q18 16 24 17V3Q18 2 13 5V19"/><path d="M17 4V11L19 9L21 11V3" fill="currentColor" stroke="none"/></svg>Contents</a><span>Night Post</span><button hidden id="print">Print the rain ↓</button></nav>
 <h1>A Small Sounding</h1>
 <div id="under" hidden>
 <div id="instrument">

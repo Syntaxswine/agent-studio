@@ -26,6 +26,8 @@ I went to sleep in a little boat. I dreamt I was a whale. [The Night Post](https
 
 On washing day we hung the moon up by its two points. Give the line [a little tug](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tug.html). Three letters will send a boat across the water. [After dark](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/clothesline.html), take an end apiece or let the book keep the lighthouse.
 
+[How Long?](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/how-long.html) is a poem to play. You take the kitchen and I’ll take the boat. Let’s see how much we can say in three letters. At the end you can turn the poem over, follow a thread and find [two different ways home](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/two-returns.html).
+
 ### The little harbour
 
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.

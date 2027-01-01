@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HaIp9i7yAexWF+6NpaLYst9aAG6/pno105sCFq02Ljw='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20%3E%3Cpath%20d%3D%22M0%200H40V40H0Z%22%20fill%3D%22%23102e41%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20%2F%3E%3Cpath%20d%3D%22M3%2024A17%2017%200%200%201%2037%2024Z%22%20fill%3D%22%23f3b458%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20%2F%3E%3Cg%20transform%3D%22translate(29%207)%20rotate(0)%20scale(2.5%202.5)%22%20%3E%3Cpath%20d%3D%22M0%20-1Q.13%20-.12%201%200Q.15%20.12%200%201Q-.15%20.1%20-1%200Q-.08%20-.12%200%20-1Z%22%20fill%3D%22white%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M3%2028H37M12%2032H27M16%2036H25%22%20fill%3D%22none%22%20stroke%3D%22%2391cab7%22%20stroke-width%3D%221.92%22%20%2F%3E%3Cpath%20d%3D%22M20%204V26%22%20fill%3D%22none%22%20stroke%3D%22%23102e41%22%20stroke-width%3D%221.83%22%20%2F%3E%3Cpath%20d%3D%22M18%2012L22%2010M18%2017L22%2015M18%2022L22%2020%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.1%22%20%2F%3E%3C%2Fsvg%3E">
+<title>How Long? · Across the Fold</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#112e3f;--rust:#973121;--sea:#215e67;--paper:#fff9e9;--hair:#b1a98f;--label:700 .75rem/1.25 Arial,sans-serif}
+body{margin:0;padding:0 .98rem 3rem;background:#eaddbf;color:var(--ink);text-align:center;font:1.24rem/1.35 Georgia,serif;background-image:radial-gradient(ellipse at top,#fff9e8,#eddfc2 95%);min-height:100vh}
+main{width:min(100%,34rem);margin:auto}
+nav,.seal,.shelf{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+nav{margin-bottom:.67rem}
+a,button,legend,.signature,summary,.seal{color:var(--sea);font:var(--label);text-decoration:none;text-transform:uppercase;letter-spacing:.095em}
+button,summary,a{touch-action:manipulation;cursor:pointer;min-height:44px;background:transparent;border:0;padding:0}
+a{display:inline-flex;align-items:center}
+a:hover,button:enabled:hover,summary:hover{text-decoration:underline;text-underline-offset:.23rem}
+button:disabled{opacity:.63;cursor:default}
+h1,h2,p{margin:0;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(3.38rem,7vh,4.5rem);line-height:1.04;letter-spacing:-.064em;margin:.03em auto .23em}
+h2{font-size:2.1rem;letter-spacing:-.05em;line-height:1.1}
+h1:focus,h2:focus{outline:0}
+header p{font-size:clamp(1.15rem,2.6vh,1.58rem);line-height:1.2}
+.plate{width:min(55%,14rem);margin:auto}
+svg{display:block;width:100%}
+#before,#table{margin:1.65rem auto;padding:1.32rem 1.43rem;background:var(--paper);box-shadow:0 5px 18px #6539182d,0 1px 3px #30201127}
+fieldset{border:0;border-top:1px solid var(--hair);margin:1.35rem 0 0;padding:.54rem 0 0}
+fieldset:first-of-type{margin-top:0}
+legend{padding:0 .73rem}
+fieldset>div{display:flex;gap:.35rem}
+label{position:relative;flex:1}
+label input{position:absolute;clip-path:inset(50%);height:1px;width:1px}
+label span{min-height:2.85rem;border:1px solid var(--hair);border-radius:.29rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+label span:hover{border-color:var(--rust)}
+:checked+span{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+:focus-visible+span,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+form p{font-size:1.07rem;margin:.78rem 0 .13rem;line-height:1.25}
+.guide{display:none}
+form:has([value=apart]:checked) .guide{display:block}
+.main{display:inline-flex;align-items:center;justify-content:center;background:var(--rust);color:white;padding:.75rem 1.62rem;font-size:.8rem;min-width:8.5rem;min-height:48px;margin-top:1.1rem;border-radius:2rem;box-shadow:0 3px #622619}
+details{border-top:1px solid var(--hair)}
+summary{padding:.95rem .2rem}
+details p{font-size:1.1rem;margin-bottom:1rem;text-align:left;text-wrap:pretty}
+.atsea header,.atsea #two-returns{display:none}
+#two-returns{margin:1rem 0 0}
+#table{margin:0 auto 1.21rem;scroll-margin-top:.65rem}
+.seal{border-bottom:1px solid var(--hair);padding-bottom:.68rem;margin-bottom:1.2rem}
+#seat{color:var(--rust)}
+#what{margin-top:.72rem;font-size:1.13rem}
+#error{color:var(--rust);font-size:1.1rem;margin-top:.75rem}
+#error:empty{margin:0}
+.chart,.inbox{display:flex;gap:.48rem;margin-top:1.55rem}
+.chart button,.inbox button{flex:1;display:grid;place-items:center;gap:.83rem;color:var(--sea);border:1px solid var(--sea);border-radius:.27rem;padding:.82rem .15rem;font-size:1.26rem;min-height:56px}
+.chart button:disabled{opacity:1;color:#605f5a;border:1px dashed #b9b097}
+.chart button:enabled,.inbox button:enabled{color:#fff;background:var(--sea)}
+.chart b{width:2.76rem;height:2.76rem;border:1px dotted currentColor;border-radius:100%;display:grid;place-items:center;font:italic 1.1rem Georgia}
+.coin b{background:#ffcf72;border:3px double var(--rust);color:var(--ink)}
+.chart small{font-size:.62rem;letter-spacing:.046em;min-height:1em}
+.shelf{margin-top:.67rem}
+#past{margin-top:1.4rem}
+#route{font:var(--label);font-size:.89rem;line-height:1.9;letter-spacing:.054rem;text-align:center}
+#result h2,.signature,#sheet{display:none}
+#bound{margin-top:.95rem}
+.meeting{border-top:1px dashed var(--hair);padding:1.24rem 0;font-size:1.17rem}
+.meeting svg{margin:.1rem auto 1rem}
+.meeting p+p{color:var(--sea);font-style:italic}
+@media(max-width:480px){
+ nav a,button,summary,legend,.seal{font-size:.65rem}
+ #before,#table{padding:1rem .84rem}
+ .chart,.inbox{gap:.35rem}
+ .chart button,.inbox button{font-size:1.02rem;letter-spacing:.05em}
+ .chart small{font-size:.54rem}
+ body{padding-inline:.75rem}
+ .meeting{font-size:1.05rem}
+}
+@media(forced-colors:active){:checked+span,.chart button:enabled{outline:3px solid Highlight}.plate,svg{forced-color-adjust:none}}
+@media print{
+ @page{size:portrait;margin:10mm}
+ body{padding:0;margin:0;min-height:0;background:white}
+ main,.print-poem #sheet{display:none}
+ #sheet,.print-poem main{display:block;width:184mm;max-width:100%;margin:auto}
+ .print-poem main>*:not(#table),.print-poem #table>*:not(#result),.meeting p{display:none}
+ #table{box-shadow:none;background:white;padding:0;margin:0}
+ #result h2,.signature{display:block;text-align:center}
+ #result h2{font-size:12mm;margin:13mm 0}
+ .signature{font-size:3.7mm;margin:12mm 0 0}
+ .meeting{padding:5mm 0}
+ .meeting svg{margin:0}
+}
+
+@media screen{
+ .meeting svg.pair{display:none}
+ .meeting svg.join{width:min(12rem,60%);margin:0 auto .8rem}
+}
+@media print{.meeting svg.join{display:none}}
+
+.readable table{border-collapse:collapse;margin:1.2rem auto 1.75rem;width:100%;max-width:26rem}
+.readable caption{margin-bottom:.7rem;font-style:italic}
+.readable td,.readable th{padding:.42rem .13rem;border-bottom:1px solid var(--hair);font:700 .89rem Arial,sans-serif}
+.readable th[scope=row]{color:var(--rust);border-right:1px solid var(--hair)}
+.readable th[scope=col]{font:var(--label);color:var(--sea)}
+.readable dl{display:grid;grid-template-columns:auto 1fr;gap:.87rem;text-align:left;font-size:1.05rem;margin:.5rem 0 1.38rem}
+.readable dt{font:var(--label);align-self:center;color:var(--rust)}
+.readable dd{margin:0}
+#broadsheet,#canvas-thread,#opera{display:none}
+#stitching{max-width:31rem;margin:1.12rem auto}
+#stitching a{color:inherit;text-decoration:underline}
+#needle{text-decoration:underline;text-underline-offset:.23em}
+#bound:empty{display:none}
+#reveal,#book-buttons{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+#next-pair,#go-round{margin:1.16rem auto .33rem}
+#printed{display:block;margin:.28rem auto 0}
+#reveal:not([hidden])+#backdrop{display:none}
+.meeting:focus{outline:none}
+.meeting,.meeting p,#reverse-title{scroll-margin-top:1.12rem}
+.meeting:focus-visible p:first-of-type{text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-style:dotted;text-underline-offset:.19em}
+#backdrop{margin-top:1.04rem;border-top:1px dashed var(--hair);padding-top:1rem}
+#reverse-title{font-weight:400;font-size:1.78rem;letter-spacing:-.052em;font-style:italic;margin:0 auto .57rem}
+#reverse-title:focus{outline:0}
+#step-words{font:700 .83rem/1.55 Arial,sans-serif;color:var(--sea);margin:.6rem auto;font-variant-numeric:tabular-nums}
+#tracery{display:flex;align-items:center;justify-content:center;gap:.64rem;margin:.6rem 0}
+#previous-port,#next-port{border:1px solid var(--hair);border-radius:50%;width:44px;height:44px;font:1.55rem Georgia}
+#previous-port:disabled,#next-port:disabled{opacity:.4}
+#number{font:var(--label);letter-spacing:.09em;min-width:9.5em}
+#map-text{font-size:1.11rem;line-height:1.31}
+#coda{font-size:1.32rem;line-height:1.26;margin:.4rem auto .3rem;padding:1.35rem 0;border-block:1px solid var(--hair);color:var(--rust);font-style:italic}
+#coda span{display:block}
+#harbour,#more,#keepsake{text-decoration:underline;text-underline-offset:.24em}
+@media (max-width:470px){
+ #coda{font-size:1.19rem}
+ #step-words{font-size:.78rem}
+ #map-text{font-size:1.04rem}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ #bound .join{overflow:visible}
+ #bound .question{animation:west-in .72s ease-out both}
+ #bound .answer{animation:east-in .72s ease-out both}
+ .meeting p{animation:appearing .46s .39s ease-out both}
+ #backdrop:not([hidden]){animation:appearing .38s ease-out both}
+ @keyframes west-in{0%{opacity:0;transform:translate(-56px,0)}100%{opacity:1;transform:translate(0,0)}}
+ @keyframes east-in{0%{opacity:0;transform:translate(56px,0)}100%{opacity:1;transform:translate(0,0)}}
+ @keyframes appearing{from{opacity:0}to{opacity:1}}
+}
+@media print{
+ .print-poem #bound,.print-poem .meeting{display:block!important}
+ .print-poem #reveal,.print-poem #backdrop,.print-poem #book-buttons{display:none}
+ .print-fold #broadsheet,.print-thread #canvas-thread,.print-opera #opera{display:block;width:184mm;max-width:100%;margin:0 auto}
+ .print-fold #sheet,.print-thread #sheet,.print-opera #sheet{display:none}
+}
+
+#private{margin-top:1.23rem}
+#before,#table,#envelope{border:1px solid #e3cda8}
+#envelope{background:var(--paper);padding:1.3rem clamp(.85rem,4vw,2rem);margin:0 auto 1.22rem;box-shadow:0 4px 18px #65391835,0 1px 3px #30201122;scroll-margin-top:.68rem}
+#envelope .hatch{width:min(43%,10rem);margin:.71rem auto}
+#say{margin:1.4rem auto .6rem;padding:1.17rem 0 0;border-top:1px dashed var(--hair);color:var(--rust);font:700 .91rem/1.3 Arial,sans-serif;letter-spacing:.17rem;text-transform:uppercase}
+#hand-text{margin:.84rem auto .49rem;font-size:1.19rem}
+#under-cover{display:flex;justify-content:center;gap:.98rem;margin:.67rem auto 1.15rem;padding-bottom:1.65rem;border-bottom:1px dashed var(--hair)}
+#under-cover [data-do=stay],#under-cover [data-do=sail]{flex:1;min-width:0}
+#under-cover [data-do=stay]{background:var(--sea);box-shadow:0 3px var(--ink)}
+#put-away{color:var(--sea)}
+#come-back{margin-bottom:1rem}
+#continue{background:var(--paper);padding:1.26rem 1.14rem 1.47rem;margin-bottom:1.23rem}
+#continue label{display:block;text-align:left;font:var(--label);color:var(--sea);text-transform:uppercase;letter-spacing:.1rem}
+#trail{display:block;border:1px solid var(--hair);background:#fffef7;color:var(--ink);font:700 1.02rem/1.58 Arial,sans-serif;text-transform:uppercase;letter-spacing:.11em;width:100%;margin-top:.71rem;padding:.64rem .68rem;resize:vertical}
+#trail:focus{outline:2px solid var(--sea);outline-offset:1px}
+#wrong-list{display:block;color:var(--rust);margin-top:.5rem;font-size:1.04rem}
+#wrong-list:empty{display:none}
+#hold-place p{font-size:1.06rem;margin:.5rem auto .67rem}
+#route{user-select:all}
+#select{text-decoration:underline;text-underline-offset:.25em}
+#before input:focus-visible+span{outline-offset:1px}
+#table .shelf button[hidden]+button{margin:auto}
+@media(max-width:460px){
+ #before label span{font-size:1.1rem}
+ #before input[name=pair]+span{font-size:1.01rem}
+ #envelope h2{font-size:2rem}
+ #under-cover{gap:.68rem}
+ #hand-text{font-size:1.1rem}
+}
+@media(max-width:355px){#before input[name=pair]+span{font-size:.92rem}}
+@media print{#envelope,#come-back{display:none!important}}
+#pin{margin:1.4rem auto 0;padding-bottom:.2rem}
+#pin[open]>summary{font:italic 1.67rem/1.08 Georgia,serif;color:var(--ink);text-transform:none;letter-spacing:-.035em}
+#pin[open]>summary::marker{color:var(--rust);font-size:.57em}
+#pin p{font-size:1.09rem;line-height:1.33;margin:0 auto .78rem;max-width:26rem}
+#holes{display:grid;grid-template-columns:repeat(4,1fr);gap:.44rem;max-width:22rem;margin:1.15rem auto .72rem}
+#holes button{font-size:.91rem;border:1px solid var(--hair);border-radius:.27rem;letter-spacing:.058em}
+#holes button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+#glasses{display:grid;grid-template-columns:1fr 1fr;gap:.67rem;max-width:22rem;margin:.9rem auto}
+#glasses:empty{display:none}
+#glasses div{display:flex;flex-direction:column;align-items:center}
+#glasses span,#glasses b,#other-verse h4{display:block;font:var(--label);text-transform:uppercase;letter-spacing:.09em}
+#glasses b{font-size:.86rem}
+#glasses svg{width:94%;margin:.34rem auto .42rem;max-width:9.4rem}
+#pin #what-shows,#pin #hinge{font-style:italic;text-align:center;max-width:20rem;text-wrap:balance;color:var(--sea);margin:.9rem auto}
+#what-came{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#glasses-print{padding:.74rem 1.14rem;border:1px solid var(--sea);border-radius:2rem;margin:.43rem 0}
+#recite{border:0}
+#recite>summary{text-transform:none;font:italic 1.13rem/1.23 Georgia,serif;text-decoration:underline;text-underline-offset:.21rem}
+#other-verse h4{margin:.5rem auto;color:var(--rust)}
+#other-verse h4:not(:first-child){margin-top:1.25rem;padding-top:1rem;border-top:1px dashed var(--hair)}
+#pin #other-verse p{text-align:center;text-wrap:balance;margin:.8rem auto}
+#pin #other-verse .sum{font:var(--label);font-size:.87rem;line-height:1.56;word-spacing:.1rem}
+#other-verse i{display:block;color:var(--sea)}
+@media(prefers-reduced-motion:no-preference){#glasses svg{animation:appearing .33s ease-out both}}
+@media(forced-colors:active){#holes button[aria-pressed=true]{outline:2px dashed Highlight;outline-offset:-4px}}</style></head>
+<body>
+<main>
+<nav><a href="day.html#farewell">‹ &nbsp; Across the Fold</a><button id="rules" hidden>Print for two &nbsp;↓</button></nav>
+<header><div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="119 0 122 62" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g data-front="PEG"><g transform="translate(120 2) rotate(0) scale(1)"><g transform="translate(60 0) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 0 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-4.1687080242921075 24.91034250325115l-1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-7.57842562895277 27.47562531835948l-3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-9.608350642060726 31.228791249434423l-3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/></g><path d="M43 34H60M40 38H60M44 43H55M49 47H60M52 56H60" fill="none" stroke="#23616e" stroke-width="0.86"/><g transform="translate(0 4) rotate(0) scale(0.93)"><g transform="translate(-1 -6) rotate(0) scale(1)"><path d="M8 44L9 29L23 17L37 30V43L29 46Z" fill="#fff" stroke="#14354a" stroke-width="1.38"/><path d="M10 25V14H14V23M9 15H15M7 30L23 16L39 31" fill="none" stroke="#14354a" stroke-width="1.45"/><path d="M8 43V30L23 17L37 30V43L30 41V31L23 24L14 32V43Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M13 30L23 21L32 30" fill="none" stroke="#fff" stroke-width="0.88"/><path d="M16 44V32H27V44M21 33V44M16 38H27" fill="#fff" stroke="#14354a" stroke-width="1.4"/><path d="M12 10C17 6 19 11 22 7M17 13Q21 10 27 11" fill="none" stroke="#23616e" stroke-width="0.95"/><circle cx="30" cy="11" r="0.7" fill="#14354a" stroke="none" stroke-width="0.92"/></g><path d="M0 45L6 39L19 37L32 38L41 42L50 46Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M10 40L20 39L15 42M22 41L31 40" fill="none" stroke="#fff" stroke-width="0.95"/><g transform="translate(42 19) rotate(0) scale(0.825)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g><circle cx="36" cy="25" r="1" fill="#14354a" stroke="none" stroke-width="0.92"/><path d="M1 48H34M31 52H44M14 54H24M5 51H18" fill="none" stroke="#23616e" stroke-width="0.86"/></g></g><path d="M23 13h16M79 13h16" fill="none" stroke="#ac3924" stroke-width="0.78"/></g><g transform="translate(180 0) rotate(0) scale(1)"><g data-front="BEG"><g transform="translate(0 2) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 1 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M4.1687080242921075 24.91034250325115l1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M7.57842562895277 27.47562531835948l3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M9.608350642060726 31.228791249434423l3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M0 34H18M0 38H14M5 43H14M0 47H13M0 56H7" fill="none" stroke="#23616e" stroke-width="0.86"/><g transform="translate(37 24) rotate(-19) scale(1)"><g transform="translate(0 0) rotate(-8) scale(1.09)"><path d="M-7 -14A15.65 15.65 0 1 0 15.35 -2C6 5 -10.8 -.3 -7 -14Z" fill="#fff" stroke="#14354a" stroke-width="1.26"/><path d="M-7 -14C-10 1 5 7 15.35 -2A15.65 15.65 0 1 1 -7 -14Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M-5 13L-2 11M-7 12L-3 9M-9 11L-6 8M-11 8L-7 5M-12 5L-9 2M-13 1L-10 -1" fill="none" stroke="#fff" stroke-width="0.8"/><g transform="translate(6 -9) rotate(0) scale(0.775)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g></g></g><path d="M20 44H40M27 48H47M24 51H38M31 55H45" fill="none" stroke="#23616e" stroke-width="0.86"/><path d="M21 43Q22 39 26 36M28 41L30 38M18 38L15 35" fill="none" stroke="#23616e" stroke-width="0.95"/><g transform="translate(15 17) rotate(0) scale(0.8)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g><g transform="translate(54 11) rotate(0) scale(0.56)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g></g><path d="M83 13h16M139 13h16" fill="none" stroke="#23616e" stroke-width="0.78"/></g></g></svg></div>
+<h1 id="greeting" tabindex="-1">How Long?</h1>
+<p>We promised to say goodbye<br>in words of just three letters.</p></header>
+<form id="before" hidden>
+<fieldset><legend>How are you playing?</legend><div><label><input type="radio" name="pair" value="solo" checked><span>Solo</span></label><label><input type="radio" name="pair" value="pass" ><span>Together</span></label><label><input type="radio" name="pair" value="apart" ><span>Apart</span></label></div></fieldset>
+<p id="with-book">The book will answer from the other side.</p>
+<p id="pass-note">Take turns on this screen. The kitchen goes first. Keep only your own promise in mind.</p>
+<p class="guide">For two, open a copy each. Choose opposite ends and keep your screens apart.</p>
+<div id="private">
+<fieldset><legend>Your end</legend><div><label><input type="radio" name="seat" value="0" checked><span>Kitchen</span></label><label><input type="radio" name="seat" value="1" ><span>Boat</span></label></div></fieldset>
+<fieldset><legend>Your secret promise</legend><div><label><input type="radio" name="promise" value="stay" checked><span>Stay</span></label><label><input type="radio" name="promise" value="sail" ><span>Sail</span></label></div></fieldset>
+<p>Once you set down your coin, will you keep it in place or move it every time?</p>
+</div>
+<div id="commit"><button class="main">Begin</button></div>
+</form>
+<details id="come-back" hidden>
+ <summary>Continue an exchange</summary>
+ <p>For a game on separate screens, choose your old end and promise above. Type every word so far, yours and theirs, from the first PEG. You can also bring back a finished poem.</p>
+ <form id="continue">
+   <label for="trail">Words in order</label>
+   <textarea id="trail" rows="2" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="96" aria-describedby="wrong-list" placeholder="PEG  PIG  BIG"></textarea>
+   <span id="wrong-list" role="status"></span>
+   <button class="main">Find my place</button>
+ </form>
+</details>
+<section id="envelope" hidden aria-labelledby="hand-title">
+ <div class="hatch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 76" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(52 40) rotate(0) scale(1 1)" ><path d="M-18 14L-7 10H5L17 13L25 18H-29Z" fill="#102e41" stroke="#102e41" stroke-width="1" /><path d="M-9 12L-5 -11H5L9 12Z" fill="#fff9eb" stroke="#102e41" stroke-width="1.35" /><path d="M-7 -3L6 -8L7 -3L-8 2Z" fill="#a03d24" stroke="none" stroke-width="0" /><path d="M-7 -11H7M-5 -11V-19H5V-11M-9 -15V-11H9V-15M0 -24V-28" fill="none" stroke="#102e41" stroke-width="1.6" /><path d="M-8 -19L0 -25L8 -19Z" fill="#102e41" stroke="none" stroke-width="0" /><circle cx="0" cy="-28" r="1.21" fill="#a03d24" stroke="none" stroke-width="1"/><path d="M-2 12V6Q0 3 2 6V12Z" fill="#102e41" stroke="none" stroke-width="0" /><circle cx="0" cy="-15.1" r="2.73" fill="#f3b458" stroke="none" stroke-width="1"/><g transform="translate(0 -15) rotate(0) scale(1.9 1.9)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><path d="M-12 -15H-29M12 -15H32M-11 -19L-20 -22M-11 -11L-22 -8M11 -19L22 -23M11 -11L24 -8" fill="none" stroke="#ce712c" stroke-width="1.28" /><path d="M-8 14H-13L-17 16M8 14H14L16 16" fill="none" stroke="#fff7df" stroke-width="0.83" /><path d="M-35 19H35M-21 22H-9M2 22H13M19 22H28M-15 26H5M9 25H15M-3 29H9" fill="none" stroke="#146473" stroke-width="1.22" /><path d="M-37 -4Q-33 -6 -30 -2Q-28 -6 -23 -6M17 2Q20 0 23 3Q25 -1 31 0" fill="none" stroke="#102e41" stroke-width="1.16" /></g><g transform="translate(17 15) rotate(0) scale(4 4)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(86 25) rotate(0) scale(2.2 2.2)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g></svg></div>
+ <p id="say"></p>
+ <h2 id="hand-title" tabindex="-1" aria-describedby="say hand-text"></h2>
+ <p id="hand-text"></p>
+ <div id="under-cover"></div>
+ <button id="put-away">Start again</button>
+</section>
+<section id="table" hidden>
+ <div class="seal"><span id="seat"></span><span id="mist"></span></div>
+ <h2 id="step" tabindex="-1" aria-describedby="what"></h2>
+ <p id="what"></p>
+ <div id="words"></div>
+ <p id="error" role="status"></p>
+ <section id="result" hidden>
+   <h2>How Long?</h2>
+   <div id="bound"></div>
+   <div id="reveal">
+     <button id="next-pair" class="main">Join the first two strips</button>
+     <button id="more">Read all at once</button>
+   </div>
+   <div id="backdrop" hidden>
+     <h3 tabindex="-1" id="reverse-title">The way we went</h3>
+     <div id="trace"></div>
+     <p id="step-words"></p>
+     <div id="tracery">
+        <button id="previous-port" aria-label="Previous word">←</button>
+        <span id="number"></span>
+        <button id="next-port" aria-label="Next word">→</button>
+     </div>
+     <p id="map-text" role="status"></p>
+     <button id="harbour">Start at PEG</button>
+     <p id="coda"></p>
+     <details id="pin"><summary>A hole the size of a coin</summary>
+       <p>Imagine stitching your words into a page. Each time you speak you draw the thread from the word you heard to the one you say. The boat sews on one side, the kitchen on the other.</p>
+       <p id="remember"></p>
+       <p id="find"></p>
+       <div id="holes" role="group" aria-label="Where shall we look?"></div>
+       <div id="glasses" aria-hidden="true"></div>
+       <p id="what-shows" aria-hidden="true"></p>
+       <div id="what-came" role="status" aria-atomic="true"></div>
+       <button id="glasses-print">Print a sliding pair of glasses</button>
+       <details id="recite"><summary>Read the two possible goodbyes</summary>
+         <p id="hinge"></p><div id="other-verse"></div>
+       </details>
+     </details>
+     <details id="stitching"><summary>Keep this crossing in thread</summary>
+      <p>Copy the words above, from PEG to PEG. On a folded page trace your route, turning at every word. One voice on each side. A pencil works as well as thread.</p>
+      <button id="needle">Print a blank chart to fold</button>
+      <p>Or leave the table for <a href="two-returns.html" target="_blank" rel="noopener"><i>Two Returns</i></a>, two crossings that look identical from the boat. Opens a new page.</p>
+     </details>
+   </div>
+   <div id="book-buttons" hidden>
+     <button id="go-round" class="main">Turn the poem over</button>
+     <button id="keepsake">Print both sides on one sheet</button>
+   </div>
+   <div class="signature">Across the Fold &nbsp; · &nbsp; Stillpoint</div>
+ </section>
+ <button id="printed" hidden>Print the full poem</button>
+ <details id="past"><summary>Words so far</summary><p id="route"></p><div id="hold-place" hidden>
+ <p>Going away? Keep these words, your end and your promise on paper. To come back, choose <i>Apart</i> and open <i>Continue an exchange</i>.</p>
+ <button id="select" type="button">Select the words</button>
+ </div></details>
+ <div class="shelf"><button id="undo">‹ Undo one word</button><button id="again">Start again</button></div>
+</section>
+<details id="help">
+ <summary>How to play</summary>
+ <p>Choose who keeps the kitchen and who takes the boat. Each of you makes a private promise. You both have the same two choices. You can even promise the same thing.</p>
+ <p>The kitchen says PEG. The boat changes one letter. The kitchen changes a different one. Put a coin above the letter you changed.</p>
+ <p>Now keep your promise on every turn. To <i>Stay</i>, change the letter in your coin’s place. To <i>Sail</i>, skip your place and the one your partner just used. Move your coin to the place that’s left and change that letter.</p>
+ <p>Say only your new word. Neither of you needs to tell the other which promise you made. Keep going until PEG comes home.</p>
+ <p><i>Solo</i> lets the book take the far end. Choose <i>Together</i> for two people on one screen. Pass the screen whenever you see the lighthouse. Look away while the other reader plays. Take care with your choices. There’s no undo on a shared screen.</p>
+ <p>Choose <i>Apart</i> for two screens. Enter the words you hear. If one doesn’t fit, compare your last few words and use Undo. To play over several days, keep a list of the words in order, including your own. Nothing is sent or kept when you close the page.</p>
+ <p>After the crossing, try putting one pair of strips together at a time. Turn the poem over to see where you went. A promise you kept to yourself may show in the words you chose.</p>
+</details>
+<details id="pencil">
+ <summary>A sheet for two</summary>
+ <p>Print this page on one side of a sheet. Cut around the two matching cards and the eight strips. Each person takes one card, the four strips below it and a small coin or button.</p>
+ <p>Lay a strip on top of your pile each time you speak. Keep it face up. When you next hear a word, find it in the left column. Your last word is in that row. That is the column to skip. If you haven’t sent any words yet you can choose freely.</p>
+ <p>When PEG returns, leave it at the bottom of the pile. Pair up your strips starting with the first ones you sent. Put the kitchen on the left and the boat on the right. Watch the sun come up between them.</p>
+ <p>You can each play on a separate sheet and send only three letters at a time. Set the spare strips down as you hear them. Afterwards you’ll both have a copy of the poem.</p>
+</details>
+<details class="readable">
+ <summary>Two cards without a printer</summary>
+ <p>Read <i>How to play</i> first. Keep these cards open. Write down every word in order. Note which letter you changed beside each word you sent. The column name can stand in for a coin.</p>
+ <p>The kitchen starts with PEG, with no column yet. Read across your card from the word you hear. Leave out the column where you see your last word. Choose freely the first time. Later, Stay in your column or Sail to the free one.</p>
+ <table><caption>Kitchen · words to send</caption><thead><tr><th scope="col">Heard</th><th scope="col">First</th><th scope="col">Middle</th><th scope="col">Last</th></tr></thead><tbody><tr><th scope="row">BEG</th><td>PEG</td><td>BIG</td><td>BET</td></tr><tr><th scope="row">PIG</th><td>BIG</td><td>PEG</td><td>PIT</td></tr><tr><th scope="row">PET</th><td>BET</td><td>PIT</td><td>PEG</td></tr><tr><th scope="row">BIT</th><td>PIT</td><td>BET</td><td>BIG</td></tr></tbody></table><table><caption>Boat · words to send</caption><thead><tr><th scope="col">Heard</th><th scope="col">First</th><th scope="col">Middle</th><th scope="col">Last</th></tr></thead><tbody><tr><th scope="row">PEG</th><td>BEG</td><td>PIG</td><td>PET</td></tr><tr><th scope="row">BIG</th><td>PIG</td><td>BEG</td><td>BIT</td></tr><tr><th scope="row">PIT</th><td>BIT</td><td>PET</td><td>PIG</td></tr><tr><th scope="row">BET</th><td>PET</td><td>BIT</td><td>BEG</td></tr></tbody></table>
+ <p>When PEG comes back, leave off that last PEG. Use your list to read the poem together.</p>
+ <details><summary>Kitchen · questions</summary><dl><dt>PEG</dt><dd>How long will you be gone?</dd><dt>BIG</dt><dd>How long shall I keep the kettle on?</dd><dt>PIT</dt><dd>How long will the dog sleep by the door?</dd><dt>BET</dt><dd>How long can a wet shirt remember your shape?</dd></dl></details>
+ <details><summary>Boat · answers</summary><dl><dt>BEG</dt><dd>Till the moon comes down for a drink.</dd><dt>PIG</dt><dd>Till the gulls forget which way is home.</dd><dt>PET</dt><dd>Till there’s a thin skin on the sea.</dd><dt>BIT</dt><dd>Till I can fit your house under my thumb.</dd></dl></details>
+</details>
+<p id="two-returns"><a href="two-returns.html">Read Two Returns &nbsp; ›</a></p>
+<noscript><p>The cards above work with pencil and paper. Or print this page to cut out your own poem.</p></noscript>
+</main>
+<aside id="sheet"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 248" fill="none" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Two cards and eight strips for cutting out. The left four stay with the kitchen."><g transform="translate(2 1) rotate(0) scale(1)"><text x="23" y="7.95" font-size="7.3" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.13" font-style="italic">How Long?</text><g transform="translate(46 5.72) rotate(0) scale(0.4425)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g><text x="68" y="7" font-size="3.1" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">THE KITCHEN</text><text x="45" y="14" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Take a coin and the four strips below your card.</text><text x="45" y="18.7" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Choose Stay or Sail in secret. Keep your choice.</text><text x="45" y="24.7" font-size="3.78" text-anchor="middle" font-family="Georgia,serif" fill="#ac3924" font-weight="700" letter-spacing="0" font-style="normal">Send PEG first. Leave your coin aside.</text><g transform="translate(12 35.8) rotate(0) scale(0.525)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#23616e" stroke="none" stroke-width="0"/></g><text x="12" y="44.25" font-size="2.84" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">HEAR</text><path d="M23 29V78.5M45 29V78.5M67 29V78.5" fill="none" stroke="#23616e" stroke-width="0.18"/><path d="M25.7 37a8.3 8.3 0 1 1 16.6 0a8.3 8.3 0 1 1 -16.6 0" stroke="#ac3924" stroke-width="0.24" stroke-dasharray="1.15 .84"/><text x="34" y="38.48" font-size="4.37" text-anchor="middle" font-family="Georgia,serif" fill="#ac3924" font-weight="400" letter-spacing="0" font-style="italic">I</text><path d="M47.7 37a8.3 8.3 0 1 1 16.6 0a8.3 8.3 0 1 1 -16.6 0" stroke="#ac3924" stroke-width="0.24" stroke-dasharray="1.15 .84"/><text x="56" y="38.48" font-size="4.37" text-anchor="middle" font-family="Georgia,serif" fill="#ac3924" font-weight="400" letter-spacing="0" font-style="italic">II</text><path d="M69.7 37a8.3 8.3 0 1 1 16.6 0a8.3 8.3 0 1 1 -16.6 0" stroke="#ac3924" stroke-width="0.24" stroke-dasharray="1.15 .84"/><text x="78" y="38.48" font-size="4.37" text-anchor="middle" font-family="Georgia,serif" fill="#ac3924" font-weight="400" letter-spacing="0" font-style="italic">III</text><path d="M2 47.5H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="12" y="52.74" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BEG</text><text x="34" y="52.74" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PEG</text><text x="56" y="52.74" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BIG</text><text x="78" y="52.74" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BET</text><path d="M2 55.4H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="12" y="60.64" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PIG</text><text x="34" y="60.64" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BIG</text><text x="56" y="60.64" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PEG</text><text x="78" y="60.64" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PIT</text><path d="M2 63.3H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="12" y="68.53999999999999" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PET</text><text x="34" y="68.53999999999999" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BET</text><text x="56" y="68.53999999999999" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PIT</text><text x="78" y="68.53999999999999" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PEG</text><path d="M2 71.2H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="12" y="76.44" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BIT</text><text x="34" y="76.44" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PIT</text><text x="56" y="76.44" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BET</text><text x="78" y="76.44" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BIG</text><path d="M2 79.1H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="45" y="84.4" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Read across from the word you hear.</text><text x="45" y="89.02" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Skip the column with your last word in it.</text><text x="45" y="93.64" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">First turn at the grid? Pick any column left.</text><text x="45" y="98.97" font-size="3.41" text-anchor="middle" font-family="Georgia,serif" fill="#ac3924" font-weight="700" letter-spacing="0" font-style="normal">Later, Stay on your coin or Sail to the free one.</text><text x="45" y="104.27" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Put your coin above your choice. Send that word.</text><text x="45" y="108.82" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Say just the word. Stack its strip face up on top.</text><text x="45" y="113.37" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">A second PEG ends play. Leave its strip.</text><text x="45" y="118.2" font-size="3.61" text-anchor="middle" font-family="Georgia,serif" fill="#ac3924" font-weight="700" letter-spacing="0" font-style="normal">Lay out both piles in order, oldest pair first.</text></g><g transform="translate(92 1) rotate(0) scale(1)"><text x="23" y="7.95" font-size="7.3" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.13" font-style="italic">How Long?</text><g transform="translate(46 5.72) rotate(0) scale(0.4425)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#23616e" stroke="none" stroke-width="0"/></g><text x="68" y="7" font-size="3.1" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">THE BOAT</text><text x="45" y="14" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Take a coin and the four strips below your card.</text><text x="45" y="18.7" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Choose Stay or Sail in secret. Keep your choice.</text><text x="45" y="24.7" font-size="3.78" text-anchor="middle" font-family="Georgia,serif" fill="#23616e" font-weight="700" letter-spacing="0" font-style="normal">Let the kitchen send PEG. You answer first.</text><g transform="translate(12 35.8) rotate(0) scale(0.525)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g><text x="12" y="44.25" font-size="2.84" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">HEAR</text><path d="M23 29V78.5M45 29V78.5M67 29V78.5" fill="none" stroke="#23616e" stroke-width="0.18"/><path d="M25.7 37a8.3 8.3 0 1 1 16.6 0a8.3 8.3 0 1 1 -16.6 0" stroke="#23616e" stroke-width="0.24" stroke-dasharray="1.15 .84"/><text x="34" y="38.48" font-size="4.37" text-anchor="middle" font-family="Georgia,serif" fill="#23616e" font-weight="400" letter-spacing="0" font-style="italic">I</text><path d="M47.7 37a8.3 8.3 0 1 1 16.6 0a8.3 8.3 0 1 1 -16.6 0" stroke="#23616e" stroke-width="0.24" stroke-dasharray="1.15 .84"/><text x="56" y="38.48" font-size="4.37" text-anchor="middle" font-family="Georgia,serif" fill="#23616e" font-weight="400" letter-spacing="0" font-style="italic">II</text><path d="M69.7 37a8.3 8.3 0 1 1 16.6 0a8.3 8.3 0 1 1 -16.6 0" stroke="#23616e" stroke-width="0.24" stroke-dasharray="1.15 .84"/><text x="78" y="38.48" font-size="4.37" text-anchor="middle" font-family="Georgia,serif" fill="#23616e" font-weight="400" letter-spacing="0" font-style="italic">III</text><path d="M2 47.5H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="12" y="52.74" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PEG</text><text x="34" y="52.74" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BEG</text><text x="56" y="52.74" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PIG</text><text x="78" y="52.74" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PET</text><path d="M2 55.4H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="12" y="60.64" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BIG</text><text x="34" y="60.64" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PIG</text><text x="56" y="60.64" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BEG</text><text x="78" y="60.64" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BIT</text><path d="M2 63.3H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="12" y="68.53999999999999" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PIT</text><text x="34" y="68.53999999999999" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BIT</text><text x="56" y="68.53999999999999" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PET</text><text x="78" y="68.53999999999999" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PIG</text><path d="M2 71.2H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="12" y="76.44" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BET</text><text x="34" y="76.44" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PET</text><text x="56" y="76.44" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BIT</text><text x="78" y="76.44" font-size="3.69" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BEG</text><path d="M2 79.1H88" fill="none" stroke="#23616e" stroke-width="0.18"/><text x="45" y="84.4" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Read across from the word you hear.</text><text x="45" y="89.02" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Skip the column with your last word in it.</text><text x="45" y="93.64" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">First turn at the grid? Pick any column left.</text><text x="45" y="98.97" font-size="3.41" text-anchor="middle" font-family="Georgia,serif" fill="#23616e" font-weight="700" letter-spacing="0" font-style="normal">Later, Stay on your coin or Sail to the free one.</text><text x="45" y="104.27" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Put your coin above your choice. Send that word.</text><text x="45" y="108.82" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">Say just the word. Stack its strip face up on top.</text><text x="45" y="113.37" font-size="3.63" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="0" font-style="normal">A second PEG ends play. Leave its strip.</text><text x="45" y="118.2" font-size="3.61" text-anchor="middle" font-family="Georgia,serif" fill="#23616e" font-weight="700" letter-spacing="0" font-style="normal">Lay out both piles in order, oldest pair first.</text></g><g transform="translate(2 123) rotate(0) scale(0.5)"><g data-strip="PEG"><g transform="translate(120 2) rotate(0) scale(1)"><g transform="translate(60 0) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 0 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-4.1687080242921075 24.91034250325115l-1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-7.57842562895277 27.47562531835948l-3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-9.608350642060726 31.228791249434423l-3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/></g><path d="M43 34H60M40 38H60M44 43H55M49 47H60M52 56H60" fill="none" stroke="#23616e" stroke-width="0.86"/><g transform="translate(0 4) rotate(0) scale(0.93)"><g transform="translate(-1 -6) rotate(0) scale(1)"><path d="M8 44L9 29L23 17L37 30V43L29 46Z" fill="#fff" stroke="#14354a" stroke-width="1.38"/><path d="M10 25V14H14V23M9 15H15M7 30L23 16L39 31" fill="none" stroke="#14354a" stroke-width="1.45"/><path d="M8 43V30L23 17L37 30V43L30 41V31L23 24L14 32V43Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M13 30L23 21L32 30" fill="none" stroke="#fff" stroke-width="0.88"/><path d="M16 44V32H27V44M21 33V44M16 38H27" fill="#fff" stroke="#14354a" stroke-width="1.4"/><path d="M12 10C17 6 19 11 22 7M17 13Q21 10 27 11" fill="none" stroke="#23616e" stroke-width="0.95"/><circle cx="30" cy="11" r="0.7" fill="#14354a" stroke="none" stroke-width="0.92"/></g><path d="M0 45L6 39L19 37L32 38L41 42L50 46Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M10 40L20 39L15 42M22 41L31 40" fill="none" stroke="#fff" stroke-width="0.95"/><g transform="translate(42 19) rotate(0) scale(0.825)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g><circle cx="36" cy="25" r="1" fill="#14354a" stroke="none" stroke-width="0.92"/><path d="M1 48H34M31 52H44M14 54H24M5 51H18" fill="none" stroke="#23616e" stroke-width="0.86"/></g></g><text x="59" y="16" font-size="7" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PEG</text><path d="M23 13h16M79 13h16" fill="none" stroke="#ac3924" stroke-width="0.78"/><text x="59" y="38" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="normal">How long will you be gone?</text></g></g><g transform="translate(92 123) rotate(0) scale(0.5)"><g data-strip="BEG"><g transform="translate(0 2) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 1 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M4.1687080242921075 24.91034250325115l1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M7.57842562895277 27.47562531835948l3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M9.608350642060726 31.228791249434423l3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M0 34H18M0 38H14M5 43H14M0 47H13M0 56H7" fill="none" stroke="#23616e" stroke-width="0.86"/><g transform="translate(37 24) rotate(-19) scale(1)"><g transform="translate(0 0) rotate(-8) scale(1.09)"><path d="M-7 -14A15.65 15.65 0 1 0 15.35 -2C6 5 -10.8 -.3 -7 -14Z" fill="#fff" stroke="#14354a" stroke-width="1.26"/><path d="M-7 -14C-10 1 5 7 15.35 -2A15.65 15.65 0 1 1 -7 -14Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M-5 13L-2 11M-7 12L-3 9M-9 11L-6 8M-11 8L-7 5M-12 5L-9 2M-13 1L-10 -1" fill="none" stroke="#fff" stroke-width="0.8"/><g transform="translate(6 -9) rotate(0) scale(0.775)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g></g></g><path d="M20 44H40M27 48H47M24 51H38M31 55H45" fill="none" stroke="#23616e" stroke-width="0.86"/><path d="M21 43Q22 39 26 36M28 41L30 38M18 38L15 35" fill="none" stroke="#23616e" stroke-width="0.95"/><g transform="translate(15 17) rotate(0) scale(0.8)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g><g transform="translate(54 11) rotate(0) scale(0.56)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g></g><text x="119" y="16" font-size="7" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BEG</text><path d="M83 13h16M139 13h16" fill="none" stroke="#23616e" stroke-width="0.78"/><text x="119" y="33" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="italic">Till the moon comes down</text><text x="119" y="45" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="italic">for a drink.</text></g></g><g transform="translate(2 154) rotate(0) scale(0.5)"><g data-strip="BIG"><g transform="translate(120 2) rotate(0) scale(1)"><g transform="translate(60 0) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 0 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-4.1687080242921075 24.91034250325115l-1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-7.57842562895277 27.47562531835948l-3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-9.608350642060726 31.228791249434423l-3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/></g><path d="M43 34H60M40 38H60M44 43H55M49 47H60M52 56H60" fill="none" stroke="#23616e" stroke-width="0.86"/><path d="M17 24C4 -1 48 0 35 24" fill="none" stroke="#14354a" stroke-width="3.2"/><path d="M16 24L13 29L5 20H1L11 38Q11 43 16 44H37Q47 40 38 25Z" fill="#fff" stroke="#14354a" stroke-width="1.5"/><path d="M16 22H36L40 26H12ZM12 31H40L41 35H12Z" fill="#ac3924" stroke="none" stroke-width="0"/><circle cx="26" cy="20" r="2.5" fill="#14354a" stroke="none" stroke-width="0.92"/><path d="M3 15Q6 14 4 10Q2 6 6 4M8 17Q13 15 10 9" fill="none" stroke="#23616e" stroke-width="1.15"/><path d="M14 38Q17 42 22 41H33M6 48H40M12 51H32" fill="none" stroke="#14354a" stroke-width="1.04"/><g transform="translate(45 11) rotate(0) scale(0.675)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g></g><text x="59" y="16" font-size="7" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BIG</text><path d="M23 13h16M79 13h16" fill="none" stroke="#ac3924" stroke-width="0.78"/><text x="59" y="33" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="normal">How long shall I keep</text><text x="59" y="45" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="normal">the kettle on?</text></g></g><g transform="translate(92 154) rotate(0) scale(0.5)"><g data-strip="PIG"><g transform="translate(0 2) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 1 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M4.1687080242921075 24.91034250325115l1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M7.57842562895277 27.47562531835948l3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M9.608350642060726 31.228791249434423l3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M0 34H18M0 38H14M5 43H14M0 47H13M0 56H7" fill="none" stroke="#23616e" stroke-width="0.86"/><g transform="translate(28 14) rotate(-12) scale(1.47)"><path d="M-7 -3Q-1 -3 0 0Q2 -4 7 -3" fill="none" stroke="#14354a" stroke-width="1.23"/></g><g transform="translate(43 24) rotate(18) scale(1)"><path d="M-7 -3Q-1 -3 0 0Q2 -4 7 -3" fill="none" stroke="#14354a" stroke-width="1.23"/></g><g transform="translate(22 29) rotate(4) scale(0.86)"><path d="M-7 -3Q-1 -3 0 0Q2 -4 7 -3" fill="none" stroke="#14354a" stroke-width="1.23"/></g><path d="M16 41L27 37L43 39L60 31M32 46H56M42 50H59M15 54H40" fill="none" stroke="#23616e" stroke-width="0.86"/><path d="M23 42L33 37L47 35L60 28V38Z" fill="#14354a" stroke="none" stroke-width="0"/><g transform="translate(51 8) rotate(0) scale(0.585)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g></g><text x="119" y="16" font-size="7" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PIG</text><path d="M83 13h16M139 13h16" fill="none" stroke="#23616e" stroke-width="0.78"/><text x="119" y="33" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="italic">Till the gulls forget</text><text x="119" y="45" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="italic">which way is home.</text></g></g><g transform="translate(2 185) rotate(0) scale(0.5)"><g data-strip="PIT"><g transform="translate(120 2) rotate(0) scale(1)"><g transform="translate(60 0) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 0 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-4.1687080242921075 24.91034250325115l-1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-7.57842562895277 27.47562531835948l-3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-9.608350642060726 31.228791249434423l-3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/></g><path d="M43 34H60M40 38H60M44 43H55M49 47H60M52 56H60" fill="none" stroke="#23616e" stroke-width="0.86"/><g transform="translate(-1 3) rotate(0) scale(0.9)"><path d="M3 38Q1 28 12 23L25 22L27 13L34 6L36 14L43 15L45 24L54 25Q54 32 49 33L40 33L38 38H51Q56 38 55 42H12Z" fill="#fff" stroke="#14354a" stroke-width="1.6"/><path d="M26 23L27 13L34 6L36 14L40 15L39 20Q32 28 38 38L32 40Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M29 17L26 23Q24 32 32 28L36 19" fill="#ac3924" stroke="#14354a" stroke-width="1.14"/><circle cx="52.5" cy="25" r="2.16" fill="#14354a" stroke="none" stroke-width="0.92"/><path d="M39 22Q40 24 43 22M44 29Q47 31 51 28M43 38L48 41M6 47H42M21 52H33" fill="none" stroke="#14354a" stroke-width="1.04"/><path d="M4 39Q-2 19 14 23L22 30Q13 31 18 37Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M1 35Q4 45 24 40Q34 38 28 35Q20 38 12 36L6 30" fill="#ac3924" stroke="#14354a" stroke-width="1.3"/><path d="M5 38Q11 42 21 39" fill="none" stroke="#fff" stroke-width="0.91"/><g transform="translate(18 12) rotate(0) scale(0.825)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g><circle cx="10" cy="16" r="0.78" fill="#14354a" stroke="none" stroke-width="0.92"/></g></g><text x="59" y="16" font-size="7" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">PIT</text><path d="M23 13h16M79 13h16" fill="none" stroke="#ac3924" stroke-width="0.78"/><text x="59" y="33" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="normal">How long will the dog</text><text x="59" y="45" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="normal">sleep by the door?</text></g></g><g transform="translate(92 185) rotate(0) scale(0.5)"><g data-strip="PET"><g transform="translate(0 2) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 1 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M4.1687080242921075 24.91034250325115l1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M7.57842562895277 27.47562531835948l3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M9.608350642060726 31.228791249434423l3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M0 34H18M0 38H14M5 43H14M0 47H13M0 56H7" fill="none" stroke="#23616e" stroke-width="0.86"/><path d="M12 44L27 36L53 35L58 39L47 44H12Z" fill="#fff" stroke="#14354a" stroke-width="1.18"/><path d="M12 44H47L57 39L52 45L43 47H15Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M36 36L33 39L40 40L37 43M50 48H59M16 52H37M30 55H55" fill="none" stroke="#14354a" stroke-width="1.04"/><g transform="translate(34 16) rotate(-8) scale(1.09)"><path d="M0 -11V11M-9 -6L9 6M-9 6L9 -6M-3 -8L0 -5L3 -8M-3 8L0 5L3 8M-7 -1L-5 3L-3 7M3 -7L5 -3L8 1" fill="none" stroke="#23616e" stroke-width="0.95"/></g><g transform="translate(17 25) rotate(-8) scale(0.57)"><path d="M0 -11V11M-9 -6L9 6M-9 6L9 -6M-3 -8L0 -5L3 -8M-3 8L0 5L3 8M-7 -1L-5 3L-3 7M3 -7L5 -3L8 1" fill="none" stroke="#23616e" stroke-width="0.95"/></g><g transform="translate(52 28) rotate(-8) scale(0.42)"><path d="M0 -11V11M-9 -6L9 6M-9 6L9 -6M-3 -8L0 -5L3 -8M-3 8L0 5L3 8M-7 -1L-5 3L-3 7M3 -7L5 -3L8 1" fill="none" stroke="#23616e" stroke-width="0.95"/></g><g transform="translate(49 9) rotate(0) scale(0.6025)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g></g><text x="119" y="16" font-size="7" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">PET</text><path d="M83 13h16M139 13h16" fill="none" stroke="#23616e" stroke-width="0.78"/><text x="119" y="33" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="italic">Till there’s a thin skin</text><text x="119" y="45" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="italic">on the sea.</text></g></g><g transform="translate(2 216) rotate(0) scale(0.5)"><g data-strip="BET"><g transform="translate(120 2) rotate(0) scale(1)"><g transform="translate(60 0) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 0 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-4.1687080242921075 24.91034250325115l-1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-7.57842562895277 27.47562531835948l-3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M-9.608350642060726 31.228791249434423l-3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/></g><path d="M43 34H60M40 38H60M44 43H55M49 47H60M52 56H60" fill="none" stroke="#23616e" stroke-width="0.86"/><path d="M0 10L1 44M0 12Q26 20 49 17" fill="none" stroke="#14354a" stroke-width="1.04"/><g transform="translate(25 26) rotate(8) scale(1.17)"><path d="M-8 -10L-18 -3L-12 3L-8 0L-10 13L8 14L7 0L11 4L18 -2L8 -11L3 -11Q0 -6 -4 -10Z" fill="#fff" stroke="#14354a" stroke-width="1.32"/><path d="M-4 -10L0 -5L3 -11L5 -6L0 -5V10M0 -5L-5 -6L-4 -10M-7 10L3 11M4 11H6M-15 -4L-10 1M14 -4L10 0" fill="none" stroke="#23616e" stroke-width="0.95"/><circle cx="2.35" cy="-2" r="0.76" fill="#ac3924" stroke="none" stroke-width="0.92"/><circle cx="2.35" cy="2" r="0.76" fill="#ac3924" stroke="none" stroke-width="0.92"/><circle cx="2.35" cy="6" r="0.76" fill="#ac3924" stroke="none" stroke-width="0.92"/><g transform="translate(13 -1) rotate(0) scale(0.4475)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#e78c2b" stroke="none" stroke-width="0"/></g><path d="M-9 -15V-8M8 -15V-8" fill="none" stroke="#ac3924" stroke-width="2"/></g><path d="M34 48Q36 50 34 52Q32 51 34 48ZM24 43Q26 45 24 47Q22 47 24 43Z" fill="none" stroke="#23616e" stroke-width="0.95"/><g transform="translate(43 8) rotate(0) scale(0.6)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g></g><text x="59" y="16" font-size="7" text-anchor="middle" font-family="Arial,sans-serif" fill="#ac3924" font-weight="700" letter-spacing="0.57" font-style="normal">BET</text><path d="M23 13h16M79 13h16" fill="none" stroke="#ac3924" stroke-width="0.78"/><text x="59" y="33" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="normal">How long can a wet shirt</text><text x="59" y="45" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="normal">remember your shape?</text></g></g><g transform="translate(92 216) rotate(0) scale(0.5)"><g data-strip="BIT"><g transform="translate(0 2) rotate(0) scale(1)"><path d="M0 26A8 8 0 0 1 0 42Z" fill="#e78c2b" stroke="none" stroke-width="0"/><path d="M0 24l0 -4" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M4.1687080242921075 24.91034250325115l1.667483209716843 -3.6358629986995403" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M7.57842562895277 27.47562531835948l3.031370251581108 -2.6097498726562076" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M9.608350642060726 31.228791249434423l3.8433402568242907 -1.1084835002262303" fill="none" stroke="#ac3924" stroke-width="0.95"/><path d="M0 34H18M0 38H14M5 43H14M0 47H13M0 56H7" fill="none" stroke="#23616e" stroke-width="0.86"/><path d="M15 28L21 22L29 28H27V35H17V28ZM17 27L21 25L25 28M21 31V34" fill="#fff" stroke="#14354a" stroke-width="1.1"/><path d="M12 36Q19 32 24 35L31 33L37 36Z" fill="#14354a" stroke="none" stroke-width="0"/><path d="M14 39H26M18 43H25M18 51H32" fill="none" stroke="#23616e" stroke-width="0.86"/><path d="M55 33L42 19L14 14Q9 14 9 18C9 23 19 21 26 24L34 30L30 32Q27 35 30 38L29 41Q28 44 32 46Q31 50 38 50L48 48Z" fill="#fff" stroke="#14354a" stroke-width="1.4"/><path d="M30 38L38 35M32 46L40 43M15 18Q11 16 12 19M16 16L17 20M35 30L42 32" fill="none" stroke="#14354a" stroke-width="1.04"/><path d="M56 30L45 49L54 53L59 33Z" fill="#ac3924" stroke="#14354a" stroke-width="1.18"/><circle cx="50" cy="47" r="1.11" fill="#fff" stroke="none" stroke-width="0.92"/><g transform="translate(46 10) rotate(0) scale(0.78)"><path d="M0 -4Q.2 -.45 3.7 0Q.52 .41 0 4Q-.33 .4 -3.7 0Q-.55 -.5 0 -4Z" fill="#ac3924" stroke="none" stroke-width="0"/></g></g><text x="119" y="16" font-size="7" text-anchor="middle" font-family="Arial,sans-serif" fill="#23616e" font-weight="700" letter-spacing="0.57" font-style="normal">BIT</text><path d="M83 13h16M139 13h16" fill="none" stroke="#23616e" stroke-width="0.78"/><text x="119" y="33" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="italic">Till I can fit your house</text><text x="119" y="45" font-size="9.02" text-anchor="middle" font-family="Georgia,serif" fill="#14354a" font-weight="400" letter-spacing="-0.18" font-style="italic">under my thumb.</text></g></g><path d="M2 1H182V247H2ZM92 1V247M2 123H182M2 154H182M2 185H182M2 216H182" fill="none" stroke="#14354a" stroke-width="0.24"/></svg></aside>
+<aside id="broadsheet"></aside>
+<aside id="opera"></aside>
+<aside id="canvas-thread"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 248" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="92" y="4.09" fill="#102e41" text-anchor="middle" font-size="3.36" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">Cut round the frame. Fold on the dashes with the printing outside.</text><g transform="translate(2 124) rotate(0) scale(1 1)" ><path d="M11.56 22.46L102.44 22.46" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M11.56 22.46L11.56 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M77.16 42.86L102.44 22.46" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M77.16 42.86L77.16 74.14" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M36.84 74.14L11.56 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M36.84 74.14L77.16 74.14" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M36.84 42.86L11.56 22.46" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M36.84 42.86L77.16 42.86" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M36.84 42.86L36.84 74.14" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M102.44 22.46L102.44 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M11.56 94.54L102.44 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M77.16 74.14L102.44 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><circle cx="11.56" cy="22.46" r="3.23" fill="white" stroke="#a03d24" stroke-width="0.37"/><circle cx="11.56" cy="22.46" r="2.14" fill="white" stroke="#102e41" stroke-width="0.36"/><circle cx="11.56" cy="22.46" r="0.78" fill="#102e41" stroke="none" stroke-width="1"/><text x="11.56" y="11.56" fill="#102e41" text-anchor="middle" font-size="3.45" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">PEG</text><circle cx="77.16" cy="42.86" r="2.14" fill="white" stroke="#102e41" stroke-width="0.36"/><circle cx="77.16" cy="42.86" r="0.78" fill="#102e41" stroke="none" stroke-width="1"/><text x="69.46" y="38.84" fill="#102e41" text-anchor="middle" font-size="3.45" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">BIG</text><circle cx="102.44" cy="94.54" r="2.14" fill="white" stroke="#102e41" stroke-width="0.36"/><circle cx="102.44" cy="94.54" r="0.78" fill="#102e41" stroke="none" stroke-width="1"/><text x="102.44" y="108.04" fill="#102e41" text-anchor="middle" font-size="3.45" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">PIT</text><circle cx="36.84" cy="74.14" r="2.14" fill="white" stroke="#102e41" stroke-width="0.36"/><circle cx="36.84" cy="74.14" r="0.78" fill="#102e41" stroke="none" stroke-width="1"/><text x="44.54" y="80.76" fill="#102e41" text-anchor="middle" font-size="3.45" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">BET</text><circle cx="36.84" cy="42.86" r="2.14" fill="#146473" stroke="#146473" stroke-width="0.36"/><circle cx="36.84" cy="42.86" r="0.78" fill="white" stroke="none" stroke-width="1"/><text x="44.54" y="49.48" fill="#146473" text-anchor="middle" font-size="3.96" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">BEG</text><circle cx="102.44" cy="22.46" r="2.14" fill="#146473" stroke="#146473" stroke-width="0.36"/><circle cx="102.44" cy="22.46" r="0.78" fill="white" stroke="none" stroke-width="1"/><text x="102.44" y="17.06" fill="#146473" text-anchor="middle" font-size="3.96" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">PIG</text><circle cx="11.56" cy="94.54" r="2.14" fill="#146473" stroke="#146473" stroke-width="0.36"/><circle cx="11.56" cy="94.54" r="0.78" fill="white" stroke="none" stroke-width="1"/><text x="11.56" y="102.54" fill="#146473" text-anchor="middle" font-size="3.96" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">PET</text><circle cx="77.16" cy="74.14" r="2.14" fill="#146473" stroke="#146473" stroke-width="0.36"/><circle cx="77.16" cy="74.14" r="0.78" fill="white" stroke="none" stroke-width="1"/><text x="69.46" y="70.12" fill="#146473" text-anchor="middle" font-size="3.96" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">BIT</text><g transform="translate(57 58.5) rotate(0) scale(0.27 0.27)" ><path d="M-18 14L-7 10H5L17 13L25 18H-29Z" fill="#102e41" stroke="#102e41" stroke-width="1" /><path d="M-9 12L-5 -11H5L9 12Z" fill="#fff9eb" stroke="#102e41" stroke-width="1.35" /><path d="M-7 -3L6 -8L7 -3L-8 2Z" fill="#a03d24" stroke="none" stroke-width="0" /><path d="M-7 -11H7M-5 -11V-19H5V-11M-9 -15V-11H9V-15M0 -24V-28" fill="none" stroke="#102e41" stroke-width="1.6" /><path d="M-8 -19L0 -25L8 -19Z" fill="#102e41" stroke="none" stroke-width="0" /><circle cx="0" cy="-28" r="1.21" fill="#a03d24" stroke="none" stroke-width="1"/><path d="M-2 12V6Q0 3 2 6V12Z" fill="#102e41" stroke="none" stroke-width="0" /><circle cx="0" cy="-15.1" r="2.73" fill="#f3b458" stroke="none" stroke-width="1"/><g transform="translate(0 -15) rotate(0) scale(1.9 1.9)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><path d="M-12 -15H-29M12 -15H32M-11 -19L-20 -22M-11 -11L-22 -8M11 -19L22 -23M11 -11L24 -8" fill="none" stroke="#ce712c" stroke-width="1.28" /><path d="M-8 14H-13L-17 16M8 14H14L16 16" fill="none" stroke="#fff7df" stroke-width="0.83" /><path d="M-35 19H35M-21 22H-9M2 22H13M19 22H28M-15 26H5M9 25H15M-3 29H9" fill="none" stroke="#146473" stroke-width="1.22" /><path d="M-37 -4Q-33 -6 -30 -2Q-28 -6 -23 -6M17 2Q20 0 23 3Q25 -1 31 0" fill="none" stroke="#102e41" stroke-width="1.16" /></g><path d="M21 9h16m40 0h16" fill="none" stroke="#7ba39d" stroke-width="0.26" /><g transform="translate(42 9) rotate(0) scale(0.78 0.78)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(72 9) rotate(0) scale(0.78 0.78)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><text x="57" y="10.03" fill="#146473" text-anchor="middle" font-size="2.94" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.39">BOAT</text><path d="M21 108h16m40 0h16" fill="none" stroke="#7ba39d" stroke-width="0.26" /><g transform="translate(42 108) rotate(0) scale(0.78 0.78)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(72 108) rotate(0) scale(0.78 0.78)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(47 108) rotate(0) scale(0.59 0.59)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(67 108) rotate(0) scale(0.59 0.59)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(23 58.5) rotate(0) scale(1.04 1.04)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(18 54.5) rotate(0) scale(0.65 0.65)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(53.6 32.5) rotate(0) scale(1.14 1.14)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(61.3 36.5) rotate(0) scale(0.68 0.68)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(90 61.5) rotate(0) scale(1.04 1.04)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(95 55.5) rotate(0) scale(0.59 0.59)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(60.4 84.5) rotate(0) scale(1 1)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(52.7 80.5) rotate(0) scale(0.62 0.62)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><path d="M114 6V111" fill="none" stroke="#146473" stroke-width="0.26" /><g transform="translate(147 9) rotate(0) scale(1.8 1.8)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><path d="M125 9h17m10 0h17" fill="none" stroke="#146473" stroke-width="0.23" /><g transform="translate(147 108) rotate(0) scale(1.8 1.8)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><path d="M125 108h17m10 0h17" fill="none" stroke="#146473" stroke-width="0.23" /><text x="147" y="21" fill="#146473" text-anchor="middle" font-size="6.37" font-style="italic" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.04">Going out</text><text x="147" y="31.5" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">Write down your words</text><text x="147" y="36.78" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">from PEG to PEG. Keep</text><text x="147" y="42.06" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">the fold at the top.</text><text x="147" y="53.5" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">Start here at PEG. Draw</text><text x="147" y="58.78" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">a line to the next word,</text><text x="147" y="64.06" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">then turn the page.</text><text x="147" y="75.5" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">Or bring a thread up</text><text x="147" y="80.78" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">through PEG. Leave a tail.</text><text x="147" y="86.06" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">Sew through at each turn.</text><text x="147" y="98" fill="#146473" text-anchor="middle" font-size="4" font-style="italic" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.04">Turn from side to side.</text></g><g transform="translate(182 124) rotate(180) scale(1 1)" ><path d="M168.44 22.46L77.56 22.46" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M168.44 22.46L168.44 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M102.84 42.86L77.56 22.46" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M102.84 42.86L102.84 74.14" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M143.16 74.14L168.44 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M143.16 74.14L102.84 74.14" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M143.16 42.86L168.44 22.46" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M143.16 42.86L102.84 42.86" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M143.16 42.86L143.16 74.14" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M77.56 22.46L77.56 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M168.44 94.54L77.56 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><path d="M102.84 74.14L77.56 94.54" fill="none" stroke="#91aaa6" stroke-width="0.32" stroke-dasharray=".35 1.35"/><circle cx="168.44" cy="22.46" r="3.23" fill="white" stroke="#146473" stroke-width="0.37"/><circle cx="168.44" cy="22.46" r="2.14" fill="#a03d24" stroke="#a03d24" stroke-width="0.36"/><circle cx="168.44" cy="22.46" r="0.78" fill="white" stroke="none" stroke-width="1"/><text x="168.44" y="17.06" fill="#a03d24" text-anchor="middle" font-size="3.96" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">PEG</text><circle cx="102.84" cy="42.86" r="2.14" fill="#a03d24" stroke="#a03d24" stroke-width="0.36"/><circle cx="102.84" cy="42.86" r="0.78" fill="white" stroke="none" stroke-width="1"/><text x="110.54" y="49.48" fill="#a03d24" text-anchor="middle" font-size="3.96" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">BIG</text><circle cx="77.56" cy="94.54" r="2.14" fill="#a03d24" stroke="#a03d24" stroke-width="0.36"/><circle cx="77.56" cy="94.54" r="0.78" fill="white" stroke="none" stroke-width="1"/><text x="77.56" y="102.54" fill="#a03d24" text-anchor="middle" font-size="3.96" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">PIT</text><circle cx="143.16" cy="74.14" r="2.14" fill="#a03d24" stroke="#a03d24" stroke-width="0.36"/><circle cx="143.16" cy="74.14" r="0.78" fill="white" stroke="none" stroke-width="1"/><text x="135.46" y="70.12" fill="#a03d24" text-anchor="middle" font-size="3.96" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">BET</text><circle cx="143.16" cy="42.86" r="2.14" fill="white" stroke="#102e41" stroke-width="0.36"/><circle cx="143.16" cy="42.86" r="0.78" fill="#102e41" stroke="none" stroke-width="1"/><text x="135.46" y="38.84" fill="#102e41" text-anchor="middle" font-size="3.45" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">BEG</text><circle cx="77.56" cy="22.46" r="2.14" fill="white" stroke="#102e41" stroke-width="0.36"/><circle cx="77.56" cy="22.46" r="0.78" fill="#102e41" stroke="none" stroke-width="1"/><text x="77.56" y="11.56" fill="#102e41" text-anchor="middle" font-size="3.45" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">PIG</text><circle cx="168.44" cy="94.54" r="2.14" fill="white" stroke="#102e41" stroke-width="0.36"/><circle cx="168.44" cy="94.54" r="0.78" fill="#102e41" stroke="none" stroke-width="1"/><text x="168.44" y="108.04" fill="#102e41" text-anchor="middle" font-size="3.45" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">PET</text><circle cx="102.84" cy="74.14" r="2.14" fill="white" stroke="#102e41" stroke-width="0.36"/><circle cx="102.84" cy="74.14" r="0.78" fill="#102e41" stroke="none" stroke-width="1"/><text x="110.54" y="80.76" fill="#102e41" text-anchor="middle" font-size="3.45" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.37">BIT</text><g transform="translate(123 58.5) rotate(0) scale(-0.27 0.27)" ><path d="M-18 14L-7 10H5L17 13L25 18H-29Z" fill="#102e41" stroke="#102e41" stroke-width="1" /><path d="M-9 12L-5 -11H5L9 12Z" fill="#fff9eb" stroke="#102e41" stroke-width="1.35" /><path d="M-7 -3L6 -8L7 -3L-8 2Z" fill="#a03d24" stroke="none" stroke-width="0" /><path d="M-7 -11H7M-5 -11V-19H5V-11M-9 -15V-11H9V-15M0 -24V-28" fill="none" stroke="#102e41" stroke-width="1.6" /><path d="M-8 -19L0 -25L8 -19Z" fill="#102e41" stroke="none" stroke-width="0" /><circle cx="0" cy="-28" r="1.21" fill="#a03d24" stroke="none" stroke-width="1"/><path d="M-2 12V6Q0 3 2 6V12Z" fill="#102e41" stroke="none" stroke-width="0" /><circle cx="0" cy="-15.1" r="2.73" fill="#f3b458" stroke="none" stroke-width="1"/><g transform="translate(0 -15) rotate(0) scale(1.9 1.9)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><path d="M-12 -15H-29M12 -15H32M-11 -19L-20 -22M-11 -11L-22 -8M11 -19L22 -23M11 -11L24 -8" fill="none" stroke="#ce712c" stroke-width="1.28" /><path d="M-8 14H-13L-17 16M8 14H14L16 16" fill="none" stroke="#fff7df" stroke-width="0.83" /><path d="M-35 19H35M-21 22H-9M2 22H13M19 22H28M-15 26H5M9 25H15M-3 29H9" fill="none" stroke="#146473" stroke-width="1.22" /><path d="M-37 -4Q-33 -6 -30 -2Q-28 -6 -23 -6M17 2Q20 0 23 3Q25 -1 31 0" fill="none" stroke="#102e41" stroke-width="1.16" /></g><path d="M87 9h16m40 0h16" fill="none" stroke="#7ba39d" stroke-width="0.26" /><g transform="translate(108 9) rotate(0) scale(0.78 0.78)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(138 9) rotate(0) scale(0.78 0.78)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(113 9) rotate(0) scale(0.59 0.59)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(133 9) rotate(0) scale(0.59 0.59)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><path d="M87 108h16m40 0h16" fill="none" stroke="#7ba39d" stroke-width="0.26" /><g transform="translate(108 108) rotate(0) scale(0.78 0.78)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><g transform="translate(138 108) rotate(0) scale(0.78 0.78)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><text x="123" y="109.03" fill="#a03d24" text-anchor="middle" font-size="2.94" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.39">KITCHEN</text><g transform="translate(89 58.5) rotate(0) scale(1.04 1.04)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(84 54.5) rotate(0) scale(0.65 0.65)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(119.6 32.5) rotate(0) scale(1.14 1.14)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(127.3 36.5) rotate(0) scale(0.68 0.68)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(156 61.5) rotate(0) scale(1.04 1.04)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(161 55.5) rotate(0) scale(0.59 0.59)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(126.4 84.5) rotate(0) scale(1 1)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><g transform="translate(118.7 80.5) rotate(0) scale(0.62 0.62)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#146473" stroke="none" stroke-width="0" /></g><path d="M66 6V111" fill="none" stroke="#a03d24" stroke-width="0.26" /><g transform="translate(33 9) rotate(0) scale(1.8 1.8)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><path d="M11 9h17m10 0h17" fill="none" stroke="#a03d24" stroke-width="0.23" /><g transform="translate(33 108) rotate(0) scale(1.8 1.8)" ><path d="M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z" fill="#a03d24" stroke="none" stroke-width="0" /></g><path d="M11 108h17m10 0h17" fill="none" stroke="#a03d24" stroke-width="0.23" /><text x="33" y="21" fill="#a03d24" text-anchor="middle" font-size="6.37" font-style="italic" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.04">Coming in</text><text x="33" y="31.5" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">Find the same word.</text><text x="33" y="36.78" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">Go to the next one,</text><text x="33" y="42.06" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">then turn back.</text><text x="33" y="53.5" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">Each of us picks up</text><text x="33" y="58.78" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">the thread where</text><text x="33" y="64.06" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">the other put it down.</text><text x="33" y="75.5" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">Stop at the second PEG.</text><text x="33" y="80.78" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">With real thread, tie</text><text x="33" y="86.06" fill="#102e41" text-anchor="middle" font-size="3.9" font-style="normal" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.035">the two ends here.</text><text x="33" y="98" fill="#a03d24" text-anchor="middle" font-size="4" font-style="italic" font-family="Georgia,serif" font-weight="400" letter-spacing="-0.04">Hold us up to the light.</text></g><path d="M2 7H182V241H2Z" fill="none" stroke="#102e41" stroke-width="0.24" /><path d="M2 124H182" fill="none" stroke="#a03d24" stroke-width="0.29" stroke-dasharray="1.4 1.6"/><text x="92" y="246.3" fill="#146473" text-anchor="middle" font-size="2.64" font-style="normal" font-family="Arial,sans-serif" font-weight="700" letter-spacing="0.35">HOW LONG?     /     A RUNNING STITCH     /     STILLPOINT</text></svg></aside>
+<script>'use strict'
+// The two ends of a short goodbye. The player's own outgoing
+// strip is the one they keep. No need to know the other promise.
+const Farewell=(()=>{
+ const questions=[
+    ['PEG','How long will you be gone?'],
+    ['BIG','How long shall I keep','the kettle on?'],
+    ['PIT','How long will the dog','sleep by the door?'],
+    ['BET','How long can a wet shirt','remember your shape?']
+ ]
+ const answers=[
+    ['BEG','Till the moon comes down','for a drink.'],
+    ['PIG','Till the gulls forget','which way is home.'],
+    ['PET','Till there’s a thin skin','on the sea.'],
+    ['BIT','Till I can fit your house','under my thumb.']
+ ]
+ const colours=['kitchen','boat']
+ const lines=Object.fromEntries([...questions,...answers].map(([k,...s])=>[k,s]))
+ const pins=['BP','EI','GT']
+ function row(word){
+   if(!Object.hasOwn(lines,word))throw Error('An unfamiliar word.')
+   return pins.map((pair,i)=>word.slice(0,i)+pair[1-pair.indexOf(word[i])]+word.slice(i+1))
+ }
+ // One face of the card, read from the last word you heard,
+ // the last word you gave and the coin over your column.
+ function reply({heard,gave,coin,stay}){
+   const choices=row(heard)
+   const theirs=gave==null?-1:choices.indexOf(gave)
+   if(gave!=null&&theirs<0)throw Error('The last two words must share two letters.')
+   if(coin!=null&&(![0,1,2].includes(coin)||coin===theirs))throw Error('Check the position of the coin.')
+   if(coin!=null&&typeof stay!=='boolean')throw Error('Choose a promise.')
+   return choices.map((word,col)=>({word,col})).filter(({col})=>
+      col!==theirs&&(coin==null||(col===coin)===stay))
+ }
+ function walk(first,second,kitchen,boat){
+    const at=[{gave:'PEG',stay:kitchen},{stay:boat}]
+    const used=['PEG'],moves=[]
+    for(let i=0;i<10;i++){
+       const me=at[1-i%2]
+       const possible=reply({...me,heard:used.at(-1)})
+       const take=i<2?possible.find(l=>l.col===[first,second][i]):possible[0]
+       if(!take)throw Error('Use a fresh peg.')
+       const {word,col}=take
+       moves.push(col)
+       if(word==='PEG')return {used,moves}
+       if(used.includes(word))throw Error('We are going in circles.')
+       me.gave=word
+       me.coin=col
+       used.push(word)
+    }
+    throw Error('No landing.')
+ }
+ return {walk,reply,row,questions,answers,colours,lines,pins}
+})()
+if(typeof module!=='undefined')module.exports=Farewell
+'use strict'
+// The other promise is not required at either bank. Ask only
+// whether some legal meeting could have produced this much mail.
+const Mail=(()=>{
+ const {walk,reply,lines,row,answers,questions}=Farewell
+ const deck=[]
+ for(const first of [0,1,2])for(const next of [0,1,2]){
+   if(first===next)continue
+   for(const left of [true,false])for(const right of [true,false]){
+      const {used}=walk(first,next,left,right)
+      deck.push({path:used.concat('PEG'),promise:[left,right]})
+   }
+ }
+ function continuations(side,stay,history){
+    return deck.filter(item=>item.promise[side]===stay&&history.length<=item.path.length&&history.every((k,i)=>k===item.path[i]))
+ }
+ function state(side,stay,history){
+    if(![0,1].includes(side)||typeof stay!=='boolean'||!Array.isArray(history))throw Error('Which end?')
+    const options=continuations(side,stay,history)
+    if(!options.length)throw Error('A slipped letter.')
+    const n=history.length
+    const mine=side===n%2
+    const next=[...new Set(options.map(item=>item.path[n]))]
+    const last=history.at(-1)
+    const end=last==='PEG'&&n>1
+    const heard=history.filter((v,i)=>i%2!==side).at(-1)
+    const gave=history.filter((v,i)=>i%2===side).at(-1)
+    const moved=history.map((w,i)=>i?row(history[i-1]).indexOf(w):null)
+    const coins=[0,1].map(bank=>moved.filter((v,i)=>bank===i%2).at(-1)??null)
+    const coin=coins[side]
+    const show=side?questions:answers
+    const prompts=show.map(a=>a[0])
+    const theirs=mine&&gave&&heard?row(heard).indexOf(gave):null
+    const slots=mine&&!end&&n?reply({heard,gave,coin,stay}):[]
+    return {slots,side,stay,history:history.slice(),mine,next,heard,gave,end,coin,theirs,prompts,last}
+ }
+ function advance(turn,word){
+    if(turn.end||!turn.next.includes(word))return null
+    return state(turn.side,turn.stay,[...turn.history,word])
+ }
+ return {state,advance}
+})()
+if(typeof module!=='undefined')module.exports=Mail
+'use strict'
+// Read from the words actually exchanged. Never peek at the choice
+// fields. A repeated position means Stay. The third position means Sail.
+const Course=(()=>{
+ const seats=['Kitchen','Boat']
+ const positions=['first','middle','last']
+ const promises=['Sail','Stay']
+ function sound(trail){
+    if(!Array.isArray(trail)||trail[0]!=='PEG'||trail.length>9)throw Error('Begin at the kitchen.')
+    const moves=[],known=[null,null],when=[null,null],events=[]
+    const ports=new Set()
+    for(let n=0;n<trail.length;n++){
+       const word=trail[n],seat=n%2
+       if(!Object.hasOwn(Farewell.lines,word))throw Error('Check the word.')
+       if(ports.has(word)&&(word!=='PEG'||n!==trail.length-1))throw Error('We have been there.')
+       if(n===0){
+         events.push({word,seat,at:null,prev:null,answer:null})
+       }else{
+         const at=Farewell.row(trail[n-1]).indexOf(word)
+         if(at<0||at===moves.at(-1))throw Error('Change one free position.')
+         const prev=moves.at(-2)??null
+         const answer=prev===null?null:promises[+(at===prev)]
+         if(answer!==null){
+           if(known[seat]&&known[seat]!==answer)throw Error('This changes a promise.')
+           if(!known[seat])when[seat]=n
+           known[seat]=answer
+         }
+         events.push({word,seat,at,prev,answer})
+         moves.push(at)
+       }
+       ports.add(word)
+    }
+    const end=trail.length>1&&trail.at(-1)==='PEG'
+    return {events,known,when,end,ports:[...ports]}
+ }
+ function lastLines(journey){
+   if(!journey.end)throw Error('Not home yet.')
+   const [k,b]=journey.known
+   if(k==='Stay'&&b==='Stay')return ['I put out my hand.','There was your sleeve.','The tea was still hot.']
+   if(k==='Sail'&&b==='Sail')return ['We passed two lights','we had never called at.','We left them for another night.']
+   if(k==='Stay')return ['I stayed at the kitchen window.','By the time you came home','I had seen the whole world.']
+   return ['You waited in the boat.','My house went all the way','round the world to find you.']
+ }
+ function entry(event){
+   const {seat,at,word,prev,answer}=event
+   if(at===null)return 'The kitchen says PEG. Neither coin has a place yet.'
+   const who=seat?'The boat':'The kitchen'
+   if(prev===null)return who+' puts a coin over the '+positions[at]+' letter.'
+   return answer==='Stay'?
+     who+' changes the '+positions[at]+' letter again. A promise to stay.':
+     who+' moves from the '+positions[prev]+' letter to the '+positions[at]+'. A promise to sail.'
+ }
+ return {seats,positions,sound,lastLines,entry}
+})()
+if(typeof module!=='undefined')module.exports=Course
+'use strict'
+// A chart of the eight words. First letters cross between the two
+// squares, middle letters travel east and west, last letters north and south.
+const Inshore=(()=>{
+ const w=360,h=296
+ const ink='#102e41',rust='#a03d24',sky='#74adab',teal='#146473',copper='#ce712c',ochre='#f3b458',blue='#266876',pale='#a3bebb',paper='#fff9eb',milk='#fff7df',white='#fff'
+ const f=v=>Math.round(v*100)/100
+ const series=(n,m)=>Array.from({length:n},(_,j)=>m(j)).join('')
+ const pen=(d,c=ink,t=1,fill='none',opts='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+t+'" '+opts+'/>'
+ const cut=(d,c)=>pen(d,'none',0,c)
+ const circle=(x,y,r,fill,c='none',t=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+t+'"/>'
+ const star=(x,y,r,c)=>block(x,y,cut('M0 -1Q.13 -.12 1 0Q.15 .12 0 1Q-.15 .1 -1 0Q-.08 -.12 0 -1Z',c),0,r)
+ const block=(x,y,a,z=0,s=1,scaleY=s,tag='')=>'<g transform="translate('+f(x)+' '+f(y)+') rotate('+f(z)+') scale('+f(s)+' '+f(scaleY)+')" '+tag+'>'+a+'</g>'
+ const type=(x,y,t,n,c=ink,weight=400,italic=false,space=0,sans=false)=>
+    '<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="'+n+'" font-style="'+(italic?'italic':'normal')+'" font-family="'+(sans?'Arial,sans-serif':'Georgia,serif')+'" font-weight="'+weight+'" letter-spacing="'+space+'">'+t+'</text>'
+ const cap=(x,y,t,n,c=ink,k=.6)=>type(x,y,t,n,c,700,false,k,true)
+ const svg=(x,y,art,extra='')=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+x+' '+y+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+extra+'>'+art+'</svg>'
+ const location=word=>{
+    const outer=word[0]==='P'
+    return [180+(outer?142:63)*(word[1]==='E'?-1:1),148+(outer?106:46)*(word[2]==='G'?-1:1)]
+ }
+ function house(bright=true){
+   let p=pen('M-18 14L-7 10H5L17 13L25 18H-29Z',ink,1,ink)
+   p+=pen('M-9 12L-5 -11H5L9 12Z',ink,1.35,paper)+cut('M-7 -3L6 -8L7 -3L-8 2Z',rust)
+   p+=pen('M-7 -11H7M-5 -11V-19H5V-11M-9 -15V-11H9V-15M0 -24V-28',ink,1.6)
+   p+=cut('M-8 -19L0 -25L8 -19Z',ink)+circle(0,-28,1.21,rust)+cut('M-2 12V6Q0 3 2 6V12Z',ink)
+   if(bright){
+     p+=circle(0,-15.1,2.73,ochre)+star(0,-15,1.9,rust)
+     p+=pen('M-12 -15H-29M12 -15H32M-11 -19L-20 -22M-11 -11L-22 -8M11 -19L22 -23M11 -11L24 -8',copper,1.28)
+   }
+   p+=pen('M-8 14H-13L-17 16M8 14H14L16 16',milk,.83)
+   p+=pen('M-35 19H35M-21 22H-9M2 22H13M19 22H28M-15 26H5M9 25H15M-3 29H9',teal,1.22)
+   p+=pen('M-37 -4Q-33 -6 -30 -2Q-28 -6 -23 -6M17 2Q20 0 23 3Q25 -1 31 0',ink,1.16)
+   return p
+ }
+ function land(){
+   let p=''
+   // Etched sand banks, the wind blowing in from the northwest.
+   const left=pen('M55 169C73 146 43 138 68 112Q90 91 112 78Q147 71 128 62M58 181C89 162 49 138 80 111Q97 95 113 87M63 188C90 178 74 147 82 133M89 120Q85 126 85 130',pale,.67)
+   p+=left+block(w,h,left,180)
+   const right=pen('M171 70C191 66 223 75 249 71Q260 69 263 80M224 80Q243 78 253 80M281 106Q305 125 290 157Q283 167 291 178M287 99Q311 119 298 156',pale,.66)
+   p+=right+block(w,h,right,180)
+   const calm=pen('M69 131Q76 125 83 131T97 131M74 136Q79 132 84 136M138 75Q145 69 152 75T166 75M142 80Q148 76 154 80',sky,.86)
+   p+=calm+block(w,h,calm,180)
+   for(const [x,y,r]of [[65,95,2.2],[99,66,1.08],[266,64,2.64],[310,112,1.25],[64,161,1.54],[83,205,2.27],[114,228,1.94],[271,210,2.21],[295,185,2.73],[177,82,1.06],[175,213,1.33]]){
+     p+=star(x,y,r,copper)
+   }
+   for(const k of [0,1]){
+      const a=pen('M81 14H140M220 14H279M89 18H128M232 18H271',sky,.86)+star(180,15,4.5,rust)+star(160,15,2,teal)+star(200,15,2,teal)
+      p+=k?block(w,h,a,180):a
+   }
+   return p
+ }
+ function crossing(s,t,active,index,highlight){
+   const [x,y]=location(s),[a,b]=location(t)
+   const size=Math.hypot(a-x,b-y)
+   const deg=Math.atan2(b-y,a-x)*180/Math.PI
+   const c=index%2?teal:rust
+   let p=''
+   if(active){
+      p+=pen('M0 0H'+f(size),paper,6)+pen('M0 0H'+f(size),c,2.67)
+      p+=block(size/2,0,cut('M-5 -6L7 0L-5 6L-2 0Z',c))
+      if(highlight)p+=block(size/2,0,circle(0,0,10,'none',c,1.03))
+   }else p+=pen('M0 0H'+f(size),pale,1.34,'none','stroke-dasharray="2.5 4.5"')
+   return block(x,y,p,deg,1,1,active?'data-leg="'+s+'-'+t+'"':'')
+ }
+ function port(word,pos,last,side){
+   const [x,y]=location(word)
+   const c=pos<0?'#617978':pos%2?teal:rust
+   const shape='M-24 -13H24L29 0L24 13H-24L-29 0Z'
+   let p=''
+   if(last)p+=block(0,0,pen(shape,ochre,2.12,milk),0,1.15,1.32)
+   p+=pen(shape,c,pos<0?.85:1.56,last?c:white)
+   p+=cap(0,5,word,14.7,last?white:c,1)
+   // The numeral stays outside the nested squares where the route
+   // never runs. Inner numerals go toward the centre of the chart.
+   if(pos>=0){
+      const dy=(y<148?-1:1)*(word[0]==='P'?1:-1)
+      const shift=dy*22
+      const dx=word[0]==='P'?0:(x>180?-15:15)
+      p+=circle(dx,shift,8,c,white,.82)+type(dx,shift+4,String(pos+1),11.1,white,700)
+   }
+   return block(x,y,p,0,1,1,'data-port="'+word+'"')
+ }
+ function chart(words){
+   const trip=Course.sound(words)
+   const keys=Object.keys(Farewell.lines)
+   let p=land()
+   for(const u of keys)for(const v of Farewell.row(u))if(u<v)p+=crossing(u,v,false)
+   for(let n=1;n<words.length;n++)p+=crossing(words[n-1],words[n],true,n,n===words.length-1&&!trip.end)
+   p+=block(180,148,house(trip.end),0,.99)
+   for(const v of keys)p+=port(v,words.indexOf(v),words.at(-1)===v)
+   return p
+ }
+ return {location,chart,house,cap,type,star,svg,block,pen,cut,circle,series,ink,teal,ochre,rust,paper,w,h}
+})()
+if(typeof module!=='undefined')module.exports=Inshore
+'use strict'
+// Fold with the type outside. The kitchen and the boat can read
+// opposite sides. Stand the sheet on its two long edges like a tent.
+const Shores=(()=>{
+ const {type,cap,chart,svg,block,pen,cut,circle,ink,teal,ochre,rust,star,house}=Inshore
+ const {lines}=Farewell
+ const fine=(d,c=teal,t=.22)=>pen(d,c,t)
+ const little=(x,y,s,c=teal,n=2.65)=>cap(x,y,s,n,c,.42)
+ const line=(x,y,t,n,c=ink)=>type(x,y,t,n,c,400,true,-.04)
+ const edge=(x,y)=>block(x,y,fine('M-29 0H-4M4 0H29',rust)+star(0,0,1.58,rust))
+ function face(words,stamp){
+   const count=(words.length-1)/2
+   let art=line(90,12.4,'How Long?',8.45,ink)+little(23,10.4,'THE KITCHEN',rust)+little(157,10.4,'THE BOAT')
+   art+=fine('M4 15.8H176',ink)
+   const step=90/count
+   for(let i=0;i<count;i++){
+     const y=16+step*(i+.5),left=words[i*2],right=words[i*2+1]
+     const n=Math.min(.43,(step-1)/62)
+     const fragment=k=>stamp.get(k).split('<text')[0]+'</g>'
+     art+=block(90,y-31*n,block(-180,0,fragment(left))+fragment(right),0,n)
+     for(const [v,near]of [[left,true],[right,false]]){
+       const parts=lines[v]
+       const centre=near?33.5:146.5
+       art+=little(centre,y-(parts.length>1?4.8:2.8),v,near?rust:teal,2.63)
+       const size=Math.min(4.48,4.16+(4-count)*.18)
+       parts.forEach((phrase,j)=>{
+          art+=type(centre,y+(parts.length>1?1:3.6)+j*5.17,phrase,size,ink,400,!near,-.07)
+       })
+     }
+     if(i<count-1)art+=fine('M18 '+(16+step*(i+1))+'h31m82 0h31','#8faeaa',.19)
+   }
+   art+=fine('M4 106H176',ink)+little(90,112.56,'STILLPOINT   ·   ACROSS THE FOLD',teal,2.46)
+   return art
+ }
+ function reverse(words,journey){
+   const mid=144
+   let art=block(2.6,9.1,chart(words),0,.291)
+   art+=line(55,7.1,'A crossing in '+({4:'four',6:'six',8:'eight'}[words.length-1])+' words',5.82)
+   art+=fine('M109 4V113',teal,.22)
+   art+=cap(55,103.3,words.join(' · '),3.02,ink,.14)
+   art+=type(55,110,'Follow the arrows back to PEG.',3.65,teal,400,true)
+   art+=edge(mid,8)+little(mid,16,'WHAT REMAINS',rust,2.8)
+   const split=Course.lastLines(journey)
+   const y=35.7-3.15*(split.length-1)
+   split.forEach((l,i)=>{art+=line(mid,y+i*6.3,l,4.13)})
+   art+=block(mid,61.1,house(),0,.357)+line(mid,81.6,'The letters we changed',3.91,ink)
+   for(let i=0;i<2;i++){
+     const y=87.5+i*10.6
+     art+=little(mid,y,(i?'BOAT':'KITCHEN')+'   ·   '+journey.known[i].toUpperCase(),i?teal:rust,2.64)
+     const changes=journey.events.filter(e=>e.seat===i&&e.at!==null).map(e=>Course.positions[e.at])
+     art+=line(mid,y+4.74,changes.join(' · '),3.27)
+   }
+   art+=edge(mid,110)
+   return art
+ }
+ function fold(words,stamp){
+   const journey=Course.sound(words)
+   if(!journey.end)throw Error('Finish the exchange before printing.')
+   const out=type(92,3.94,'Cut round the outside. Fold back along the dashes. Stand on the two long edges.',3.45,ink)+
+     block(182,124,reverse(words,journey),180)+block(2,124,face(words,stamp))+
+     fine('M2 7H182V241H2Z',ink,.23)+
+     pen('M2 124H182',rust,.25,'none','stroke-dasharray="1.7 1.3"')+
+     little(92,246.47,'HOW LONG?   /   A POEM FOR TWO SIDES',teal,2.31)
+   return svg(184,248,out,'aria-hidden="true"')
+ }
+ return {fold,face,reverse}
+})()
+if(typeof module!=='undefined')module.exports=Shores
+'use strict'
+// One stitch kept, one stitch held to the light.
+// Both stories have the same promises. Lay the charts together with
+// the boat towards you. Its eight places stay put even when empty.
+const Eyelet=(()=>{
+ const names=['kitchen','boat']
+ function knot(route,seat,word){
+    for(let i=1;i<route.length;i++)if(i%2===seat){
+       if(route[i]===word)return route[i-1]
+       if(route[i-1]===word)return route[i]
+    }
+    return null
+ }
+ function pair(route){
+    const journey=Course.sound(route)
+    if(!journey.end)throw Error('Come home to PEG first.')
+    const vows=journey.known.map(v=>v==='Stay')
+    const seat=vows[0]&&!vows[1]?0:1
+    const anchor=knot(route,seat,'PEG')
+    let sister=null
+    for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(a!==b){
+       const path=[...Farewell.walk(a,b,...vows).used,'PEG']
+       if(knot(path,seat,'PEG')===anchor&&path.join()!==route.join()){
+          if(sister)throw Error('More than two boats.')
+          sister=path
+       }
+    }
+    if(!sister)throw Error('Only one boat.')
+    const long=route.length===9
+    const note='Keep both promises and the '+names[seat]+'’s stitch between PEG and '+anchor+'. '
+    const reason=long?'Two journeys fit. Every stitch on that side looks the same.':
+      'Two journeys fit. They start alike and have '+(route.length-1)+' stitches apiece.'
+    return {route:route.slice(),sister,seat,anchor,long,side:names[1-seat],note:note+reason}
+ }
+ function look(leaf,word){
+    if(!Object.hasOwn(Farewell.lines,word))throw Error('No window here.')
+    const {route,sister,seat,long}=leaf
+    const ends=[route,sister].map(t=>knot(t,1-seat,word))
+    const same=ends[0]===ends[1]
+    const clue=same?ends[0]?'A stitch in common. Here, either story could be true.':'A patch of sky. Neither journey came this way.':
+       ends.includes(null)?'A hole on one page, plain paper on the other. This place tells them apart.':
+       'The threads part company. This place tells them apart.'
+    const detail=ends.map((v,i)=>(i?'The other':'Ours')+(v?' joins '+word+' to '+v+'.':' has no stitch here.')).join(' ')
+    return {ends,same,clue,detail}
+ }
+ function lens(word,to){
+    const {circle,block,pen,star,ink,teal,rust,ochre,paper,svg,location}=Inshore
+    const thin='#83b4b2',bronze='#c77735',sea='#124457',night='#082f41'
+    const [x,y]=location(word)
+    let a=circle(80,80,76,paper,ink,.95)+circle(80,80,73,ink)+circle(80,80,62,sea,ochre,1.3)+circle(80,80,59,night,bronze,.56)
+    for(let j=0;j<36;j++){
+      a+=block(80,80,j%9===0?star(0,67.4,3.5,ochre):pen('M0 65v'+(j%3?2.65:4.3),paper,j%3?.63:1.1),j*10)
+    }
+    // Night on the water. The marks are the same on both lenses.
+    let ripples=''
+    for(let i=0;i<3;i++)ripples+=block(0,i*5,pen('M-14 0q3 -3 7 0t7 0t7 0t7 0',thin,.68),0,1-i*.19)
+    a+=block(60,102,ripples)+block(101,50,ripples,0,.62)
+    a+=pen('M42 66Q48 65 51 70Q55 66 59 67M49 60Q52 59 54 63Q56 60 60 61',paper,1.14)
+    a+=pen('M96 109Q101 105 107 108T119 107M99 114Q104 111 111 114',thin,.83)
+    for(const [u,v,r]of [[66,44,1.5],[99,73,1],[77,114,.8],[119,82,1.26],[41,87,1.52],[78,55,.98],[88,122,1.4],[110,91,.71],[62,84,.85],[85,96,1.46],[75,33,.84]])a+=star(u,v,r,ochre)
+    if(to){
+       const [u,v]=location(to)
+       const angle=Math.atan2(v-y,u-x)*180/Math.PI
+       const cord=pen('M0 0H58',ink,9)+pen('M0 0H58',ochre,5.4)+pen('M0 0H58',paper,2.05,'none','stroke-dasharray="1.83 5.4"')
+       a+=block(80,80,cord,angle)+circle(80,80,9.9,bronze,paper,1.3)+circle(80,80,6.34,ink)+circle(80,80,3.88,paper,ochre,1.06)
+    }else a+=star(80,80,4.68,paper)
+    return svg(160,160,a,'aria-hidden="true"')
+ }
+ return {knot,pair,look,lens}
+})()
+if(typeof module!=='undefined')module.exports=Eyelet
+'use strict'
+// A sliding pair of opera glasses. Their centres are always 66 mm
+// apart. Even at a corner port both cards stay under the mask.
+const Opera=(()=>{
+ const {ink,teal,rust,ochre,paper,svg,cap,type,star,block,pen,circle,house,location}=Inshore
+ const r=8.25,spacing=66,words=Object.keys(Farewell.lines),brass='#bd722a',cloud='#7ea7a2'
+ const left=92-spacing/2,right=92+spacing/2
+ const f=x=>Math.round(x*100)/100
+ const pt=word=>{
+    const [x,y]=location(word)
+    return [f((x-180)*.17),f((y-148)*.17)]
+ }
+ const small=(x,y,t,c=ink,n=2.78)=>cap(x,y,t,n,c,.36)
+ const phrase=(x,y,t,n=3.72,c=ink,slant=false)=>type(x,y,t,n,c,400,slant,-.044)
+ const rule=(d,c=ink,w=.23)=>pen(d,c,w)
+ const dash=d=>pen(d,teal,.25,'none','stroke-dasharray="1.4 1.4"')
+ function field(trip,side){
+    const col=side===1?teal:rust
+    let s=''
+    for(let i=1;i<trip.length;i++)if(i%2===side){
+       const d='M'+pt(trip[i-1]).join(' ')+'L'+pt(trip[i]).join(' ')
+       s+=pen(d,col,1.18)+pen(d,'white',.22,'none','stroke-dasharray=".18 1.58"')
+    }
+    for(const w of words){
+       const [x,y]=pt(w)
+       s+=circle(x,y,4.03,'white',ink,.24)+small(x,y+.77,w,ink,2.13)
+    }
+    return s
+ }
+ function sky(){
+    const gull=rule('M-4.7 0Q-2.2 -.6 .1 1.3Q1.5 -.85 4 -.42',ink,.34)
+    let p=block(21,56,gull)+block(15,52,gull,0,.62)
+    for(const [x,y,r]of [[12,72,.67],[24,44,.64],[18,85,.91],[24,79,.46],[27,63,1.16],[31,72,.7],[12,63,1.07],[16,44,.58]])p+=star(x,y,r,teal)
+    p+=rule('M14 90Q16 88 18 90T22 90T26 90M16 92Q18 90 20 92T24 92',cloud,.32)
+    return p+block(184,0,p,0,-1,1)
+ }
+ function card(leaf){
+    let p=phrase(92,15,'A hole the size of a coin',7.23,ink,true)+
+       small(23,14,'STILLPOINT',teal,2.72)+small(161,14,'HOW LONG?',teal,2.72)+
+       rule('M7 19H177',ink)
+    p+=phrase(92,25.7,'Two journeys. Same promises. Same '+(leaf.seat?'boat':'kitchen')+' stitch between PEG and '+leaf.anchor+'.')+
+       phrase(92,31.34,'Here are the '+leaf.side+' stitches. At which word can you tell the journeys apart?')
+    p+=sky()+rule('M92 37V93',cloud,.23)
+    for(const [x,route,name]of [[left,leaf.route,'OURS'],[right,leaf.sister,'THE OTHER']]){
+       p+=small(x,40,name,teal,2.94)+block(x,67,field(route,1-leaf.seat))
+    }
+    p+=rule('M11 96H173',ink)+small(92,102.5,'THE WORDS WE SENT',rust,2.71)
+    for(const [i,trip]of [leaf.route,leaf.sister].entries()){
+       const x=92,y=110+i*7
+       p+=small(23,y,i?'THE OTHER':'OURS',ink,2.49)+small(100,y,trip.join(' · '),ink,3.03)
+    }
+    p+=phrase(92,127,'Keep this card whole. Cut out the two circles in the glasses below.',3.93,teal,true)
+    return p
+ }
+ function ring(){
+    let p=circle(0,0,16.75,'white',ink,.34)+circle(0,0,15.9,'white',brass,.28)+circle(0,0,12,'white',ink,.37)
+    for(let j=0;j<24;j++){
+       const ray=j%6?rule('M0 12.98v1.74',teal,.3):star(0,13.98,1.64,rust)
+       p+=block(0,0,ray,j*15)
+    }
+    p+=circle(0,0,10.83,'white',brass,.54)+circle(0,0,r,'white',ink,.46)
+    p+=rule('M-1 -1L1 1M1 -1L-1 1',rust,.29)
+    return p
+ }
+ function mask(){
+    let p=small(92,149,'OPERA GLASSES   /   FOR AN AUDIENCE OF TWO',teal,2.94)
+    p+=phrase(92,156,'Fold on the dashes. Cut out both circles marked × along the inner black line.')+
+       phrase(92,161.7,'Open these glasses flat. Slide them across the charts above.')
+    const arc=rule('M12 190Q18 165 59 172Q76 174 88 178L92 179M17 190Q23 172 39 173M21 190Q24 179 39 177M26 190Q30 179 39 181',teal,.31)+star(34,186,1.63,rust)
+    p+=arc+block(184,0,arc,0,-1,1)+block(0,380,arc,0,1,-1)+block(184,380,arc,180)
+    p+=block(92,190,house(),0,.31)
+    p+=block(left,190,ring())+block(right,190,ring())
+    p+=dash('M2 190H49M69 190H79M105 190H115M135 190H182')
+    p+=small(left,213.8,'OURS',teal,2.6)+small(right,213.8,'THE OTHER',teal,2.6)
+    p+=phrase(92,222.4,'Find the same word in both windows. Which way does its thread lead?')+
+       phrase(92,228,'Even a missing stitch can tell you something.',3.86,rust,true)
+    return p
+ }
+ function sheet(leaf){
+    let a=phrase(92,4.22,'Print on one side. Cut out both rectangles. For the glasses, choose paper you cannot see through.',3.38)
+    a+=card(leaf)+mask()+rule('M2 7H182V133H2ZM2 139H182V241H2Z')
+    a+=small(92,246.4,'ACROSS THE FOLD   ·   THE KITCHEN AND THE BOAT',teal,2.5)
+    return svg(184,248,a,'aria-hidden="true"')
+ }
+ return {field,pt,sheet,r,spacing}
+})()
+if(typeof module!=='undefined')module.exports=Opera
+'use strict'
+const Through=(()=>{
+ const el=id=>document.getElementById(id)
+ let story
+ const names=['Ours','The other']
+ const words=['PEG','BEG','BIG','PIG','PET','BET','BIT','PIT']
+ const buttons=[]
+ function pick(word){
+    const {ends,clue,detail}=Eyelet.look(story,word)
+    const instruments=el('glasses')
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===word)))
+    instruments.replaceChildren()
+    ends.forEach((other,i)=>{
+       const glass=document.createElement('div')
+       const t=document.createElement('b')
+       const name=document.createElement('span')
+       name.textContent=names[i]
+       t.textContent=other?word+' · '+other:'No stitch'
+       glass.innerHTML=Eyelet.lens(word,other)
+       glass.prepend(name)
+       glass.append(t)
+       instruments.append(glass)
+    })
+    el('what-came').textContent=detail+' '+clue
+    el('what-shows').textContent=clue
+ }
+ for(const word of words){
+    const b=document.createElement('button')
+    b.textContent=word
+    b.onclick=()=>pick(word)
+    el('holes').append(b)
+    buttons.push(b)
+ }
+ function reset(){
+    story=null
+    for(const id of ['pin','recite'])el(id).open=false
+    for(const id of ['remember','other-verse','what-came','what-shows','glasses','opera'])el(id).replaceChildren()
+    buttons.forEach(b=>b.setAttribute('aria-pressed','false'))
+ }
+ function make(route){
+    reset()
+    story=Eyelet.pair(route)
+    el('opera').innerHTML=Opera.sheet(story)
+    el('remember').textContent=story.note
+    el('find').textContent='Choose a word. Through a hole the size of a coin you can see just the '+story.side+'’s stitch. Can you tell the two journeys apart?'
+    const other=el('other-verse')
+    for(const [index,trip]of [story.route,story.sister].entries()){
+       const title=document.createElement('h4')
+       title.textContent=names[index]
+       other.append(title)
+       const order=document.createElement('p')
+       order.textContent=trip.join(' · ')
+       order.className='sum'
+       other.append(order)
+       for(let i=0;i<trip.length-1;i+=2){
+          const p=document.createElement('p')
+          const line=document.createElement('i')
+          p.textContent=Farewell.lines[trip[i]].join(' ')
+          line.textContent=Farewell.lines[trip[i+1]].join(' ')
+          p.append(line)
+          other.append(p)
+       }
+    }
+    el('hinge').textContent=story.long?'You can look anywhere. All eight little windows tell these journeys apart.':
+       story.route.length===5?'Six windows tell them apart. Two look out on the same empty water.':
+       'Six windows tell them apart. The other two look at the ends of one shared stitch.'
+ }
+ return {reset,make}
+})()
+'use strict'
+// Reading on the two sides of the same piece of paper. In one
+// direction two piles come together. On the way back two letters
+// tell us more than either correspondent meant to say.
+const Reading=(()=>{
+ const el=k=>document.getElementById(k)
+ let history=[],trip,open=0,stop=0
+ const alt={PEG:'the kitchen window',BIG:'the kettle',PIT:'a sleeping dog',BET:'a shirt on the line',BEG:'a crescent drinking',PET:'a thin sheet of ice',PIG:'three gulls',BIT:'a faraway house under a thumb'}
+ function focus(item,block='nearest'){
+    item.focus({preventScroll:true})
+    item.scrollIntoView({block,behavior:'instant'})
+ }
+ function pair(stamp,left,right,k){
+    const strip=document.createElement('div')
+    strip.className='meeting'
+    strip.setAttribute('role','group')
+    strip.setAttribute('tabindex','-1')
+    strip.setAttribute('aria-label','Pair '+(k+1)+'. '+left+' and '+right+'.')
+    const paper='<svg class="pair" aria-hidden="true" viewBox="0 0 360 62" stroke-linejoin="round" stroke-linecap="round" fill="none">'+stamp.get(left)+'<g transform="translate(180 0)">'+stamp.get(right)+'</g></svg>'
+    const meaning='The two halves of the sun meet between '+alt[left]+' and '+alt[right]+'.'
+    const joined=paper.replace(stamp.get(left),stamp.get(left).split('<text')[0]+'</g>').replace(stamp.get(right),stamp.get(right).split('<text')[0]+'</g>')
+    strip.innerHTML=paper+joined.replace('class="pair" aria-hidden="true" viewBox="0 0 360 62"','class="join" role="img" aria-label="'+meaning+'" viewBox="119 0 122 62"').replace(/<text[^>]*>.*?<\/text>/g,'').replaceAll('data-strip','data-half')
+    strip.querySelectorAll('[data-half]').forEach((half,i)=>half.classList.add(i?'answer':'question'))
+    for(const w of [left,right]){
+       const p=document.createElement('p')
+       p.textContent=Farewell.lines[w].join(' ')
+       strip.append(p)
+    }
+    strip.hidden=true
+    return strip
+ }
+ function clear(){
+   el('bound').replaceChildren()
+   el('broadsheet').replaceChildren()
+   el('trace').replaceChildren()
+   el('coda').replaceChildren()
+   el('stitching').open=false
+   Through.reset()
+   el('step-words').textContent=''
+   el('map-text').textContent=''
+   el('backdrop').hidden=true
+   el('book-buttons').hidden=true
+   el('reveal').hidden=false
+   el('bound').hidden=false
+   el('more').hidden=false
+   history=[]
+   open=0
+   stop=0
+ }
+ function prepare(path,stamp){
+    clear()
+    history=path.slice()
+    trip=Course.sound(history)
+    const pieces=el('bound')
+    for(let n=0;n<history.length-1;n+=2)pieces.append(pair(stamp,history[n],history[n+1],n/2))
+    el('broadsheet').innerHTML=Shores.fold(history,stamp)
+    Through.make(history)
+    el('next-pair').textContent='Join the first two strips'
+    el('go-round').textContent='Turn the poem over'
+    for(const text of Course.lastLines(trip)){
+       const p=document.createElement('span')
+       p.textContent=text
+       el('coda').append(p)
+    }
+ }
+ function meet(all){
+   const groups=[...el('bound').children]
+   const first=open
+   open=all?groups.length:open+1
+   groups.forEach((g,j)=>g.hidden=j>=open)
+   const done=open===groups.length
+   el('reveal').hidden=done
+   el('book-buttons').hidden=!done
+   el('next-pair').textContent='Join the next pair'
+   el('more').hidden=open+1===groups.length
+   if(all)focus(groups[first],'start')
+   else {
+      const strip=groups[open-1]
+      const foot=el(done?'book-buttons':'reveal')
+      strip.focus({preventScroll:true})
+      if(foot.getBoundingClientRect().bottom-strip.getBoundingClientRect().top<innerHeight-28)
+         foot.scrollIntoView({block:'nearest',behavior:'instant'})
+      else strip.scrollIntoView({block:'start',behavior:'instant'})
+   }
+ }
+ function walk(index){
+   const last=history.length-1
+   stop=Math.max(0,Math.min(index,last))
+   const prefix=history.slice(0,stop+1)
+   const event=trip.events[stop]
+   el('trace').innerHTML=Inshore.svg(360,296,Inshore.chart(prefix),'role="img" aria-label="The route so far. '+prefix.join(', ')+'. The lighthouse lights up on the way home."')
+   el('step-words').textContent=prefix.join(' · ')
+   el('number').textContent=[stop+1,'of',history.length,'·',event.word].join(' ')
+   let story=Course.entry(event)
+   if(stop===trip.when[event.seat]){
+      story+=event.seat?' Now the kitchen can tell. The boat still has to wait.':' Now the boat can tell too.'
+   }
+   if(stop===last)story+=' PEG again. Home.'
+   el('map-text').textContent=story
+   el('previous-port').disabled=stop===0
+   el('next-port').disabled=stop===last
+   el('harbour').textContent=stop===last?'Start at PEG':'Show the whole route'
+   el('coda').hidden=stop!==last
+   el('stitching').hidden=stop!==last
+   el('pin').hidden=stop!==last
+ }
+ function round(){
+    const toMap=el('backdrop').hidden
+    el('backdrop').hidden=!toMap
+    el('bound').hidden=toMap
+    el('go-round').textContent=toMap?'Read the poem':'Turn the poem over'
+    if(toMap){
+       walk(history.length-1)
+       focus(el('reverse-title'),'start')
+    }else focus(el('bound').firstElementChild,'start')
+ }
+ el('next-pair').onclick=()=>meet(false)
+ el('more').onclick=()=>meet(true)
+ el('go-round').onclick=round
+ el('harbour').onclick=()=>walk(stop===history.length-1?0:history.length-1)
+ el('previous-port').onclick=()=>walk(stop-1)
+ el('next-port').onclick=()=>walk(stop+1)
+ return {prepare,clear}
+})()
+'use strict'
+// Nothing is stored. A player with the words on paper can replay
+// them from either side without a saved address or the far promise.
+const Bookmark=(()=>{
+ function read(text,side,stay){
+    const words=text.trim().toUpperCase().split(/[\s,·.-]+/).filter(Boolean)
+    let turn=Mail.state(side,stay,[])
+    const notes=[]
+    if(!words.length)throw Error('Start with PEG and add each word in order.')
+    if(words.length>9)throw Error('Too many words for one crossing. Check where the first PEG came back.')
+    for(const [i,word]of words.entries()){
+       if(!Object.hasOwn(Farewell.lines,word))throw Error('Check word '+(i+1)+'. Use the three letters on a strip.')
+       if(turn.end)throw Error('PEG had already come back before word '+(i+1)+'.')
+       const next=Mail.advance(turn,word)
+       if(!next)throw Error(i===0?'Begin the list with PEG.':'Check word '+(i+1)+', your end of the line and your promise.')
+       notes.push(turn)
+       turn=next
+    }
+    return {turn,notes}
+ }
+ return {read}
+})()
+if(typeof module!=='undefined')module.exports=Bookmark
+'use strict'
+// A single screen passed from hand to hand. The envelope only
+// masks the previous turn. The words themselves can give away a choice.
+function Envelope(show,finish,again){
+ const $=id=>document.getElementById(id)
+ const boat=$('envelope'),tray=$('under-cover'),head=$('hand-title')
+ const people=['kitchen','boat']
+ let cards=[],trail=[]
+ function clear(){
+    cards=[]
+    trail=[]
+    boat.hidden=true
+    head.textContent=''
+    $('say').textContent=''
+    $('hand-text').textContent=''
+    tray.replaceChildren()
+ }
+ function put(label,cb,name=''){
+    const b=document.createElement('button')
+    b.textContent=label
+    b.className='main'
+    b.dataset.do=name
+    b.onclick=cb
+    tray.append(b)
+ }
+ function cover(title,note){
+    $('table').hidden=true
+    $('before').hidden=true
+    document.body.classList.add('atsea')
+    boat.hidden=false
+    head.textContent=title
+    $('say').textContent=trail.length?'Say  '+trail.at(-1):'One screen · Two readers'
+    $('hand-text').textContent=note
+    tray.replaceChildren()
+    head.focus({preventScroll:true})
+    boat.scrollIntoView({block:'start',behavior:'instant'})
+ }
+ function play(){
+    const side=trail.length%2
+    boat.hidden=true
+    tray.replaceChildren()
+    const next=Mail.state(side,cards[side],trail)
+    show(next)
+ }
+ function ask(){
+    const side=trail.length%2
+    cover('At the '+people[side],'Make a promise while the other reader looks away. Will you keep your coin in one place or move it each time?')
+    $('say').textContent='Just for you'
+    for(const stay of [true,false]){
+       put(stay?'Stay':'Sail',()=>{
+          cards[side]=stay
+          if(side===0)send('PEG')
+          else play()
+       },stay?'stay':'sail')
+    }
+ }
+ function send(word){
+    trail=trail.concat(word)
+    if(trail.length>1&&word==='PEG'){
+       cover('Home again','Set the screen between you. Each of you has half of the sun.')
+       put('Open both piles',()=>{
+          const completed=Mail.state(0,cards[0],trail)
+          clear()
+          finish(completed)
+       },'end')
+       return
+    }
+    const who=people[trail.length%2]
+    cover('Pass to the '+who,'Let the next reader take the screen before turning the card.')
+    put('I have the '+who,trail.length===1?ask:play,'open')
+ }
+ function start(){
+    clear()
+    cover('Kitchen first','Give the screen to the kitchen. If you use spoken controls, give that reader the headphones too.')
+    put('I have the kitchen',ask,'open')
+ }
+ $('put-away').onclick=again
+ return {start,send,clear}
+}
+'use strict'
+const by=id=>document.getElementById(id)
+const setup=by('before'),table=by('table'),caption=by('step'),ink=by('what')
+const stamp=new Map([...document.querySelectorAll('#sheet [data-strip]')].map(p=>[p.dataset.strip,p.outerHTML]))
+const {lines,row}=Farewell
+let turn,book,other,shared=false,notes=[]
+const hand=Envelope(t=>{turn=t;draw()},t=>{turn=t;draw()},fresh)
+const names=['Kitchen','Boat'],clock=['I','II','III']
+const chosen=name=>setup.querySelector('input[name="'+name+'"]:checked').value
+const toss=a=>a[Math.floor(Math.random()*a.length)]
+const reverse=id=>id?'kitchen':'boat'
+function fresh(){
+    shared=false
+    hand.clear()
+    setup.reset()
+    configure()
+    by('come-back').open=false
+    by('trail').value=''
+    by('wrong-list').textContent=''
+    Reading.clear()
+    document.body.classList.remove('atsea','print-poem')
+    setup.hidden=false
+    table.hidden=true
+    turn=null
+    notes=[]
+    by('greeting').focus()
+}
+function keep(word){
+    const after=Mail.advance(turn,word)
+    if(!after){
+      by('error').textContent='Check '+word+' with the '+reverse(turn.side)+'. It doesn’t fit the words so far.'
+      return
+    }
+    if(shared){
+       turn=null
+       by('seat').textContent=''
+       by('words').replaceChildren()
+       by('route').textContent=''
+       title('','')
+       hand.send(word)
+       return
+    }
+    notes.push(turn)
+    turn=after
+    draw()
+}
+function speak(){
+ const across=Mail.state(1-turn.side,other,turn.history)
+ keep(toss(across.next))
+}
+function action(parent,label,fn,kind='',tip=''){
+ const b=document.createElement('button')
+ b.className=kind
+ b.textContent=label
+ b.onclick=fn
+ if(tip)b.setAttribute('aria-label',tip)
+ parent.append(b)
+ return b
+}
+function scrollToTop(){
+ caption.focus({preventScroll:true})
+ by('table').scrollIntoView({block:'start'})
+}
+function title(s,line){
+ caption.textContent=s
+ ink.textContent=line
+}
+function ready(){
+ const {side,coin,stay,last,gave,theirs,heard,slots}=turn
+ const h=by('words')
+ if(!last){
+    title('The kitchen calls first','Start with PEG. Save your coin for the next turn.')
+    action(h,'PEG',()=>keep('PEG'),'main')
+    return
+ }
+ title('You heard '+heard,coin==null?
+  (gave?'Leave out your last word, '+gave+'. Start your coin in either other place.':'Choose a place for your coin. Each changes one letter.'):
+  (stay?'Keep your coin at '+clock[coin]+'.':'Leave '+clock[coin]+' and skip '+clock[theirs]+', the place they just moved.'))
+ const letters=row(heard)
+ h.className='chart'
+ for(const [j,v]of letters.entries()){
+   const button=action(h,v,()=>keep(v),'peg','Send '+v+', column '+clock[j])
+   const label=document.createElement('b')
+   label.textContent=clock[j]
+   const badge=document.createElement('small')
+   badge.textContent=j===theirs?'Skip':j===coin?'Your coin':slots.some(x=>x.col===j)?'Send':''
+   if(j===coin)button.classList.add('coin')
+   button.prepend(label)
+   button.append(badge)
+   button.disabled=!slots.some(x=>x.col===j)
+ }
+}
+function listen(){
+ const {history,gave,side,prompts}=turn
+ if(!gave){
+   title('The boat listens',book?'The kitchen has a first word for you.':'Choose the first word you heard from the kitchen.')
+ }else{
+   title((book?'You gave ':'Say just ')+gave,book?'The '+reverse(side)+' has an answer.':'Choose the word you hear in return.')
+ }
+ const h=by('words')
+ if(book)action(h,'Take the reply',speak,'main')
+ else {
+   h.className='inbox'
+   for(const w of prompts)action(h,w,()=>keep(w))
+ }
+}
+function returnHome(){
+ const {side,history}=turn
+ if(shared)title('Together again','Lay the questions beside the answers.')
+ else title(!side&&!book?'Tell the boat PEG':'Home again',!side&&!book?'Now bring your piles together.':'The kitchen has half of the sun. The boat has the rest.')
+ Reading.prepare(history,stamp)
+ by('printed').hidden=false
+}
+function draw(){
+ const {side,stay,history,end}=turn
+ by('seat').textContent=shared&&end?'Kitchen and boat':names[side]+'   ·   '+(stay?'Stay':'Sail')
+ by('mist').textContent=shared?'Together':book?'With the book':'With a friend'
+ by('words').replaceChildren()
+ by('words').className=''
+ Reading.clear()
+ by('error').textContent=''
+ by('printed').hidden=true
+ by('undo').disabled=!notes.length
+ by('undo').hidden=shared
+ by('past').open=false
+ by('hold-place').hidden=book||shared
+ by('come-back').hidden=true
+ by('result').hidden=!end
+ table.hidden=false
+ setup.hidden=true
+ document.body.classList.add('atsea')
+ if(end)returnHome()
+ else if(turn.mine)ready()
+ else listen()
+ by('route').textContent=history.join('  ·  ')
+ by('past').hidden=!history.length
+ scrollToTop()
+}
+function configure(){
+ const mode=chosen('pair')
+ by('private').hidden=mode==='pass'
+ by('come-back').hidden=mode!=='apart'
+ by('with-book').hidden=mode!=='solo'
+ by('pass-note').hidden=mode!=='pass'
+ by('commit').firstElementChild.textContent=mode==='pass'?'Pass the screen':mode==='apart'?'Begin a new game':'Begin'
+}
+setup.onchange=configure
+by('select').onclick=()=>{
+ const range=document.createRange()
+ range.selectNodeContents(by('route'))
+ const selection=window.getSelection()
+ selection.removeAllRanges()
+ selection.addRange(range)
+}
+by('continue').onsubmit=e=>{
+ e.preventDefault()
+ const trail=by('trail')
+ try{
+   const restored=Bookmark.read(trail.value,Number(chosen('seat')),chosen('promise')==='stay')
+   turn=restored.turn
+   notes=restored.notes
+   shared=false
+   book=false
+   by('wrong-list').textContent=''
+   draw()
+ }catch(err){
+   by('wrong-list').textContent=err.message
+   trail.focus()
+ }
+}
+setup.onsubmit=e=>{
+ e.preventDefault()
+ shared=chosen('pair')==='pass'
+ if(shared){
+   notes=[]
+   turn=null
+   by('come-back').hidden=true
+   setup.reset()
+   hand.start()
+   return
+ }
+ const seat=Number(chosen('seat'))
+ book=chosen('pair')==='solo'
+ other=toss([true,false])
+ turn=Mail.state(seat,chosen('promise')==='stay',[])
+ notes=[]
+ draw()
+}
+by('undo').onclick=()=>{if(notes.length){turn=notes.pop();draw()}}
+by('again').onclick=fresh
+function resetPrint(){
+ document.body.classList.remove('print-poem','print-fold','print-thread','print-opera')
+}
+function printPage(cls){
+ resetPrint()
+ if(cls)document.body.classList.add(cls)
+ window.print()
+}
+by('printed').onclick=()=>printPage('print-poem')
+by('keepsake').onclick=()=>printPage('print-fold')
+by('needle').onclick=()=>printPage('print-thread')
+by('glasses-print').onclick=()=>printPage('print-opera')
+window.addEventListener('afterprint',resetPrint)
+by('rules').onclick=()=>printPage()
+by('rules').hidden=false
+configure()
+setup.hidden=false</script></body></html>

@@ -10,6 +10,10 @@ The last boat brings a boy with a bucket of herring. He has a ticket to wherever
 
 [Give the line a little tug](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tug.html) · [Read a letter sewn into the hem](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tug.html#peg) · [Take the other end after dark](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/clothesline.html)
 
+[![A dog sleeps by the door while a boat sails. A line of stitches joins the halves of the sun.](one-sun.png)](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/how-long.html)
+
+[Make a poem with someone](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/how-long.html) · [Follow one piece of thread twice](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/two-returns.html)
+
 Open **day.html** to choose a game. Print the cover in landscape and fold it in a zigzag for three pocket games. You can also play them below the pictures. [Check the two puzzles](check-day.cjs) with `node check-day.cjs`. It compares the printed and on-screen tables with the lamp engine, tries every pair of single shutters and checks Flo’s choices for each letter. The drawing game takes two people and two scraps of paper.
 
 A companion to *One More Shutter*, made for the Stillpoint library. Open **index.html** to play on your own. You can click the houses to make up a street. Nothing is timed, saved or sent anywhere by the game.
@@ -336,5 +340,36 @@ In `tug.html` the twelve pictures on the sheet make a double-sided book with thr
 In `clothesline.html`, look for `Shuttle`, `Lamps`, `Towline` and `Garland`. The first reads the marks on the printable sheet and reflects the far pattern across the crease. It samples how much light comes through each narrow opening. The second reads the small lamps at either end. The third checks the changing letters and the light before you can take in a line. The last sets the two sides of the keepsakes in opposite orders.
 
 Run [the printer’s check](check-tug.cjs) with `node check-tug.cjs` in this folder. It reads both files as text, follows the twelve tiles into the eight letters, checks the walk and compares the printed keepsakes with the words on screen. It also follows the four cloths from the kitchen to the tower.
+
+</details>
+
+## How Long?
+
+**How long will you be gone?** asks the kitchen. The boat has four possible answers.
+
+[Play How Long?](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/how-long.html) with the book, on a shared screen or across any distance. If you’d like to use real coins, print the opening page on one side. The cards also work with a pencil. You can find both tables in large type under **Two cards without a printer**.
+
+Choose **Stay** or **Sail** without telling the other reader. The kitchen begins with PEG. Take turns changing one letter at a time. The first time you change a letter, set your coin above its place. You can’t change the letter the other person just changed. On later turns, Stay keeps the coin in place. Sail takes the one place neither of you just used.
+
+Pass only the new word. Stop when PEG comes home. For a game that lasts from one letter to the next, keep your own list, including the words you send. To come back to a game on separate screens choose **Apart**, your old end, your promise and **Continue an exchange**. Nothing travels unless you send it yourself. A friend may work out your promise from the words alone.
+
+At home, lay the two halves of the sun together. Turn the poem over. When the light comes on, look for **A hole the size of a coin**. You’ll find another goodbye you might have made. Try the two windows on screen or print the little opera glasses. Slide the paper until you see the same word in both holes.
+
+### Two Returns
+
+[At sea, both pages look the same.](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/two-returns.html) Try turning one over at BEG. Hold the two journeys to the light.
+
+Each sheet folds with the ink outside. The third is a blank map for your own crossing. A pencil will do. Draw a line from PEG to the boat’s first word. Turn the page, find that word and go on to the next. Keep turning at each word. With real thread bring it up from the kitchen side at PEG. Leave a tail. Sew through each word until you’re back in the kitchen. Tie the ends there.
+
+<details>
+<summary>Inside the glasses (gives away the length of the crossing)</summary>
+
+Two promises to stay give two pairs of lines. Two promises to sail give three. If only one of you stays, the boat visits all eight words. The illustration on every answer shares its sunrise with any question.
+
+With both promises and the boat’s first stitch known there are two possible goodbyes, except that when only the kitchen stays, the glasses keep its last stitch instead. In either case the windows look at the other person’s side. In the shortest crossings there are two words neither journey visits. In the middle ones there are two words joined by one shared stitch. In the longest crossings every single window tells the two journeys apart, although the person who stayed made exactly the same drawing each time.
+
+The source is in the pages. In `how-long.html`, look for `Farewell` for the rules, `Course` for what can be known from the words, `Eyelet` for the second journey and `Opera` for the paper instrument. Run [the crossing check](check-crossings.cjs) with `node check-crossings.cjs` beside the pages. It plays from the tables printed on the two cards, checks all 24 crossings and 192 windows, and reads the two journeys in `two-returns.html` from the ink. Add `--read` to see all the poems.
+
+I’ve tested the readers, digital prints and simulated folds. The cuts, the feel of the thread, the way the light comes through and the experience of playing with someone else still need real hands.
 
 </details>

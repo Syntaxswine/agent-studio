@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Across the Fold · Tea and toast</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#173839;color:#1c3534;font:16px/1.38 Georgia,serif}
+main{background:#fffae9;max-width:800px;margin:35px auto;box-shadow:0 18px 56px #071e23}
+aside{color:#fff6df;max-width:760px;margin:22px auto;padding:0 15px}aside b{color:#ffbf76}
+section{padding:24px 28px;--rust:#984322;--accent:#21554e}
+.seat1{--accent:#85402e;--rust:#195958}
+header,footer,.order,.duo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{justify-content:flex-start}h1{margin:0;font-size:32px;font-weight:normal;line-height:1.1;letter-spacing:-.9px}
+small,footer,.windows,.order,table{font:13px/1.4 Arial,sans-serif}small{font-size:10px;letter-spacing:2.4px;color:var(--rust);font-weight:bold}
+.windows{margin-left:auto;display:flex;gap:6px}
+.windows span{border:1.6px solid var(--accent);color:var(--accent);border-radius:30px 30px 3px 3px;width:32px;padding-top:11px;height:43px;text-align:center;font:bold 18px Georgia}
+p{margin:12px 0}b{color:var(--rust)}.order{border:1px solid var(--accent);padding:10px 12px;border-radius:3px}
+.order span b{display:block;color:var(--accent);font-size:16px}
+table{flex:1;border-collapse:collapse;white-space:nowrap;text-align:center}thead{background:var(--accent);color:white}td,th{padding:5px;border:1px solid #889e90}
+td{font:14px monospace}tbody th{color:var(--accent)}tbody tr:nth-child(even){background:#e9eddd}footer{font-size:11px;border-top:1px solid var(--accent);padding-top:7px;letter-spacing:1px}
+hr{border:none;border-top:1px dashed #9f7258;margin:0}
+@media screen and (max-width:720px){.duo{display:grid;grid-template-columns:1fr}section{padding:18px 9px}.order,header{flex-wrap:wrap}svg{width:65px}h1{font-size:24px}.windows{margin:0 auto}small{letter-spacing:1px}.order>b{width:100%}td,th{padding:5px 2px;font-size:12px}footer{letter-spacing:0}}
+@page{size:portrait;margin:10mm}
+@media print{
+ aside{display:none}body,main{background:white;box-shadow:none;margin:0;max-width:none}
+ section{height:123mm;padding:5mm;break-inside:avoid}section:first-child{transform:rotate(180deg)}
+ thead{background:white;color:#193630}p{font-size:10.3pt;margin:9px 0}small{letter-spacing:1.7px}
+ .windows span{width:28px}header{gap:4px}.order{padding:6px 10px}td,th{padding:4px}
+}
+aside a{color:#a7f1db;text-underline-offset:4px}
+aside h2{font:normal 38px/1.2 Georgia;margin:18px 0}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a,nav button{border:1px solid #87b9ac;padding:10px 12px;border-radius:24px;text-decoration:none;font:600 14px system-ui}
+nav [aria-current]{background:#fdf0cf;color:#152f2e;border-color:#fdf0cf}
+nav button{background:#ffcb7a;color:#152f2e;cursor:pointer}
+aside summary{cursor:pointer;color:#ffcb7a}aside details{margin-top:12px}
+</style>
+<aside>
+ <a href="index.html">← Across the Fold</a>
+ <h2>Tea &amp; toast</h2>
+ <p><b>A paper game for two.</b> Print one sheet in portrait on A4 or Letter. The top menu turns upside down on paper. Fold along the dotted line with the menus facing out. Give each reader a pencil and a scrap of paper.</p>
+ <p><b>First, choose a sheet.</b> The first menu always works. The puzzle leaves the settings to you. The quiet menu shows how to spend the fewest shutters. Only the sheet below will print.</p>
+ <nav aria-label="Folding sheets"><a aria-current="page" href="breakfast.html">First menu</a><a href="quiet.html">Try it yourself</a><a href="challenge.html">Quiet menu</a><button id="print" hidden>Print this sheet</button></nav>
+ <p><b>How to play.</b> Each reader chooses which of their own houses should wake. Keep your picks hidden. Write and swap your breakfast orders at the same time. You get one turn setting for the entire lamp. A setting of 0 / B means turn 0, shutter B. That lights houses 2 and 4. Off lights nothing.</p>
+ <p>Write both lamp settings before unfolding. Compare the rows with the same house numbers, even if your partner sees the street upside down. Every request needs exactly one light. Try moving eight buttons on the table to keep score.</p>
+ <details><summary>A first game to try</summary><p>Nell chooses 1, 3 and 4. Flo chooses 6 and 7. Nell orders both, Flo orders tea. Nell takes row 4 and the Tea column. Flo takes row 7 and the Both column. The settings 2 / B and 2 / CE give the wren a seat by the butter without waking number 2.</p></details>
+</aside>
+<script>const b=document.getElementById('print');b.hidden=false;b.onclick=()=>window.print()</script>
+<main><section class="seat0">
+  <header><svg viewBox="0 0 130 65" width="104" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M45 44 L48 20 Q37 14 48 7 C63 -1 95 4 92 15 Q91 19 87 21 L83 47Z" fill="#e8ad66"/>
+<path d="M55 37 L57 17 M66 41 L69 13 M76 39 L80 18" stroke="#b45b35"/>
+<path d="M80 34 Q103 22 94 40 Q89 48 76 47" stroke-width="4"/>
+<path d="M10 56 Q63 66 104 56 M15 28 Q21 56 45 56 H56 Q79 56 83 28Z" fill="#f9f4df"/>
+<ellipse cx="49" cy="28" rx="34" ry="5" fill="#a64b30"/><path d="M33 21 C20 12 43 11 32 3 M46 20 Q37 14 46 9" stroke="#568579"/>
+<path d="M28 39 H70 M35 45 H63" stroke="#e29d57"/><path d="M105 18 l2 -8 2 8 8 2 -8 2 -2 8 -2 -8 -8 -2Z" fill="#c56138" stroke="none"/>
+</svg><div><small>STILLPOINT &nbsp; / &nbsp; ACROSS THE FOLD</small><h1>Nell’s breakfast</h1></div>
+  <div class="windows"><span>1</span><span>2</span><span>3</span><span>4</span></div></header>
+  <p>Secretly choose any of your four houses to wake. Write them down. The others sleep.</p>
+  <div class="order"><b>Order for 1 and 3</b> <span>Neither <b>Nothing</b></span><span>1 <b>Tea</b></span><span>3 <b>Toast</b></span><span>1 + 3 <b>Both</b></span></div>
+    <p>Exchange orders together. Find your row from <b>2 and 4</b>. Use the column for <b>Flo’s order</b>.</p>
+  <div class="duo">
+  <table aria-label="Choose a lamp setting"><thead><tr><th>My row</th><th>Nothing</th><th>Tea</th><th>Toast</th><th>Both</th></tr></thead><tbody>
+  <tr><th>Neither</th><td>Off</td><td>3 / A</td><td>1 / E</td><td>0 / D</td></tr><tr><th>2</th><td>3 / E</td><td>1 / C</td><td>2 / D</td><td>1 / CE</td></tr><tr><th>4</th><td>1 / A</td><td>2 / B</td><td>1 / AE</td><td>3 / AC</td></tr><tr><th>2 + 4</th><td>0 / B</td><td>1 / AC</td><td>3 / CE</td><td>0 / BD</td></tr></tbody></table>
+
+  <table aria-label="Lamp wheel"><thead><tr><th>Turn</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody>
+  <tr><th>0</th><td>C</td><td>B</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>D</td></tr><tr><th>1</th><td>D</td><td>C</td><td>B</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr><tr><th>2</th><td>E</td><td>D</td><td>C</td><td>B</td><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr><th>3</th><td>D</td><td>E</td><td>D</td><td>C</td><td>B</td><td>A</td><td>B</td><td>C</td></tr></tbody></table>
+  </div>
+  <p>Write the turn and letters from your row and column. Off means no light. Unfold together. Each letter lights every matching house in its row. Give each request exactly one light and leave the sleepers in the dark.</p>
+  <footer><b>Tea &amp; toast · First menu</b><span>One menu each &nbsp; · &nbsp; one lamp each &nbsp; · &nbsp; eight houses</span></footer>
+ </section><hr><section class="seat1">
+  <header><svg viewBox="0 0 130 65" width="104" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M45 44 L48 20 Q37 14 48 7 C63 -1 95 4 92 15 Q91 19 87 21 L83 47Z" fill="#e8ad66"/>
+<path d="M55 37 L57 17 M66 41 L69 13 M76 39 L80 18" stroke="#b45b35"/>
+<path d="M80 34 Q103 22 94 40 Q89 48 76 47" stroke-width="4"/>
+<path d="M10 56 Q63 66 104 56 M15 28 Q21 56 45 56 H56 Q79 56 83 28Z" fill="#f9f4df"/>
+<ellipse cx="49" cy="28" rx="34" ry="5" fill="#a64b30"/><path d="M33 21 C20 12 43 11 32 3 M46 20 Q37 14 46 9" stroke="#568579"/>
+<path d="M28 39 H70 M35 45 H63" stroke="#e29d57"/><path d="M105 18 l2 -8 2 8 8 2 -8 2 -2 8 -2 -8 -8 -2Z" fill="#c56138" stroke="none"/>
+</svg><div><small>STILLPOINT &nbsp; / &nbsp; ACROSS THE FOLD</small><h1>Flo’s breakfast</h1></div>
+  <div class="windows"><span>5</span><span>6</span><span>7</span><span>8</span></div></header>
+  <p>Secretly choose any of your four houses to wake. Write them down. The others sleep.</p>
+  <div class="order"><b>Order for 6 and 8</b> <span>Neither <b>Nothing</b></span><span>6 <b>Tea</b></span><span>8 <b>Toast</b></span><span>6 + 8 <b>Both</b></span></div>
+    <p>Exchange orders together. Find your row from <b>5 and 7</b>. Use the column for <b>Nell’s order</b>.</p>
+  <div class="duo">
+  <table aria-label="Choose a lamp setting"><thead><tr><th>My row</th><th>Nothing</th><th>Tea</th><th>Toast</th><th>Both</th></tr></thead><tbody>
+  <tr><th>Neither</th><td>Off</td><td>2 / E</td><td>0 / A</td><td>3 / D</td></tr><tr><th>5</th><td>2 / A</td><td>0 / C</td><td>1 / B</td><td>0 / AC</td></tr><tr><th>7</th><td>0 / E</td><td>1 / D</td><td>0 / AE</td><td>2 / CE</td></tr><tr><th>5 + 7</th><td>3 / B</td><td>0 / CE</td><td>2 / AC</td><td>0 / ACE</td></tr></tbody></table>
+
+  <table aria-label="Lamp wheel"><thead><tr><th>Turn</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody>
+  <tr><th>0</th><td>C</td><td>B</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>D</td></tr><tr><th>1</th><td>D</td><td>C</td><td>B</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr><tr><th>2</th><td>E</td><td>D</td><td>C</td><td>B</td><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr><th>3</th><td>D</td><td>E</td><td>D</td><td>C</td><td>B</td><td>A</td><td>B</td><td>C</td></tr></tbody></table>
+  </div>
+  <p>Write the turn and letters from your row and column. Off means no light. Unfold together. Each letter lights every matching house in its row. Give each request exactly one light and leave the sleepers in the dark.</p>
+  <footer><b>Tea &amp; toast · First menu</b><span>One menu each &nbsp; · &nbsp; one lamp each &nbsp; · &nbsp; eight houses</span></footer>
+ </section></main></html>

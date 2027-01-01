@@ -346,12 +346,71 @@ a.series:hover{text-decoration:underline}
 @media(max-width:360px){.tabs button{font-size:12px}}
 @media(forced-colors:active){.quilt button,.keys .jewel{forced-color-adjust:none}}
 </style>
-</head>
+<style>
+@media print{.whenstill,.litonly,.dry,.desklink{display:none!important}}
+@media screen{
+
+ .whenstill{display:none}
+ #paper .dry{margin:20px auto 24px}
+ #paper .dry h2{font-size:clamp(31px,5vw,40px);margin:0 0 .25em}
+ #paper .dry p{font-size:17px;line-height:1.45;max-width:38em;margin:.45em 0}
+ #paper .litonly,#paper .desklink a,.mast .litonly{font-weight:bold}
+ .mast .litonly{color:#ffe8b0;text-underline-offset:.24em}
+ #paper .dry a{color:#87371d;text-underline-offset:.22em;display:inline-block;padding:7px 0}
+ #paper .letterend .litonly{color:#8e361e}
+ #paper:target{display:block!important}
+ #paper:has(#returns:target){display:block!important}
+ @supports not selector(:has(*)){#paper{display:block!important}}
+ #paper,#returns{scroll-margin-top:24px}
+ #paper:focus,#returns:focus{outline:none}
+ .mast .litonly{display:inline-block;font-size:16px;padding:6px 0;margin-top:8px}
+ #paper .sorting th:first-child{z-index:1}
+ @supports (container-type:inline-size){
+   #paper .rowglass{container-type:inline-size;--first:100px;scroll-snap-type:x mandatory;scroll-padding-left:var(--first)}
+   #paper .rowglass .sorting{--visible:2;min-width:0;width:calc(var(--first) + (100% - var(--first)) * 6 / var(--visible))}
+   #paper .rowglass .sorting th:first-child{min-width:var(--first);width:var(--first)}
+   #paper .rowglass .sorting thead th:not(:first-child){scroll-snap-align:start}
+   #paper .rowglass .sorting td,#paper .rowglass .sorting th{font-size:clamp(12px,4.4cqw,16px);padding-inline:2px}
+   #paper .rowglass .sorting th:first-child{font-size:14px}
+   @container (min-width:425px){#paper .rowglass .sorting{--visible:3}}
+   @container (min-width:535px){#paper .rowglass .sorting{--visible:4}}
+   @container (min-width:645px){#paper .rowglass .sorting{--visible:5}}
+   @container (min-width:755px){#paper .rowglass .sorting{--visible:6}}
+ }
+
+ #paper .sorting tbody tr:nth-child(even) td{background:#f4e7c6}
+ #paper .sorting td:hover{box-shadow:inset 0 0 0 2px #8e361e}
+ #paper .dry h2{font-family:Georgia,serif;font-style:italic}
+ #paper :is(.rowglass,a):focus-visible{outline:3px solid #923720;outline-offset:3px}
+ #paper{max-width:885px;width:94%;margin:0 auto 28px}
+ #paper section{background:#fff4d8;padding:clamp(12px,3vw,28px);border-block:1px solid #b5987d}
+ #paper .folio h2{font-size:30px}
+ #paper .folio b,#paper section:first-of-type>.folio,.inkonly{display:none}
+ #paper section:first-of-type>p:first-of-type{margin-top:0}
+ #returns:not(:target){display:none}
+ #paper .rowglass{margin:23px 0;max-width:100%;overflow-x:auto;border:1px solid #ae976f}
+ #paper .sorting{table-layout:fixed;width:100%;min-width:770px;text-align:center;border-collapse:collapse}
+ #paper .sorting th,#paper .sorting td{padding:5px 6px;border:1px solid #ae976f;font:16px/1.5 var(--mono);white-space:nowrap}
+ #paper .sorting th:first-child{width:133px;min-width:133px;position:sticky;left:0;background:#123e40;color:#fff3ce}
+ .sorting .stamp{display:block;width:54px;margin:5px auto}
+ .sorting span{display:block}
+ .sorting span+span{border-top:1px dotted}
+ #paper .sheet{font-size:15px;width:100%}
+ #paper .sheet td,#paper .sheet th{padding:4px 1px}
+ #paper .desklink{font-weight:bold;margin:21px 0 4px;text-align:center;color:#963d28}
+ #paper .slip{border-top:1px dashed #986f4e;padding:12px 0}
+ #paper .slip .stamp{width:66px;float:right;margin:0 0 9px 17px}
+ #paper h3{font-size:23px;margin-top:10px}
+ .slip .lines{font:16px/1.4 var(--mono)}
+ .letterend{margin:18px auto;padding:18px 0;border-top:1px solid}
+}
+
+</style><noscript><style>@media screen{nav.wrap>div,.tabs,#play,#toTop,#sea,.litonly{display:none!important}.mast.wrap,.whenstill{display:block}#paper{display:block!important}span.whenstill{display:inline}}</style></noscript></head>
 <body>
-<header>
+<header id="counter">
  <nav class="wrap" aria-label="Reading tools"><a class="series" href="index.html">← Across the Fold</a><div><button id="help">Lamp rules</button><button id="print">Print game</button></div></nav>
  <div class="mast wrap"><div class="title"><p class="label">Six letters by sea</p><h1>The Salt Post</h1>
- <p>A storm jammed the middle shutter of each lamp with salt. The postman thought a longer letter might help.</p></div>
+ <p>A storm jammed the middle shutter of each lamp with salt. The postman thought a longer letter might help.</p><a class="litonly" href="#paper">Play by candlelight</a></div>
  <div id="sea"></div></div>
 </header>
 <main class="wrap">
@@ -360,6 +419,220 @@ a.series:hover{text-decoration:underline}
  <section hidden id="lab" aria-label="Compare any two cards"></section>
  <section hidden id="glass" aria-label="Compare light in clear and stormy weather"></section>
 </main>
+<div id="paper" role="region" aria-label="Paper game" tabindex="-1"><div class="dry"><h2>By candlelight</h2><p>Print two portrait sheets or play here with a pencil. There are six stamps. Slide the table sideways until you reach the loaf. Open the returns when you’re ready for the letters.</p><p class="whenstill">The moving lamps need JavaScript.</p><p class="litonly"><a href="#counter">↑ Back to the moving lamps</a></p></div><section>
+ <div class="folio"><h2>The Salt Post</h2><b>Stillpoint &nbsp; / &nbsp; 1 of 2</b></div>
+ <p>A storm packed both lamps with salt. Shutter C won’t open. Nell and Flo can still wake everybody who asked for light. But can they still do it with just four breakfast orders to choose from?</p>
+ <p>Cover the second page. Play alone or pass a pencil back and forth. In each delivery Nell might hold card I or II. Choose a column to see who asked for light on Flo’s side. The numbers below are beams her lamp can make. A slash means <i>or</i>. Read <b>68</b> as one beam to houses 6 and 8.</p>
+ <p><strong>Circle the only box on each row with no whole beam repeated between I and II.</strong> For example, in the first box, I and II both allow 5, so leave it alone. We’ve shown two possibilities per line, always including a match if one exists. Cover the next row with a ruler as you go.</p>
+ <div class="rowglass" tabindex="0" role="region" aria-label="The six deliveries"><table class="sorting"><thead><tr><th>Nell ↓<br>Flo →</th><th scope="col" aria-label="Ferry, Flo wants 5 and 6"><svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#255475">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46H70L59 55H24ZM23 46V33H55L62 46M20 33H57M37 32V21H46V32M36 20H47M27 33V23M27 24L18 26L27 29"></path><path fill="currentColor" stroke="none" d="M28 36h5v6h-5zm9 0h5v6h-5zm9 0h5v6h-5zm-25 13h42l-5 4H25Z"></path><g stroke-width="1.2"><path d="M16 59q4 -3 8 0t8 0t8 0t8 0t8 0t8 0M25 64q4 -3 8 0t8 0t8 0t8 0M47 16c8 -5 13 6 19 2m-17 3c4 -1 7 4 11 3M14 39h6m-9 3h7"></path></g></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">FERRY</text>
+ </g></svg>56</th><th scope="col" aria-label="Key, Flo wants 5 and 6 and 7"><svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#ac432d">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(42 40 40)"><path d="M36 31V67H44V64H55V60H51V56H56V50H44V31M36 47H44M36 44H44"></path><path d="M36 31C24 35 21 20 30 18C31 7 49 7 50 18C59 20 56 35 44 31Z"></path><circle cx="40" cy="21" r="6"></circle><path stroke-width="1" d="M31 21q-4 4 1 6m16 -6q5 4 0 6M39 35v28M47 53h6m-6 9h5M38 39h4"></path></g><path stroke-width="1.3" d="M21 18v14m-6 -7h12M59 46v14m-6 -7h12M52 58v7m-3 -3h6"></path></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">KEY</text>
+ </g></svg>567</th><th scope="col" aria-label="Wren, Flo wants 5 and 6 and 8"><svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#236354">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M13 29L20 34Q21 21 33 24Q39 25 42 32L53 39L66 15L64 41L56 49Q33 62 22 42L20 38Z"></path><circle cx="28" cy="31" r="1.7" fill="currentColor"></circle><path d="M31 36Q42 32 57 46Q30 49 31 36ZM34 52l1 8m8 -7 -2 7M13 55Q40 65 67 56"></path><g stroke-width="1"><path d="M35 39l14 5m-15 -2 7 3m-5 -8 10 4M60 40l4 -14M18 57q0 3 6 4m21 2q5 1 11 -2M23 37l4 2m-2 1 3 2m1 2 3 2m-1 1 4 2M38 17Q33 11 29 14m11 5q6 -3 11 -3"></path></g></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">WREN</text>
+ </g></svg>568</th><th scope="col" aria-label="Tower, Flo wants 5 and 7 and 8"><svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#864568">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M16 59L32 55L36 32H47L52 56L66 61M33 32H50M31 29H51M35 28V20H47V28M31 20H51L41 13ZM41 13V9M40 54V49H44V55"></path><path fill="currentColor" stroke="none" d="M35 38L48 34L49 40L34 44Z"></path><g stroke-width="1.1"><path d="M16 19L30 24L10 23M13 32L30 26M53 24L66 20M53 26L70 32L56 31M38 24H44M41 21V27M23 61l9 -2 7 3 8 -3 11 4M29 66h7m4 0h13M17 48l6 -4 6 3M56 44l4 -3 6 2"></path></g></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">TOWER</text>
+ </g></svg>578</th><th scope="col" aria-label="Kettle, Flo wants 6 and 7 and 8"><svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#384a79">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M24 39Q16 48 26 56H55Q65 48 56 36L51 30H30L27 34L14 31L18 38L23 42M26 30H54M31 27Q40 21 49 27M39 23V21H42V23M24 52H57M23 29C21 4 59 4 57 31L54 33M27 29C26 10 54 10 53 29"></path><path stroke-width="1.1" d="M30 37q-6 6 -3 12m6 -12q-4 6 -3 9m4 -6 -1 5m16 -8q5 4 5 11M19 60h42m-34 4h20m6 0h5M14 25q-5 -5 2 -9m2 11q-3 -3 0 -6"></path><path fill="currentColor" stroke="none" d="M25 49h31v3H25zm17 -15 3 5 -3 5 -3 -5Z"></path></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">KETTLE</text>
+ </g></svg>678</th><th scope="col" aria-label="Loaf, Flo wants 7 and 8"><svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#95511c">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 48C11 27 58 24 67 44C72 59 11 64 12 48ZM15 50Q42 55 66 46M27 35q10 1 12 13M40 31q11 4 11 15M53 33q6 5 7 10M17 46l3 -4M20 48l5 -6M24 48l3 -3"></path><g stroke-width="1.4"><path d="M19 30Q38 16 59 18M29 24Q22 22 24 16Q29 18 29 24M39 20Q31 19 32 13Q39 15 39 20M48 19Q41 16 43 11Q48 13 48 19M54 18Q55 12 64 15Q61 19 54 18M38 21Q35 28 29 27Q31 23 38 21M49 19Q45 26 40 25Q43 20 49 19M60 19Q59 25 51 23Q53 19 60 19M26 62H53M32 66H46"></path></g></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">LOAF</text>
+ </g></svg>78</th></tr></thead>
+ <tbody>
+ <tr class="letterrow">
+  <th scope="row" aria-label="Delivery 1, Nell. Card one, blank. Card two, 4."><b>1</b><span>I &nbsp; blank</span><span>II &nbsp; 4</span></th>
+  <td aria-label="Card one, 6 or 5. Card two, off or 5."><span>6 / 5</span><span>off / 5</span></td><td aria-label="Card one, 5 and 7 or 6. Card two, 4 and 6 or 5 and 7."><span>57 / 6</span><span>46 / 57</span></td><td aria-label="Card one, 6 and 8 or 5. Card two, 8 or 4 and 5 and 6."><span>68 / 5</span><span>8 / 456</span></td><td aria-label="Card one, 8 or 5 and 7. Card two, 5 and 7 or 4 and 8."><span>8 / 57</span><span>57 / 48</span></td><td aria-label="Card one, 6 and 7 and 8 or 7. Card two, 6 and 7 and 8 or 4."><span>678 / 7</span><span>678 / 4</span></td><td aria-label="Card one, 8 or 7. Card two, 7 or 4 and 8."><span>8 / 7</span><span>7 / 48</span></td>
+ </tr>
+ <tr class="letterrow">
+  <th scope="row" aria-label="Delivery 2, Nell. Card one, blank. Card two, 3."><b>2</b><span>I &nbsp; blank</span><span>II &nbsp; 3</span></th>
+  <td aria-label="Card one, 6 or 5. Card two, 6 or 3 and 5."><span>6 / 5</span><span>6 / 35</span></td><td aria-label="Card one, 5 and 6 and 7 or 5 and 7. Card two, 5 and 6 and 7 or 3."><span>567 / 57</span><span>567 / 3</span></td><td aria-label="Card one, 6 and 8 or 5. Card two, 3 and 5 and 8 or 5."><span>68 / 5</span><span>358 / 5</span></td><td aria-label="Card one, 8 or 5 and 7. Card two, 7 or 3 and 5 and 8."><span>8 / 57</span><span>7 / 358</span></td><td aria-label="Card one, 6 and 8 or 6 and 7 and 8. Card two, 6 and 7 and 8 or 3 and 6 and 7 and 8."><span>68 / 678</span><span>678 / 3678</span></td><td aria-label="Card one, 8 or 7. Card two, 8 or 3 and 7."><span>8 / 7</span><span>8 / 37</span></td>
+ </tr>
+ <tr class="letterrow">
+  <th scope="row" aria-label="Delivery 3, Nell. Card one, 3. Card two, 3 and 4."><b>3</b><span>I &nbsp; 3</span><span>II &nbsp; 34</span></th>
+  <td aria-label="Card one, 6 or 3 and 5. Card two, 3 and 4 and 5 or 6."><span>6 / 35</span><span>345 / 6</span></td><td aria-label="Card one, 5 and 6 and 7 or 3. Card two, 4 and 5 and 6 or 3 and 7."><span>567 / 3</span><span>456 / 37</span></td><td aria-label="Card one, 6 or 6 and 8. Card two, 3 and 5 and 8 or 6."><span>6 / 68</span><span>358 / 6</span></td><td aria-label="Card one, 7 or 3 and 5 and 8. Card two, 7 or 3 and 4 and 5 and 8."><span>7 / 358</span><span>7 / 3458</span></td><td aria-label="Card one, 7 or 3 and 6 and 7 and 8. Card two, 4 or 3 and 6 and 7 and 8."><span>7 / 3678</span><span>4 / 3678</span></td><td aria-label="Card one, 8 or 3 and 7. Card two, 4 and 8 or 3 and 7."><span>8 / 37</span><span>48 / 37</span></td>
+ </tr>
+ <tr class="letterrow">
+  <th scope="row" aria-label="Delivery 4, Nell. Card one, 3. Card two, 2 and 3 and 4."><b>4</b><span>I &nbsp; 3</span><span>II &nbsp; 234</span></th>
+  <td aria-label="Card one, 6 or 3 and 5. Card two, 3 and 4 and 5 or 2 and 6."><span>6 / 35</span><span>345 / 26</span></td><td aria-label="Card one, 5 and 6 and 7 or 3. Card two, 5 and 6 and 7 or 2 and 3 and 4."><span>567 / 3</span><span>567 / 234</span></td><td aria-label="Card one, 3 and 5 or 6 and 8. Card two, 5 or 3 and 5."><span>35 / 68</span><span>5 / 35</span></td><td aria-label="Card one, 7 or 3 and 5 and 8. Card two, 3 and 5 and 8 or 2 and 4 and 7."><span>7 / 358</span><span>358 / 247</span></td><td aria-label="Card one, off or 3 and 6 and 7 and 8. Card two, 3 and 6 and 7 and 8 or 3 and 7."><span>off / 3678</span><span>3678 / 37</span></td><td aria-label="Card one, 8 or 3 and 7. Card two, 8 or 2 and 3 and 4 and 7."><span>8 / 37</span><span>8 / 2347</span></td>
+ </tr>
+ <tr class="letterrow">
+  <th scope="row" aria-label="Delivery 5, Nell. Card one, 2. Card two, 1 and 2."><b>5</b><span>I &nbsp; 2</span><span>II &nbsp; 12</span></th>
+  <td aria-label="Card one, 5 or 2 and 6. Card two, 2 and 6 or 1 and 5."><span>5 / 26</span><span>26 / 15</span></td><td aria-label="Card one, 2 or 2 and 5 and 6 and 7. Card two, 2 and 5 and 6 and 7 or 1."><span>2 / 2567</span><span>2567 / 1</span></td><td aria-label="Card one, 6 or 2 and 5 and 8. Card two, 6 or 1 and 2 and 5 and 8."><span>6 / 258</span><span>6 / 1258</span></td><td aria-label="Card one, 2 and 5 and 7 or 7. Card two, 7 or 2 and 5 and 8."><span>257 / 7</span><span>7 / 258</span></td><td aria-label="Card one, 6 and 7 and 8 or 2. Card two, 2 and 6 or 1 and 7 and 8."><span>678 / 2</span><span>26 / 178</span></td><td aria-label="Card one, 7 or 2 and 8. Card two, 1 and 7 or 2 and 8."><span>7 / 28</span><span>17 / 28</span></td>
+ </tr>
+ <tr class="letterrow">
+  <th scope="row" aria-label="Delivery 6, Nell. Card one, 2. Card two, 1 and 2 and 3."><b>6</b><span>I &nbsp; 2</span><span>II &nbsp; 123</span></th>
+  <td aria-label="Card one, 5 or 2 and 6. Card two, 5 or 1 and 2 and 3 and 6."><span>5 / 26</span><span>5 / 1236</span></td><td aria-label="Card one, 2 and 5 and 7 or off. Card two, 1 and 3 and 6 or 2 and 5 and 7."><span>257 / off</span><span>136 / 257</span></td><td aria-label="Card one, 6 or 2 and 5 and 8. Card two, 2 and 5 and 8 or 1 and 3 and 6."><span>6 / 258</span><span>258 / 136</span></td><td aria-label="Card one, 5 and 7 or 2 and 8. Card two, 3 and 7 or 2 and 8."><span>57 / 28</span><span>37 / 28</span></td><td aria-label="Card one, 6 and 7 and 8 or 2. Card two, 6 and 7 and 8 or 1 and 2 and 3."><span>678 / 2</span><span>678 / 123</span></td><td aria-label="Card one, 7 or 2 and 8. Card two, 3 and 7 or 1 and 2 and 8."><span>7 / 28</span><span>37 / 128</span></td>
+ </tr></tbody></table></div>
+ <div class="lower"><div><h3>Check one beam</h3>
+ <p>Choose one turn per lamp. A shutter lights all its letters on that line. × means C is shut. Wake every requested house once and keep the rest dark. For your first circled letter, find settings for I and then II.</p></div>
+ <table class="sheet"><thead><tr><th>Turn</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><th>0</th><td><s>C</s></td><td>B</td><td>A</td><td>B</td><td><s>C</s></td><td>D</td><td>E</td><td>D</td></tr><tr><th>1</th><td>D</td><td><s>C</s></td><td>B</td><td>A</td><td>B</td><td><s>C</s></td><td>D</td><td>E</td></tr><tr><th>2</th><td>E</td><td>D</td><td><s>C</s></td><td>B</td><td>A</td><td>B</td><td><s>C</s></td><td>D</td></tr><tr><th>3</th><td>D</td><td>E</td><td>D</td><td><s>C</s></td><td>B</td><td>A</td><td>B</td><td><s>C</s></td></tr></tbody></table></div>
+ <p class="desklink"><a href="#returns">Open the returns</a></p></section>
+ <section id="returns" tabindex="-1">
+ <div class="folio"><h2>The returns</h2><b>Stillpoint &nbsp; / &nbsp; 2 of 2</b></div>
+ <p>Here are the six letters and <em>all</em> the possible beams for Flo in those boxes. Let one reader check the pencil marks. Let the other read the post aloud.</p>
+ <div class="slip">
+    <svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#236354">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M13 29L20 34Q21 21 33 24Q39 25 42 32L53 39L66 15L64 41L56 49Q33 62 22 42L20 38Z"></path><circle cx="28" cy="31" r="1.7" fill="currentColor"></circle><path d="M31 36Q42 32 57 46Q30 49 31 36ZM34 52l1 8m8 -7 -2 7M13 55Q40 65 67 56"></path><g stroke-width="1"><path d="M35 39l14 5m-15 -2 7 3m-5 -8 10 4M60 40l4 -14M18 57q0 3 6 4m21 2q5 1 11 -2M23 37l4 2m-2 1 3 2m1 2 3 2m-1 1 4 2M38 17Q33 11 29 14m11 5q6 -3 11 -3"></path></g></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">WREN</text>
+ </g></svg>
+    <div><h3>1 &nbsp; Wren &nbsp; · &nbsp; 568</h3><p>Someone had put a crumb in with the letter. It arrived before the wren by about a minute.</p></div>
+    <div class="lines"><p><b>I</b>&nbsp; 68 or 5</p><p><b>II</b>&nbsp; 8 or 456</p></div>
+   </div><div class="slip">
+    <svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#864568">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M16 59L32 55L36 32H47L52 56L66 61M33 32H50M31 29H51M35 28V20H47V28M31 20H51L41 13ZM41 13V9M40 54V49H44V55"></path><path fill="currentColor" stroke="none" d="M35 38L48 34L49 40L34 44Z"></path><g stroke-width="1.1"><path d="M16 19L30 24L10 23M13 32L30 26M53 24L66 20M53 26L70 32L56 31M38 24H44M41 21V27M23 61l9 -2 7 3 8 -3 11 4M29 66h7m4 0h13M17 48l6 -4 6 3M56 44l4 -3 6 2"></path></g></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">TOWER</text>
+ </g></svg>
+    <div><h3>2 &nbsp; Tower &nbsp; · &nbsp; 578</h3><p>The keeper had drawn a lighthouse in the margin. Nell held it to the window. The beam was a pinhole.</p></div>
+    <div class="lines"><p><b>I</b>&nbsp; 8 or 57</p><p><b>II</b>&nbsp; 7 or 358</p></div>
+   </div><div class="slip">
+    <svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#ac432d">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(42 40 40)"><path d="M36 31V67H44V64H55V60H51V56H56V50H44V31M36 47H44M36 44H44"></path><path d="M36 31C24 35 21 20 30 18C31 7 49 7 50 18C59 20 56 35 44 31Z"></path><circle cx="40" cy="21" r="6"></circle><path stroke-width="1" d="M31 21q-4 4 1 6m16 -6q5 4 0 6M39 35v28M47 53h6m-6 9h5M38 39h4"></path></g><path stroke-width="1.3" d="M21 18v14m-6 -7h12M59 46v14m-6 -7h12M52 58v7m-3 -3h6"></path></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">KEY</text>
+ </g></svg>
+    <div><h3>3 &nbsp; Key &nbsp; · &nbsp; 567</h3><p>The key, which was much too large for the box, opened the kitchen door.</p></div>
+    <div class="lines"><p><b>I</b>&nbsp; 567 or 3</p><p><b>II</b>&nbsp; 456 or 37</p></div>
+   </div><div class="slip">
+    <svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#255475">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46H70L59 55H24ZM23 46V33H55L62 46M20 33H57M37 32V21H46V32M36 20H47M27 33V23M27 24L18 26L27 29"></path><path fill="currentColor" stroke="none" d="M28 36h5v6h-5zm9 0h5v6h-5zm9 0h5v6h-5zm-25 13h42l-5 4H25Z"></path><g stroke-width="1.2"><path d="M16 59q4 -3 8 0t8 0t8 0t8 0t8 0t8 0M25 64q4 -3 8 0t8 0t8 0t8 0M47 16c8 -5 13 6 19 2m-17 3c4 -1 7 4 11 3M14 39h6m-9 3h7"></path></g></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">FERRY</text>
+ </g></svg>
+    <div><h3>4 &nbsp; Ferry &nbsp; · &nbsp; 56</h3><p>The ferryman brought across a single shoe. A fox had done the other half of the journey.</p></div>
+    <div class="lines"><p><b>I</b>&nbsp; 6 or 35</p><p><b>II</b>&nbsp; 345 or 26</p></div>
+   </div><div class="slip">
+    <svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#384a79">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M24 39Q16 48 26 56H55Q65 48 56 36L51 30H30L27 34L14 31L18 38L23 42M26 30H54M31 27Q40 21 49 27M39 23V21H42V23M24 52H57M23 29C21 4 59 4 57 31L54 33M27 29C26 10 54 10 53 29"></path><path stroke-width="1.1" d="M30 37q-6 6 -3 12m6 -12q-4 6 -3 9m4 -6 -1 5m16 -8q5 4 5 11M19 60h42m-34 4h20m6 0h5M14 25q-5 -5 2 -9m2 11q-3 -3 0 -6"></path><path fill="currentColor" stroke="none" d="M25 49h31v3H25zm17 -15 3 5 -3 5 -3 -5Z"></path></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">KETTLE</text>
+ </g></svg>
+    <div><h3>5 &nbsp; Kettle &nbsp; · &nbsp; 678</h3><p>By the time the kettle boiled, Flo had copied the whole street onto the back of a sugar packet.</p></div>
+    <div class="lines"><p><b>I</b>&nbsp; 678 or 2</p><p><b>II</b>&nbsp; 26 or 178</p></div>
+   </div><div class="slip">
+    <svg class="stamp" viewBox="0 0 96 124" aria-hidden="true" style="color:#95511c">
+ <rect width="96" height="124" fill="currentColor"></rect>
+ <g fill="none" stroke="#fff1d1" stroke-width="1.25">
+ <rect x="4" y="4" width="88" height="116"></rect>
+ <path d="M4 18H92M4 99H92M8 31L20 22M8 38L29 22M8 45L18 37M88 31L76 22M88 38L67 22M88 45L78 37M8 87L20 95M8 79L29 95M88 87L76 95M88 79L67 95" opacity=".78"></path>
+ <ellipse cx="48" cy="58.5" rx="40" ry="39"></ellipse>
+ <ellipse cx="48" cy="58.5" rx="37.4" ry="36.5" fill="#fff1d1"></ellipse>
+ </g>
+ <g transform="translate(8,19)" stroke="currentColor" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 48C11 27 58 24 67 44C72 59 11 64 12 48ZM15 50Q42 55 66 46M27 35q10 1 12 13M40 31q11 4 11 15M53 33q6 5 7 10M17 46l3 -4M20 48l5 -6M24 48l3 -3"></path><g stroke-width="1.4"><path d="M19 30Q38 16 59 18M29 24Q22 22 24 16Q29 18 29 24M39 20Q31 19 32 13Q39 15 39 20M48 19Q41 16 43 11Q48 13 48 19M54 18Q55 12 64 15Q61 19 54 18M38 21Q35 28 29 27Q31 23 38 21M49 19Q45 26 40 25Q43 20 49 19M60 19Q59 25 51 23Q53 19 60 19M26 62H53M32 66H46"></path></g></g>
+ <g text-anchor="middle" fill="#fff1d1" font-family="Georgia,serif" font-weight="bold">
+ <text x="49" y="14.5" font-size="10" letter-spacing="2.4">SALT POST</text>
+ <text x="49" y="114.6" font-size="14" letter-spacing="1.9">LOAF</text>
+ </g></svg>
+    <div><h3>6 &nbsp; Loaf &nbsp; · &nbsp; 78</h3><p>They gave the postman a heel of bread. He stood eating it in the doorway, letting in the sound of the sea.</p></div>
+    <div class="lines"><p><b>I</b>&nbsp; 7 or 28</p><p><b>II</b>&nbsp; 37 or 128</p></div>
+   </div>
+ <div class="letterend">
+ <h3>What the storm took</h3>
+ <p>Flo laid the envelopes end to end. They reached from the sugar bowl to the window.</p>
+ <p>“We could have told each other everything,” said Nell. &nbsp; “We did,” said Flo.</p>
+ <p>They send a single message each, at the same time, then set their lamps in private. If Nell used the same message for two cards, Flo would need a beam that works for either. You found six cases where that would never work. In fact, <b>every pair</b> of Nell’s sixteen cards is separated by at least one of those six letters. <span class="inkonly">Try another pair in the sorting room on screen.</span><span class="whenstill">The sorting room needs JavaScript to compare another pair.</span><a class="litonly" href="#counter">Go back to the sorting room.</a></p>
+ <p>Nell needs sixteen messages. Turn the street halfway around and so does Flo. They send all four ticks. All 256 streets still have a solution. The storm has cost them their secrets.</p>
+ </div><p class="desklink"><a href="#paper">Put the returns away</a></p></section></div>
 <footer class="wrap"><p>Stillpoint &nbsp; / &nbsp; <a href="day.html">All games</a> &nbsp; · &nbsp; <a href="theatre.html">A Party Wall →</a></p><button id="toTop">Back to top ↑</button></footer>
 <dialog id="guide" aria-labelledby="guideTitle"><form method="dialog"><button class="dark" autofocus>Close</button></form>
  <p class="label">Inside the lamp</p><h2 id="guideTitle">What the letters mean</h2>
@@ -375,8 +648,7 @@ a.series:hover{text-decoration:underline}
  <p>Open a letter to see every possible beam and try the lamps. A match saves this one delivery. It is no guarantee of a plan for the whole street.</p>
  <form method="dialog"><button class="dark">Back to the post</button></form>
 </dialog>
-<div id="paper"></div>
-<noscript><p>This book uses a small offline script to work out every possible lamp setting. Please enable JavaScript to play or print.</p></noscript>
+
 <script id="salt-engine">
 // A card is four bits. Join Nell's high nibble to Flo's low nibble.
 // A beam is the exact set of windows touched by one lamp, including an idle lamp.
@@ -842,11 +1114,25 @@ $('glass').addEventListener('keydown',e=>{
  const [dy,dx]=delta
  showTile(join(quilt[(quilt.indexOf(chosen>>4)+dy)%16],quilt[(quilt.indexOf(chosen&15)+dx)%16]),true)
 })
+function voices(s){
+ return /^[1-8]+$/.test(s)?[...s].join(' and '):s
+}
+function letterHead(name,beam,stamp){
+ return '<th scope="col" aria-label="'+name+', Flo wants '+voices(beam)+'">'+stamp+beam+'</th>'
+}
+function deliveryHead(n,i,ii){
+ return '<th scope="row" aria-label="Delivery '+n+', Nell. Card one, '+voices(i)+'. Card two, '+voices(ii)+'."><b>'+n+'</b><span>I &nbsp; '+i+'</span><span>II &nbsp; '+ii+'</span></th>'
+}
+function pencilBox(rows){
+ const sounds=rows.map(row=>row.map(voices).join(' or '))
+ const ink=rows.map(row=>'<span>'+row.join(' / ')+'</span>').join('')
+ return '<td aria-label="Card one, '+sounds[0]+'. Card two, '+sounds[1]+'.">'+ink+'</td>'
+}
 function stationery(){
  const page1=rounds.map(([a,b],r)=>`
  <tr class="letterrow">
-  <th scope="row"><b>${r+1}</b><span>I &nbsp; ${card(a<<4)}</span><span>II &nbsp; ${card(b<<4)}</span></th>
-  ${letters.map(f=>`<td>${pencil(a,b,f).map(x=>'<span>'+x.map(digits).join(' / ')+'</span>').join('')}</td>`).join('')}
+  ${deliveryHead(r+1,card(a<<4),card(b<<4))}
+  ${letters.map(f=>pencilBox(pencil(a,b,f).map(row=>row.map(digits)))).join('')}
  </tr>`).join('')
  const page2=rounds.map(([a,b],r)=>{
    const f=lettersFor(a,b)[0],i=letters.indexOf(f)
@@ -856,18 +1142,18 @@ function stationery(){
     <div class="lines">${[a,b].map((n,j)=>'<p><b>'+(j?'II':'I')+'</b>&nbsp; '+options(n,f).map(digits).join(' or ')+'</p>').join('')}</div>
    </div>`
  }).join('')
- return `<section>
+ return `<div class="dry"><h2>By candlelight</h2><p>Print two portrait sheets or play here with a pencil. There are six stamps. Slide the table sideways until you reach the loaf. Open the returns when you’re ready for the letters.</p><p class="whenstill">The moving lamps need JavaScript.</p><p class="litonly"><a href="#counter">↑ Back to the moving lamps</a></p></div><section>
  <div class="folio"><h2>The Salt Post</h2><b>Stillpoint &nbsp; / &nbsp; 1 of 2</b></div>
  <p>A storm packed both lamps with salt. Shutter C won’t open. Nell and Flo can still wake everybody who asked for light. But can they still do it with just four breakfast orders to choose from?</p>
  <p>Cover the second page. Play alone or pass a pencil back and forth. In each delivery Nell might hold card I or II. Choose a column to see who asked for light on Flo’s side. The numbers below are beams her lamp can make. A slash means <i>or</i>. Read <b>68</b> as one beam to houses 6 and 8.</p>
  <p><strong>Circle the only box on each row with no whole beam repeated between I and II.</strong> For example, in the first box, I and II both allow 5, so leave it alone. We’ve shown two possibilities per line, always including a match if one exists. Cover the next row with a ruler as you go.</p>
- <table class="sorting"><thead><tr><th>Nell ↓<br>Flo →</th>${letters.map((f,i)=>'<th>'+stamp(i)+digits(f)+'</th>').join('')}</tr></thead>
- <tbody>${page1}</tbody></table>
+ <div class="rowglass" tabindex="0" role="region" aria-label="The six deliveries"><table class="sorting"><thead><tr><th>Nell ↓<br>Flo →</th>${letters.map((f,i)=>letterHead(mail[i].name,digits(f),stamp(i))).join('')}</tr></thead>
+ <tbody>${page1}</tbody></table></div>
  <div class="lower"><div><h3>Check one beam</h3>
  <p>Choose one turn per lamp. A shutter lights all its letters on that line. × means C is shut. Wake every requested house once and keep the rest dark. For your first circled letter, find settings for I and then II.</p></div>
  ${strips()}</div>
- </section>
- <section>
+ <p class="desklink"><a href="#returns">Open the returns</a></p></section>
+ <section id="returns" tabindex="-1">
  <div class="folio"><h2>The returns</h2><b>Stillpoint &nbsp; / &nbsp; 2 of 2</b></div>
  <p>Here are the six letters and <em>all</em> the possible beams for Flo in those boxes. Let one reader check the pencil marks. Let the other read the post aloud.</p>
  ${page2}
@@ -875,9 +1161,9 @@ function stationery(){
  <h3>What the storm took</h3>
  <p>Flo laid the envelopes end to end. They reached from the sugar bowl to the window.</p>
  <p>“We could have told each other everything,” said Nell. &nbsp; “We did,” said Flo.</p>
- <p>They send a single message each, at the same time, then set their lamps in private. If Nell used the same message for two cards, Flo would need a beam that works for either. You found six cases where that would never work. In fact, <b>every pair</b> of Nell’s sixteen cards is separated by at least one of those six letters. Try another pair in the sorting room on screen.</p>
+ <p>They send a single message each, at the same time, then set their lamps in private. If Nell used the same message for two cards, Flo would need a beam that works for either. You found six cases where that would never work. In fact, <b>every pair</b> of Nell’s sixteen cards is separated by at least one of those six letters. <span class="inkonly">Try another pair in the sorting room on screen.</span><span class="whenstill">The sorting room needs JavaScript to compare another pair.</span><a class="litonly" href="#counter">Go back to the sorting room.</a></p>
  <p>Nell needs sixteen messages. Turn the street halfway around and so does Flo. They send all four ticks. All 256 streets still have a solution. The storm has cost them their secrets.</p>
- </div></section>`
+ </div><p class="desklink"><a href="#paper">Put the returns away</a></p></section>`
 }
 $('paper').innerHTML=stationery()
 </script>

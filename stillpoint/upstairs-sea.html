@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>The Upstairs Sea · Across the Fold</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f43;--gold:#ffcd65;--red:#a93f2c;--paper:#fff4da}
+body{margin:0;overflow-x:clip;color:var(--ink);background:#fcf1d7;font:18px/1.45 Georgia,"Times New Roman",serif}
+a{color:inherit;text-underline-offset:.24em}
+header,footer,.controls,.over,.side{font:700 14px/1.4 Arial,sans-serif}
+header,footer{max-width:1310px;width:90%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+header{border-bottom:1px solid #c3ae8c}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+footer{font-weight:400;border-top:1px solid #c3ae8c}
+main{margin:auto;display:grid;width:90%;max-width:1310px;align-items:center;grid-template-columns:minmax(280px, .85fr) minmax(390px,1.4fr);gap:4.5%;padding:clamp(18px,4vh,64px) 0}
+.over,.side{letter-spacing:.17em;text-transform:uppercase;color:var(--red);font-size:12px}
+h1{font:normal clamp(60px,6.7vw,105px)/.89 Georgia,serif;letter-spacing:-.061em;margin:19px 0 0}
+h1 i{color:var(--red);font-weight:400}
+h1 small{font-size:.64em;display:block;font-style:italic;letter-spacing:-.035em;margin:0 0 .12em .05em}
+h1 span{display:block}
+.words{margin:clamp(23px,4vh,52px) 0 0;min-height:10.3em}
+.story{font-size:clamp(21px,1.85vw,28px);line-height:1.36}
+.story p{margin:12px 0}
+.controls{display:flex;gap:9px;flex-wrap:wrap}
+.controls label{display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer;border-radius:50px;border:1.5px solid var(--ink);padding:12px 17px;min-height:48px}
+.controls svg{height:21px;width:21px}
+.turn{background:var(--ink);color:var(--paper)}
+.controls label:hover{background:var(--red);border-color:var(--red);color:var(--paper)}
+.controls label:active{transform:translateY(1px)}
+a:focus-visible,#turn:focus-visible~section .turn,#tea:focus-visible~section .tea{outline:3px solid var(--red);outline-offset:4px}
+.quiet,input{width:1px;height:1px;position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.plate{display:block;max-width:100%;width:min(100%,calc((100svh - 182px)*1.081));min-width:min(100%,385px);justify-self:center;cursor:pointer;touch-action:manipulation}
+.plate svg{width:100%;height:auto;display:block;transition:transform 1s cubic-bezier(.65,0,.2,1)}
+#turn:checked~.plate svg{transform:rotate(.5turn)}
+.high,.down,.printed,#tea:checked~* .low,#turn:checked~* .up{display:none}
+#turn:checked~* .down{display:block}
+#tea:checked~* .high{display:inline}
+#tea:checked~* .story .high{display:block}
+#tea:checked~.plate .sea{transform:translateY(-29px)}
+.sea{transition:transform .7s ease}
+#tea:checked~.plate .glow{fill:#ffe3a2}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media screen and (max-width:825px){
+ main{max-width:540px;display:flex;flex-direction:column;gap:13px;padding:17px 0 23px}
+ section{display:contents}
+ .title{align-self:center;text-align:center}
+ h1{font-size:clamp(32px,8.9vw,54px);margin:0;line-height:1}
+ h1 small,h1 span{display:inline}
+ h1 small{font-size:.84em;margin:0}
+ .over{display:none}
+ .words{margin:0;min-height:7.1em;align-self:stretch;text-align:center;order:2;display:grid;align-items:center}
+ .controls{order:3;justify-content:center}
+ .controls label{padding:10px 12px}
+ .story{font-size:clamp(18px,4.6vw,23px)}
+ .story p{margin:4px 0}
+ .plate{order:1;width:min(100%,55svh);min-width:0}
+ header,footer{font-size:12px;padding:12px 0}
+ footer{flex-wrap:wrap;gap:9px}
+}
+@media screen and (max-width:375px){.controls{gap:6px;font-size:13px}.controls svg{display:none}}
+@page{size:portrait;margin:12mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white}
+ header,footer,main section,input{display:none}
+ main{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;min-height:99vh;gap:7mm;width:100%;break-inside:avoid}
+ .printed{display:block;width:161mm;text-align:center;font:14pt/1.4 Georgia,serif}
+ .printed:last-child{transform:rotate(180deg)}
+ .printed b{font:700 10pt/1.8 Arial,sans-serif;letter-spacing:.14em;color:var(--red)}
+ main .plate{width:156mm;min-width:0}
+ #turn:checked~.plate svg{transform:none}
+ #tea~.plate .sea{transform:translateY(-29px)}
+ #tea~.plate .glow{fill:#ffe3a2}
+ #tea~.plate .high{display:inline}
+ #tea~.plate .low{display:none}
+}
+</style>
+</head>
+<body>
+<header><a href="across-the-fold/day.html">‹ &nbsp; Across the Fold</a><a href="index.html">Stillpoint</a></header>
+<main>
+<input type="checkbox" id="turn" aria-label="Turn to the whale’s side" aria-controls="words picture">
+<input type="checkbox" id="tea" aria-label="Invite the whale to tea" aria-controls="words picture">
+<section>
+<div class="title"><div class="over">A loose page &nbsp; · &nbsp; for two voices</div>
+<h1><small>The</small> <span>Upstairs</span> <i>Sea</i></h1></div>
+<div id="words" class="words" aria-live="polite" aria-atomic="true">
+<div class="up"><div class="side">Nell &nbsp; / &nbsp; on the step</div>
+<div class="story">
+<div class="low"><p>Nell tapped on the floor with a spoon.</p><p><i>“Is it raining down there too?”</i></p></div>
+<div class="high"><p>Nell set a cup on the step.</p><p><i>“Come up for tea! But how will you manage the stairs?”</i></p></div>
+</div></div>
+<div class="down"><div class="side">The whale &nbsp; / &nbsp; at the ceiling</div>
+<div class="story">
+<div class="low"><p>The whale tapped back with her tail.</p><p><i>“Only when you do the dishes.”</i></p></div>
+<div class="high"><p><i>“Oh, I take the lift,”</i> said the whale.</p><p><i>“It comes twice a day.”</i></p></div>
+</div></div>
+</div>
+<div class="controls">
+<label for="turn" class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 16-5l2 3m0-6v6h-6M21 12a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/></svg><span class="up">Turn it over</span><span class="down">Back to Nell</span></label>
+<label for="tea" class="tea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10h14v3q0 6-7 6t-7-6zM17 11c7-3 7 6-1 5M2 21h16M8 7c2-2-2-3 0-5M12 7c2-2-2-3 0-5"/></svg><span class="low">Invite to tea</span><span class="high">Clear the step</span></label>
+</div>
+</section>
+<div class="printed"><b>THE UPSTAIRS SEA &nbsp; / &nbsp; NELL</b><br>Nell tapped on the floor with a spoon. “Is it raining down there too?”<br>“Come up for tea! But how will you manage the stairs?”</div>
+<label for="turn" class="plate">
+<svg id="picture" viewBox="0 0 800 740" role="img" aria-labelledby="pt pd" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+<title id="pt">The Upstairs Sea</title>
+<desc id="pd">A night harbour. Steps run down from Nell’s house into the water. Turn the picture halfway round and a whale is swimming above the rooftops. When Nell leaves a teacup, the tide rises to meet it.</desc>
+<defs>
+<clipPath id="edge"><rect x="13" y="13" width="774" height="714" rx="106"/></clipPath>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#11263e"/><stop offset=".62" stop-color="#185473"/><stop offset="1" stop-color="#409192"/></linearGradient>
+<linearGradient id="deep" x2="0" y2="1"><stop stop-color="#52b6a7"/><stop offset=".2" stop-color="#227984"/><stop offset="1" stop-color="#12304b"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#ffe393" stop-opacity=".64"/><stop offset="1" stop-color="#ffe393" stop-opacity="0"/></linearGradient>
+<pattern id="grain" width="19" height="17" patternUnits="userSpaceOnUse"><path d="M0 1h7m4 9h3M2 13h2" stroke="#fff0ca" opacity=".095"/><path d="M12 5h5M3 7h1" stroke="#092942" opacity=".16"/></pattern>
+<pattern id="slate" width="11" height="10" patternUnits="userSpaceOnUse"><path d="M0 0q0 6 5.5 6T11 0M-5.5 5q0 6 5.5 6t5.5-6q0 6 5.5 6" fill="none" stroke="#fff4c3" stroke-width="1" opacity=".25"/></pattern>
+<g id="spark" fill="#ffdc8b"><path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z"/></g>
+<g id="pane" stroke="#122c42" stroke-width="3"><rect width="22" height="32" rx="1" fill="#ffce73"/><path d="M11 1v30M1 14h20M-2 33h26" fill="none"/></g>
+<g id="fish"><path d="M-22 0q15-14 34-1l11-7-3 8 3 8-11-7Q-7 14-22 0" fill="currentColor"/><circle cx="-12" cy="-1" r="1.8" fill="#163e50"/></g>
+<g id="house">
+<path d="M-47 0v-95L0-140l47 45V0Z" fill="currentColor" stroke="#102a40" stroke-width="4"/>
+<path d="M15-124v-23h14v37" fill="#c94e35" stroke="#142d42" stroke-width="3"/>
+<path d="M-56-90l56-54 56 54" stroke="#102a40" stroke-width="10" fill="none"/>
+<path d="M-54-96l54-51 54 51" stroke="#f4d9a0" stroke-width="3" fill="none"/>
+<circle cy="-103" r="10" fill="#ffbf54" stroke="#16334a" stroke-width="4"/>
+<use href="#pane" x="-34" y="-77"/><use href="#pane" x="10" y="-77"/>
+<path d="M-11 0v-22a11 11 0 0 1 22 0V0" fill="#183445"/><circle cx="5" cy="-13" r="2" fill="#ffd77b"/>
+</g>
+</defs>
+<rect x="2" y="2" width="796" height="736" rx="116" fill="#102d43"/>
+<rect x="8" y="8" width="784" height="724" rx="110" fill="none" stroke="#c79555" stroke-width="2"/>
+<g clip-path="url(#edge)">
+<path fill="url(#sky)" d="M0 0h800v394H0z"/>
+<g fill="#ffe0a1"><use href="#spark" transform="translate(26 196) scale(.7)"/><circle cx="667" cy="229" r="1.6"/><circle cx="766" cy="103" r="0.8"/><circle cx="317" cy="64" r="1.4"/><circle cx="549" cy="43" r="0.9"/><circle cx="728" cy="62" r="1"/><circle cx="672" cy="186" r="0.7"/><circle cx="48" cy="65" r="1.1"/><circle cx="149" cy="183" r="1.1"/><use href="#spark" transform="translate(216 75) scale(.7)"/><circle cx="248" cy="117" r="1.1"/><circle cx="389" cy="51" r="1"/><circle cx="98" cy="34" r="1.4"/><circle cx="333" cy="186" r="1.4"/><circle cx="666" cy="44" r="1.6"/><use href="#spark" transform="translate(483 125) scale(.7)"/><circle cx="483" cy="136" r="1.1"/><circle cx="731" cy="85" r="1.3"/><circle cx="199" cy="29" r="1.2"/><circle cx="719" cy="43" r="1.6"/><circle cx="179" cy="182" r="1.1"/><circle cx="330" cy="222" r="0.9"/><circle cx="746" cy="35" r="0.6"/><use href="#spark" transform="translate(174 105) scale(.7)"/><circle cx="239" cy="104" r="0.8"/><circle cx="278" cy="197" r="1.2"/><circle cx="111" cy="96" r="0.6"/><circle cx="437" cy="203" r="0.5"/><circle cx="349" cy="50" r="1.6"/><circle cx="184" cy="34" r="1.3"/><use href="#spark" transform="translate(156 132) scale(.7)"/><circle cx="45" cy="72" r="1.1"/><circle cx="141" cy="65" r="0.9"/><circle cx="161" cy="230" r="0.9"/><circle cx="499" cy="64" r="0.6"/><circle cx="181" cy="139" r="0.7"/><circle cx="389" cy="222" r="1.1"/><circle cx="39" cy="117" r="1.3"/><use href="#spark" transform="translate(219 128) scale(.7)"/><circle cx="607" cy="225" r="0.5"/><circle cx="513" cy="189" r="0.9"/><circle cx="647" cy="218" r="1.3"/><circle cx="99" cy="154" r="1.4"/><circle cx="181" cy="145" r="1.5"/><circle cx="744" cy="214" r="0.8"/><use href="#spark" transform="translate(554 27) scale(.7)"/><circle cx="190" cy="85" r="1.2"/><circle cx="399" cy="94" r="0.8"/><circle cx="237" cy="161" r="1.2"/><circle cx="351" cy="95" r="1.6"/><circle cx="247" cy="68" r="0.7"/><circle cx="184" cy="100" r="0.8"/><circle cx="246" cy="178" r="0.8"/><use href="#spark" transform="translate(254 76) scale(.7)"/><circle cx="173" cy="109" r="0.7"/><circle cx="163" cy="145" r="1"/><circle cx="548" cy="42" r="1"/><circle cx="744" cy="133" r="0.8"/><circle cx="59" cy="115" r="0.8"/><circle cx="662" cy="213" r="1.5"/><use href="#spark" transform="translate(198 49) scale(.7)"/><circle cx="263" cy="143" r="1.3"/><circle cx="725" cy="208" r="1.6"/><circle cx="30" cy="27" r="0.5"/><circle cx="394" cy="30" r="0.7"/><circle cx="449" cy="50" r="1"/><circle cx="474" cy="98" r="0.7"/><circle cx="605" cy="227" r="1"/><circle cx="490" cy="110" r="0.5"/><use href="#spark" transform="translate(118 184) scale(.7)"/><circle cx="511" cy="91" r="1.1"/><circle cx="66" cy="84" r="1.4"/><circle cx="432" cy="103" r="1.2"/><circle cx="538" cy="227" r="1"/><circle cx="144" cy="218" r="0.9"/><circle cx="435" cy="91" r="0.9"/><circle cx="132" cy="67" r="0.9"/><circle cx="165" cy="186" r="0.7"/><use href="#spark" transform="translate(458 56) scale(.7)"/><circle cx="133" cy="68" r="0.6"/><circle cx="36" cy="73" r="0.6"/><circle cx="147" cy="168" r="1.3"/><circle cx="335" cy="139" r="1.1"/><circle cx="685" cy="185" r="1.5"/><circle cx="292" cy="179" r="1.3"/><circle cx="487" cy="43" r="1"/><circle cx="254" cy="95" r="0.6"/><use href="#spark" transform="translate(403 176) scale(.7)"/><circle cx="26" cy="167" r="0.7"/><circle cx="236" cy="218" r="1.3"/><circle cx="341" cy="219" r="0.5"/><circle cx="305" cy="28" r="0.9"/><circle cx="358" cy="190" r="1"/><circle cx="153" cy="40" r="0.7"/><circle cx="423" cy="147" r="0.6"/><circle cx="476" cy="113" r="0.9"/><use href="#spark" transform="translate(393 67) scale(.7)"/><circle cx="42" cy="84" r="1.2"/><circle cx="601" cy="217" r="0.6"/><circle cx="294" cy="110" r="1.1"/><circle cx="266" cy="33" r="0.8"/><circle cx="487" cy="50" r="1"/><circle cx="155" cy="191" r="1.4"/><use href="#spark" transform="translate(587 212) scale(.7)"/><circle cx="174" cy="91" r="0.9"/><circle cx="223" cy="156" r="1.2"/><circle cx="107" cy="53" r="0.7"/><circle cx="729" cy="122" r="1"/><circle cx="453" cy="158" r="0.9"/><circle cx="267" cy="112" r="1.2"/><circle cx="391" cy="131" r="1.4"/></g>
+<circle cx="606" cy="123" r="83" stroke="#ffcd75" stroke-opacity=".48" fill="none" stroke-dasharray="1 8" stroke-width="3"/>
+<circle cx="606" cy="123" r="72" fill="none" stroke="#ffe499" stroke-opacity=".54"/>
+<circle cx="606" cy="123" r="60" fill="#ffd781"/>
+<path d="M629 68a60 60 0 0 1-60 102q58-34 60-102" fill="#ffb763"/>
+<path d="M579 117q6 7 14 0m23 0q7 7 14 0m-24-12-6 28h7m-14 7q11 8 22-1" fill="none" stroke="#8c482f" stroke-width="2.8"/>
+<path fill="#de8150" opacity=".6" d="M562 130h21l-8 5h-10zM623 130h21l-8 5h-10z"/>
+<path d="M179 120L706 40 720 203 175 136Z" fill="url(#beam)" opacity=".57"/>
+<path d="M0 231Q94 180 190 218T373 243Q472 225 540 210T800 181V386H0" fill="#286376"/>
+<path d="M0 273L92 229 155 253 187 233 306 282 385 263 410 269Q510 240 558 251L661 214 728 240 792 196V389H0" fill="#1d475c"/>
+<g stroke="#10283b" stroke-width="3" fill="none"><path d="M355 140q17-1 24 12 4-14 23-18M410 167q10-1 18 8 4-11 17-13M339 176q9-2 16 5 4-9 14-12"/></g>
+<path d="M0 350L0 273 108 241 199 268 271 307 418 324V383H0" fill="#122a3e"/>
+<g stroke="#142c43" stroke-width="4">
+<path d="M113 286l22-146h47l22 146" fill="#fff0bb"/>
+<path d="M126 203l62-26 5 31-73 30zM117 259l80-34 4 32-82 34h-8z" fill="#d25336" stroke="none"/>
+<path d="M145 286v-28a12 12 0 0 1 24 0v28M151 190v-14a6 6 0 0 1 12 0v14" fill="#16394a"/>
+<path d="M131 141v-35h55v35" fill="#ffdb72"/><path d="M144 137v-28m28 28v-28M122 107l36-29 36 29z" fill="#ca5437"/>
+<path d="M158 80V54l29 7-29 8" fill="#f6b346" stroke-width="2.5"/>
+<path d="M116 139h84v10h-84z" fill="#e7bd76"/>
+<path d="M115 143v-17h15m71 17v-17h-15" fill="none"/>
+</g>
+<use href="#house" transform="translate(57 301) scale(.62)" color="#c45535"/>
+<use href="#house" transform="translate(231 298) scale(.53)" color="#f6cb83"/>
+<use href="#house" transform="translate(551 306) scale(.78)" color="#ed9552"/>
+<use href="#house" transform="translate(645 306) scale(.91)" color="#9dbfa8"/>
+<use href="#house" transform="translate(750 305) scale(1.17)" color="#cd593d"/>
+<path d="M520 278h274v108H446v-28h36v-27h19v-28h19Z" fill="#132c43"/>
+<path d="M0 279l190 16 58-9 88 22 29 52 39 5v36H0" fill="#102c42"/>
+<path d="M90 302l39 3m15 1h28m-83 12 116 7m-133 6h30m21 4h18m148-12h22m-109 22h66m-62 10h33" fill="none" stroke="#447180" stroke-width="3"/>
+<path d="M268 241l48-35 34 35v66l-82-14Z" fill="#ffdda1" stroke="#142c43" stroke-width="4"/>
+<path d="M260 243l53-48 52 48Z" fill="#c5573e" stroke="#142c43" stroke-width="5"/>
+<path d="M260 243l53-48 52 48Z" fill="url(#slate)"/>
+<use href="#pane" x="283" y="251"/>
+<path d="M319 301v-48h23v51" fill="#102d43"/>
+<path d="M318 300h22v-46h-22Z" class="glow" fill="#347482"/>
+<path d="M336 277q-1-6 5-6l4-7-9-4q0-8-9-5-10 4-6 13l5 5-7 26h28z" fill="#132c42"/>
+<path d="M335 280l11 4 10-10" stroke="#132c42" stroke-width="5" fill="none"/>
+<path d="M354 276l6-10" stroke="#feda8b" stroke-width="3"/><ellipse cx="361" cy="264" rx="3" ry="5" transform="rotate(25 361 264)" fill="#feda8b"/>
+<path d="M320 303h44v12h25v15h24v15h24v16h23v16h23v12H321" fill="#102b42"/>
+<path d="M316 301h48m3 14h22m2 15h22m2 15h22m2 16h21m2 16h21" fill="none" stroke="#ffce82" stroke-width="4"/>
+<path d="M487 280H800M512 290h80m49 1h93m-200 32h17m7 0h38m99-11h73" stroke="#e8c486" stroke-width="4" opacity=".7"/>
+<path d="M487 334h309M508 302h263" stroke="#3a5865" stroke-width="6"/>
+<g transform="translate(675 258)" fill="none" stroke="#10283b" stroke-width="6">
+<path d="M0 19c25 7 29-14 17-11-4 1-4 6-1 6"/><path d="M-10 20q-4-9 3-20l-4-5v-11l6 6h6l6-6v11L3 0q7 9 4 20" fill="#112b40" stroke-width="2"/><path d="M-6-5h1m6 0h1" stroke="#ffe49b" stroke-width="2"/>
+</g>
+<g class="high" transform="translate(383 302)" fill="none" stroke="#ffe6ac" stroke-width="3">
+<path d="M-14-7h26q0 19-13 19T-14-7" fill="#cf4e31"/><path d="M12-4c12-8 13 10-2 10m-26 6h31M-5-16c8-8-9-14 1-22M3-15c8-5-7-11 2-15"/>
+</g>
+<g class="sea">
+<path d="M0 364q25 12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V792H0Z" fill="url(#deep)" stroke="#b2e0c6" stroke-width="4"/>
+<path d="M330 435h7M189 578h28M307 440h12M72 563h26M480 507h24M128 425h21M591 628h13M741 484h28M267 694h8M228 613h34M710 712h16M498 534h18M22 714h16M361 590h20M541 596h22M402 546h11M507 492h12M276 625h20M509 506h30M353 384h7M47 474h9M56 647h18M293 416h29M117 687h13M488 602h31M39 513h11M583 502h30M654 433h33M641 473h18M154 419h17M385 533h30M309 651h24M502 574h22M14 597h7M369 657h32M292 667h29M529 684h26M588 485h11M53 437h16M618 401h12M554 559h17M366 586h7M405 717h16M641 508h33M427 443h19M471 454h7M417 396h9M768 494h24M748 431h30M620 606h10M726 459h32M312 574h6M120 409h25M410 453h13M540 443h14M150 502h25M538 443h35M679 604h30M634 437h20M150 601h33M677 622h20M116 526h20M543 391h35M290 639h14M353 612h11M451 449h26M450 727h20M354 504h10M255 575h24M435 427h12M144 420h6M245 426h18M283 414h25M663 384h35M154 662h25M468 474h16M369 696h29M311 678h32M164 439h19M463 709h18M506 535h8M603 500h31M706 659h27M81 689h35M18 419h24M729 615h31M283 557h22M252 716h27M272 453h22M431 484h22M480 524h20M445 482h28M510 476h10M108 645h10M652 456h25M724 726h30M729 524h33M325 647h14M406 441h15M39 597h21M583 647h24M730 437h24M281 571h18M683 509h8M182 520h6M402 542h17M544 398h7M707 605h35M633 552h17M196 552h27M553 637h35M766 441h19M127 541h23M130 618h29M49 459h35M98 592h7M330 583h29M620 607h30M250 560h29M461 573h35M513 553h16" stroke="#a0d5bb" opacity=".34" stroke-width="2"/>
+<path d="M84 383h152m-139 8h98m-62 8h49m-37 9h59m-78 8h32m-10 13h7M526 381h142m-91 11h75m-90 7h31m11 3h19m-30 7h37m-64 9h22m16 1h14m-7 12h11" stroke="#ffda89" stroke-width="3"/>
+</g>
+<g transform="rotate(180 400 370)">
+<g fill="none" stroke="#71b4b0" stroke-width="2.5">
+<circle cx="159" cy="156" r="8"/><circle cx="141" cy="134" r="4"/><circle cx="161" cy="111" r="13"/><circle cx="133" cy="90" r="6"/><circle cx="151" cy="65" r="3"/>
+<circle cx="303" cy="67" r="3"/><circle cx="348" cy="43" r="5"/><circle cx="553" cy="112" r="5"/><circle cx="568" cy="90" r="9"/>
+<path d="M155 108q0-3 4-4m406-15 2-2" stroke="#ffefbd"/>
+</g>
+<g color="#92ceba"><use href="#fish" transform="translate(520 278) scale(.62)"/><use href="#fish" transform="translate(594 280) scale(.8)"/><use href="#fish" transform="translate(630 249) scale(.74)"/><use href="#fish" transform="translate(665 261) scale(.5)"/><use href="#fish" transform="translate(580 246) scale(.55)"/></g>
+<use href="#fish" transform="translate(555 270)" color="#ffc15f"/>
+<use href="#spark" x="247" y="94"/><use href="#spark" x="572" y="159"/><use href="#spark" x="83" y="172"/><use href="#spark" x="679" y="219"/><use href="#spark" x="282" y="59"/>
+<path d="M111 220Q116 162 211 135Q295 103 387 130C438 144 449 168 476 173Q478 158 475 151Q499 155 503 183C568 205 642 175 655 139Q611 124 607 51Q625 78 660 84Q679 87 680 116Q698 78 750 101Q731 107 720 126Q698 155 676 149C637 231 532 257 422 264Q307 321 179 280Q134 265 111 220Z" fill="#11283f" stroke="#80c3b6" stroke-width="3"/>
+<path d="M134 183C200 122 358 103 437 158Q338 127 259 151T134 183M488 191q56 27 143-9-47 36-118 25" fill="#235267"/>
+<path d="M117 228Q204 273 326 223C371 212 398 227 434 254Q314 313 193 280Q142 267 117 228" fill="#ffdda2"/>
+<path d="M121 232Q176 286 324 228M137 248Q200 297 331 230M163 263Q236 300 336 234M203 277Q264 301 344 238M261 287Q307 285 354 242M309 285q41-8 56-38M345 281q24-12 33-31M378 273q14-9 16-19" stroke="#b8754f" stroke-width="2.6" fill="none"/>
+<path d="M332 211C415 206 422 260 500 290C424 311 383 281 334 229" fill="#11283f" stroke="#72b7ae" stroke-width="3"/>
+<path d="M350 226q32-1 61 33m-52-17q39 42 91 44m-91-69c40 1 51 40 106 61" stroke="#345d70" stroke-width="3" fill="none"/>
+<path d="M117 219Q172 259 280 226" stroke="#d38e58" fill="none" stroke-width="3"/>
+<path d="M251 187q15-14 34-3m-36 32q19 7 29 0" fill="none" stroke="#58909b" stroke-width="3"/>
+<circle cx="268" cy="200" r="11" fill="#fff1c8"/><circle cx="264" cy="198" r="8" fill="#081c2d"/><circle cx="261" cy="195" r="2.5" fill="#fff3b8"/>
+<path d="M631 99q22 16 30 12m28 21 28-25m-46 46q-18 44-96 67m21-14 39-25M130 201l31-19m-18 21 31-14" fill="none" stroke="#39687a" stroke-width="3"/>
+<g fill="#639695">
+<ellipse cx="415" cy="178" rx="6" ry="3"/><ellipse cx="401" cy="167" rx="4" ry="3"/><ellipse cx="430" cy="181" rx="3" ry="2"/><ellipse cx="174" cy="169" rx="5" ry="3"/><ellipse cx="193" cy="160" rx="3" ry="2"/><ellipse cx="480" cy="221" rx="7" ry="3"/><ellipse cx="497" cy="221" rx="4" ry="2"/>
+</g>
+<g class="low" stroke="#e7d7ae" stroke-width="2.6" fill="none"><path d="M322 106q-9-43-45-25M327 106q9-50 47-40M325 95q-1-26 7-34"/><circle cx="270" cy="86" r="2"/><circle cx="385" cy="73" r="4"/></g>
+<g class="high" transform="translate(321 95)" stroke="#11283f" stroke-width="3">
+<path d="M26-4c27-27 41 16 0 19M-23 8q-10-5-18-20l-13 2q12 7 14 22l20 10" fill="#e3693d"/>
+<path d="M-21 23q-23-30 4-44h36q27 14 4 44z" fill="#e26940"/>
+<path d="M-23-20q23-21 46 0z" fill="#ffc66d"/><circle cy="-32" r="5" fill="#e4663d"/>
+<use href="#spark"/><path d="M-48-17c-21-7 7-11-10-21m-2 21q-11-3-7-9" fill="none" stroke="#f7eac3"/>
+</g>
+<g fill="none" stroke="#123249" stroke-width="6">
+<path d="M6 334Q44 285 51 244T42 162M28 298q40-5 53-56M793 354q-65-40-65-107t30-69M757 317q-36-4-60-40"/>
+</g>
+<path d="M46 232Q9 201 22 165Q48 198 46 232M54 236q-5-43 38-60-7 44-38 60M42 287q-19-51-31-51l4 70zM62 289q18-45 51-48-9 38-51 48M733 280q-47-26-43-67 33 17 43 67M732 248q7-48 44-56-8 36-44 56M752 305q-1-53 35-64v60Z" fill="#123249"/>
+</g>
+<rect width="800" height="740" fill="url(#grain)"/>
+</g>
+</svg>
+</label>
+<div class="printed"><b>THE UPSTAIRS SEA &nbsp; / &nbsp; THE WHALE</b><br>The whale tapped back with her tail. “Only when you do the dishes.”<br>“Oh, I take the lift,” said the whale. “It comes twice a day.”</div>
+</main>
+<footer><a href="the-fourth-answer.html">The fourth answer</a><span>Print on one sheet. Sit opposite each other.</span><a href="across-the-fold/night-post.html">The Night Post ›</a></footer>
+</body>
+</html>

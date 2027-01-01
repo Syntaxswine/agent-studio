@@ -1,6 +1,6 @@
 # Across the Fold
 
-[Play eight mornings](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Print the menus](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/breakfast.html) · [Take the game home](tea-and-toast.zip)
+[Play eight mornings](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Print the menus](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/breakfast.html) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Take both games home](tea-and-toast.zip)
 
 A companion to *One More Shutter*, made for the Stillpoint library. Open **index.html** to play on your own. You can click the houses to make up a street. Nothing is timed, saved or sent anywhere by the game.
 
@@ -72,3 +72,51 @@ The drawings, text, lamp logic and controls live together in [index.html](index.
 With Node 22 or later, run `node check.cjs` from this directory. [The check](check.cjs) constructs all 256 physical lamp settings from their geometry and tries 65,536 ordered two-lamp settings. It also checks that no set of three hand-offs can cover the 16 cards even against an empty street. [The reader](rules.cjs) loads the actual game logic for the tests. Run `node menus.cjs` to [rebuild the sheets](menus.cjs) and play every possible street against both printed answer tables.
 
 The game and sheets have been tested on screen and in simulated print layouts. They still deserve a trial with two people at a real kitchen table.
+
+## The Salt Post
+
+[Play the six deliveries](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) or open [salt.html](salt.html) on its own. **Print game** gives you a puzzle and a page of returns. For a two-person reading, keep one page each. Ask for a story by naming the stamp that solves a row. If the reader with the returns agrees, they read the letter aloud.
+
+I wanted to know what the wind could take away from the first game. I thought it might be a few houses at the edge of town.
+
+<details>
+<summary>Inside the sorting room (gives away the first delivery and the ending)</summary>
+
+### The Wren
+
+The same shutter, C, has stuck shut on both lamps. Each lamp still has four turns and four working shutters, or 64 settings including the four ways to be off. All together they make 59 distinct beams.
+
+Try Flo’s letter asking for houses **5, 6, 8**. Nell can’t see it when she posts her breakfast order.
+
+| Nell’s requests | The whole street | All possible beams for Flo |
+| --- | --- | --- |
+| Blank | 568 | 68 or 5 |
+| 4 | 4568 | 8 or 456 |
+
+Flo must light one whole group in the last column. Whatever she leaves behind must be possible with Nell’s single lamp. Both Nell cards used to order **Nothing**. If they still send the same message, Flo has the same information both times. No single choice works twice. A single house in common between two beams won’t do.
+
+The envelopes show two pencil marks per line. When more choices exist, the pencilling keeps a common beam visible if there is one. In the six crucial boxes there are only two choices per line to begin with. Opening an envelope reveals every option, including the costly ones.
+
+### A little pile of post
+
+For any two different cards on Nell’s side, at least one of the six letters gives Flo no shared beam. There are 120 such pairs. You can take away stamps and see which pairs lose their witness. For each of the six stamps there is even a pair that **only this stamp** separates among all sixteen possible letters.
+
+Six counts the test letters needed to demonstrate the result. Sixteen counts the messages each reader must be able to send. Every card has to have a different message. For the other direction rotate the street by four houses. This exchanges the two readers and preserves the stuck shutter.
+
+There is still a way to keep the promise to the town. Send the four ticks in full. Across the 256 streets there are 995 ordered ways of splitting the light between the lamps, counting beams rather than settings. Every street has one or more. Pick the first split on a list agreed in advance. Neither reader needs to see the other’s lamp.
+
+### The weather glass
+
+Each square is a street. The cards on both sides run in reflected Gray code order. Every horizontal or vertical step, including the wrap at each end, changes exactly one request. Each panel counts the fewest open shutters possible, allowing a full exchange.
+
+| Extra shutters needed after the storm | Streets |
+| --- | ---: |
+| None | 180 |
+| One | 72 |
+| Two | 4 |
+
+The four expensive streets are 3478, 2367, 1458 and 1256. Each consists of two pairs of opposite houses. Before the storm, each pair could have its own C. Only C reaches two opposite houses on its own. In these four streets no other two-house shutter can serve even one complete pair, so each of the four houses must now have a shutter to itself.
+
+[Check the letters and the cloth](check-salt.cjs) with `node check-salt.cjs`. The check loads the actual lamp code from the book, independently constructs eight turns by distance around an octagon, then tries every ordered pair of physical settings in both kinds of weather. It checks all costs, both directions of the message bound, every pencil mark and the single-window steps in the cloth.
+
+</details>

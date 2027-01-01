@@ -61,8 +61,8 @@ function panel(s,i){
 }
 const page=`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Across the Fold · Tea and toast</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Across the Fold · Tea and toast</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23123945%22%2F%3E%3Cpath%20fill%3D%22%23fff0ca%22%20d%3D%22M3%2013%2010%206%2016%2012%2022%206%2029%2013V27H3Z%22%2F%3E%3Cpath%20fill%3D%22%23ec8752%22%20d%3D%22M16%2012%2022%206%2029%2013V27H16Z%22%2F%3E%3Cpath%20fill%3D%22%23123945%22%20d%3D%22M7%2014H12V20H7ZM20%2014H25V20H20Z%22%2F%3E%3Cpath%20stroke%3D%22%23123945%22%20stroke-width%3D%222%22%20d%3D%22M16%2012V28%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%225%22%20r%3D%222%22%20fill%3D%22%23ffd36b%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#173839;color:#1c3534;font:16px/1.38 Georgia,serif}
 main{background:#fffae9;max-width:800px;margin:35px auto;box-shadow:0 18px 56px #071e23}

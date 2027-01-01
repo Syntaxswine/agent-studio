@@ -32,6 +32,8 @@ On washing day we hung the moon up by its two points. Give the line [a little tu
 
 Ada made two clocks from the lids of shortbread tins. She took one to sea. [Keep watch through nine nights](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/without-noon.html) or [lift the lid](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-last-piece.html) to find out who took the last piece.
 
+“Why didn’t you tell me?” I said. “I did. You waved.” [Long Enough to Wave](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/long-enough.html) is a problem with a handkerchief. In [Pull the Sea](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/pull-the-sea.html), slide three nights of water past the house to read Ada’s reply. You can bring the sea to the table on one sheet of paper.
+
 ### The little harbour
 
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.

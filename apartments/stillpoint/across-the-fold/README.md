@@ -22,6 +22,10 @@ The last boat brings a boy with a bucket of herring. He has a ticket to wherever
 
 [Keep watch with Kit](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/without-noon.html) · [Open Ada’s shortbread tin](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-last-piece.html)
 
+[![Eight lights on the shore. Through a brass telescope, a cat behind a streak of salt.](seaward.png)](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html#seaward)
+
+[Trade clocks](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/long-enough.html) · [Pull the Sea](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/pull-the-sea.html) · [Print a paper sea](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/pull-the-sea.html#cut)
+
 Open **day.html** to choose a game. Print the cover in landscape and fold it in a zigzag for three pocket games. You can also play them below the pictures. [Check the two puzzles](check-day.cjs) with `node check-day.cjs`. It compares the printed and on-screen tables with the lamp engine, tries every pair of single shutters and checks Flo’s choices for each letter. The drawing game takes two people and two scraps of paper.
 
 A companion to *One More Shutter*, made for the Stillpoint library. Open **index.html** to play on your own. You can click the houses to make up a street. Nothing is timed, saved or sent anywhere by the game.
@@ -453,5 +457,48 @@ The clock with the evenly spaced lights becomes the plate. It carries the three 
 The pages carry their own source. Look for `Watch`, `Drift` and `Places` in the clocks and `Portion` in the poem. Put [check-tins.cjs](check-tins.cjs) beside the two pages and run `node check-tins.cjs --lines` with Node 18 or later. It reads the printed drawings without executing the games, measures the window angles, reconstructs the poem and tries all 900 possible pairs of full legal clocks. Of the 900 pairs, 54 work at every start. Each gives nine lines.
 
 I’ve tried these on screen, examined A4 and US Letter print previews and checked the geometry. I haven’t cut a physical pair. The paper games are experiments. The lids may slip on a loose pin. No scissors are needed to read either story.
+
+</details>
+
+## Long Enough to Wave
+
+There was salt inside my sister’s clock.
+
+[Kit’s letter](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/long-enough.html) takes one night ashore. Here the clock counts nine beats. Ada is at sea. Her clock may count as few as eight or as many as ten. She might already have lit her lamp at dusk.
+
+Choose **Find the hardest night**. The red bars are Kit’s lights. The green ones are Ada’s. Gold joins them across the water. A white stroke means they can see each other long enough for a wave.
+
+**Trade clocks** and ask for the hardest night again. Then try moving Kit’s lights one step at a time. Does it make a difference where the long gap falls?
+
+Open **the backs of the clocks**. Each dial takes a different pace at sea. The gold ring shows all the starting positions that leave time for a wave. Choose a dial to try one of its hardest starts.
+
+### Pull the Sea
+
+“Ada, there’s salt on the glass again. Shall I wash it off before you come home?”
+
+[Slide the water](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/pull-the-sea.html) past the house. You can drag it or use the arrows. When two dark bars touch across the cut, choose **Wave back**. Each of Kit’s three lights can bring a word ashore on each night. **Find a wave** will put an unclaimed word within reach. The letter lasts until you reload the page.
+
+When the letter is whole, look back from the boat. Try all eight windows.
+
+[The paper version](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/pull-the-sea.html#cut) is a different game with the same lights. Print the page on one side of a landscape sheet. Cut along the long seams for three islands and three strips of water. Match each island with its sea. Keep their edges touching.
+
+The words are already there, each on a thread. Slide a thread under the black point. Give the word to the gold number on the island where two dark bars touch. What if two numbers answer? Try the other words on that night first. Give each number just one word. Read from the lowest gold number to the highest on A, then B, then C.
+
+To see how the paper works without a printer, choose **Try the paper without scissors**. The three magnifiers show the lights along the cut. A fourth gives you a closer look at the thread. No scripts are needed to read the two letters or print the strips. The two games move with JavaScript. Both travel in the [offline book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip).
+
+<details>
+<summary>Why the ink stops short of the gold (includes answers)</summary>
+
+A wave takes one quarter of an island beat. Find a place for the middle of the wave. It must be at least an eighth of an island beat from each end of each light. Cover those ends with gold, even on the boat. What remains is dark. If two dark bars touch, a complete wave fits.
+
+With Kit on 1, 4 and 7 and Ada on 1, 3 and 5, there can be just two glimpses of an eighth of a beat apiece, with most of a night between them. If they exchange clocks, the longest single glimpse is always at least three tenths of an island beat. This assumes a steady pace for each clock over the night. Kit starts at 1. Ada may start anywhere in a beat. Neither sister needs time to react.
+
+Try a circle of 81 marks. The ship’s beat lasts nine marks. If the ship counts s beats during the night, an island beat lasts s marks on that circle. Put nine pins on it, one for each starting position where a particular pair of lamps open together. For a glimpse b marks long, each pin covers the interval from 9 − b marks before it to s − b marks after it. Here b cannot exceed either light’s duration. The longest glimpse you can count on is given by the largest b for which those intervals leave no gaps.
+
+At equal pace any duplicate pin leaves a gap of at least 18 marks and loses. Otherwise the pins are nine apart. When s varies from eight to ten, two pins can move by at most eight marks relative to each other from their positions at nine. Their order holds. Each gap is linear in s. Dividing the resulting limit on b by s gives a constant plus a constant divided by s. Its minimum occurs at an endpoint. This is why checking eight, nine and ten is enough for every steady pace between them.
+
+The source is in the pages. Look for `Wake` in the clocks and `Letter` in the water. Run `node check-water.cjs` with [check-water.cjs](check-water.cjs) beside both pages using Node 18 or later. It compares the pin method with direct overlaps for all 900 ordered pairs of legal watches at the three speeds. Fifteen pairs always allow a full wave. It also reads the printed shapes, measures the inset of the ink and tries the possible assignments without running either game. Add `--letter` to see which numbers answer each thread.
+
+I checked the drawings and A4 and US Letter print previews. Each gave one reading. At design size, the least horizontal movement from a thread’s intended position to a change in the possible numbers is 2.25 mm. That figure is for the words. At other positions the dark bars can meet by a hair. The paper sea is an experiment. I haven’t tried cutting or sliding a physical copy.
 
 </details>

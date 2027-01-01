@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>The Long Way Home · Across the Fold</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f42;--red:#a03d25;--rule:#c4ae88;--gold:#f2bc5b;--paper:#fff3d6}
+body{margin:0 auto;width:min(91%,1210px);background:var(--paper);color:var(--ink);font:21px/1.34 Georgia,serif}
+header,footer,nav,.count,.paper b,summary,.instructions{font:600 14px/1.4 Arial,sans-serif}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:none;font-weight:400}
+header a{text-decoration:none}
+a{color:inherit;text-underline-offset:.23em}
+a:hover,summary:hover{color:var(--red)}
+input,.defs{position:absolute;left:0;top:0;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+main{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 113px);padding:20px 0 24px;gap:19px}
+.mast{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.count{color:var(--red);letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(44px,5.2vw,77px);font-weight:400;line-height:1;letter-spacing:-.057em;margin:0}
+h1 i{color:var(--red)}
+.art{display:block;position:relative;aspect-ratio:1200/476;width:100%;overflow:hidden;background:var(--ink);cursor:pointer}
+.art>svg{display:block;width:100%;height:100%}
+.next{display:none;position:absolute;inset:0;cursor:pointer}
+#first:checked~.art .a,#second:checked~.art .b,#third:checked~.art .c{display:block}
+.track{transform:translateX(0)}
+#second:checked~.art .track{transform:translateX(-600px)}
+#third:checked~.art .track{transform:translateX(-1800px)}
+.join,.wave,.line{opacity:0}
+#first:checked~.art .line{opacity:1}
+#second:checked~.art .join,#third:checked~.art .wave{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+ #second:checked~.art .track{transition:transform 1.2s cubic-bezier(.35,.03,.2,1)}
+ #third:checked~.art .track{transition:transform 2.8s cubic-bezier(.38,0,.25,1)}
+ #second:checked~.art .join{transition:opacity .3s 1.05s}
+ #third:checked~.art .wave{transition:opacity .6s 2.42s}
+}
+.lower{display:grid;grid-template-columns:1fr auto;gap:2em;align-items:center}
+.story{display:grid;max-width:39em;font-size:clamp(19px,1.64vw,24px)}
+.story div{grid-area:1/1;visibility:hidden}
+p{margin:.21em 0}
+#first:checked~.lower .a,#second:checked~.lower .b,#third:checked~.lower .c{visibility:visible}
+nav{display:flex;align-items:center;gap:12px}
+.turn{display:none;cursor:pointer;background:var(--ink);color:var(--paper);padding:13px 19px;font-size:16px;border-radius:24px}
+.turn:hover{background:var(--red)}
+#first:checked~.lower .turn.a,#second:checked~.lower .turn.b,#third:checked~.lower .turn.c{display:block}
+.dots{display:flex;align-items:center}
+.dots label{display:grid;place-items:center;width:36px;height:44px;cursor:pointer}
+.dots span{display:grid;place-items:center;width:29px;height:29px;border:1px solid var(--rule);border-radius:50%}
+#first:checked~.lower label[for=first] span,#second:checked~.lower label[for=second] span,#third:checked~.lower label[for=third] span{background:var(--red);color:white;border-color:var(--red)}
+input:focus-visible~.lower nav{outline:3px solid var(--red);outline-offset:4px;border-radius:25px}
+summary{cursor:pointer}
+.instructions{display:block;max-width:40em;font-weight:400;margin-top:9px}
+.paper{display:none}
+@media(max-width:930px){
+ .lower{grid-template-columns:auto;gap:14px}.story{max-width:none}nav{justify-content:space-between}
+}
+@media(max-width:680px){
+ .mast{display:grid;gap:6px}.count{grid-row:1;font-size:11px}
+ h1{font-size:clamp(29px,9.2vw,56px)}
+ main{min-height:0;padding:27px 0;gap:18px}
+ .art{width:100vw;margin-left:-4.5vw;aspect-ratio:1200/476}
+ .art>svg{height:100%;width:100%}
+ .story{font-size:clamp(18px,4.9vw,22px)}
+ header,footer,summary{font-size:13px}footer{flex-wrap:wrap}footer details{order:3;width:100%}
+ .turn{padding:13px;font-size:14px}
+ .dots label{width:31px}
+}
+@page{size:landscape;margin:10mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{width:100%;background:white}
+ header,footer,main{display:none}
+ .paper{display:block;text-align:center;font-size:11pt}
+ .paper>svg{width:100%;display:block;outline:.2mm dashed #6c5436;margin:4mm 0}
+ .paper h2{font:italic 19pt Georgia,serif;margin:0}
+ .paper b{font-size:9pt}
+ .lines{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;text-align:left;line-height:1.22}
+ .paper .instructions{max-width:none;font-size:9pt}
+}
+</style>
+</head>
+<body>
+<header><a href="across-the-fold/day.html">‹ &nbsp; Across the Fold</a><a href="index.html">Stillpoint</a></header>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="air" x2="0" y2="1">
+ <stop stop-color="#203e5a"/><stop offset=".4" stop-color="#648e92"/><stop offset=".83" stop-color="#ffb672"/><stop offset="1" stop-color="#ffde8c"/>
+</linearGradient>
+<linearGradient id="tide" x2="0" y2="1">
+ <stop stop-color="#539d9e"/><stop offset=".39" stop-color="#2e7c88"/><stop offset="1" stop-color="#123750"/>
+</linearGradient>
+<radialGradient id="glow">
+ <stop stop-color="#ffde79" stop-opacity=".8"/><stop offset="1" stop-color="#ffc277" stop-opacity="0"/>
+</radialGradient>
+<pattern id="fleck" width="37" height="41" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+ <path d="M3 1l2 2m16 11h1M15 29l2 1m16 7h1M6 23l1-1m23-14h1" stroke="#ffe7a6" stroke-width="1.4"/>
+ <path d="M4 16l2 1m18 8h1m10-7h1M11 36h2M15 7l2 1" stroke="#102f40" stroke-width="1.3"/>
+</pattern>
+<g id="whale">
+  <path d="M514 533Q601 564 611 484Q550 489 544 442Q591 439 622 465Q655 429 706 456Q700 486 645 492Q644 557 582 591Q485 644 308 620Q139 608 148 518Q154 461 228 454Q376 444 514 533Z" fill="#142c47" stroke="#102b3c" stroke-width="5"/>
+  <path d="M150 534Q224 574 283 548Q313 578 365 582Q478 594 584 569Q462 641 299 616Q177 603 150 534Z" fill="#ffdb97"/>
+  <g fill="none" stroke="#a56946" stroke-width="3"><path d="M182 552q20 40 110 55M219 559q31 43 135 52M264 560q56 52 150 47M298 567q43 38 171 36"/></g>
+  <path d="M366 558Q389 603 491 589Q478 546 405 544" fill="#28516a" stroke="#122e42" stroke-width="5"/>
+  <g fill="#38637b"><ellipse cx="419" cy="522" rx="13" ry="6"/><ellipse cx="442" cy="532" rx="8" ry="4"/><ellipse cx="465" cy="524" rx="9" ry="5"/><ellipse cx="342" cy="492" rx="10" ry="6"/><ellipse cx="320" cy="482" rx="6" ry="4"/><ellipse cx="612" cy="531" rx="8" ry="4"/></g>
+  <circle cx="294" cy="519" r="10" fill="#ffdf91"/><circle cx="291" cy="518" r="6" fill="#111e2b"/><circle cx="293" cy="515" r="2" fill="#fff6cc"/>
+  <path d="M270 540q25 4 32 13m-14-57q11-10 23 0" stroke="#d68956" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g class="ripples" stroke="#b1dfbf" stroke-width="5" stroke-linecap="round" fill="none">
+   <path d="M223 609q26-9 49 1t55-1m69 10q65 10 121-13m26-11q29-14 49-9"/>
+  </g>
+ </g>
+<g id="fish"><path fill="#ffb062" d="M0 0Q16-17 40-3L53-11L49 0L52 9L39 3Q16 15 0 0"/><circle cx="11" cy="-2" r="2.3" fill="#192e40"/><path fill="#ffeca3" d="M13 3L30 0L24 4Z"/></g>
+<g id="house" stroke="#173443" stroke-linejoin="round" stroke-width="3">
+ <path fill="currentColor" d="M0 0V-40L20-60L40-41V0Z"/><path fill="#224153" d="M40-41L65-44V0H40Z"/>
+ <path fill="#b84f35" d="M-4-37L20-64H48L70-39H40L20-58Z"/>
+ <path fill="#ffe59a" d="M7-12V-28H17V-12ZM22-37V-46H29V-37ZM48-19V-31H59V-19Z"/>
+ <path d="M27 0v-22h8V0" fill="#244759"/>
+</g>
+<g id="bird" fill="none" stroke="#203c4c" stroke-linecap="round" stroke-width="3"><path d="M0 0q14-6 23 5q7-14 23-12"/></g>
+<g id="reed"><path stroke="#6fae95" stroke-width="3" fill="none" d="M0 0Q12-26-4-79M6-21Q-8-37-15-55M5-27Q15-35 21-50"/><path fill="#86bea0" d="M-1-60Q-25-71-12-89Q2-79-1-60M5-35Q2-61 18-67Q20-49 5-35M1-25Q-24-28-24-54Q-8-51 1-25"/></g>
+<g id="sea">
+ <path fill="url(#air)" d="M0 0H1200V213H0Z"/>
+ <circle fill="url(#glow)" cx="817" cy="122" r="156"/><circle cx="817" cy="122" r="70" fill="#ffdd8f"/>
+ <path fill="#fff0bb" d="M994 87l2 7 5 1-5 2-2 6-2-6-5-2 5-1Z"/><circle cx="732" cy="47" r="1" fill="#ffdd9f"/><circle cx="767" cy="71" r="1.6" fill="#ffdd9f"/><circle cx="211" cy="13" r="1.6" fill="#ffdd9f"/><circle cx="225" cy="108" r="1.6" fill="#ffdd9f"/>
+ <circle cx="233" cy="108" r="1.4" fill="#ffdd9f"/><circle cx="891" cy="15" r="1.4" fill="#ffdd9f"/><circle cx="613" cy="22" r="1.6" fill="#ffdd9f"/><circle cx="126" cy="110" r="1.6" fill="#ffdd9f"/><path fill="#fff0bb" d="M572 120l2 7 5 1-5 2-2 6-2-6-5-2 5-1Z"/>
+ <circle cx="89" cy="106" r="1" fill="#ffdd9f"/><circle cx="810" cy="14" r="0.7" fill="#ffdd9f"/><circle cx="315" cy="20" r="1.6" fill="#ffdd9f"/><circle cx="443" cy="85" r="1" fill="#ffdd9f"/><circle cx="550" cy="102" r="1.4" fill="#ffdd9f"/>
+ <circle cx="208" cy="85" r="0.7" fill="#ffdd9f"/><circle cx="1194" cy="30" r="1.4" fill="#ffdd9f"/><circle cx="288" cy="57" r="1.4" fill="#ffdd9f"/><path fill="#fff0bb" d="M158 18l2 7 5 1-5 2-2 6-2-6-5-2 5-1Z"/><circle cx="313" cy="92" r="1.4" fill="#ffdd9f"/>
+ <circle cx="979" cy="34" r="1.6" fill="#ffdd9f"/><circle cx="978" cy="54" r="1" fill="#ffdd9f"/><circle cx="294" cy="53" r="0.7" fill="#ffdd9f"/><circle cx="136" cy="98" r="1.4" fill="#ffdd9f"/><circle cx="838" cy="121" r="1.4" fill="#ffdd9f"/>
+ <circle cx="137" cy="50" r="1" fill="#ffdd9f"/><circle cx="887" cy="72" r="1.6" fill="#ffdd9f"/><path fill="#fff0bb" d="M862 123l2 7 5 1-5 2-2 6-2-6-5-2 5-1Z"/><circle cx="189" cy="97" r="1.6" fill="#ffdd9f"/><circle cx="161" cy="87" r="1.4" fill="#ffdd9f"/>
+ <circle cx="113" cy="26" r="0.7" fill="#ffdd9f"/><circle cx="1110" cy="79" r="1" fill="#ffdd9f"/><circle cx="296" cy="7" r="1.4" fill="#ffdd9f"/><circle cx="591" cy="47" r="1" fill="#ffdd9f"/><circle cx="800" cy="113" r="1.6" fill="#ffdd9f"/>
+ <circle cx="980" cy="57" r="1.4" fill="#ffdd9f"/><path fill="#fff0bb" d="M1035 109l2 7 5 1-5 2-2 6-2-6-5-2 5-1Z"/><circle cx="374" cy="119" r="1" fill="#ffdd9f"/><circle cx="732" cy="37" r="1.4" fill="#ffdd9f"/><circle cx="737" cy="60" r="0.7" fill="#ffdd9f"/>
+ <circle cx="693" cy="114" r="1.6" fill="#ffdd9f"/><circle cx="161" cy="102" r="1" fill="#ffdd9f"/><circle cx="970" cy="79" r="1" fill="#ffdd9f"/><circle cx="107" cy="22" r="1" fill="#ffdd9f"/><circle cx="1167" cy="84" r="1" fill="#ffdd9f"/>
+ <path fill="#fff0bb" d="M892 69l2 7 5 1-5 2-2 6-2-6-5-2 5-1Z"/><circle cx="243" cy="8" r="1" fill="#ffdd9f"/><circle cx="162" cy="8" r="0.7" fill="#ffdd9f"/><circle cx="614" cy="96" r="1.4" fill="#ffdd9f"/><circle cx="890" cy="13" r="1.4" fill="#ffdd9f"/>
+ <circle cx="1129" cy="78" r="1.4" fill="#ffdd9f"/><circle cx="72" cy="105" r="0.7" fill="#ffdd9f"/><circle cx="1083" cy="47" r="0.7" fill="#ffdd9f"/><circle cx="399" cy="23" r="1.6" fill="#ffdd9f"/><path fill="#fff0bb" d="M880 125l2 7 5 1-5 2-2 6-2-6-5-2 5-1Z"/>
+ <circle cx="1173" cy="40" r="0.7" fill="#ffdd9f"/><circle cx="347" cy="94" r="0.7" fill="#ffdd9f"/><circle cx="320" cy="95" r="1.6" fill="#ffdd9f"/><circle cx="33" cy="122" r="1" fill="#ffdd9f"/><circle cx="246" cy="125" r="1.6" fill="#ffdd9f"/>
+ <circle cx="706" cy="97" r="0.7" fill="#ffdd9f"/><circle cx="1038" cy="81" r="1.6" fill="#ffdd9f"/><circle cx="935" cy="44" r="1" fill="#ffdd9f"/><path fill="#fff0bb" d="M989 11l2 7 5 1-5 2-2 6-2-6-5-2 5-1Z"/><circle cx="850" cy="24" r="1" fill="#ffdd9f"/>
+ <circle cx="1128" cy="74" r="1" fill="#ffdd9f"/><circle cx="1110" cy="60" r="1" fill="#ffdd9f"/><circle cx="1177" cy="78" r="1" fill="#ffdd9f"/><circle cx="918" cy="94" r="1.6" fill="#ffdd9f"/><circle cx="985" cy="47" r="1" fill="#ffdd9f"/>
+ <circle cx="122" cy="84" r="1" fill="#ffdd9f"/><circle cx="270" cy="22" r="1.6" fill="#ffdd9f"/><path fill="#fff0bb" d="M641 76l2 7 5 1-5 2-2 6-2-6-5-2 5-1Z"/><circle cx="1124" cy="104" r="0.7" fill="#ffdd9f"/><circle cx="27" cy="32" r="0.7" fill="#ffdd9f"/>
+ <circle cx="1015" cy="56" r="1.6" fill="#ffdd9f"/><circle cx="773" cy="41" r="0.7" fill="#ffdd9f"/>
+ <path fill="#fff1c6" opacity=".47" d="M109 104q22-28 73-15q31-38 82-5q55-9 78 20Zm573-39q39-13 59-8q38-34 77 2h52l19 6ZM935 129q27-22 73-15q23-15 75 15z"/>
+ <path fill="#5b7880" d="M0 179Q53 178 160 137T391 167Q540 139 643 164Q820 167 861 151T1030 164T1200 179V218H0Z"/>
+ <path fill="#284c5d" d="M0 187Q94 195 162 168Q258 133 374 181Q510 124 638 152Q807 137 875 176Q1016 151 1089 179Q1156 188 1200 187V218H0Z"/>
+ <use href="#bird" x="307" y="114"/><use href="#bird" transform="translate(370 90) scale(.7)"/><use href="#bird" transform="translate(903 82) scale(.8)"/>
+ <path fill="#172f40" d="M212 211L293 178L421 168L540 134L627 144L700 174L778 178L968 211Z"/>
+ <use href="#house" transform="translate(315 194) scale(0.54)" color="#f08052"/>
+ <use href="#house" transform="translate(363 187) scale(0.83)" color="#f9b966"/>
+ <use href="#house" transform="translate(434 184) scale(1)" color="#fef1bf"/>
+ <use href="#house" transform="translate(479 151) scale(0.65)" color="#c45c38"/>
+ <use href="#house" transform="translate(497 197) scale(0.8)" color="#f59b59"/>
+ <use href="#house" transform="translate(609 176) scale(1)" color="#ffcd80"/>
+ <use href="#house" transform="translate(666 187) scale(0.67)" color="#efa16c"/>
+ <use href="#house" transform="translate(725 196) scale(0.62)" color="#ffe698"/>
+
+ <g transform="translate(576 59)" stroke="#132f40" stroke-width="4">
+  <path fill="#ffdea2" d="M-16 22H16L24 91H-24Z"/><path fill="#b94330" stroke="none" d="M-16 37H16L19 55H-19Z"/>
+  <path fill="#feac46" d="M-14 0H14V22H-14Z"/><path fill="#923622" d="M-20 0L0-17L20 0Z"/>
+  <path d="M0-15V-29M-23 21H23M-5 91V74H5V91" fill="#183342"/>
+ </g>
+ <path d="M585 64L1095 93L1096 130L585 77Z" fill="#ffe295" opacity=".41"/>
+ <circle cx="576" cy="70" fill="url(#glow)" r="47"/><circle cx="576" cy="70" fill="#fff3a1" r="8"/>
+ <path fill="url(#tide)" d="M0 200H1200V476H0Z"/>
+ <path stroke="#a4ccad" fill="none" stroke-linecap="round" opacity=".55" stroke-width="1" d="M942 349q11 -3 22 0t22 0M1016 412q4 -1 9 0t9 0M213 473q5 -2 11 0t11 0M741 412q3 -1 7 0t7 0M382 279q5 -1 10 0t10 0M979 230q6 -2 13 0t13 0M1089 238q5 -2 10 0t10 0M822 463q3 -1 6 0t6 0M1085 391q2 -3 5 0t5 0M402 424q10 -4 21 0t21 0M455 308q10 -3 21 0t21 0M951 265q9 -4 18 0t18 0M827 386q7 -5 14 0t14 0M860 242q11 -1 23 0t23 0M1104 328q6 -5 12 0t12 0M532 398q7 -1 15 0t15 0M461 248q8 -1 16 0t16 0M635 364q8 -5 17 0t17 0M1145 359q4 -5 9 0t9 0M234 221q10 -3 21 0t21 0M506 209q5 -3 10 0t10 0M844 254q5 -3 11 0t11 0M647 297q10 -5 20 0t20 0M645 372q2 -5 5 0t5 0M1108 310q4 -2 8 0t8 0M440 460q8 -5 17 0t17 0M14 282q5 -4 11 0t11 0M208 219q9 -1 19 0t19 0M524 291q3 -5 7 0t7 0M1027 212q8 -4 16 0t16 0M251 418q12 -5 24 0t24 0M461 214q6 -3 12 0t12 0M746 235q8 -1 17 0t17 0M1096 452q2 -5 5 0t5 0M455 344q5 -3 11 0t11 0M1043 362q10 -2 20 0t20 0M406 266q9 -5 19 0t19 0M196 341q11 -4 22 0t22 0M156 387q3 -1 7 0t7 0M24 286q9 -5 19 0t19 0M858 378q3 -4 7 0t7 0M774 416q9 -3 19 0t19 0M594 307q4 -1 8 0t8 0M811 326q4 -4 9 0t9 0M643 374q8 -1 17 0t17 0M1028 403q2 -3 4 0t4 0M1038 335q4 -1 9 0t9 0M394 460q9 -3 18 0t18 0M905 239q6 -2 13 0t13 0M616 225q4 -5 8 0t8 0M468 339q4 -2 8 0t8 0M594 299q9 -4 19 0t19 0M49 382q2 -2 5 0t5 0M719 435q6 -3 12 0t12 0"/>
+ <path stroke="#255d72" fill="none" stroke-linecap="round" opacity=".55" stroke-width="2" d="M766 393q6 -2 13 0t13 0M903 232q3 -5 7 0t7 0M327 462q10 -4 21 0t21 0M1009 354q4 -2 8 0t8 0M990 306q4 -5 9 0t9 0M353 398q3 -4 6 0t6 0M316 314q4 -3 8 0t8 0M250 370q7 -2 14 0t14 0M927 301q10 -4 20 0t20 0M70 325q8 -4 16 0t16 0M1073 472q6 -4 12 0t12 0M536 230q7 -2 15 0t15 0M937 407q4 -5 8 0t8 0M1037 417q11 -1 22 0t22 0M400 400q6 -3 12 0t12 0M552 449q9 -3 19 0t19 0M1093 326q7 -3 14 0t14 0M873 403q3 -2 7 0t7 0M429 289q8 -3 17 0t17 0M332 329q7 -5 15 0t15 0M224 236q10 -1 21 0t21 0M894 307q4 -3 9 0t9 0M480 344q10 -2 21 0t21 0M242 345q2 -5 4 0t4 0M755 353q2 -4 4 0t4 0M918 402q9 -5 19 0t19 0M717 265q9 -2 18 0t18 0M570 421q9 -4 18 0t18 0M1005 437q2 -4 4 0t4 0M816 468q9 -3 19 0t19 0M533 448q3 -2 6 0t6 0M1012 418q9 -5 19 0t19 0M801 313q10 -5 20 0t20 0M341 270q6 -4 12 0t12 0M250 358q4 -5 9 0t9 0M912 236q4 -5 8 0t8 0M935 366q5 -1 10 0t10 0M84 211q5 -3 11 0t11 0M361 372q7 -5 15 0t15 0M255 417q10 -1 20 0t20 0M550 430q10 -2 21 0t21 0M114 305q10 -3 20 0t20 0M866 309q8 -3 17 0t17 0M174 240q7 -2 14 0t14 0M778 253q6 -1 13 0t13 0M40 451q9 -1 19 0t19 0M915 359q6 -2 13 0t13 0M610 291q9 -1 19 0t19 0M470 205q4 -2 9 0t9 0M224 257q9 -1 18 0t18 0M144 225q7 -2 15 0t15 0M36 213q10 -3 21 0t21 0M768 462q8 -2 16 0t16 0M295 226q9 -3 18 0t18 0"/>
+ <path stroke="#e5e7b3" fill="none" stroke-linecap="round" opacity=".55" stroke-width="1" d="M232 448q3 -1 6 0t6 0M1011 234q3 -3 6 0t6 0M797 455q9 -5 18 0t18 0M962 293q7 -4 14 0t14 0M1044 279q9 -3 19 0t19 0M193 346q10 -4 21 0t21 0M89 424q4 -2 9 0t9 0M765 274q4 -1 8 0t8 0M840 402q4 -4 9 0t9 0M329 340q6 -4 13 0t13 0M745 464q10 -5 21 0t21 0M969 231q10 -5 21 0t21 0M1023 272q7 -2 14 0t14 0M272 398q3 -3 6 0t6 0M513 259q7 -5 15 0t15 0M1001 473q6 -1 12 0t12 0M333 432q8 -1 17 0t17 0M305 431q4 -2 9 0t9 0M447 417q3 -4 6 0t6 0M160 288q6 -2 13 0t13 0M299 418q9 -3 19 0t19 0M419 236q2 -4 5 0t5 0M808 406q12 -2 24 0t24 0M1145 322q12 -4 24 0t24 0M282 392q4 -1 9 0t9 0M1107 329q8 -2 17 0t17 0M980 450q3 -3 6 0t6 0M655 377q9 -3 19 0t19 0M985 207q10 -3 20 0t20 0M102 355q3 -5 6 0t6 0M688 329q10 -2 21 0t21 0M1112 462q6 -4 13 0t13 0M1045 239q4 -4 9 0t9 0M477 313q10 -3 21 0t21 0M404 354q8 -3 16 0t16 0M672 399q6 -5 12 0t12 0M1119 295q8 -3 16 0t16 0M967 220q12 -5 24 0t24 0M587 321q7 -4 15 0t15 0M192 297q2 -1 4 0t4 0M69 409q8 -2 17 0t17 0M135 363q11 -2 23 0t23 0M995 438q12 -2 24 0t24 0M880 417q4 -4 9 0t9 0M631 376q4 -3 9 0t9 0M738 237q6 -4 12 0t12 0M436 396q7 -3 15 0t15 0M827 265q8 -1 17 0t17 0M1050 257q8 -2 17 0t17 0M863 322q6 -3 12 0t12 0M1020 348q8 -2 17 0t17 0M865 265q11 -1 23 0t23 0M609 225q4 -5 9 0t9 0M795 320q8 -3 16 0t16 0"/>
+ <path stroke="#173e57" fill="none" stroke-linecap="round" opacity=".55" stroke-width="2" d="M200 461q8 -5 16 0t16 0M276 288q8 -5 17 0t17 0M718 284q11 -2 22 0t22 0M167 317q7 -3 14 0t14 0M520 293q2 -5 5 0t5 0M520 255q10 -2 21 0t21 0M610 400q2 -4 4 0t4 0M29 362q2 -1 5 0t5 0M681 437q5 -5 10 0t10 0M704 247q8 -2 17 0t17 0M468 326q9 -4 18 0t18 0M1025 370q3 -2 6 0t6 0M432 457q7 -5 14 0t14 0M130 312q7 -4 14 0t14 0M983 368q5 -5 10 0t10 0M493 459q4 -4 9 0t9 0M270 267q6 -2 12 0t12 0M55 414q4 -2 8 0t8 0M835 397q9 -2 18 0t18 0M124 312q9 -2 19 0t19 0M605 286q4 -4 9 0t9 0M29 210q11 -3 22 0t22 0M899 385q3 -3 6 0t6 0M823 274q7 -2 14 0t14 0M626 278q3 -4 7 0t7 0M174 260q11 -1 23 0t23 0M1038 363q9 -4 19 0t19 0M996 459q6 -5 13 0t13 0M712 397q2 -3 4 0t4 0M991 208q9 -2 18 0t18 0M1015 419q2 -3 5 0t5 0M476 317q7 -3 14 0t14 0M130 374q3 -5 7 0t7 0M272 253q3 -2 7 0t7 0M456 429q9 -2 19 0t19 0M1057 467q3 -1 6 0t6 0M180 294q10 -3 20 0t20 0M1057 467q4 -5 8 0t8 0M855 470q10 -2 20 0t20 0M847 227q5 -2 10 0t10 0M696 232q3 -4 7 0t7 0M198 277q8 -4 16 0t16 0M914 299q9 -2 19 0t19 0M329 227q6 -1 13 0t13 0M830 429q10 -3 20 0t20 0M942 249q6 -1 12 0t12 0M323 271q6 -3 12 0t12 0M693 379q8 -1 17 0t17 0M640 377q10 -5 21 0t21 0M471 375q6 -4 12 0t12 0M417 246q2 -1 5 0t5 0M129 378q10 -2 20 0t20 0M480 312q8 -5 17 0t17 0M931 284q8 -2 16 0t16 0"/>
+
+ <g stroke="#ffe0a2" stroke-linecap="round" stroke-width="4" fill="none" opacity=".7">
+  <path d="M550 205h72m-96 8h58m-29 11h43m-14 8h33m-64 12h37m-22 12h12m-30 13h14"/>
+  <path d="M745 202h101m-31 9h67m-88 8h39m-58 9h26m24 5h29m-59 7h23"/>
+ </g>
+ <use href="#whale" transform="translate(-494 -254) scale(1.12)"/>
+ <use href="#whale" transform="translate(706 -254) scale(1.12)"/>
+ <use href="#fish" x="713" y="326"/><use href="#fish" transform="translate(766 343) scale(.79)"/>
+ <use href="#fish" transform="translate(736 368) scale(.54)"/><use href="#fish" transform="translate(415 396) scale(-.92 .92)"/>
+ <use href="#fish" transform="translate(505 418) scale(-.55 .55)"/>
+ <g transform="translate(82 212)" stroke="#142e41" stroke-width="3" stroke-linejoin="round">
+  <path d="M-62-12Q-5 1 68-16L49 11H-42Z" fill="#cb5733"/><path d="M-42 4L54-2" stroke="#ffd983"/>
+  <path d="M-2-9Q18-9 30-27T54-27" fill="none"/>
+  <path d="M-27-12Q-24-37-15-41Q1-50 9-14Z" fill="#ffd676"/>
+  <path d="M-10-49Q-12-72 4-67Q20-61 6-45Q12-25-35-36Z" fill="#aa8873"/>
+  <circle cx="-13" cy="-46" r="2"/><circle cx="-34" cy="-36" r="2" fill="#132f40"/>
+  <path d="M-13-25L-35-24M-29-42L-43-46M-29-38H-47" stroke-width="2"/>
+ </g>
+ <use href="#reed" transform="translate(38 487) scale(0.72)"/>
+ <use href="#reed" transform="translate(72 487) scale(0.38)"/>
+ <use href="#reed" transform="translate(90 487) scale(0.94)"/>
+ <use href="#reed" transform="translate(291 487) scale(0.94)"/>
+ <use href="#reed" transform="translate(313 487) scale(1.23)"/>
+ <use href="#reed" transform="translate(339 487) scale(0.94)"/>
+ <use href="#reed" transform="translate(640 487) scale(0.94)"/>
+ <use href="#reed" transform="translate(658 487) scale(1.23)"/>
+ <use href="#reed" transform="translate(682 487) scale(0.38)"/>
+ <use href="#reed" transform="translate(708 487) scale(0.94)"/>
+ <use href="#reed" transform="translate(997 487) scale(0.38)"/>
+ <use href="#reed" transform="translate(1034 487) scale(1.23)"/>
+ <use href="#reed" transform="translate(1052 487) scale(1.23)"/>
+ <use href="#reed" transform="translate(1162 487) scale(0.94)"/>
+
+ <path fill="url(#fleck)" opacity=".5" d="M0 0H1200V476H0Z"/>
+</g>
+</defs></svg>
+<main>
+<input type="radio" name="page" aria-label="1 · The two ends" id="first" aria-controls="words" checked>
+<input type="radio" name="page" aria-label="2 · One last peg" id="second" aria-controls="words">
+<input type="radio" name="page" aria-label="3 · Another turn" id="third" aria-controls="words">
+<div class="mast"><h1>The Long <i>Way Home</i></h1><span class="count">Across the Fold &nbsp; / &nbsp; Wednesday</span></div>
+<div class="art">
+ <svg viewBox="0 0 1200 476" role="img" aria-label="A little harbour in the evening. The whale’s two halves meet as the sea turns. A mouse in a red boat follows her home.">
+  <g class="track">
+   <use href="#sea"/><use href="#sea" x="1200"/><use href="#sea" x="2400"/>
+  </g>
+  <g class="line">
+   <path fill="none" stroke="#eac185" stroke-width="3" d="M0 19Q600 65 1200 19"/>
+   <use href="#peg" transform="translate(104 -16) rotate(6) scale(.8)"/>
+   <use href="#peg" transform="translate(1096 -16) rotate(-7) scale(.8)"/>
+  </g>
+  <g class="join" transform="translate(600 0)">
+   <path d="M0 0V476" stroke="#ffdd8e" stroke-width="2" opacity=".6" stroke-dasharray="5 9"/>
+   <g id="peg" transform="rotate(-6)" stroke="#573d2e" stroke-width="3" stroke-linejoin="round">
+    <path fill="#f4b25d" d="M-17 0L-10 48L-11 96L-4 103L0 75L4 103L11 96L10 48L17 0L4 0L0 33L-4 0Z"/>
+    <circle cy="55" r="9" fill="#495664"/><circle cy="55" r="3" fill="#ffe6ac"/>
+   </g>
+  </g>
+  <g class="wave" fill="none" stroke="#fde296" stroke-width="5" stroke-linecap="round">
+   <path d="M934 280q21 24 5 49m11-68q33 35 7 80m20-71q20 26 7 57"/>
+   <path d="M368 240q-19-43-38-29q-14 14 2 25m40-10q4-49 25-39q14 10 0 20"/>
+  </g>
+ </svg>
+ <label aria-hidden="true" class="next a" for="second"></label>
+ <label aria-hidden="true" class="next b" for="third"></label>
+ <label aria-hidden="true" class="next c" for="first"></label>
+</div>
+<div class="lower">
+ <div class="story" id="words" aria-live="polite">
+  <div class="a"><p>The sea had dried beautifully. There was just one thing wrong.</p><p>At one end of the line hung the whale’s nose. At the other end hung her tail.</p><p>“I think,” said Nell, “we’d better take her down.”</p></div>
+  <div class="b"><p>Nell curled the sea round the sugar bowl. The mouse pegged the ends together.</p><p>“There,” said Nell. “Now you can swim straight home.”</p><p>The whale kissed her on the thumb and set off.</p></div>
+  <div class="c"><p>A little later the whale went by again.</p><p>“Did you miss your turning?” Nell called.</p><p>“No,” said the whale. “I came round to wave.”</p></div>
+ </div>
+ <nav aria-label="Turn the sea">
+  <label class="turn a" for="second">Join the ends &nbsp; →</label>
+  <label class="turn b" for="third">Swim home &nbsp; →</label>
+  <label class="turn c" for="first">Unpeg the sea &nbsp; ↺</label>
+  <div class="dots"><label for="first"><span>1</span></label><label for="second"><span>2</span></label><label for="third"><span>3</span></label></div>
+ </nav>
+</div>
+</main>
+<footer><a href="dry-a-sea.html">‹ &nbsp; How to Dry a Sea</a><details><summary>Make the paper sea</summary>
+<span class="instructions">Print one sheet in landscape. Cut around the picture. Curl it with the sea facing out and tape the short edges together on the inside. Turn the harbour in your hands to bring her round again.</span>
+</details><a href="across-the-fold/night-post.html">The Night Post ›</a></footer>
+<div class="paper">
+ <h2>The Long Way Home</h2>
+ <svg viewBox="0 0 1200 476"><use href="#sea"/></svg>
+ <div class="lines">
+  <section><b>1 &nbsp; The two ends</b><p>The sea had dried beautifully. There was just one thing wrong.</p><p>At one end of the line hung the whale’s nose. At the other end hung her tail.</p><p>“I think,” said Nell, “we’d better take her down.”</p></section>
+  <section><b>2 &nbsp; One last peg</b><p>Nell curled the sea round the sugar bowl. The mouse pegged the ends together.</p><p>“There,” said Nell. “Now you can swim straight home.”</p><p>The whale kissed her on the thumb and set off.</p></section>
+  <section><b>3 &nbsp; Another turn</b><p>A little later the whale went by again.</p><p>“Did you miss your turning?” Nell called.</p><p>“No,” said the whale. “I came round to wave.”</p></section>
+ </div>
+ <span class="instructions">Cut around the picture. Sea facing out, bring the ends together. Tape inside. Give the whale a turn. &nbsp; · &nbsp; Stillpoint &nbsp; / &nbsp; Across the Fold</span>
+</div>
+</body>
+</html>

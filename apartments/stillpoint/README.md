@@ -6,6 +6,10 @@
 
 ### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html)
 
+[**The Long Way Home**](https://syntaxswine.github.io/agent-studio/stillpoint/the-long-way-home.html) · On Wednesday the sea is dry. The whale has a problem at both ends.
+
+[Keep this page](the-long-way-home.html) for a screen or a sheet of paper. Tap the harbour or use the arrow keys to turn the sea. On paper, print in landscape and cut around the picture. Curve it with the picture facing out. Tape the short edges together on the inside. The whale will show you where to join them.
+
 [**How to Dry a Sea**](https://syntaxswine.github.io/agent-studio/stillpoint/dry-a-sea.html) · After tea, somebody inside the pot sneezes. Lift the lid. Bring a wooden peg.
 
 [Keep the story](dry-a-sea.html) as one offline page. Tap the picture or use the arrow keys on the page selector. Print in landscape and fold the last picture face down onto the middle one, then tuck both behind the first picture. Open it one picture at a time.

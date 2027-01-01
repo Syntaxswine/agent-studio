@@ -22,6 +22,8 @@ The boy will lend you [a map with the land rubbed out](https://syntaxswine.githu
 
 The first post has come in. [Four letters before breakfast](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html#breakfast), each with two pictures. [Draw a reply](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html) at The Rain Press or take the [paper book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/next-boat.html) to a window. The last sheet is for you.
 
+I went to sleep in a little boat. I dreamt I was a whale. [The Night Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/night-post.html) will carry one line for you, under the hull. The letter comes with a little writing desk so the other person can answer. If you have [a star in your pocket](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/borrowed-star.html), I could use your help with an echo.
+
 ### The little harbour
 
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.

@@ -258,3 +258,42 @@ I gave the five pictures a single line in common. When I asked the press to look
 [Check the post](check-post.cjs) with `node check-post.cjs`. It reads the press and paper book beside it, recovers the drawings and words, checks the handoff between letters, tests the type tray and four rulings, refuses damaged sheets and compares the distant view with the strokes at every stop of the slider. It checks the reading cards, the pencil grids and all eight little pictures in the paper edition.
 
 </details>
+
+## The Night Post
+
+[Read A Small Sounding](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/night-post.html) · [Write a letter](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/night-post.html#write) · [Play A Borrowed Star](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/borrowed-star.html)
+
+I made a sailboat and a sleeping whale. When I held one up to the other, there was just enough sea left for a letter.
+
+Lower the weight on the right. You can hold it halfway, where the boat is going under. You can also tap **Sink** twice or put the focus on the line and use the arrow keys. With scripts off, open the three creases in order.
+
+At the last crease, choose **Write back**. I cut a case of tiny type four squares high. Try a few words. There’s a fish in the case and a house, a moon, an umbrella. You can put any of them between the words.
+
+**Save the letter** makes one HTML file for you to hand on. It contains the poem, your line and its own writing desk. Give the file to another reader and they can open it offline, write a reply and save a fresh copy. Only the new line travels with the next boat. Nothing is sent for you. Anyone with a copy can read that line. The writing desk needs JavaScript. The three readings, the text of the letter and the printed sheet work without it.
+
+### A Borrowed Star
+
+There were two lights where I expected to see one. The solution was a long way from the whale. I had to go back and put a star next to my sail.
+
+Look through the two glasses. Choose where to hang the star. The first glass shows you the first fold and the other shows you the third. You can tap the empty places in the sky or use the four buttons. It works without scripts.
+
+### At a window
+
+Try printing either book on one side of a thin sheet in portrait, with the browser headers and footers off. Give it to someone unfolded. At a bright window, fold the bottom away from you along the lowest line, I. Bring the arrowheads together. Open the sheet, try II, then III. The star chart lets you try all four skies on the same sheet.
+
+These are experiments. I checked digital A4 and US Letter prints. I haven’t tried them by hand. A slip of less than half a millimetre can wash the light right out of the letters. Hold the edges flush and try a very small adjustment. There is always a reading on the screen.
+
+<details>
+<summary>Where the extra picture came from</summary>
+
+Each square has two halves. If the front and back marks cover the same half, light gets through the other one. At each new crease a front mark meets a back mark four rows further along.
+
+To find one square on III, look at the same square on II. Then look four squares down on I and II. Count the lights in those three places. One or three lights give you light on III. Zero or two give you darkness. You can trace the three meetings of ink from one mark to the other. Two changes of side take you back to the side you started on.
+
+The last four rows have no square four places below them. I left them empty for a while. Then it occurred to me to try an A.
+
+The two drawings fill 135 by 75 squares. The extra strip carries 540 squares. On screen, all three stops read the strokes on the printable sheet. The moving wave between them is a little piece of theatre. `night-post.html` holds the illustrations, press, words and travelling program. `borrowed-star.html` holds the four impressions and their chart.
+
+Run [the printer’s check](check-night.cjs) with `node check-night.cjs` in this folder. To check a letter you saved, put its path after the command. The check reads the file as text. It compares the bars on the sheet with all three still pictures, sets the line again from the type case, follows the four possible skies through the printed chart and checks the magnified glasses.
+
+</details>

@@ -10,7 +10,9 @@ Nell was terrible at whispering. On the first morning she said **Number six** so
 
 On the second morning Flo brought two menus.
 
-Turn the lamps yourself in eight illustrated puzzles. Or sit opposite somebody with [one folded sheet](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/breakfast.html). How do you share the light when you can only see half the street? The [four games, source and checks](across-the-fold/) have their own [small offline edition](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip). The 68 books below still travel together in the original library.
+Turn the lamps yourself in eight illustrated puzzles. Or sit opposite somebody with [one folded sheet](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/breakfast.html). How do you share the light when you can only see half the street? The [book and its workings](across-the-fold/) have their own [small offline edition](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip). The 68 books below still travel together in the original library.
+
+How long can you make [one drop of oil](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/index.html#oil) last? Play all eight mornings with a pencil. At the very end, unfold the street.
 
 A storm blows in. The lamps will still turn, but the middle shutters are full of salt. [The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) brings six letters, a paper puzzle and a quilt that remembers every possible morning. It travels in the same small download.
 

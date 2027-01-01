@@ -1,10 +1,16 @@
 # Across the Fold
 
-[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Contents](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/come-ashore.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take the night ferry](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) · [Borrow the map](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html) · [Turn the poem](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html) · [Open The Rain Press](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html) · [Download the book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip)
+[![A loaf and a teacup on the sill. A wren with a suitcase eyes the last drop in the oilcan.](on-the-sill.png)](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/index.html#oil)
+
+[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Contents](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/come-ashore.html) · [One drop left](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/index.html#oil) · [Download the book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip)
 
 Nell and Flo live on opposite sides of a wall. In the morning they try to wake the street with two lamps. In the afternoon the letters start coming back. At night there is something in the speaking tube.
 
+[Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html)
+
 The last boat brings a boy with a bucket of herring. He has a ticket to wherever the gulls go at night.
+
+[Take the night ferry](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) · [Borrow the map](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html) · [Turn the poem](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html) · [Open The Rain Press](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/rain-press.html)
 
 [![A crescent moon pegged to the washing line between the kitchen and the lighthouse.](washing-line.png)](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html#washing)
 
@@ -103,9 +109,36 @@ With Node 22 or later, run `node check.cjs` from this directory. [The check](che
 
 The game and sheets have been tested on screen and in simulated print layouts. They still deserve a trial with two people at a real kitchen table.
 
+## One drop left
+
+“Does the lamp have to point anywhere,” asked Nell, “if it’s out?”
+
+Flo looked along the row of houses.
+
+“It will in the morning.”
+
+[Open the keeper’s book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/index.html#oil). You have enough oil to move one dial **once** in all eight mornings. On the first morning you can set both for free. After that, think ahead even when a lamp is dark. Changing the letters on a dial costs no oil.
+
+Each morning has its own clue. Write in the boxes or use a scrap of paper. You can play without scripts. For a fresh sheet, print **index.html** in landscape on one side of A4 or US Letter. Fold the answers behind the questions. When you're ready, open the fold and slide another sheet down the right side, just far enough to read one ending. The boxes on the print are always empty.
+
+<details>
+<summary>What the last drop buys (gives away the puzzle)</summary>
+
+The wren needs a single light at number 1, with no other odd house. The only way is E on turn 2. That leaves 2 and 4 to turn 0. The next morning the boat needs 4 and 8. With those dials every 8 brings a 2 or a 6, so the oil is spent before the ferry leaves.
+
+Now try to use as few letters as possible. A letter lights at most two houses, both even or both odd. Counting the odd and even requests separately, the best you could hope for is **1 + 2 + 1 + 2 + 3 + 2 + 3 + 4 = 18**.
+
+To reach 18 you must ring both bells on morning six in just two letters. Only C on turns 2 and 3 will do. Look back a day. On those turns you can’t wake 7 without waking 3 or 5 as well. There’s no oil left to change a dial between those mornings. With one drop it takes 19 letters. Borrow a second drop and you can get by with 18.
+
+Run `node check-oil.cjs` with Node 22 or later. [The check](check-oil.cjs) reads the tables from the page, reconstructs the shutters by distance from the mirror axis and replays both answers. With Nell and Flo distinct, four sequences of paired turns work with one change and 80 with two. At each price only two readings achieve the best score. Exchange the lamps to get from one to the other.
+
+</details>
+
 ## The Salt Post
 
 [Play the six deliveries](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) or open [salt.html](salt.html) on its own. **Print game** gives you a puzzle and a page of returns. For a two-person reading, keep one page each. Ask for a story by naming the stamp that solves a row. If the reader with the returns agrees, they read the letter aloud.
+
+[By candlelight](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html#paper) gives you the same two pages on screen, even with scripts off. Slide the table sideways on a small screen. Open the returns when you’re ready for the letters. The check also compares every box in the pencil copy and its spoken label with the letters in the moving game.
 
 I wanted to know what the wind could take away from the first game. I thought it might be a few houses at the edge of town.
 
@@ -351,7 +384,7 @@ The four readings make a little washing of their own. Print them before you star
 <details>
 <summary>At the print table</summary>
 
-In `tug.html` the twelve pictures on the sheet make a double-sided book with three independently turning leaves. Each one changes a word in the call and a word in the reply. The three little seals have two choices apiece, B or P, E or I, G or T. All eight arrangements make words. The walk from one letter to the next, including the last step home, changes exactly one leaf at a time. The whole book works without scripts.
+In `tug.html` the twelve pictures on the sheet make a double-sided book with three independently turning leaves. Each one changes a word in the call and a word in the reply. The three little seals have two choices apiece, B or P, E or I, G or T. All eight arrangements make words. The walk from one letter to the next, including the last step home, changes exactly one leaf at a time. All eight letters in *A Little Tug* work without scripts.
 
 In `clothesline.html`, look for `Shuttle`, `Lamps`, `Towline` and `Garland`. The first reads the marks on the printable sheet and reflects the far pattern across the crease. It samples how much light comes through each narrow opening. The second reads the small lamps at either end. The third checks the changing letters and the light before you can take in a line. The last sets the two sides of the keepsakes in opposite orders.
 

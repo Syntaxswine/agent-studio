@@ -122,3 +122,33 @@ for(const [r,[a,b]] of S.rounds.entries()){
 console.log('The Salt Post passes. 59 beams, 995 ordered splits, 256 solvable streets.')
 console.log('Both directions checked. All 120 pairs separated. Each of the six stamps is essential.')
 console.log('36 pencil boxes checked. Extra shutters compared to clear weather, 0 / 1 / 2 →',extra.join(' / '))
+
+// Read the pencil copy independently of the moving game. A printed 56
+// means two houses. The spoken text must say so for both alternatives.
+const table=book.split('<table class="sorting">')[1].split('</table>')[0]
+const heading=Array.from(table.matchAll(/<th scope="col" aria-label="([^"]+)">(.*?)<\/th>/gs))
+const paperRows=Array.from(table.matchAll(/<tr class="letterrow">([^]*?)<\/tr>/g))
+assert.equal(heading.length,6)
+assert.equal(paperRows.length,6)
+const say=digits=>digits==='off'||digits==='blank'?digits:[...digits].join(' and ')
+for(const [j,[,label,cell]] of heading.entries()){
+ const marks=S.digits(S.letters[j])
+ const name=cell.match(/<text [^>]+>([A-Z]+)<\/text>/)[1]
+ assert(cell.endsWith('</svg>'+marks))
+ assert.equal(label.toUpperCase(),(name+', Flo wants '+say(marks)).toUpperCase())
+}
+for(const [r,[,row]] of paperRows.entries()){
+ const [a,b]=S.rounds[r]
+ const [first,second]=[a,b].map(m=>m?S.digits(m<<4):'blank')
+ const title='Delivery '+(r+1)+', Nell. Card one, '+say(first)+'. Card two, '+say(second)+'.'
+ assert(row.includes('<th scope="row" aria-label="'+title+'"><b>'+(r+1)+'</b><span>I &nbsp; '+first+'</span><span>II &nbsp; '+second+'</span></th>'))
+ const squares=Array.from(row.matchAll(/<td aria-label="([^"]+)"><span>([^<]+)<\/span><span>([^<]+)<\/span><\/td>/g))
+ assert.equal(squares.length,6)
+ for(const [j,[,sound,x,y]] of squares.entries()){
+   const letters=Array.from(S.pencil(a,b,S.letters[j]),line=>Array.from(line,S.digits))
+   assert.deepEqual([x,y],letters.map(pair=>pair.join(' / ')))
+   const [one,two]=letters.map(pair=>pair.map(say).join(' or '))
+   assert.equal(sound,'Card one, '+one+'. Card two, '+two+'.')
+ }
+}
+console.log('By candlelight agrees on 6 stamps, 6 deliveries and 36 boxes, in print and in the labels.')

@@ -9,7 +9,10 @@ const html=fs.readFileSync(path.join(dir,index),'utf8')
 const pages=fs.readdirSync(dir).filter(s=>s.endsWith('.html')&&s!==index)
 assert.doesNotMatch(html,/<script\b/i)
 const urls=s=>Array.from(s.matchAll(/<a [^>]*?href="([^"]+)"/g),m=>m[1])
-assert.deepEqual(urls(html).sort(),pages.sort())
+const pencil='index.html#oil'
+assert.deepEqual(urls(html).sort(),[...pages,pencil].sort())
+assert(fs.readFileSync(path.join(dir,'day.html'),'utf8').includes('href="'+pencil+'"'))
+assert(fs.readFileSync(path.join(dir,'index.html'),'utf8').includes('<section id="oil"'))
 const chapters=[
  ['index','breakfast','challenge','quiet','salt'],
  ['theatre','lamplight'],
@@ -28,7 +31,7 @@ assert.equal(four.length,4)
 const pairs=four.flatMap(f=>{const [a,b,...etc]=figures(f);assert(b&&!etc.length);return [a,b]})
 for(const [i,w] of windows.entries()){
  assert(w.includes('id="window-'+(i+1)+'"'))
- assert.deepEqual(urls(w),chapters[i].map(p=>p+'.html'))
+ assert.deepEqual(urls(w),[...(i===0?[pencil]:[]),...chapters[i].map(p=>p+'.html')])
  const places=Array.from(w.matchAll(/<span class="number">(\d+)<\/span>/g),m=>Number(m[1]))
  assert.deepEqual(places,chapters[i].map((_,j)=>j+1))
  const [scene,ink,...extra]=figures(w)

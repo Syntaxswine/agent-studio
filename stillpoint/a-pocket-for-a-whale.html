@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>A Pocket for a Whale · Across the Fold</title>
+<style>
+*{box-sizing:border-box}
+body{width:min(94%,1010px);margin:0 auto;background:#fff3d6;color:#122f43;font:22px/1.33 Georgia,serif;--stitch:#993721;--rule:#c4ae88}
+a{color:inherit;text-underline-offset:.2em}a:hover,i,.day{color:var(--stitch)}
+header,footer,.mast,.controls,.meter{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer,.day,button,.hint,.paper{font:600 14px/1.45 system-ui,sans-serif}
+header,footer{padding:13px 0;border-bottom:1px solid var(--rule)}
+header a{text-decoration:none}footer{border-block:1px solid var(--rule) 0;font-weight:400}
+.mast{padding:.58em 0}.day{letter-spacing:.13em;text-transform:uppercase;text-align:right}
+h1{font:normal clamp(33px,5.25vw,62px)/1 Georgia,serif;letter-spacing:-.048em;margin:0}
+.art{display:block;width:100%;border-radius:10px;background:#12304b}
+.play .art{cursor:pointer;touch-action:manipulation}
+#scenes{margin:14px auto;text-align:center;max-width:780px;min-height:2.8em;text-wrap:balance}
+p{margin:0}
+#scenes p+p{margin-top:10px}.play #scenes p+p{margin:0}
+.play #scenes p:not(.now),.controls,.hint,.paper,.craft svg,#memento,#finalStar{display:none}
+.play .controls{display:flex;max-width:630px;margin:auto}
+.play .hint{display:block;text-align:center;font-weight:400;margin:9px 0 16px}
+button{font-size:15px;cursor:pointer;border-radius:30px;padding:10px 20px;border:1px solid #b49c74;color:inherit;background:transparent;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid #0d7987;outline-offset:3px}
+#pull{background:var(--stitch);color:#fff8e4;border-color:transparent}
+#pull:hover{background:#77291d}
+#undo:disabled{opacity:.5;cursor:default}
+.meter{gap:6px}.meter b{display:block;width:16px;height:6px;border-radius:6px;background:#d8c5a3}.meter b.done{background:var(--stitch)}
+@media(max-width:600px){
+ .mast{padding:.65em 0}.day{font-size:11px;max-width:102px}h1{max-width:210px}
+ body{font-size:19px}#scenes{min-height:4.1em;margin:12px auto}
+ .meter{gap:4px}.meter b{width:8px;height:5px}button{padding:10px 12px;font-size:14px}
+ .art{aspect-ratio:1.84}.controls{gap:4px}
+}
+@media(max-width:370px){.meter{display:none}}
+@page{size:landscape;margin:10mm}
+@media print{
+ .paper,.craft svg{display:block}#eye{opacity:0}#closed{opacity:1}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{width:240mm;max-width:100%;font-size:11.8pt}
+ header,footer,.controls,.play .controls,.play .hint,#patch,#memento,#finalStar,#thread,#loose,#ghost,noscript{display:none!important}
+ .mast{padding:0 0 2mm}h1{font-size:23pt}.day{font-size:10pt}
+ .art{aspect-ratio:1000/470;border-radius:2mm}
+ .paper{font-size:10pt}.craft{display:flex;font-size:10pt;align-items:center;gap:4mm;margin-top:2mm;line-height:1.3}
+ .craft svg{flex:none;width:39%;height:auto}
+ .craft b{color:var(--stitch)}
+ #scenes{margin:0;text-align:left;min-height:0;max-width:none;text-wrap:wrap}
+ .play #scenes p:not(.now),#scenes p,#scenes p+p,.play #scenes p+p,#scenes br{display:inline;margin:0}
+ .print-text{display:flex;gap:3mm;flex-direction:column}
+ .craft #scenes{font:12pt/1.25 Georgia,serif}
+}
+</style>
+</head>
+<body>
+<header><a href="across-the-fold/day.html">‹ &nbsp; Across the Fold</a><a href="index.html">Stillpoint</a></header>
+<main>
+<div class="mast"><h1>A Pocket for a <i>Whale</i></h1><span class="day">Across the Fold &nbsp; / &nbsp; Saturday</span></div>
+<svg class="art" id="scene" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="name detail" xmlns="http://www.w3.org/2000/svg">
+<title id="name">A little tailor in the harbour</title>
+<desc id="detail">A mouse with a spool of golden thread sits on a blue whale. A square of red cloth rests against the whale’s side. The lamps along the shore are coming on.</desc>
+<defs>
+ <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#142b52"/><stop offset=".52" stop-color="#426380"/><stop offset=".8" stop-color="#d08278"/><stop offset="1" stop-color="#ffc686"/></linearGradient>
+ <linearGradient id="water" x2=".19" y2="1"><stop stop-color="#70afae"/><stop offset=".52" stop-color="#217786"/><stop offset="1" stop-color="#154661"/></linearGradient>
+ <linearGradient id="whale" x2=".25" y2="1"><stop stop-color="#3d9ca5"/><stop offset=".51" stop-color="#205778"/><stop offset="1" stop-color="#0b2b4b"/></linearGradient>
+ <linearGradient id="wool" x2=".2" y2="1"><stop stop-color="#ee7046"/><stop offset=".7" stop-color="#b4382e"/><stop offset="1" stop-color="#862935"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#fff7bc"/><stop offset=".31" stop-color="#ffca66" stop-opacity=".48"/><stop offset="1" stop-color="#ffb146" stop-opacity="0"/></radialGradient>
+ <pattern id="swell" width="131" height="34" patternUnits="userSpaceOnUse"><path d="M5 11q13-4 34 0m15 8h13m8-13h28M85 25q22 3 39-3M8 28h9" fill="none" stroke="#c1eee0" stroke-width="2" opacity=".43" stroke-linecap="round"/></pattern>
+ <pattern id="weave" width="25" height="25" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M6 0v25M0 6h25" stroke="#742032" stroke-width="8" opacity=".32"/><path d="M16 0v25M0 16h25" stroke="#ffcb89" stroke-width="2" opacity=".55"/></pattern>
+ <pattern id="freckles" width="36" height="27" patternUnits="userSpaceOnUse"><path d="M5 4l3-1m6 17 6-1m9-12 2 1" stroke="#95dbca" stroke-width="2.6" stroke-linecap="round" opacity=".27"/></pattern>
+ <g id="star"><path fill="#fff8ba" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/></g>
+ <g id="cottage">
+  <path d="M-29 0v-36l28-22 30 21V0Z" fill="#ffe6a5"/>
+  <path d="M-21-48v-13h8v6M-36-36l35-28 37 28-5 5L-1-55-32-30Z" fill="#aa352d"/>
+  <path d="M-20-29h11v13h-11Zm27 0h12v13H7ZM-6 0v-13H5V0" fill="#283451"/>
+  <path d="M-18-27h7v8h-7Zm27 0h8v8H9Z" fill="#ffbe42"/>
+ </g>
+ <path id="shape" d="M0 0h200v109q0 43-100 51Q0 152 0 109Z"/>
+ <g id="cloth">
+  <use href="#shape" fill="url(#wool)" stroke="#5e2230" stroke-width="3"/>
+  <use href="#shape" fill="url(#weave)"/>
+  <path d="M0 0h200v21H0Z" fill="#d2442d" stroke="#802835" stroke-width="2"/>
+  <path d="M4 6h192M4 16h192" stroke="#ffb77a" stroke-width="2" stroke-dasharray="6 5"/>
+  <g transform="translate(100 82)" stroke-linejoin="round" fill="none">
+   <path d="M0-31v59M-15-15h30M-34 1Q-25 23 0 28Q24 23 34 1M-35 15l1-15 14 5M35 15 34 0 20 5" stroke="#8c2a2b" stroke-width="11"/>
+   <path d="M0-31v59M-15-15h30M-34 1Q-25 23 0 28Q24 23 34 1M-35 15l1-15 14 5M35 15 34 0 20 5" stroke="#ffe8aa" stroke-width="6"/>
+   <circle cy="-31" r="8" stroke="#ffe8aa" stroke-width="5" fill="#a03528"/>
+  </g>
+ </g>
+ <g id="dots" fill="#ffe7ae" stroke="#513036" stroke-width="2">
+ <circle cx="10" cy="11" r="4"/><circle cx="10" cy="55" r="4"/><circle cx="10" cy="99" r="4"/><circle cx="31" cy="134" r="4"/><circle cx="100" cy="150" r="4"/><circle cx="169" cy="134" r="4"/><circle cx="190" cy="99" r="4"/><circle cx="190" cy="55" r="4"/><circle cx="190" cy="11" r="4"/>
+ </g>
+ <g id="home">
+  <path d="M-55 0v-80q0-7 7-7h96q7 0 7 7V0Z" fill="#fff1c1" stroke="#402a3b" stroke-width="3"/>
+  <path d="M-49-6v-75h98v75Z" fill="#286482"/>
+  <circle cx="24" cy="-61" r="11" fill="#ffe78e"/>
+  <path d="M-48-28q25-17 97 2v19h-97Z" fill="#113757"/>
+  <use href="#cottage" transform="translate(-5 -20) scale(.87)"/>
+  <path d="M-41-14h45m9 2h17m-68-57h9m3 4h23" stroke="#ffe6ac" stroke-width="2"/>
+ </g>
+</defs>
+<path d="M0 0h1000v248H0Z" fill="url(#dusk)"/>
+<g fill="#ffedbe"><circle cx="1" cy="24" r="0.9"/><circle cx="579" cy="42" r="0.6"/><circle cx="855" cy="12" r="0.6"/><circle cx="542" cy="107" r="1.6"/><circle cx="403" cy="118" r="1.0"/><circle cx="484" cy="21" r="1.6"/><circle cx="620" cy="140" r="0.7"/><circle cx="66" cy="70" r="1.0"/><circle cx="234" cy="131" r="0.6"/><circle cx="787" cy="138" r="1.3"/><circle cx="400" cy="12" r="0.6"/><circle cx="961" cy="82" r="1.3"/><circle cx="424" cy="102" r="1.4"/><circle cx="65" cy="42" r="1.2"/><circle cx="110" cy="141" r="0.6"/><circle cx="316" cy="28" r="1.6"/><circle cx="722" cy="162" r="0.6"/><circle cx="388" cy="153" r="0.8"/><circle cx="534" cy="160" r="1.2"/><circle cx="209" cy="20" r="0.7"/><circle cx="972" cy="23" r="0.5"/><circle cx="396" cy="105" r="1.0"/><circle cx="68" cy="144" r="1.5"/><circle cx="584" cy="29" r="1.4"/><circle cx="824" cy="47" r="1.0"/><circle cx="40" cy="21" r="1.2"/><circle cx="901" cy="15" r="1.2"/><circle cx="592" cy="166" r="1.0"/><circle cx="798" cy="107" r="1.1"/><circle cx="803" cy="144" r="1.6"/><circle cx="765" cy="32" r="1.0"/><circle cx="344" cy="160" r="0.6"/><circle cx="844" cy="10" r="1.5"/><circle cx="679" cy="66" r="1.6"/><circle cx="377" cy="156" r="1.4"/><circle cx="57" cy="34" r="0.8"/><circle cx="681" cy="103" r="1.4"/><circle cx="569" cy="126" r="1.0"/><circle cx="462" cy="32" r="0.7"/><circle cx="613" cy="17" r="1.5"/><circle cx="929" cy="32" r="1.4"/><circle cx="401" cy="129" r="1.5"/><circle cx="350" cy="76" r="1.2"/><circle cx="19" cy="87" r="0.8"/><circle cx="884" cy="116" r="0.7"/><circle cx="706" cy="156" r="0.6"/><circle cx="971" cy="14" r="1.3"/><circle cx="763" cy="24" r="0.8"/><circle cx="792" cy="1" r="1.4"/><circle cx="354" cy="89" r="0.5"/><circle cx="935" cy="32" r="1.4"/><circle cx="338" cy="75" r="1.1"/><circle cx="931" cy="19" r="1.2"/><circle cx="374" cy="76" r="0.5"/><circle cx="107" cy="36" r="0.6"/><circle cx="221" cy="79" r="1.4"/><circle cx="766" cy="66" r="0.5"/><circle cx="183" cy="38" r="1.5"/><circle cx="908" cy="10" r="1.4"/><circle cx="47" cy="59" r="1.4"/><circle cx="80" cy="163" r="1.5"/><circle cx="781" cy="35" r="0.7"/><circle cx="257" cy="8" r="0.4"/><circle cx="936" cy="126" r="1.1"/><circle cx="299" cy="4" r="1.0"/><circle cx="485" cy="124" r="1.0"/><circle cx="711" cy="137" r="1.2"/><circle cx="956" cy="127" r="1.1"/><circle cx="519" cy="151" r="1.0"/><circle cx="637" cy="10" r="0.8"/><circle cx="332" cy="149" r="1.6"/><circle cx="896" cy="9" r="0.8"/><circle cx="781" cy="7" r="1.6"/><circle cx="811" cy="46" r="0.8"/><circle cx="757" cy="71" r="1.4"/><circle cx="213" cy="42" r="1.5"/><circle cx="287" cy="165" r="0.7"/><circle cx="284" cy="12" r="0.5"/><circle cx="487" cy="53" r="0.8"/><circle cx="397" cy="94" r="1.3"/><circle cx="139" cy="135" r="1.5"/><circle cx="275" cy="3" r="0.8"/><circle cx="777" cy="118" r="1.5"/><circle cx="320" cy="25" r="0.7"/><circle cx="884" cy="48" r="1.0"/><circle cx="266" cy="165" r="1.1"/><circle cx="725" cy="129" r="1.2"/><circle cx="834" cy="137" r="1.2"/><circle cx="529" cy="108" r="1.6"/><circle cx="813" cy="71" r="1.7"/></g>
+<use href="#star" x="312" y="61"/><use href="#star" x="66" y="96"/><use href="#star" x="649" y="51"/><use href="#star" x="934" y="55"/>
+<circle cx="196" cy="80" r="113" fill="url(#light)"/><circle cx="196" cy="80" r="41" fill="#ffea9f"/>
+<path d="M85 105q93-13 196-2l-147 3Zm66 9q62-8 150-3l-52 3ZM699 74q39-11 130-7l-55 6Zm-126 15q122-13 175-4Z" fill="#ffbf8a" opacity=".65"/>
+<path d="M0 171Q50 142 134 183Q265 137 380 232H0ZM1000 178Q901 170 819 218Q705 158 660 176L701 246H1000Z" fill="#615976"/>
+<path d="M0 184 77 213 190 222 277 238H0ZM1000 196 875 236H1000Z" fill="#162d48"/>
+<use href="#cottage" transform="translate(53 210) scale(.67)"/><use href="#cottage" transform="translate(85 216) scale(.56)"/>
+<use href="#cottage" transform="translate(122 219) scale(.69)"/>
+<path d="M148 224l10-75h16l10 75Z" fill="#ffdc96"/>
+<path d="M153 184l26-7 2 17-30 8ZM148 145l18-15 19 15Z" fill="#d44c36"/>
+<path d="M157 145h18v16h-18Z" fill="#162a41"/><circle cx="166" cy="153" r="35" fill="url(#light)"/><circle cx="166" cy="153" r="5" fill="#ffefb5"/>
+<path d="M0 231h1000v239H0Z" fill="url(#water)"/><path d="M0 234h1000v236H0Z" fill="url(#swell)"/>
+<path d="M149 232h57l-43 8 39 3-44 3 37 6-41 4 18 6-38 6 17-7-30-7 42-3-39-5 39-6Z" fill="#ffc472"/>
+<path d="M0 245q90 8 130-2m655-5h215" fill="none" stroke="#ffe2ad" stroke-width="3"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path id="body" d="M112 323C118 189 262 130 433 128C709 113 756 296 824 204C806 153 752 158 734 98Q791 86 855 147Q903 74 978 102C968 157 921 148 884 205C875 292 804 356 670 384Q329 455 147 373Q117 359 112 323Z" fill="url(#whale)" stroke="#112845" stroke-width="6"/>
+ <path d="M122 283q58-128 249-137 164-23 291 47-167-30-289 11-149 51-251 79Z" fill="url(#freckles)"/>
+ <path d="M137 255q54-81 188-105m26-5 14-2m111-7q137 7 198 52m74-79q57 3 106 55 47-50 94-54" stroke="#a5dac0" stroke-width="5" fill="none"/>
+ <path d="M112 319Q198 358 325 305q-5 62-60 90-143-6-153-76" fill="#a2d2bc"/>
+ <g stroke="#102f48" fill="none"><path d="M112 319Q220 361 332 302" stroke-width="6"/>
+ <path d="M140 330q16 35 39 49m-14-46q21 35 48 56m-19-54q16 32 47 58m-16-61q15 28 40 58m-10-64q18 32 32 44m-3-51q8 19 19 29" stroke-width="3"/></g>
+ <path d="M254 231q17-20 47-12" stroke="#143953" stroke-width="7" fill="none"/>
+ <g id="eye"><circle cx="283" cy="257" r="17" fill="#0c2039"/><circle cx="277" cy="251" r="5" fill="#fff1c3"/></g>
+ <path d="M263 258q17 14 39-3" fill="none" stroke="#102941" stroke-width="7" id="closed" opacity="0"/>
+ <ellipse cx="248" cy="279" rx="22" ry="8" fill="#ee926d" opacity=".81"/>
+ <path d="M673 259q30 4 62 33 39 35 82 3-16 55-84 55-34 4-75-30" fill="url(#whale)" stroke="#112f50" stroke-width="5"/>
+ <path d="M700 286q37 39 78 38" fill="none" stroke="#6daea8" stroke-width="4"/>
+ <path d="M0 342q49 34 110 14 51-14 102 15 46 22 96 2 55-23 124 3 86 27 176 5 58-22 104-9 56 18 147-20 66-32 141-11v129H0Z" fill="#176175" stroke="#a7dfc6" stroke-width="5"/>
+ <path d="M0 370q86-20 173 17t197 0q30 26 80 22Q383 388 366 300C435 309 441 382 515 385q43 46 138 16 70 21 158-15 118-42 189 0v84H0Z" fill="#102e4e"/>
+ <path d="M0 398q75-36 183 4t172 10q72 46 240 8t190-17q80-28 215-5v72H0Z" fill="url(#swell)"/>
+ <path d="M40 395q55-14 112 5m30 11 15 3m181-100q34 11 59 44M662 419q86-2 149-24m12-24q73-33 123-25" fill="none" stroke="#9ed9bc" stroke-width="4"/>
+ <!-- The tailor -->
+ <g transform="translate(409 126)">
+ <path d="M-8-10C-75-7-95-62-119-29S-91-9-100-25" stroke="#f2a684" fill="none" stroke-width="4"/>
+ <path d="M-32 2Q-37-27-9-46Q-8-79 14-74L58-48 27-35Q15-29 23 0Z" fill="#c28360" stroke="#3b283c" stroke-width="4"/>
+ <circle cx="-5" cy="-68" r="19" fill="#cf8c65" stroke="#39283a" stroke-width="3"/><circle cx="-5" cy="-68" r="12" fill="#fcafa0"/>
+ <circle cx="26" cy="-59" r="4" fill="#19253e"/><circle cx="58" cy="-48" r="4.5" fill="#161f30"/>
+ <path d="M40-49l28-7m-28 9 31 2" stroke="#fff1c6" stroke-width="1.5"/>
+ <path d="M-11-46q10 8 39 7l-5 10q-18 2-29-3l-32 11 8-11-10-8Z" fill="#e0402d" stroke="#862938" stroke-width="2"/>
+ <path d="M55 3h36v-41H55Z" fill="#f6b13f" stroke="#603441" stroke-width="3"/>
+ <path d="M51 1h45M51-38h45" stroke="#b96438" stroke-width="8"/>
+ <path d="M57-29l31-2-30 11 30-2-31 10 32-2" stroke="#ffe38c" stroke-width="3" fill="none"/>
+ <path d="M8-20q20 18 48-3" stroke="#452b3b" stroke-width="12" fill="none"/><path d="M8-20q20 18 48-3" stroke="#dc9162" stroke-width="7" fill="none"/>
+ </g>
+ <g transform="translate(450 190)">
+  <use href="#shape" fill="#0a2c49" opacity=".7" transform="translate(3 7)"/>
+  <use href="#shape" id="ghost" fill="#192f4d" stroke="#add5c3" stroke-width="3" stroke-dasharray="6 6"/>
+  <use href="#dots"/>
+  <use id="memento" href="#home"/>
+  <g id="patch"><use href="#cloth"/><use href="#dots"/></g>
+  <g id="thread" fill="none" stroke="#ffe594" stroke-width="5"/>
+ </g>
+ <path id="loose" d="M498 112Q585 163 460 201" stroke="#ffdc7a" stroke-width="3.5" fill="none"/>
+ <g id="finalStar"><use href="#star" x="617" y="146"/><use href="#star" x="491" y="166"/><use href="#star" x="573" y="77"/></g>
+</g>
+</svg>
+<div class="craft">
+<svg viewBox="0 0 390 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cut out the red pocket and the picture of home">
+ <g transform="translate(11 15)"><use href="#cloth"/><use href="#dots"/></g>
+ <use href="#home" transform="translate(306 134)"/>
+</svg>
+<div class="print-text">
+<div id="scenes" aria-live="polite" aria-atomic="true">
+ <p class="now">On Saturday the whale asked the mouse for a pocket.</p>
+ <p>“Where?” asked the mouse. “Just here,” said the whale.</p>
+ <p>“How big?” “Oh, quite small.”</p>
+ <p>“What do you want to put in it?”</p>
+ <p>“Home,” said the whale.</p>
+</div>
+<div class="paper"><b>Make a pocket.</b> Cut out the red patch and little picture. Match the dots on the whale. Tape the sides and curved bottom, leaving the top open. Slip the picture inside. Turn it over and draw your own home on the back.</div>
+</div>
+</div>
+<div class="controls">
+ <button id="undo" disabled>Undo</button>
+ <div class="meter" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+ <button id="pull">First stitch →</button>
+</div>
+<p class="hint" id="hint" role="status">Tap the picture or pull the thread. Print in landscape to make a paper pocket.</p>
+<noscript><p>Print in landscape to make a real pocket. Cut out the patch and picture, then tape the patch over the dots along the sides and bottom.</p></noscript>
+</main>
+<footer><a href="the-littlest-ferry.html">‹ &nbsp; The Littlest Ferry</a><a href="across-the-fold/night-post.html">The Night Post &nbsp; ›</a></footer>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id)
+ const holes=Array.from(document.querySelectorAll('#dots circle'),c=>[c.cx.baseVal.value,c.cy.baseVal.value])
+ const thread=el('thread'),photo=el('memento'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let step=0,frame=0
+ const seams=holes.slice(1).map(([x,y],i)=>{
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path')
+  p.setAttribute('d','M'+holes[i]+'L'+[x,y])
+  p.setAttribute('pathLength','1')
+  p.setAttribute('stroke-dasharray','1')
+  thread.appendChild(p)
+  return p
+ })
+ function render(t){
+  if(step>0&&step<=8)seams[step-1].setAttribute('stroke-dashoffset',1-t)
+  const part=step>0&&step<=8?step:1
+  const [x,y]=holes[part].map((v,i)=>holes[part-1][i]*(1-t)+v*t)
+  el('loose').setAttribute('d','M498 112 Q'+[617+x*.6,120+90*Math.sin(t*Math.PI)]+' '+[450+x,190+y])
+  if(step===9){
+   const u=Math.min(t/.72,1),v=Math.max(0,(t-.72)/.28)
+   const a=u*u*(3-2*u),b=v*v*(3-2*v)
+   photo.setAttribute('transform','translate('+[-330+430*a,24-38*a-94*Math.sin(Math.PI*a)+42*b]+') rotate('+(-18*(1-u)+4*v)+') scale('+(.24+.76*u)+')')
+   el('finalStar').style.display=t>.85?'inline':'none'
+   el('eye').setAttribute('opacity',t>.85?0:1)
+   el('closed').setAttribute('opacity',t>.85?1:0)
+  }
+ }
+ function set(n,animate){
+  cancelAnimationFrame(frame)
+  step=n
+  const s=n===0?0:n<4?1:n<8?2:n===8?3:4
+  document.querySelectorAll('#scenes p').forEach((p,i)=>p.classList.toggle('now',i===s))
+  document.querySelectorAll('.meter b').forEach((b,i)=>b.classList.toggle('done',i<n))
+  el('pull').textContent=n===9?'Sew again':n===8?'Tuck it in →':n?'Pull the thread →':'First stitch →'
+  el('undo').disabled=!n
+  el('hint').textContent=n===9?'Print in landscape to make a pocket of your own.':n===8?'The top stays open. There’s one more thing to do.':n?'Stitch '+n+' of 8. Tap the picture or pull the thread.':'Tap the picture or pull the thread. Print in landscape to make a paper pocket.'
+  el('detail').textContent=n===9?'A small picture of the harbour is tucked in the red pocket. The whale closes one eye.':n+' of 8 stitches in a red pocket on the whale’s side. A mouse holds the spool.'
+  seams.forEach((p,i)=>p.style.display=i<n?'inline':'none')
+  seams.forEach(p=>p.setAttribute('stroke-dashoffset',0))
+  el('loose').style.display=n<8?'inline':'none'
+  photo.style.display=n===9?'inline':'none'
+  el('finalStar').style.display='none'
+  el('eye').setAttribute('opacity',1)
+  el('closed').setAttribute('opacity',0)
+  if(!animate||!n||reduce.matches){render(n?1:0);return}
+  const start=performance.now(),length=n===9?1600:310
+  function draw(now){
+   const t=Math.max(0,Math.min(1,(now-start)/length))
+   render(t)
+   if(t<1)frame=requestAnimationFrame(draw)
+  }
+  draw(start)
+ }
+ el('pull').onclick=el('scene').onclick=()=>set((step+1)%10,true)
+ el('undo').onclick=()=>set(Math.max(0,step-1),false)
+ set(0,false)
+ document.body.classList.add('play')
+})()
+</script>
+</body>
+</html>

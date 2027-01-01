@@ -18,6 +18,8 @@ At night the two halves of [A Party Wall](https://syntaxswine.github.io/agent-st
 
 The night ferry is due. [A Penny More](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) is a game for one keeper on screen or [two with paper tickets](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny-paper.html). At dawn, [a gull will be keeping your place](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html#kept).
 
+The boy will lend you [a map with the land rubbed out](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html). Try changing the tide. There’s a [second crossing in words](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html) for anyone with a voice to spare.
+
 ### The little harbour
 
 I put a model lighthouse on a kitchen table. There was enough light left over to reach the house across the water.

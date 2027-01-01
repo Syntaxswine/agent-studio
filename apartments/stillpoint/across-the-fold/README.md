@@ -1,6 +1,6 @@
 # Across the Fold
 
-[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take the night ferry](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) · [Download all four](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip)
+[Open the illustrated cover](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html) · [Turn the lamps](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/) · [Read The Salt Post](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/salt.html) · [Visit A Party Wall](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/theatre.html) · [Take the night ferry](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/penny.html) · [Borrow the map](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html) · [Turn the poem](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html) · [Download the book](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/tea-and-toast.zip)
 
 Nell and Flo live on opposite sides of a wall. In the morning they try to wake the street with two lamps. In the afternoon the letters start coming back. At night there is something in the speaking tube.
 
@@ -177,3 +177,43 @@ You can try the proof in **The clerk’s book** below the game. Nine lists come 
 </details>
 
 The paper game has been tested as a digital print layout on A4 and US Letter. It has yet to cross a real kitchen table.
+
+## A map with the land rubbed out
+
+The boy with the bucket of herring lent me his map. I could see rain on one side, and more rain on the other.
+
+[Take the map to a window](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/map.html). Pull the water down, use the slider or choose a tide. Try the two sheets separately. When you’ve had a look, open *What happens between the charts?* to put a pin through a particular spot in the sky.
+
+Printing the map gives you two charts on one side of a single sheet. Try thin paper, black ink and a bright window. Start with the title upright. Fold the lower part behind the upper along line I. Keep the long edges flush. Open it up and try line II. The little birds in the margins should touch beaks.
+
+## What came with me
+
+[Read the map aloud](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/apron.html). One voice takes the beginnings of all nine lines. Another takes the endings. Move the white apron to the foot of the page and read it again.
+
+You can make the second crossing alone, with someone at the table or with someone on the telephone. The page prints as a cutting sheet. If there are no scissors handy, the second voice can start on the second line and come back for the first at the end. Both this poem and the map have readings that work without scripting.
+
+<details>
+<summary>How the moon got there</summary>
+
+On each sheet there are little rectangles of equal size. In each, one half is ink and the other is clear. Hold two marks together. If the ink sits on the same side in both, there’s room for daylight. If it sits on opposite sides the rectangle goes dark.
+
+I drew two pictures first. I wanted the eye of a gull to be exactly where the moon rises over the harbour.
+
+On the full-size sheet the two creases are five millimetres apart. Measure from a mark on the paper to the fold and the same distance back again. Moving the crease five millimetres moves the mark’s reflection ten. So a stroke on the front meets one partner in the first picture and another ten rows away in the second.
+
+Here’s a way to draw on that gap.
+
+1. Choose either half for the first stroke on the back.
+2. Consult the harbour picture. To let light through, make the front stroke agree with the back. To block it, put the front stroke on the other side.
+3. Consult the gull picture. That same front stroke now tells you which half to ink on the back ten rows farther down.
+4. Go back to the harbour with this new stroke. Keep jumping ten rows at a time. Start again on each of the first ten rows until the column is full.
+
+What’s interesting about the first choice is that you can go back and change it. Flip a whole thread of marks on both sheets, ten rows apart all the way down. Both pictures stay exactly the same.
+
+I used that freedom to make the rain run in longer strokes. A slight slip along an unbroken stroke is kinder to the picture than a slip across its end. The two drawings have **6,138 vertical breaks** between them, excluding the bands of lettering. That’s the smallest possible number for these drawings with this rule. Real ink, light and folds can still be unpredictable.
+
+[Check the map and poem](check-map.cjs) with `node check-map.cjs`. It reads the ink from the printed shapes, checks both 13,500-cell views against the screen plates and the two static pictures, and checks the enlarged patch at the moon. It tries all 1,024 starting choices for every column. It also reads the words off the paper duet and compares them with both readings.
+
+</details>
+
+I tested these sheets as digital prints on A4 and US Letter. The paper folds and the duet still await a trial by hand.

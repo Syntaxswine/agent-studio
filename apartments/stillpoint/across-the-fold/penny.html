@@ -280,6 +280,19 @@ dialog .close{float:right;font:30px/1 var(--sans);padding:5px 9px}
 .lines p span+span{padding-left:5%;font-style:italic;color:#205553}
 .lines p:last-of-type{margin-bottom:1.28em}
 .colophon{border-top:1px solid #997046;padding-top:1em}
+#kept a.loan{display:none}
+@media screen{
+ .colophon{display:flex;align-items:center;gap:.6em 1.25em;justify-content:space-between;flex-wrap:wrap;padding-top:.6em}
+ #kept a.loan{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--reef);font:600 clamp(.84rem,1.3vw,1.02rem)/1.26 var(--sans);letter-spacing:0;text-transform:none;text-underline-offset:4px;text-decoration-thickness:1px}
+ #kept a.loan:hover{color:var(--rust)}
+ .loan svg{width:3.08em;height:auto;flex:none;overflow:visible}
+ #kept a.loan:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+ @media(prefers-reduced-motion:no-preference){
+   .foldingChart{transform-box:fill-box;transform-origin:50% 55%;transition:transform .32s}
+   .loan:is(:hover,:focus-visible) .foldingChart{transform:translateY(-3px) rotate(-9deg)}
+ }
+ @media(max-width:1060px){.colophon>span{display:none}.colophon{justify-content:flex-start}}
+}
 .afterword{font:16px/1.42 var(--story);margin:28px 0 12px;text-align:center;color:#c6dfcf}
 body.readingMode>main,body.readingMode>header,body.readingMode>footer{display:none}
 @media screen and (max-width:880px){
@@ -421,7 +434,9 @@ body.readingMode>main,body.readingMode>header,body.readingMode>footer{display:no
 <p data-line="3"><span>Halfway over he stood on his seat</span> <span>and whistled a whole flock out of the fog.</span></p>
 <p data-line="4"><span>He paid a penny more than his fare.</span> <span>We thought he’d counted wrong.</span></p>
 <p data-line="5"><span>At dawn the boat came back for him.</span> <span>One of the gulls had kept his place.</span></p>
-  <div class="colophon">Stillpoint &nbsp; · &nbsp; Harbour Line</div>
+  <div class="colophon"><span>Stillpoint &nbsp; · &nbsp; Harbour Line</span>
+   <a class="loan" href="map.html"><svg viewBox="0 0 76 50" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 0) rotate(0) scale(1 1)" class="foldingChart"><path d="M7 11L27 5V36L7 43Z" fill="#fffbdf" stroke="#163747" stroke-width="1.5" /><path d="M8 20L26 15V34L8 40Z" fill="#29635f" stroke="none" stroke-width="1" /><path d="M10 26L15 25M12 34L22 31M18 24L24 22" fill="none" stroke="#b4d5c4" stroke-width="1.3" /><g transform="translate(17 15) rotate(0) scale(0.3 0.3)" ><path d="M-17 -5Q-7 -9 0 -1Q6 -10 18 -8Q7 -7 0 4Q-4 -4 -17 -5Z" fill="#972f16" stroke="none" stroke-width="1" /></g><path d="M27 5L47 13V44L27 36Z" fill="#b4d5c4" stroke="#163747" stroke-width="1.5" /><path d="M28 15L46 22V42L28 34Z" fill="#184757" stroke="none" stroke-width="1" /><path d="M29 21L35 23M31 28L42 32M35 34L44 38" fill="none" stroke="#b4d5c4" stroke-width="1.3" /><path d="M47 13L68 5V36L47 44Z" fill="#fffbdf" stroke="#163747" stroke-width="1.5" /><path d="M48 22L67 15V34L48 42Z" fill="#29635f" stroke="none" stroke-width="1" /><path d="M49 28L55 26M57 31L63 29M52 38L60 35" fill="none" stroke="#b4d5c4" stroke-width="1.3" /><g transform="translate(59 16) rotate(0) scale(0.86 0.86)" ><path d="M0 -6Q.2 -.6 4 0Q.3 .5 0 6Q-.4 .6 -4 0Q-.4 -.5 0 -6Z" fill="#972f16" stroke="none" stroke-width="1" /></g><circle cx="53" cy="18" r="0.9" fill="#972f16" stroke="none" stroke-width="1"/><path d="M12 30Q23 19 36 27T61 22" fill="none" stroke="#fffbdf" stroke-width="1.55" stroke-dasharray="2 3"/><path d="M53 21L63 18L57 25L56 21Z" fill="#fffbdf" stroke="none" stroke-width="1" /></g></svg><span>Borrow the boy’s map →</span></a>
+  </div>
  </div>
  </div>
  <p class="afterword">For two voices, take a line each. Nell starts each pair and Flo comes in on the indented line.</p>

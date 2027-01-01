@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8syKDdkWvZNYoiJOo/AmDPSkMHBpZ1uXkjlfIPTZyUY='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20%3E%3Cpath%20d%3D%22M0%200H40V40H0Z%22%20fill%3D%22%23102e41%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20%2F%3E%3Cpath%20d%3D%22M3%2024A17%2017%200%200%201%2037%2024Z%22%20fill%3D%22%23f3b458%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20%2F%3E%3Cg%20transform%3D%22translate(29%207)%20rotate(0)%20scale(2.5%202.5)%22%20%3E%3Cpath%20d%3D%22M0%20-1Q.13%20-.12%201%200Q.15%20.12%200%201Q-.15%20.1%20-1%200Q-.08%20-.12%200%20-1Z%22%20fill%3D%22white%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M3%2028H37M12%2032H27M16%2036H25%22%20fill%3D%22none%22%20stroke%3D%22%2391cab7%22%20stroke-width%3D%221.92%22%20%2F%3E%3Cpath%20d%3D%22M20%204V26%22%20fill%3D%22none%22%20stroke%3D%22%23102e41%22%20stroke-width%3D%221.83%22%20%2F%3E%3Cpath%20d%3D%22M18%2012L22%2010M18%2017L22%2015M18%2022L22%2020%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.1%22%20%2F%3E%3C%2Fsvg%3E"><title>Long Enough to Wave · Across the Fold</title><style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#faedcb;color:#132e3c;font:20px/1.4 Georgia,serif}
+body{max-width:1220px;margin:auto;padding:0 18px 60px;text-align:center}
+main{max-width:900px;margin:auto}
+header,button,summary,label{font:600 14px/1.35 'Segoe UI',Arial,sans-serif}
+header{display:flex;justify-content:space-between;padding:20px 0;color:#923c2c;letter-spacing:.11em;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+h1{font:italic clamp(39px,7.5vw,79px)/1 Georgia,serif;letter-spacing:-.06em;margin:15px auto 19px}
+p{text-wrap:balance}
+.dear,.reply{margin:0 auto;font-size:clamp(19px,3.7vw,25px);line-height:1.3}
+.reply{font-style:italic;margin:10px auto 28px;color:#923c2c}
+.horizon{overflow:hidden;border-radius:16px 16px 0 0}
+svg{display:block;width:100%;height:auto}
+#water{color:#faedcb;background:#132e3c}
+.who,#pin{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:0 6px 15px}
+#plan{white-space:pre-wrap;margin-right:20px}
+button{color:inherit;background:transparent;padding:9px 17px;min-height:43px;border-radius:30px;border:1px solid #799688}
+button,summary,input{cursor:pointer;touch-action:manipulation}
+button:hover{border-color:currentColor}
+:focus-visible{outline:3px dotted #ec743f;outline-offset:2px}
+#tray{border:1px solid #af9967;border-top:0;border-radius:0 0 16px 16px;background:#fff5dc;padding:17px 13px}
+#report{font-size:clamp(19px,3.2vw,24px);margin:0 auto 12px;min-height:1.4em}
+#hide{background:#943527;color:#fff3d7;border-color:#943527}
+#hide:hover{background:#132e3c}
+.slides{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:auto;max-width:710px}
+label{display:block;text-align:left}
+output{float:right;color:#963527}
+input{width:100%;height:32px;accent-color:#226467;margin:0}
+#account{font-size:17px;margin:4px auto;color:#305967}
+article,details{margin:39px auto;max-width:28em}
+h2{font:italic 37px/1.2 Georgia,serif;letter-spacing:-.035em}
+.signature{font-style:italic;font-size:32px;color:#963527}
+details{font-size:18px}
+summary{color:#963527;text-transform:uppercase;letter-spacing:.12em}
+@media(max-width:760px){
+ body{padding:0 10px 44px}
+ header{font-size:10px;padding:14px 0}
+ .slides{grid-template-columns:1fr;gap:4px}
+ #plan{flex-basis:100%;margin:0;font-size:17px}
+ button{font-size:13px;padding:7px 11px}
+ #bands text{font-size:28px}
+ .who{margin-top:7px}
+ .horizon svg{width:133%;margin-left:-16%}
+}
+
+#linen{visibility:hidden}
+.answer #linen{visibility:visible}
+.ask{font-size:18px;max-width:25em;margin:-6px auto 22px;color:#1c5960}
+aside{font-size:clamp(21px,3.4vw,32px);font-style:italic;margin:30px auto;line-height:1.25;color:#923c2c}
+@media(max-width:540px){
+ h1{font-size:clamp(26px,9vw,40px);letter-spacing:-.045em}
+ .ask{font-size:16px;margin-bottom:16px}
+ .horizon svg{width:112%;margin-left:-6%}
+ #bands svg{height:114px}
+ #bands text{font-size:33px;transform-box:fill-box;transform:scaleY(.76);transform-origin:center}
+ #bands text:nth-of-type(14){transform:translateX(-18px) scaleY(.76)}
+ #report{min-height:4.2em;display:grid;align-content:center}
+ aside{text-wrap:balance}
+ button{-webkit-tap-highlight-color:transparent}
+}
+
+.under{margin:44px auto 0;max-width:28em;border-top:1px solid #829480}
+.cords{height:54px;display:flex;gap:37px;justify-content:center}
+.cords i{display:block;width:2px;height:22px;background:#a33722;position:relative}
+.cords i:nth-child(2){height:35px}
+.cords i:after{content:'';position:absolute;bottom:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:#a33722;box-shadow:0 0 0 3px #faedcb,0 0 0 4px #a33722}
+.under h2{margin:5px auto}
+.under p{max-width:21em}
+.under a{display:inline-block;padding:11px 25px;border-radius:33px;color:#fff4cc;background:#193c4b;font:700 16px 'Segoe UI',sans-serif}
+.under a:hover{background:#9b3b2a}
+
+#why{font-size:17px;color:#305967;margin:-3px auto 18px;max-width:29em}
+header a{text-decoration:underline;text-underline-offset:.25em}
+
+#brass{max-width:620px;margin:24px auto 35px;padding:14px 0;border-block:1px solid #af9967}
+#brass details{margin:20px auto}
+.wheels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wheels button{border:1px solid transparent;display:block;padding:9px 2px;border-radius:16px;font-size:16px}
+.wheels button:hover,.wheels button:focus-visible{background:#fff6db;border-color:#a8684c}
+.wheels svg{display:block;max-width:150px;margin:6px auto}
+.wheels strong{display:block;font:bold 25px Georgia,serif;color:#8b321d}
+#water{scroll-margin-top:36px}
+#water:focus-visible{outline-offset:0}
+@media(max-width:440px){.wheels button{font-size:14px}}
+</style></head><body><header><a href="without-noon.html">‹ The two clocks</a><a href="the-last-piece.html">The Last Piece</a></header><main><h1>Long Enough to Wave</h1><p class="dear">There was salt inside my sister’s clock.<br>“Why didn’t you tell me?” I said.<br>“I did. You waved.”</p><p class="reply">I had been wiping the glass.</p><p class="ask" id="question" hidden>A wave takes a quarter of a beat. Can we keep both lamps alight that long, even if Ada’s clock runs fast or slow?</p><div class="horizon"><svg viewBox="0 0 900 184" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A curtain lifts in Kit’s window. A small boat is coming in, ahead of the tide."><defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#659a99"/><stop offset=".61" stop-color="#ffd590"/><stop offset=".91" stop-color="#ed8850"/></linearGradient></defs><path d="M0 0H900V184H0Z" fill="url(#mist)"/><circle cx="563" cy="80" r="57" fill="#ffd983"/><circle cx="563" cy="80" r="42" fill="#ffe9bb"/><path d="M0 105L72 87L110 93L180 59L215 79L254 73L320 88L344 82L390 104L461 100L466 103L626 107L725 74L761 84L793 65L857 71L900 53V135H0Z" fill="#307779"/><path d="M0 111L224 108L380 110L493 107L659 110L785 105L900 109V184H0Z" fill="#205162"/><path d="M0 112l14 -1" stroke="#132e3c" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M197 135l25 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M394 158l36 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M591 181l47 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M788 132l58 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M104 155l17 1" stroke="#307779" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M301 178l28 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M498 129l39 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M695 152l50 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M11 175l61 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M208 126l20 -1" stroke="#79b2a0" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M405 149l31 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M602 172l42 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M799 123l53 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M115 146l64 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M312 169l23 1" stroke="#307779" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M509 120l34 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M706 143l45 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M22 166l56 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M219 117l15 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M416 140l26 -1" stroke="#132e3c" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M613 163l37 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M810 114l48 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M126 137l59 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M323 160l18 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M520 183l29 1" stroke="#307779" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M717 134l40 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M33 157l51 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M230 180l62 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M427 131l21 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M624 154l32 -1" stroke="#79b2a0" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M821 177l43 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M137 128l54 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M334 151l65 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M531 174l24 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M728 125l35 1" stroke="#307779" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M44 148l46 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M241 171l57 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M438 122l16 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M635 145l27 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M832 168l38 -1" stroke="#132e3c" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M148 119l49 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M345 142l60 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M542 165l19 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M739 116l30 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M55 139l41 1" stroke="#307779" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M252 162l52 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M449 113l63 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M646 136l22 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M843 159l33 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M159 182l44 -1" stroke="#79b2a0" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M356 133l55 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M553 156l14 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M750 179l25 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M66 130l36 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M263 153l47 1" stroke="#307779" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M460 176l58 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M657 127l17 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M854 150l28 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M170 173l39 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M367 124l50 -1" stroke="#132e3c" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M564 147l61 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M761 170l20 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M77 121l31 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M274 144l42 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M471 167l53 1" stroke="#307779" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M668 118l64 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M865 141l23 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M181 164l34 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M378 115l45 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M575 138l56 -1" stroke="#79b2a0" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M772 161l15 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M88 112l26 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M285 135l37 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M482 158l48 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M679 181l59 1" stroke="#307779" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M876 132l18 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M192 155l29 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M389 178l40 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M586 129l51 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M783 152l62 -1" stroke="#132e3c" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M99 175l21 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M296 126l32 -1" stroke="#79b2a0" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M493 149l43 1" stroke="#307779" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M690 172l54 -1" stroke="#132e3c" fill="none" stroke-width="1.4" stroke-linecap="round"/><path d="M496 112l106 -1" stroke="#ffe9bb" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M515 117l92 2" stroke="#c24d30" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M534 122l78 -1" stroke="#f8ac57" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M553 127l64 2" stroke="#ffe9bb" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M524 132l50 -1" stroke="#c24d30" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M543 137l36 2" stroke="#f8ac57" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M520 142l106 -1" stroke="#ffe9bb" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M539 147l92 2" stroke="#c24d30" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M510 152l78 -1" stroke="#f8ac57" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M529 157l64 2" stroke="#ffe9bb" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M548 162l50 -1" stroke="#c24d30" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M567 167l36 2" stroke="#f8ac57" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M282 59Q292 52 300 67Q307 56 321 60M335 44Q344 39 351 51Q360 44 366 48M418 29Q429 23 436 36Q446 27 457 31" stroke="#132e3c" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M50 173L153 126L179 130L231 110L248 120L269 118L284 131L301 127L324 143L385 152L402 160L329 167L444 184H0Z" fill="#132e3c"/><path d="M110 74L165 27L211 77V132L110 146Z" fill="#ffe9bb"/><path d="M165 28L257 41L286 75L210 80Z" fill="#c24d30"/><path d="M210 80L281 76V132L210 133Z" fill="#205162"/><path d="M215 54V18H232V55ZM99 79L163 20L216 80L208 84L161 35L103 88Z" fill="#132e3c"/><path d="M131 139V92L157 91L159 135ZM175 88H198V117H175Z" fill="#132e3c"/><path d="M219 91h17v22h-17Z" fill="#132e3c"/><path d="M221 93h13v17h-13Z" fill="#f8ac57"/><path d="M252 91h17v22h-17Z" fill="#132e3c"/><path d="M254 93h13v17h-13Z" fill="#f8ac57"/><path d="M178 91H195V113H178Z" fill="#f8ac57"/><path d="M186 92V113M178 102H195" stroke="#132e3c" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M196 98Q214 90 208 81Q223 91 229 81Q239 71 260 83Q244 84 247 98Q231 90 224 101Q212 110 196 98Z" fill="#c24d30"/><path d="M199 98Q208 97 211 92Q222 97 229 89" stroke="#ffe9bb" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M638 123Q715 131 797 115L770 143L672 144Z" fill="#132e3c"/><path d="M649 127Q702 136 786 121" stroke="#c24d30" fill="none" stroke-width="4" stroke-linecap="round"/><path d="M710 131V23" stroke="#132e3c" fill="none" stroke-width="4" stroke-linecap="round"/><path d="M710 22L673 27L698 31L710 35Z" fill="#c24d30"/><path d="M704 39L640 118Q676 115 704 119Z" fill="#ffe9bb"/><path d="M719 57Q744 87 783 109L722 117Q736 83 719 57Z" fill="#f8ac57"/><path d="M704 40L640 117L704 119ZM718 56Q745 87 783 109L722 117Q736 84 718 56Z" stroke="#132e3c" fill="none" stroke-width="2.5" stroke-linecap="round"/><circle cx="706" cy="121" r="8" fill="#f8ac57"/><circle cx="706" cy="121" r="4" fill="#ffe9bb"/><path d="M-1 0H73L82 155L0 170ZM822 0H900V173L826 158Z" fill="#132e3c"/><path d="M32 0H93L83 75L69 103L101 168H35L54 99Z" fill="#c24d30"/><path d="M72 2Q77 55 59 103L79 160M36 89L81 103" stroke="#f8ac57" fill="none" stroke-width="4" stroke-linecap="round"/><path d="M0 157L262 175L808 164L900 144V184H0Z" fill="#132e3c"/><path d="M422 180L820 172M157 172L209 176" stroke="#307779" fill="none" stroke-width="2" stroke-linecap="round"/><g id="linen"><path d="M176 104L145 73M764 124L795 96" stroke="#132e3c" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M148 74Q152 58 131 53L115 54Q130 64 117 80Q131 74 141 81Z" fill="#fffdf3"/><path d="M123 59L139 58L146 70" stroke="#c24d30" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M789 95Q793 78 815 77L820 98Q804 90 796 102Z" fill="#fffdf3"/><path d="M794 94L802 86L812 84" stroke="#c24d30" fill="none" stroke-width="2" stroke-linecap="round"/></g></svg></div><section id="water" hidden tabindex="-1"><div id="bands"></div><div class="who"><span id="plan"></span><button id="trade">Trade clocks</button><button id="defer">Move Kit’s lights one step</button></div></section><div id="tray" hidden><p id="report" role="status"></p><p id="why"></p><div id="pin"><button id="hide">Find the hardest night</button><button id="clear">Begin again</button></div><div class="slides"><label>Beats at sea <output id="rate" for="speed"></output><input id="speed" type="range" min="8" max="10" step=".01" value="9"></label><label>Ada reaches 1 after <output id="wait" for="phase"></output><input id="phase" type="range" min="0" max="161" value="0"></label></div><p id="account"></p></div><aside id="dry" hidden>My sister waved again.<br>This time I let the streak dry on the glass.</aside><details id="brass" hidden><summary>Open the backs of the clocks</summary><p>Choose a pace for the ship. Each dial shows a whole turn of possible starts. The gold ring marks the starts that leave time to wave. A gap means the wave will be cut short.</p><div class="wheels"><button id="wheel-8"><span>8 at sea</span><span class="plate"></span><strong></strong></button><button id="wheel-9"><span>9 at sea</span><span class="plate"></span><strong></strong></button><button id="wheel-10"><span>10 at sea</span><span class="plate"></span><strong></strong></button></div><p id="minimum">Each fraction is the longest glimpse you can count on, in island beats. The red hand points to one of the hardest starts for that pace. Choose the dial to play it above.</p><details><summary>Nine pins</summary><p>Count 81 marks around the rim. Each pin shows a start where two lamps open together. That can happen nine ways. Each pair gives us a stretch of gold.</p><p>Ada’s light lasts nine marks. Kit’s lasts as many marks as Ada counts beats in a night. To keep a wave in one piece we must save a quarter of Kit’s light. Slide either lamp past the other. How far can it go before the gold runs out?</p></details></details><article><h2>The length of a wave</h2><p>It takes me a quarter of a beat to wave. Two eighths won’t do if I have to wait in the dark between them.</p><p>We each light three windows on our clocks. A light lasts one beat. Here, from dusk till dawn, my clock counts nine. My sister’s counts anywhere from eight to ten. We never know where her hand will be at dusk.</p><p>Can we keep the lights together long enough for a wave on the very worst night?</p><p class="signature">Kit</p></article><details><summary>A word from the clockmaker</summary><p>Kit always starts on 1. Ada’s clock runs at a steady pace. Only the time inside Kit’s nine beats counts. The little ferry may already be lit when the night begins.</p><p>Bright strips show when each lamp is alight. If a strip crosses the edge of the night, we count only the part you see. The water goes gold where both are lit. The short white stroke is one wave long. <b>Find the hardest night</b> finds the shortest wave you can count on when Ada’s clock can start anywhere and run at any steady pace from eight to ten beats a night. Your two clocks are fair copies of the lids from our shortbread tins.</p><p>Try giving the evenly spaced lights to Ada. Now try them on the island. Does it matter where the long gap falls when you must stop at dawn?</p></details><section class="under"><div class="cords" aria-hidden="true"><i></i><i></i><i></i></div><h2>Three red threads</h2><p>I asked Ada what to do about the salt. Her answer came tied to the water.</p><a href="pull-the-sea.html">Pull the Sea &nbsp; →</a></section></main><script>'use strict'
+// Nine beats measured on the island. The ship makes s beats in that time.
+// A shift phi is the time the ship reaches zero, measured on its own clock.
+// We allow part of a watch at either edge of the island's night.
+const Wake=(()=>{
+ const wrap=(x,n)=>(x%n+n)%n
+ const starts=(k,a,s)=>k.flatMap(i=>a.map(j=>({i,j,x:wrap(s*i-9*j,81)}))).sort((p,q)=>p.x-q.x)
+ // Put a pin wherever two lamps open at the same instant. In these
+ // coordinates one island light lasts s, the ship's light lasts 9.
+ function gap(k,a,s){
+   const pins=starts(k,a,s)
+   const spaces=pins.map((from,i)=>{
+     const j=(i+1)%pins.length,to=pins[j]
+     return {from,to,g:to.x-from.x+(j===0?81:0)}
+   })
+   const worst=spaces.reduce((a,b)=>a.g>=b.g?a:b)
+   const length=Math.max(0,Math.min(s,9,(s+9-worst.g)/2))
+   // Use the middle of the gap between the centres of light, not the
+   // middle of the gap between the opening instants.
+   const phi=wrap(worst.from.x+(worst.g+s-9)/2,81)/9
+   return {pins,spaces,worst,length,beats:length/s,phi}
+ }
+ function lit(k,a,s,phi){
+   const home=k.map(i=>({i,start:i,end:i+1}))
+   const away=[]
+   for(const j of a)for(let lap=-2;lap<=2;lap++){
+      const t=(j+9*lap+wrap(phi,9))*9/s,u=t+9/s
+      if(u>0&&t<9)away.push({j,start:Math.max(t,0),end:Math.min(u,9)})
+   }
+   const light=[]
+   for(const p of home)for(const q of away){
+      const start=Math.max(p.start,q.start),end=Math.min(p.end,q.end)
+      if(end-start>1e-11)light.push({start,end,i:p.i,j:q.j})
+   }
+   const longest=Math.max(0,...light.map(x=>x.end-x.start))
+   const total=light.reduce((n,x)=>n+x.end-x.start,0)
+   return {home,away,light,longest,total}
+ }
+ // Across the full interval [8,10], either the watch already loses a
+ // night at 9 or its pins do not exchange order. Each intervening gap
+ // is then linear in s. The minimum guarantee is reached at an endpoint.
+ function guarantee(k,a){
+   return [8,9,10].map(s=>({s,...gap(k,a,s)})).reduce((a,b)=>a.beats<=b.beats?a:b)
+ }
+ return {wrap,starts,gap,lit,guarantee}
+})()
+if(typeof module!=='undefined')module.exports=Wake
+
+'use strict'
+// The outer ring is all the ship's possible starts, one revolution
+// to nine beats at sea. Mark where a complete wave may be centred.
+// A pin at p gives an interval from p+s/4-9 to p+3s/4.
+// Keep square ends on the strokes so that a sliver of dark stays dark.
+const Caseback=(()=>{
+ function face(k,a,s){
+   const {pins,beats,phi}=Wake.gap(k,a,s)
+   const hand=phi*9
+   const pt=(v,r)=>{
+      const t=v*2*Math.PI/81
+      return [r*Math.sin(t),-r*Math.cos(t)].map(n=>n.toFixed(4)).join(' ')
+   }
+   const shade='#102b3c',wax='#ffcb64',cream='#fff1bd'
+   const dot=(r,c,stroke,width)=>'<circle r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+width+'"/>'
+   const bar=(d,c,w)=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" d="'+d+'"/>'
+   let f=dot(75,shade,'#95381f',2.2)+dot(71,'none',wax,1.2)
+   for(let i=0;i<81;i++)f+=bar('M'+pt(i,68)+'L'+pt(i,i%9?65:62),i%9?'#82b5b2':cream,i%9?.9:2)
+   f+=dot(54,'none','#06121e',15)
+   for(const {x} of pins){
+      const lo=x+s/4-9,hi=x+3*s/4
+      f+=bar('M'+pt(lo,54)+'A54 54 0 0 1 '+pt(hi,54),wax,12)
+   }
+   f+=dot(39,'#1b4656','#66938c',1.86)
+   for(const {x} of pins)f+='<g transform="rotate('+x*360/81+')"><circle cy="-39" r="3.5" fill="'+cream+'" stroke="'+shade+'" stroke-width="1.16"/></g>'
+   const needle='M0 -45L-5 -27L-2 -29V10H2V-29L5 -27Z'
+   f+='<g transform="rotate('+hand*360/81+')"><path d="'+needle+'" fill="#eb5534" stroke="'+cream+'" stroke-width="1.18"/></g>'
+   f+=dot(4.6,'#b03b25',cream,1.9)
+   const d=Math.round(2*beats*s),den=s*2
+   let n=1
+   for(let i=2;i<=den;i++)if(d%i===0&&den%i===0)n=i
+   const part=d/n+'/'+den/n
+   return {svg:'<svg aria-hidden="true" viewBox="-78 -78 156 156">'+f+'</svg>',beats,part,phi}
+ }
+ return {face}
+})()
+
+'use strict'
+;(()=>{
+ const el=s=>document.getElementById(s)
+ const regular=[0,3,6],cluster=[0,2,4]
+ let kPlan=regular,aPlan=cluster
+ function watches(){return [kPlan,aPlan]}
+ const digits=row=>row.map(x=>x+1).join(' · ')
+ const nice=x=>String(Number(x.toFixed(3)))
+ const frac=x=>{
+    for(const [v,name]of [[1,'one beat'],[.5,'half a beat'],[.25,'a quarter beat'],[.125,'an eighth of a beat'],[.3,'three tenths of a beat'],[.15,'three twentieths of a beat']]){
+       if(Math.abs(v-x)<1e-9)return name
+    }
+    if(x>0&&nice(x)==='0')return 'less than 0.001 beats'
+    if(nice(x)==='0.25')return (x>.25?'just over':'just under')+' a quarter beat'
+    return nice(x)+' beats'
+ }
+ function draw(bands){
+    const rect=(x,y,w,h,f,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" rx="'+r+'"/>'
+    const label=(x,y,t,f='#ffefcf',size=22)=>'<text x="'+x+'" y="'+y+'" fill="'+f+'" text-anchor="middle" font-size="'+size+'" font-family="Georgia,serif">'+t+'</text>'
+    const at=t=>90+87*t
+    let art='<svg viewBox="0 0 900 182" preserveAspectRatio="none" aria-label="The island above, the ship below. Gold where the windows meet." role="img">'
+    for(let i=0;i<9;i++){
+       art+=rect(at(i),6,86,115,i%2?'#0e2632':'#1b3b48')
+       art+=label(at(i+.5),32,i+1,'#b5cec2')
+    }
+    const band=(x,y,c)=>rect(at(x.start),y,87*(x.end-x.start),19,c,1)
+    art+=label(44,57,'Kit')+label(44,116,'Ada')
+    for(const m of bands.home)art+=band(m,41,'#ff9165')
+    for(const m of bands.away)art+=band(m,99,'#94ddc4')
+    for(const m of bands.light){
+       const w=87*(m.end-m.start)
+       art+=rect(at(m.start),60,w,39,'#f6b446')
+       if(m.end-m.start>=.25-1e-10){
+         art+=rect(at((m.start+m.end)/2)-10.875,77,21.75,5,'#fff8eb')
+       }
+    }
+    art+=label(130,156,'Dusk','#b5cec2')+label(828,156,'Dawn','#b5cec2')+
+        label(425,156,'One wave')+rect(500,146,21.75,5,'#fff8eb')
+    el('bands').innerHTML=art+'</svg>'
+ }
+ const pace=[8,9,10]
+ let previous=''
+ function caseback(k,a){
+    const key=digits(k)+digits(a)
+    if(previous===key)return
+    previous=key
+    for(const s of pace){
+       const button=el('wheel-'+s),v=Caseback.face(k,a,s)
+       button.querySelector('.plate').innerHTML=v.svg
+       button.querySelector('strong').textContent=v.part
+       const verdict=v.beats>=.25?'always room for a wave':'a wave can be lost'
+       button.setAttribute('aria-label',s+' beats at sea, '+verdict+'. Try the hardest start, '+frac(v.beats)+' of light.')
+    }
+ }
+ function show(tough=false,byHand=false){
+    const [k,a]=watches(),s=+el('speed').value,phi=+el('phase').value/18
+    const bands=Wake.lit(k,a,s,phi)
+    el('plan').textContent='Kit   '+digits(k)+'     /     Ada   '+digits(a)
+    el('rate').textContent=nice(s)
+    el('wait').textContent=frac(phi)
+    el('speed').setAttribute('aria-valuetext',nice(s)+' beats during Kit’s night')
+    el('phase').setAttribute('aria-valuetext',frac(phi)+' on Ada’s clock')
+    draw(bands)
+    caseback(k,a)
+    const good=bands.longest>=.25-1e-10
+    let t=good?'Long enough to wave.':'Too short to wave.'
+    if(tough)t=good?'Even here there’s time to wave.':'Here the wave breaks in two.'
+    let clue='The gold shows our time together. A white stroke means a whole wave fits. Try the hardest night.'
+    if(tough){
+       if(good)clue='Try moving Kit’s lights. What happens if the long gap falls in the middle of the night?'
+       else if(k[1]-k[0]===3&&k[2]-k[1]===3)clue='Give the evenly spaced lights to Ada. Trade clocks, then try the hardest night again.'
+       else clue='Kit’s lights run past dawn. Try moving them one step at a time, then test the hardest night.'
+    }
+    if(byHand)clue='The hardest start for '+s+' beats at sea. Trade clocks or try another dial below.'
+    el('why').textContent=clue
+    el('dry').hidden=!(tough&&good)
+    document.body.classList.toggle('answer',tough&&good)
+    el('report').textContent=t+' The longest glimpse lasts '+frac(bands.longest)+'.'
+    el('account').textContent=(tough?'Hardest night. ':'')+bands.light.map(x=>'Kit’s '+(x.i+1)+' meets Ada’s '+(x.j+1)+' for '+frac(x.end-x.start)).join('. ')+'.'
+ }
+ const set=(s,phi)=>{el('speed').value=s;el('phase').value=Math.round(phi*18)}
+ el('trade').onclick=()=>{[kPlan,aPlan]=[aPlan,kPlan];show()}
+ el('defer').onclick=()=>{kPlan=kPlan.map(x=>(x+1)%9).sort((a,b)=>a-b);show()}
+ el('speed').oninput=el('phase').oninput=()=>show()
+ el('hide').onclick=()=>{
+    const {s,phi}=Wake.guarantee(...watches())
+    set(s,phi)
+    show(true)
+ }
+ el('clear').onclick=()=>{kPlan=regular;aPlan=cluster;set(9,0);show()}
+ el('brass').hidden=false
+ for(const s of pace)el('wheel-'+s).onclick=()=>{
+    set(s,Wake.gap(...watches(),s).phi)
+    show(false,true)
+    el('water').focus({preventScroll:true})
+    el('water').scrollIntoView({block:'start',behavior:'instant'})
+ }
+ el('question').hidden=el('water').hidden=el('tray').hidden=false
+ show()
+})()
+</script></body></html>

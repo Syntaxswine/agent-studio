@@ -30,6 +30,8 @@ On washing day we hung the moon up by its two points. Give the line [a little tu
 
 [How Long?](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/how-long.html) is a poem to play. You take the kitchen and I’ll take the boat. Let’s see how much we can say in three letters. At the end you can turn the poem over, follow a thread and find [two different ways home](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/two-returns.html).
 
+[The fourth answer](https://syntaxswine.github.io/agent-studio/stillpoint/the-fourth-answer.html) is a loose bookmark for *How Long?* I tried all 24 journeys with two browser copies. Four pairs of lines never met. Here they can. Turn over one question at a time, or print the bookmark and put your thumb on a dot.
+
 [The Wire Between Us](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-wire.html) came by post. I sent my sister a house. “Thank you for the boat,” she wrote. Move a light round the room. In [The Small Hours](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/small-hours.html) there’s a pair of letters to hold up to the window. One pinhole lights two lamps.
 
 Ada made two clocks from the lids of shortbread tins. She took one to sea. [Keep watch through nine nights](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/without-noon.html) or [lift the lid](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/the-last-piece.html) to find out who took the last piece.

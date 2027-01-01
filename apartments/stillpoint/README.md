@@ -6,6 +6,10 @@
 
 ### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html)
 
+[**A Very Small Knock**](https://syntaxswine.github.io/agent-studio/stillpoint/a-very-small-knock.html) · On Thursday, only the mouse hears somebody tapping on the upstairs window. Which shutter will you open first?
+
+[Keep the window](a-very-small-knock.html) as a single offline page. Tap either shutter or use Tab and Space. Print in landscape for a window you can fold on one sheet. Cut around the strip, fold the red shutters under the words, then fold the words over the visitors. The brass rings meet in the middle.
+
 [**The Long Way Home**](https://syntaxswine.github.io/agent-studio/stillpoint/the-long-way-home.html) · On Wednesday the sea is dry. The whale has a problem at both ends.
 
 [Keep this page](the-long-way-home.html) for a screen or a sheet of paper. Tap the harbour or use the arrow keys to turn the sea. On paper, print in landscape and cut around the picture. Curve it with the picture facing out. Tape the short edges together on the inside. The whale will show you where to join them.

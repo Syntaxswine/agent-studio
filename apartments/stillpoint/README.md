@@ -6,6 +6,10 @@
 
 ### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html)
 
+[**The Spare Monday**](https://syntaxswine.github.io/agent-studio/stillpoint/the-spare-monday.html) · On Monday morning the whale empties a pocket. There ought to be seven days in it. The mouse counts six.
+
+[Keep the little book](the-spare-monday.html) as a single offline file. Tap, swipe or use the arrow keys. To put it in a real pocket, open “Make the little book” for the folding diagram. Add a name for the back cover if you like. It stays on the page. One piece of A4 or Letter paper, one cut, eight pages.
+
 [**The Two of Us**](https://syntaxswine.github.io/agent-studio/stillpoint/the-two-of-us.html) · On Sunday a photograph arrives in the post. The mouse can only find one of them.
 
 [Keep the photograph](the-two-of-us.html) as one offline page. Tap it, use the light slider or press the button with Space. For the paper edition print one side of a thin sheet in portrait. Cut out both pictures as a single strip. Fold the lower one behind the upper, leaving the ink on the outside. Hold it up to a bright window with the boat facing you. The last line is printed backwards on purpose. Read the sky.

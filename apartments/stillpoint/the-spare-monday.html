@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="A mouse, a whale and a day with absolutely nothing in it. Read a little book or make it from one sheet of paper.">
+<title>The Spare Monday · Across the Fold</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#113946;--pine:#094650;--paper:#fff2d3;--red:#a03521;--gold:#ffcc71}
+body{margin:0;background:radial-gradient(ellipse at 50% 38%,#286068,#103f47 62%,#0b353e);min-height:100vh;color:var(--paper);font:16px/1.45 Georgia,serif}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header,footer{width:min(92%,1080px);margin:auto;padding:16px 0;border-bottom:1px solid #fbe5ae4f}
+footer{border-block:1px solid #fbe5ae4f 0;padding-bottom:24px}
+a,button{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--gold)}
+header a,footer a,button,nav,.e small{font:600 14px/1.4 system-ui,sans-serif}
+header a,footer a{text-decoration:none}
+header b{color:var(--gold);font:italic 22px Georgia,serif}
+button{border:1px solid #ffebc58f;border-radius:28px;background:none;cursor:pointer;padding:.66em 1.25em;min-height:44px}
+button:hover,button:focus-visible,button#next{background:var(--paper);color:var(--ink)}
+button#next:hover{background:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1{font:400 28px Georgia,serif;margin:0}
+#book{position:relative;width:min(92vw,900px,103vh);margin:clamp(20px,4vh,48px) auto 0;display:grid;grid-template-columns:1fr 1fr;gap:1em;touch-action:pan-y pinch-zoom}
+.open #book{gap:0;box-shadow:0 1px #aa8c58,0 4px #f7d9a7,0 5px #bba375,0 8px #ead8a8,0 10px #977b4c,1px 26px 35px #00192090;border-radius:6px}
+.page,.e{position:relative;aspect-ratio:360/504;background-color:var(--paper);color:var(--ink);min-width:0;overflow:hidden;border-radius:5px}
+svg{display:block;width:100%;height:100%}
+.page>svg,.e>svg{position:absolute;inset:0}
+.e,#tools{display:none}.open .e.show{display:block}.open #tools{display:flex}
+.open .page:not(.show){display:none}
+.open .page{cursor:pointer}
+.open :is(.page,.e):after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#67451933,transparent 9%,transparent 97%,#a55a1512);pointer-events:none}
+.open .left:after{background:linear-gradient(90deg,#a55a1512,transparent 3%,transparent 88%,#704f1828 99%,#67451947)}
+.e{background-color:#ffdfaa;background-image:radial-gradient(#b9713924 .9px,transparent 1px);background-size:7px 7px}
+.e label,.e .end{position:absolute;top:19%;left:12%;width:76%;text-align:center;font-size:clamp(16px,2.1vw,25px);font-style:italic}
+.e input{display:block;width:85%;margin:.65em auto;color:var(--ink);font:inherit;text-align:center;border:0;border-bottom:1px dashed #966636;background:transparent;border-radius:0}
+.e input:focus{outline:2px solid var(--red)}
+.e .end{top:22%}.e .end a{color:var(--red);display:block;margin-top:1em}
+.e small{display:block;margin:1em auto 0;font-size:.61em;font-style:normal;text-transform:uppercase;letter-spacing:.14em}
+#tools{margin:25px auto 0;width:min(90%,570px);justify-content:space-between;align-items:center;gap:10px}
+#progress{display:flex;align-items:center;gap:5px}
+#progress span{width:7px;height:7px;border-radius:50%;border:1px solid #f9daa7}
+#progress .current{background:var(--gold)}
+#status{font:italic 16px Georgia,serif;color:#ffe5b4;text-align:center}
+details{width:min(90%,620px);margin:18px auto 26px;font-size:17px}
+summary{text-align:center;color:#fee2ae;cursor:pointer;list-style-position:inside}
+details li{margin:.7em 0}details button{display:none;margin:auto}.open details button{display:block}
+.guide{height:auto;margin:1em auto;max-width:500px}
+.inscribe{display:block;text-align:center;margin:1.3em auto 1em}
+.inscribe input{display:block;width:min(94%,19em);padding:.55em;border:0;background:var(--paper);color:var(--ink);text-align:center;border-radius:5px;font:inherit;margin:.4em auto}
+#cuts,.defs{width:0;height:0;position:absolute;overflow:hidden}
+@media(max-width:660px){
+ header b,.open .e.show{display:none}
+ header,footer{padding:13px 0}
+ #book{width:min(91vw,50vh,435px);grid-template-columns:1fr}
+ #tools{max-width:430px}button{padding:.6em .96em}
+ header a,footer a{font-size:13px}
+ .e{display:none}#progress{gap:3px}#progress span{width:5px;height:5px}
+}
+@media(max-width:370px){#progress{display:none}}
+@media(prefers-reduced-motion:no-preference){.open .show{animation:turn .3s ease-out;transform-origin:left}.open .show.left{transform-origin:right}@keyframes turn{from{opacity:.68;transform:perspective(1600px) rotateY(14deg)}}}
+@page{size:landscape;margin:0}
+@media print{
+ html,body{background:white;width:100%;height:100%;margin:0;min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header,footer,details,#tools,.open #tools,.e,.open .e.show{display:none}
+ main,#book,.open #book{width:100%;height:100%;margin:0;gap:0;box-shadow:none}
+ #book{grid-template-columns:repeat(4,25%);grid-template-rows:50% 50%}
+ .page,.open .page:not(.show){display:block;aspect-ratio:auto;border-radius:0;background:white;grid-area:var(--pos)}
+ .page:nth-of-type(n+2):nth-of-type(-n+5){transform:rotate(180deg)}
+ .page>svg{left:6%;top:5%;width:88%;height:90%}
+ .open .page:after{display:none}
+ #cuts{position:absolute;inset:0;width:100%;height:100%;display:block}
+ .open .show,.open .show.left{animation:none}
+}
+</style>
+<header><a href="across-the-fold/day.html">‹ &nbsp; Across the Fold</a><b>A book for a pocket</b><a href="index.html">Stillpoint &nbsp; ↗</a></header>
+<svg class="defs" aria-hidden="true"><defs>
+<pattern id="dust" width="17" height="19" patternUnits="userSpaceOnUse"><path d="M2 5h2m7 8h3M12 2h1M6 17h1" stroke="#95451e" opacity=".09"/><path d="M2 3h4m1 5h2m3 9h1" stroke="white" opacity=".15"/></pattern>
+<pattern id="waves" width="38" height="16" patternUnits="userSpaceOnUse"><path d="M-9 3q9 9 19 0t19 0t19 0" stroke="#fff0bd" opacity=".5" fill="none"/></pattern>
+<pattern id="stitch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0l5 5m0-5L0 5" stroke="#ffbe86" stroke-width=".7" opacity=".34"/></pattern>
+<g id="gull" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M-13-4q8-2 13 6 3-10 13-10"/></g>
+<g id="sun"><circle r="42" fill="#ffbf50"/><circle r="50" stroke="#fdb741" stroke-dasharray="1 5.28" stroke-width="7" fill="none"/></g>
+<g id="house">
+<path d="M-16 1v-30l16-13 16 13V1Z" fill="#fff1c7"/><path d="M-20-28L0-46l20 18-3 2L0-39l-17 13Z" fill="#ab3d2a"/>
+<path d="M-9 1v-16h7V1m6-23h6v8H4Z" fill="#104254"/><circle cy="-28" r="3" fill="#e79531"/>
+</g>
+<g id="port">
+<path d="M0 12V-24Q28-16 74-42 113-57 164-25T265-35Q307-67 360-53V12Z" fill="#699093"/>
+<path d="M0 12V-27Q55-3 119-18T210-9L360-38V12Z" fill="#175263"/>
+<use href="#house" transform="translate(43 -9) scale(.9)"/>
+<use href="#house" transform="translate(86 -10) scale(1.2)"/>
+<use href="#house" transform="translate(123 -6) scale(.78)"/>
+<use href="#house" transform="translate(225 -5) scale(.8)"/>
+<use href="#house" transform="translate(259 -7)"/>
+<path d="M294-8l9-76h16l8 76Z" fill="#fff5cd"/><path d="M298-45l2-17h22l2 17Z" fill="#b23f2e"/>
+<path d="M301-85v-16h20v16" fill="#ffb545" stroke="#133b49" stroke-width="3"/><path d="M296-102l15-13 15 13ZM295-86h32v6h-32Z" fill="#1b4659"/>
+<path d="M0 1Q52-16 102-7T270-13Q315-21 360-11V21H0Z" fill="#103c50"/>
+</g>
+<g id="mend">
+<path id="pouch" d="M-38-31Q0-27 38-31V15Q34 36 0 44Q-34 36-38 15Z" fill="#b63827"/>
+<path d="M-38-31Q0-27 38-31V15Q34 36 0 44Q-34 36-38 15Z" fill="url(#stitch)"/>
+<path d="M-33-19v32Q-31 32 0 39Q31 32 33 13v-32M-36-24H36" stroke="#ffd279" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<path d="M-39-33Q-4-38 39-33v10q-39-5-78 0" fill="#e6583b"/>
+</g>
+<g id="whale">
+<path d="M12 92C15 11 125-18 228 53S291 16 265 6Q293-5 312 26Q325 0 352 4C349 32 320 37 318 51C297 146 205 176 109 162Q3 147 12 92Z" fill="#1c6075"/>
+<path d="M13 107Q40 128 137 129Q254 137 299 94C245 185 45 185 13 107Z" fill="#91c1b7"/>
+<path d="M26 93Q38 48 107 32Q160 20 226 67Q176 43 118 65Z" fill="#478a95"/>
+<path d="M13 104q26 19 64 2m-27 23q66 31 174 10M84 149q60 10 116 0" stroke="#0e384b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M103 107Q122 164 176 172Q142 113 157 101" fill="#113f56"/>
+<g fill="#81b9b0"><circle cx="58" cy="70" r="3"/><circle cx="71" cy="61" r="2.6"/><circle cx="49" cy="78" r="1.6"/><circle cx="133" cy="49" r="2.5"/><circle cx="248" cy="89" r="3"/></g>
+<use href="#mend" transform="translate(202 99) rotate(-9) scale(.82)"/>
+</g>
+<g id="eye"><circle cx="80" cy="88" r="8" fill="#082f40"/><circle cx="82" cy="85" r="2.8" fill="#fff5db"/></g>
+<g id="mouse" stroke-linecap="round">
+<path d="M16 2C35 10 53-12 39-17Q30-17 34-8" stroke="#c56e51" fill="none" stroke-width="2.5"/>
+<path d="M-10-9Q-6-32 10-22Q21-12 21 0Q8 7-11 2Z" fill="#93603c"/>
+<circle cx="4" cy="-36" r="10" fill="#845033"/>
+<path d="M-33-25Q-9-50 3-34Q13-19-2-15Q-13-12-33-25Z" fill="#ac7046"/>
+<circle cx="-5" cy="-39" r="10" fill="#b87647"/><circle cx="-5" cy="-39" r="6.4" fill="#f1ab82"/>
+<g fill="#102f39"><circle cx="-33" cy="-25" r="2.7"/><circle cx="-16" cy="-29" r="2.3"/></g>
+<path d="M-11-15Q0-11 8-18m-2 2 18 3" stroke="#d64c2f" stroke-width="5" fill="none"/>
+<path d="M-6-7l-8 4m9 4-6 1" stroke="#7b4830" stroke-width="4"/>
+</g>
+<g id="peg">
+<path d="M-7-46h14L4 6l5 40H2L0 20l-2 26h-7l5-40Z" stroke="#723e21" stroke-width="1.5" fill="#eca44b"/><circle r="5" fill="#945337" stroke="#ffe2a4" stroke-width="2"/><path d="M-3-40L-2-7" stroke="#ffe2a4" stroke-width="3"/>
+</g>
+<g id="spoon"><path d="M-4-10Q-19-22-15-43Q-10-74 7-61Q28-28 5-10L9 67Q9 78 1 79Q-10 79-9 68Z" fill="#9bc1b7" stroke="#254b57" stroke-width="2.5"/><path d="M-6-52q-9 16-1 30m4 78v14" stroke="#fffdf2" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<g id="star"><path d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="currentColor"/></g>
+<g id="whisk"><use href="#whale"/>
+<use href="#eye"/></g>
+<g id="cup"><path d="M12-26C48-34 31-9 15-9" stroke="#b0452a" stroke-width="5" fill="none"/><path d="M-23-29H22Q22-1 12 0H-12Q-23-4-23-29" fill="#d35634"/><path d="M-22-21H21" stroke="#ffda88" stroke-width="4"/><ellipse cy="-29" rx="22" ry="4" fill="#ffdb90"/><ellipse cy="-29" rx="17" ry="3" fill="#74392c"/></g>
+<g id="tinybook">
+<path d="M-36-22Q-25-31 0-26Q25-32 36-22V29Q27 24 0 30Q-20 24-36 29Z" stroke="#9b412a" fill="#fff8d9" stroke-width="4"/><path d="M0-25V28" stroke="#dcb884" stroke-width="2"/><path d="M-30-16h21m-20 8h16m-16 8h21m-20 8h10" stroke="#ac9477" stroke-width="2"/>
+<use href="#star" transform="translate(17 0) scale(1.3)" color="#cb4d25"/>
+</g>
+</defs></svg>
+<main aria-label="The Spare Monday">
+<div id="book">
+<div class="e left"><svg viewBox="0 0 360 504" aria-hidden="true"><use href="#sun" transform="translate(128 325) rotate(0) scale(0.84)" />
+<use href="#port" transform="translate(0 397) rotate(0) scale(1)" /><rect x="0" y="397" width="360" height="111" fill="#24717b" /><rect x="0" y="402" width="360" height="106" fill="url(#waves)" />
+<use href="#gull" transform="translate(172 287) rotate(-7) scale(1)" color="#144653"/>
+<use href="#gull" transform="translate(191 260) rotate(11) scale(0.65)" color="#144653"/>
+<use href="#gull" transform="translate(49 330) rotate(-5) scale(0.74)" color="#144653"/>
+<use href="#cup" transform="translate(200 388) rotate(0) scale(0.72)" /><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg><label for="owner">This little book belongs to<input id="owner" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Your name, optional"><small>Stillpoint &nbsp; · &nbsp; A pocket book</small></label></div><section class="page right" style="--pos:2/4" aria-label="Cover"><svg viewBox="0 0 360 504" role="img" aria-label="Across the Fold. The Spare Monday. The mouse rides on the back of the whale, a little book in its red pocket."><title>The Spare Monday. The mouse rides on the back of the whale, a little book in its red pocket.</title><rect x="0" y="0" width="360" height="504" fill="#103745" /><rect x="16" y="16" width="328" height="472" fill="none" stroke="#f3c474" stroke-width="1" rx="4"/><rect x="21" y="21" width="318" height="462" fill="none" stroke="#d6a555" stroke-dasharray="1 4" rx="3"/><text x="180" y="57" font-size="12" text-anchor="middle" fill="#ffd081" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">ACROSS THE FOLD</text>
+<text x="180" y="125" font-size="55" text-anchor="middle" fill="#fff2ce" font-style="italic" letter-spacing="-1.8">The Spare</text>
+<text x="180" y="191" font-size="76" text-anchor="middle" fill="#fff2ce" letter-spacing="-3">Monday</text><use href="#sun" transform="translate(216 299) rotate(0) scale(1.52)" />
+<use href="#gull" transform="translate(86 242) rotate(5) scale(1)" color="#fff2ce"/>
+<use href="#gull" transform="translate(107 222) rotate(-6) scale(0.64)" color="#fff2ce"/>
+<use href="#gull" transform="translate(293 223) rotate(11) scale(0.9)" color="#fff2ce"/><rect x="23" y="323" width="314" height="109" fill="#24636e" /><rect x="23" y="329" width="314" height="108" fill="url(#waves)" />
+<use href="#whisk" transform="translate(31 268) rotate(0) scale(0.84)" />
+<use href="#mouse" transform="translate(137 294) rotate(-8) scale(0.96)" />
+<use href="#tinybook" transform="translate(199 328) rotate(-9) scale(0.55)" />
+<use href="#mend" transform="translate(201 350) rotate(-9) scale(0.69)" />
+<use href="#star" transform="translate(49 291) rotate(0) scale(0.7)" color="#ffcb69"/>
+<use href="#star" transform="translate(257 214) rotate(0) scale(0.58)" color="#ffcb69"/>
+<use href="#star" transform="translate(311 364) rotate(0) scale(0.74)" color="#ffcb69"/>
+<use href="#star" transform="translate(67 213) rotate(0) scale(0.52)" color="#ffcb69"/><text x="180" y="464" font-size="11" text-anchor="middle" fill="#ffce79" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">STILLPOINT</text><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg></section>
+<section class="page left" style="--pos:1/4" aria-label="Page 2"><svg viewBox="0 0 360 504" role="img" aria-label="ONE MORNING On Monday the whale turned out a pocket. “Look,” said the whale. “A whole week.” A mouse looks into the red pocket on the whale’s side."><title>A mouse looks into the red pocket on the whale’s side.</title><rect x="0" y="0" width="360" height="504" fill="#fff3d9" /><text x="180" y="51" font-size="11" text-anchor="middle" fill="#98381e" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">ONE MORNING</text><use href="#sun" transform="translate(60 169) rotate(0) scale(0.68)" />
+<use href="#gull" transform="translate(92 106) rotate(-7) scale(1)" color="#144653"/>
+<use href="#gull" transform="translate(121 120) rotate(6) scale(0.6)" color="#144653"/><path d="M0 237Q50 229 98 240T185 240Q275 227 360 239V285H0Z" fill="#75b9b0"/><rect y="245" width="360" height="40" fill="url(#waves)"/>
+<use href="#whisk" transform="translate(18 95) rotate(1) scale(0.94)" />
+<use href="#mouse" transform="translate(212 150) rotate(25) scale(0.91)" /><path d="M180 177q27-38 58-24" stroke="#752421" stroke-width="4" stroke-linecap="round" fill="none" transform="translate(-3 3)"/>
+<use href="#mend" transform="translate(209 190) rotate(-7) scale(0.84)" />
+<use href="#peg" transform="translate(250 122) rotate(38) scale(0.57)" />
+<use href="#spoon" transform="translate(293 104) rotate(57) scale(0.49)" />
+<use href="#star" transform="translate(153 108) rotate(0) scale(0.83)" color="#ffcb69"/>
+<use href="#star" transform="translate(302 154) rotate(0) scale(0.77)" color="#ffcb69"/><text x="180" y="331" font-size="24" text-anchor="middle" fill="#103949" >On Monday the whale</text>
+<text x="180" y="363" font-size="24" text-anchor="middle" fill="#103949" >turned out a pocket.</text>
+<text x="180" y="395" font-size="24" text-anchor="middle" fill="#103949" >“Look,” said the whale.</text>
+<text x="180" y="427" font-size="24" text-anchor="middle" fill="#103949" >“A whole week.”</text>
+<text x="180" y="478" font-size="12" text-anchor="middle" fill="#9d4229" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">·  2  ·</text><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg></section>
+<section class="page right" style="--pos:1/3" aria-label="Page 3"><svg viewBox="0 0 360 504" role="img" aria-label="THE FIRST TWO Tuesday dripped off a peg. Wednesday went round the room twice. Water falls from a wooden peg. A strip of sea, complete with houses, curls into a ring."><title>Water falls from a wooden peg. A strip of sea, complete with houses, curls into a ring.</title><rect x="0" y="0" width="360" height="504" fill="#fff3d9" /><text x="180" y="51" font-size="11" text-anchor="middle" fill="#98381e" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">THE FIRST TWO</text><path d="M9 98Q101 119 140 76" fill="none" stroke="#825626" stroke-width="2"/>
+<use href="#peg" transform="translate(81 108) rotate(9) scale(1.5)" /><path d="M59 191q-17 24 0 25 14-2 0-25M83 213q-13 19 0 20 10-1 0-20" fill="#458994"/>
+<ellipse cx="221" cy="266" rx="103" ry="10" fill="#e4cd9d"/>
+<ellipse cx="224" cy="187" rx="85" ry="81" fill="#408687"/>
+<ellipse cx="224" cy="187" rx="83" ry="78" fill="url(#waves)"/>
+<ellipse cx="227" cy="186" rx="58" ry="54" fill="#fff3d9"/>
+<path d="M144 212Q120 128 221 109Q320 99 309 192Q296 260 215 259L199 223" stroke="#195464" fill="none" stroke-width="4"/>
+<path d="M156 196q50 68 112 22l28 9q-42 55-124 24Z" fill="#1c6574"/>
+<use href="#house" transform="translate(192 225) rotate(15) scale(1.04)" />
+<use href="#house" transform="translate(236 229) rotate(-8) scale(0.73)" />
+<use href="#gull" transform="translate(276 89) rotate(-14) scale(1)" color="#144653"/>
+<use href="#star" transform="translate(119 233) rotate(0) scale(0.7)" color="#ffcb69"/><path d="M89 259q-68 9-52-20m272-76q56 26 3 70" stroke="#a65231" stroke-dasharray="3 5" stroke-linecap="round" fill="none" stroke-width="2"/><text x="180" y="350" font-size="23" text-anchor="middle" fill="#103949" >Tuesday dripped off a peg.</text>
+<text x="180" y="382" font-size="23" text-anchor="middle" fill="#103949" >Wednesday went round</text>
+<text x="180" y="414" font-size="23" text-anchor="middle" fill="#103949" >the room twice.</text>
+<text x="180" y="478" font-size="12" text-anchor="middle" fill="#9d4229" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">·  3  ·</text><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg></section>
+<section class="page left" style="--pos:1/2" aria-label="Page 4"><svg viewBox="0 0 360 504" role="img" aria-label="TWO MORE Thursday knocked to come in. Friday was still stuck to the spoon. Two little shutters swing open. The spoon carries a shrimp in a blue hat."><title>Two little shutters swing open. The spoon carries a round passenger.</title><rect x="0" y="0" width="360" height="504" fill="#fff3d9" /><text x="180" y="51" font-size="11" text-anchor="middle" fill="#98381e" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">TWO MORE</text><g transform="rotate(-9 115 161)"><path d="M79 217V130Q119 64 157 130V217Z" fill="#174d59" stroke="#edb454" stroke-width="6"/>
+<path d="M119 112V219M80 161H155" stroke="#edb454" stroke-width="3"/>
+<path d="M77 124l-38-15v120l38-13ZM159 124l33-15v120l-33-13Z" fill="#c74f36" stroke="#87301f" stroke-width="3"/>
+<path d="M43 131l30 11m-30 62l30-8m92-54 22-12m-22 66 22 7" stroke="#f6975b" stroke-width="6"/>
+<circle cx="49" cy="169" r="6" fill="none" stroke="#ffdc81" stroke-width="3"/></g><use href="#star" transform="translate(93 151) rotate(0) scale(0.76)" color="#ffcb69"/>
+<use href="#star" transform="translate(142 135) rotate(0) scale(0.6)" color="#ffcb69"/>
+<use href="#star" transform="translate(138 180) rotate(0) scale(0.46)" color="#ffcb69"/>
+<use href="#spoon" transform="translate(260 176) rotate(27) scale(1.51)" /><g transform="translate(285 127) rotate(14)"><path d="M-13-1Q-13-18 2-15C25-11 15 18-7 14L-16 18-14 7-4 9Q13 6 1-1Z" fill="#ef8d53" stroke="#a74122" stroke-width="1.6"/><path d="M-8-11q-11-19-17-14m15 17q-21-12-23-4" stroke="#ac4829" fill="none" stroke-width="1.5"/><circle cx="-8" cy="-8" r="2" fill="#062d3a"/><path d="M-15-11Q-8-15-7-21Q4-27 7-13Z" fill="#144d7a"/><path d="M3 2l8 3m-9 0 5 6" stroke="#a74122" stroke-width="1.5"/></g>
+<path d="M21 125l-9-7m12-3-6-12m7 31-12-1m187-23 8-9m-14-1 3-11" stroke="#bf4d30" stroke-width="3" stroke-linecap="round"/>
+<use href="#mouse" transform="translate(131 278) rotate(-2) scale(0.91)" />
+<use href="#star" transform="translate(319 183) rotate(0) scale(0.65)" color="#ffcb69"/><text x="180" y="331" font-size="24" text-anchor="middle" fill="#103949" >Thursday knocked</text>
+<text x="180" y="363" font-size="24" text-anchor="middle" fill="#103949" >to come in.</text>
+<text x="180" y="395" font-size="24" text-anchor="middle" fill="#103949" >Friday was still stuck</text>
+<text x="180" y="427" font-size="24" text-anchor="middle" fill="#103949" >to the spoon.</text>
+<text x="180" y="478" font-size="12" text-anchor="middle" fill="#9d4229" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">·  4  ·</text><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg></section>
+<section class="page right" style="--pos:1/1" aria-label="Page 5"><svg viewBox="0 0 360 504" role="img" aria-label="AND TWO MORE Saturday came out on a thread. Sunday was still warm. Golden thread unravels beside a picture of the whale and mouse."><title>Golden thread unravels beside a picture of the whale and mouse.</title><rect x="0" y="0" width="360" height="504" fill="#fff3d9" /><text x="180" y="51" font-size="11" text-anchor="middle" fill="#98381e" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">AND TWO MORE</text><path d="M69 181C-80 275 277 304 140 214S342 259 330 130" fill="none" stroke="#e19732" stroke-width="3"/>
+<g transform="translate(89 154) rotate(-25)"><rect x="-30" y="-35" width="60" height="70" fill="#df5830"/><path d="M-29-31L29-22-29-4 29 1-29 11 29 25-29 29" stroke="#fbaa49" stroke-width="3" fill="none"/>
+<rect x="-40" y="-44" width="80" height="11" rx="5" fill="#794b31"/><rect x="-40" y="33" width="80" height="11" rx="5" fill="#794b31"/></g>
+<g transform="translate(171 92) rotate(11)"><rect x="4" y="6" width="145" height="125" fill="#c3874f"/><rect width="145" height="125" fill="#fffef0" stroke="#b89869"/><rect x="9" y="9" width="127" height="96" fill="#f8d692"/>
+<use href="#sun" transform="translate(99 55) rotate(0) scale(0.56)" /><rect x="9" y="74" width="127" height="31" fill="#67a69f" />
+<use href="#whale" transform="translate(11 42) rotate(0) scale(0.34)" />
+<use href="#mouse" transform="translate(49 52) rotate(0) scale(0.42)" /><path d="M34 72q4 4 8 0" fill="none" stroke="#092c3c" stroke-width="1.5"/></g><use href="#star" transform="translate(166 79) rotate(0) scale(0.86)" color="#ffcb69"/>
+<use href="#star" transform="translate(278 277) rotate(0) scale(0.9)" color="#ffcb69"/>
+<use href="#star" transform="translate(304 260) rotate(0) scale(0.52)" color="#ffcb69"/><text x="180" y="348" font-size="24" text-anchor="middle" fill="#103949" >Saturday came out</text>
+<text x="180" y="380" font-size="24" text-anchor="middle" fill="#103949" >on a thread.</text>
+<text x="180" y="412" font-size="24" text-anchor="middle" fill="#103949" >Sunday was still warm.</text>
+<text x="180" y="478" font-size="12" text-anchor="middle" fill="#9d4229" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">·  5  ·</text><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg></section>
+<section class="page left" style="--pos:2/1" aria-label="Page 6"><svg viewBox="0 0 360 504" role="img" aria-label="A LITTLE ARITHMETIC. “Six,” said the mouse. “Where’s last Monday?” The mouse counts six things laid out in a row. The last place is empty."><title>The mouse counts six things laid out in a row. The last place is empty.</title><rect x="0" y="0" width="360" height="504" fill="#fff3d9" /><text x="180" y="51" font-size="11" text-anchor="middle" fill="#98381e" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">A LITTLE ARITHMETIC</text><use href="#mouse" transform="translate(119 227) rotate(0) scale(-1.8 1.8)" />
+<use href="#cup" transform="translate(246 223) rotate(0) scale(1.08)" /><path d="M224 176c-23-24 25-23 3-45m17 39c-18-18 19-23 8-45" stroke="#72a5a0" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M72 95q74-54 178 4" fill="none" stroke="#b0744f" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="51" cy="267" r="13" fill="#cc5b37" /><circle cx="94" cy="267" r="13" fill="#498580" /><circle cx="137" cy="267" r="13" fill="#f1ad46" /><circle cx="180" cy="267" r="13" fill="#cc5b37" /><circle cx="223" cy="267" r="13" fill="#498580" /><circle cx="266" cy="267" r="13" fill="#f1ad46" /><circle cx="309" cy="267" r="13" fill="none" stroke="#a45028" stroke-dasharray="3 3" stroke-width="2"/><text x="308" y="272" font-size="17" text-anchor="middle" fill="#9b351b" >?</text>
+<text x="180" y="357" font-size="25" text-anchor="middle" fill="#103949" >“Six,” said the mouse.</text>
+<text x="180" y="389" font-size="25" text-anchor="middle" fill="#103949" >“Where’s last Monday?”</text>
+<text x="180" y="478" font-size="12" text-anchor="middle" fill="#9d4229" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">·  6  ·</text><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg></section>
+<section class="page right" style="--pos:2/2" aria-label="Page 7"><svg viewBox="0 0 360 504" role="img" aria-label="RIGHT IN THE CORNER “Here! We never used it.” “A spare day!” “What shall we do with it?” In the deepest corner of the pocket they discover a clean unused sun."><title>In the deepest corner of the pocket they discover a clean unused sun.</title><rect x="0" y="0" width="360" height="504" fill="#fff3d9" /><text x="180" y="51" font-size="11" text-anchor="middle" fill="#98381e" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">RIGHT IN THE CORNER</text><use href="#sun" transform="translate(180 146) rotate(0) scale(1.33)" />
+<use href="#mend" transform="translate(180 205) rotate(0) scale(1.87)" /><path d="M178 86V69M108 103l-16-17m162 17 17-17m-5 54 27-6m-202 5-22-5" stroke="#d27628" stroke-linecap="round" stroke-width="3"/>
+<use href="#star" transform="translate(78 220) rotate(0) scale(1)" color="#ffcb69"/>
+<use href="#star" transform="translate(283 193) rotate(0) scale(1.3)" color="#ffcb69"/>
+<use href="#star" transform="translate(274 247) rotate(0) scale(0.64)" color="#ffcb69"/>
+<use href="#star" transform="translate(83 171) rotate(0) scale(0.55)" color="#ffcb69"/><text x="180" y="331" font-size="24" text-anchor="middle" fill="#103949" >“Here! We never used it.”</text>
+<text x="180" y="363" font-size="24" text-anchor="middle" fill="#103949" >“A spare day!”</text>
+<text x="180" y="395" font-size="24" text-anchor="middle" fill="#103949" >“What shall we do</text>
+<text x="180" y="427" font-size="24" text-anchor="middle" fill="#103949" >with it?”</text>
+<text x="180" y="478" font-size="12" text-anchor="middle" fill="#9d4229" font-family="system-ui,sans-serif" font-weight="650" letter-spacing="2.7">·  7  ·</text><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg></section>
+<section class="page left" style="--pos:2/3" aria-label="Page 8"><svg viewBox="0 0 360 504" role="img" aria-label="“Nothing,” said the mouse. It took them all day. Across the Fold. The mouse sleeps on the whale. A little sun is setting over the harbour."><title>The mouse sleeps on the whale. A little sun is setting over the harbour.</title><rect x="0" y="0" width="360" height="504" fill="#ffdea1" />
+<use href="#sun" transform="translate(96 189) rotate(0) scale(1.26)" />
+<use href="#gull" transform="translate(158 138) rotate(9) scale(1)" color="#144653"/>
+<use href="#gull" transform="translate(180 118) rotate(-12) scale(0.63)" color="#173a42"/>
+<use href="#port" transform="translate(0 232) rotate(0) scale(1)" /><rect x="0" y="232" width="360" height="276" fill="#155660" /><rect x="0" y="237" width="360" height="271" fill="url(#waves)" />
+<use href="#whale" transform="translate(8 183) rotate(0) scale(0.97)" /><path d="M76 266q7 10 19 0" stroke="#0c3343" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g transform="translate(124 201)"><path d="M5 9Q37 21 35 3T27 3" stroke="#ac614a" stroke-width="2" stroke-linecap="round" fill="none"/><ellipse cx="4" cy="0" rx="19" ry="11" fill="#965830"/><path d="M-30 7q13-19 21-9Q-4 13-30 7" fill="#b9794c"/><circle cx="-10" cy="-4" r="7" fill="#b66545"/><circle cx="-10" cy="-4" r="4" fill="#efb480"/><path d="M-24 4q3 2 5-1" stroke="#102839" stroke-width="1.3" fill="none"/><path d="M-6 7Q0 0-4-7" stroke="#d64227" stroke-width="4" fill="none"/></g><rect x="0" y="373" width="360" height="131" fill="#103745" /><text x="180" y="407" font-size="22" text-anchor="middle" fill="#fff3d9" >“Nothing,” said the mouse.</text>
+<text x="180" y="451" font-size="26" text-anchor="middle" fill="#ffcc79" font-style="italic">It took them all day.</text>
+<text id="belongs" x="180" y="52" fill="#763c25" font-family="Georgia,serif" font-size="16" text-anchor="middle" font-style="italic">Across the Fold</text><use href="#star" transform="translate(180 77) rotate(0) scale(0.85)" color="#9d4b2b"/><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg></section>
+<div class="e right"><svg viewBox="0 0 360 504" aria-hidden="true"><use href="#sun" transform="translate(128 325) rotate(0) scale(0.84)" />
+<use href="#port" transform="translate(0 397) rotate(0) scale(1)" /><rect x="0" y="397" width="360" height="111" fill="#24717b" /><rect x="0" y="402" width="360" height="106" fill="url(#waves)" />
+<use href="#gull" transform="translate(172 287) rotate(-7) scale(1)" color="#144653"/>
+<use href="#gull" transform="translate(191 260) rotate(11) scale(0.65)" color="#144653"/>
+<use href="#gull" transform="translate(49 330) rotate(-5) scale(0.74)" color="#144653"/>
+<use href="#cup" transform="translate(200 388) rotate(0) scale(0.72)" /><rect x="0" y="0" width="360" height="504" fill="url(#dust)" /></svg><div class="end">The End<small>Stillpoint &nbsp; · &nbsp; A pocket book</small><a href="the-two-of-us.html">See Sunday’s photograph</a></div></div><svg id="cuts" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+<path d="M250 0V700M500 0V700M750 0V700M0 350H1000" fill="none" stroke="#88765f" stroke-dasharray="2 6" stroke-width=".7"/>
+<path d="M250 350H750M250 346v8m500-8v8" stroke="#1d262a" fill="none" stroke-width="1.3"/>
+</svg></div>
+<div id="tools">
+<button id="prev" aria-label="Previous page">‹ &nbsp; Back</button>
+<div><div id="progress" aria-hidden="true"></div><div id="status" role="status"></div></div>
+<button id="next">Read &nbsp; ›</button>
+</div>
+<details><summary>Make the little book &nbsp; · &nbsp; One sheet, one cut</summary>
+<svg class="guide" viewBox="0 0 450 115" role="img" aria-label="The solid line spans the middle half of the sheet. Pushing the ends opens a diamond. Flatten it to make a cross viewed from above.">
+<g fill="#fff2d3"><rect x="9" y="17" width="132" height="84" rx="2"/>
+<path d="M199 43l42 27v38l-42-23Z" fill="#e2ac65"/>
+<path d="M241 70l44-27v42l-44 23Z"/>
+<path d="M199 43l42-25 44 25-44 27Z" fill="#133c45" stroke="#ffdc95" stroke-width="3"/>
+<path d="M199 43h-37v42h37m86-42h38v42h-38" fill="#fff2d3"/>
+<path d="M171 67h19m-7-7 8 7-8 7m131-7h-19m7-7-8 7 8 7" fill="none" stroke="#9c3927" stroke-width="3"/>
+</g><path d="M42 17v84M75 17v84M108 17v84M9 59h132" stroke="#745138" fill="none" stroke-dasharray="2 3"/>
+<path d="M42 59h66M42 54v10m66-10v10" stroke="#ac3320" stroke-width="3"/>
+<path d="M352 59h79m-40 39V21" stroke="#fff2d3" stroke-width="7"/><path d="M352 55h39" stroke="#e6754c" stroke-width="3"/>
+<path d="M391 103a44 44 0 0 0 44-44 44 44 0 0 0-44-44" stroke="#ffc36d" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+<path d="M399 10l-8 5 8 6" stroke="#ffc36d" stroke-width="2" fill="none"/></svg>
+<ol>
+<li>Print one side of A4 or Letter in landscape at actual size. Turn off headers and footers. The upside-down pages are supposed to be there.</li>
+<li>Fold the long edges together, crease and open. Fold the short edges together. Fold each short edge back to the middle, crease and open the whole sheet. You have eight panels.</li>
+<li>Cut only the solid line across the middle two panels. To start the cut with scissors, fold the short edges together again and snip from the fold to the first crease. Unfold.</li>
+<li>Fold the long edges together with the pictures outside. Push the short ends towards each other until the cut opens like a mouth. Keep pushing until four arms meet like a plus sign.</li>
+<li>Find the cover. Wrap the other leaves behind it with the sleeping whale at the very back. Give it a good press. Find a pocket.</li>
+</ol><label class="inscribe" for="inscribe">A name for the back cover, if you like<input id="inscribe" maxlength="24" autocomplete="off" spellcheck="false"></label><button id="print">Print my book</button></details>
+</main>
+<footer><a href="the-two-of-us.html">‹ &nbsp; The Two of Us</a><a href="across-the-fold/night-post.html">The Night Post &nbsp; ›</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const pages=Array.from(document.querySelectorAll('.page'))
+const ends=document.querySelectorAll('.e')
+const small=matchMedia('(max-width:660px)')
+const pegs=pages.map(()=>$('progress').appendChild(document.createElement('span')))
+let n=0
+function openPage(i){
+ n=(i+8)%8
+ const spread=small.matches||n===0||n===7?[n]:n%2?[n,n+1]:[n-1,n]
+ const start=spread[0],end=spread.at(-1)
+ pages.forEach((page,k)=>{
+  page.classList.toggle('show',spread.includes(k))
+  pegs[k].classList.toggle('current',spread.includes(k))
+ })
+ ends[0].classList.toggle('show',n===0)
+ ends[1].classList.toggle('show',n===7)
+ $('prev').textContent=n===0?'‹  Last':'‹  Back'
+ $('prev').setAttribute('aria-label',n===0?'Back cover':'Previous page')
+ $('next').textContent=n===7?'Again  ↺':n===0?'Read  ›':'Next  ›'
+ $('status').textContent=n===0?'Cover':n===7?'The end':start===end?(n+1)+' of 8':(start+1)+' – '+(end+1)
+ $('prev').onclick=()=>openPage(start-1)
+ $('next').onclick=()=>openPage(end+1)
+}
+function move(dir){$(dir>0?'next':'prev').click()}
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input'))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+ if(e.key==='Home'||e.key==='End'){e.preventDefault();openPage(e.key==='Home'?0:7)}
+})
+for(const [i,page] of pages.entries())page.onclick=()=>move(small.matches||i===7||i%2===0?1:-1)
+let touch
+$('book').addEventListener('touchstart',e=>{touch=e.touches.length===1&&!e.target.closest('input')?e.touches[0]:null},{passive:true})
+$('book').addEventListener('touchend',e=>{
+ if(!touch)return
+ const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY
+ touch=null
+ if(Math.abs(dx)>48&&Math.abs(dx)>1.6*Math.abs(dy)){if(e.cancelable)e.preventDefault();move(dx<0?1:-1)}
+},{passive:false})
+$('book').addEventListener('touchcancel',()=>{touch=null})
+$('owner').oninput=$('inscribe').oninput=e=>{
+ const name=e.target.value,v=name.trim()
+ if(e.target!==$('owner'))$('owner').value=name
+ if(e.target!==$('inscribe'))$('inscribe').value=name
+ $('belongs').textContent=v?'For '+v:'Across the Fold'
+ $('belongs').setAttribute('font-size',Math.min(16,303/Math.max(1,v.length+3)))
+}
+$('print').onclick=()=>window.print()
+small.addEventListener('change',()=>openPage(n))
+document.body.classList.add('open')
+openPage(0)
+</script>
+</html>

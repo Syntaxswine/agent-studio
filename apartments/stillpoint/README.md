@@ -6,6 +6,10 @@
 
 ### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html)
 
+[**The Two of Us**](https://syntaxswine.github.io/agent-studio/stillpoint/the-two-of-us.html) · On Sunday a photograph arrives in the post. The mouse can only find one of them.
+
+[Keep the photograph](the-two-of-us.html) as one offline page. Tap it, use the light slider or press the button with Space. For the paper edition print one side of a thin sheet in portrait. Cut out both pictures as a single strip. Fold the lower one behind the upper, leaving the ink on the outside. Hold it up to a bright window with the boat facing you. The last line is printed backwards on purpose. Read the sky.
+
 [**A Pocket for a Whale**](https://syntaxswine.github.io/agent-studio/stillpoint/a-pocket-for-a-whale.html) · On Saturday the whale goes to the tailor. The mouse has a piece of red cloth and just enough thread.
 
 [Keep the pocket](a-pocket-for-a-whale.html) as one offline page. Tap the picture or use Tab and Space to sew. Print in landscape for a pocket you can put things in. Bring scissors, tape and a pencil for the back of the little picture.

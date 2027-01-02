@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="A Sunday photograph from the whale. Hold the picture up to the light, on screen or on a folded sheet of paper.">
+<title>The Two of Us · Across the Fold</title>
+<style>
+*{box-sizing:border-box}
+body{width:min(94%,940px);margin:0 auto;background:#fff3d6;color:#122f43;font:21px/1.32 Georgia,serif;--red:#993721;--rule:#c4ae88}
+a{color:inherit;text-underline-offset:.2em}a:hover,i,.day{color:var(--red)}
+header,footer,.mast,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer,.day,button,.hint,label,.paper{font:600 14px/1.4 system-ui,sans-serif}
+header,footer{padding:12px 0;border-bottom:1px solid var(--rule)}
+header a{text-decoration:none}footer{border-block:1px solid var(--rule) 0;font-weight:400}
+.mast{padding:.48em 0}.day{letter-spacing:.13em;text-transform:uppercase;text-align:right}
+h1{font:normal clamp(36px,5.45vw,59px)/1 Georgia,serif;letter-spacing:-.048em;margin:0}
+#picture{position:relative;background:#fffbea;padding:clamp(6px,1.15vw,13px);border:1px solid #b59f7b;box-shadow:0 4px 12px #542d141a;border-radius:3px}
+svg{display:block;width:100%}
+#hidden{opacity:1}.on #picture{cursor:pointer;touch-action:manipulation}
+.paper,#back,.controls,.hint,.on #ending{display:none}
+.on .controls{display:flex;max-width:598px;margin:0 auto}
+.on .hint{display:block;text-align:center;font-weight:400;margin:6px 0 13px}
+#story i{white-space:nowrap}#story{margin:14px auto;text-align:center;max-width:830px;text-wrap:balance;min-height:2.68em}
+p{margin:0}
+.on .seen #ending{display:block}.on .seen #start{display:none}
+input{flex:1;min-width:50px;height:44px;accent-color:var(--red);cursor:ew-resize}
+button{cursor:pointer;border:1px solid transparent;background:var(--red);color:#fff8e4;padding:11px 17px;border-radius:32px;min-width:148px;font-size:15px}
+button:hover{background:#73251b}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0d7987;outline-offset:3px}
+noscript{display:block;text-align:center;margin:10px 0;font-size:16px}
+@media(max-width:600px){
+ body{font-size:19px}
+ .day{font-size:11px;max-width:95px}header,footer{font-size:13px}
+ .mast{padding:.72em 0}.day{max-width:74px}
+ #story{min-height:5.3em;margin:14px auto 8px}
+ .controls{gap:6px}button{min-width:124px;font-size:14px;padding:10px}
+ .hint{font-size:13px}
+}
+@media(max-width:360px){h1{font-size:30px}.day{font-size:10px;max-width:80px}}
+@page{size:portrait;margin:10mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{width:174mm;max-width:100%;font-size:11pt;background:white}
+ header,footer,noscript,.on .controls,.on .hint,.controls,.hint,#story,#hidden,#glow{display:none}
+ .mast{padding:0 0 2mm}h1{font-size:21pt}.day{font-size:9pt}
+ #picture{padding:0;border:0;box-shadow:none;outline:.2mm solid #836c56;border-radius:0}
+ #back,.paper{display:block}#back{outline:.2mm solid #836c56}
+ #sea{opacity:.19!important}#sky{opacity:.55}#ripples{opacity:.36}
+ .paper{margin-top:3mm;font-size:9pt;font-weight:400;line-height:1.35}
+ .paper p{font:11pt/1.35 Georgia,serif;margin-bottom:2mm}
+}
+</style>
+</head>
+<body>
+<header><a href="across-the-fold/day.html">‹ &nbsp; Across the Fold</a><a href="index.html">Stillpoint</a></header>
+<main>
+<div class="mast"><h1>The <i>Two</i> of Us</h1><span class="day">Across the Fold &nbsp; / &nbsp; Sunday</span></div>
+<div id="picture">
+<svg id="front" viewBox="0 0 1000 580" role="img" aria-labelledby="name description">
+<title id="name">The photograph</title>
+<desc id="description">A mouse in a red paper boat, eyes squeezed shut in the sun. Beneath the boat a whale with a little red pocket has blinked too.</desc>
+<defs>
+ <linearGradient id="whale" x2=".25" y2="1"><stop stop-color="#3d9ca5"/><stop offset=".51" stop-color="#205778"/><stop offset="1" stop-color="#0b2b4b"/></linearGradient>
+ <linearGradient id="wool" x2=".2" y2="1"><stop stop-color="#ee7046"/><stop offset=".7" stop-color="#b4382e"/><stop offset="1" stop-color="#862935"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#fff7bc"/><stop offset=".31" stop-color="#ffca66" stop-opacity=".48"/><stop offset="1" stop-color="#ffb146" stop-opacity="0"/></radialGradient>
+ <pattern id="weave" width="25" height="25" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M6 0v25M0 6h25" stroke="#742032" stroke-width="8" opacity=".32"/><path d="M16 0v25M0 16h25" stroke="#ffcb89" stroke-width="2" opacity=".55"/></pattern>
+ <pattern id="freckles" width="36" height="27" patternUnits="userSpaceOnUse"><path d="M5 4l3-1m6 17 6-1m9-12 2 1" stroke="#95dbca" stroke-width="2.6" stroke-linecap="round" opacity=".27"/></pattern>
+ <g id="star"><path fill="#fff8ba" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/></g>
+ <g id="cottage">
+  <path d="M-29 0v-36l28-22 30 21V0Z" fill="#ffe6a5"/>
+  <path d="M-21-48v-13h8v6M-36-36l35-28 37 28-5 5L-1-55-32-30Z" fill="#aa352d"/>
+  <path d="M-20-29h11v13h-11Zm27 0h12v13H7ZM-6 0v-13H5V0" fill="#283451"/>
+  <path d="M-18-27h7v8h-7Zm27 0h8v8H9Z" fill="#ffbe42"/>
+ </g>
+ <path id="shape" d="M0 0h200v109q0 43-100 51Q0 152 0 109Z"/>
+ <g id="cloth">
+  <use href="#shape" fill="url(#wool)" stroke="#5e2230" stroke-width="3"/>
+  <use href="#shape" fill="url(#weave)"/>
+  <path d="M0 0h200v21H0Z" fill="#d2442d" stroke="#802835" stroke-width="2"/>
+  <path d="M4 6h192M4 16h192" stroke="#ffb77a" stroke-width="2" stroke-dasharray="6 5"/>
+  <g transform="translate(100 82)" stroke-linejoin="round" fill="none">
+   <path d="M0-31v59M-15-15h30M-34 1Q-25 23 0 28Q24 23 34 1M-35 15l1-15 14 5M35 15 34 0 20 5" stroke="#8c2a2b" stroke-width="11"/>
+   <path d="M0-31v59M-15-15h30M-34 1Q-25 23 0 28Q24 23 34 1M-35 15l1-15 14 5M35 15 34 0 20 5" stroke="#ffe8aa" stroke-width="6"/>
+   <circle cy="-31" r="8" stroke="#ffe8aa" stroke-width="5" fill="#a03528"/>
+  </g>
+ </g>
+<linearGradient id="air" x2="0" y2="1"><stop stop-color="#518f9f"/><stop offset=".56" stop-color="#a5cebf"/><stop offset="1" stop-color="#ffdd9d"/></linearGradient>
+<linearGradient id="blue" x2=".13" y2="1"><stop stop-color="#4aafaa"/><stop offset=".4" stop-color="#248493"/><stop offset="1" stop-color="#123956"/></linearGradient>
+<radialGradient id="beam" cx=".45" cy=".17" r=".85"><stop stop-color="#fff6b2"/><stop offset=".53" stop-color="#a8e4c8"/><stop offset="1" stop-color="#478fa0"/></radialGradient>
+<pattern id="grain" width="49" height="38" patternUnits="userSpaceOnUse">
+<path d="M3 5h2m18 23h2m13-17 2-2M7 26h1m7-9h1m21 16h1m5-12h2m-19-9h2" stroke="#fff8ca" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+<path d="M13 10h3m19 10 1 1M5 34h5m18-31h2m-6 17h1m15 7h3" stroke="#153858" stroke-width="1.7" stroke-linecap="round" opacity=".29"/>
+</pattern>
+<path id="bird" d="M-26-6Q-14-10 0 4Q9-9 27-6Q10-4 0 11Q-13-4-26-6" fill="#203952"/>
+<g id="swimmer" stroke-linejoin="round" stroke-linecap="round">
+ <path id="body" d="M112 323C118 189 262 130 433 128C709 113 756 296 824 204C806 153 752 158 734 98Q791 86 855 147Q903 74 978 102C968 157 921 148 884 205C875 292 804 356 670 384Q329 455 147 373Q117 359 112 323Z" fill="url(#whale)" stroke="#112845" stroke-width="6"/>
+ <path d="M122 283q58-128 249-137 164-23 291 47-167-30-289 11-149 51-251 79Z" fill="url(#freckles)"/>
+ <path d="M137 255q54-81 188-105m26-5 14-2m111-7q137 7 198 52m74-79q57 3 106 55 47-50 94-54" stroke="#a5dac0" stroke-width="5" fill="none"/>
+ <path d="M112 319Q198 358 325 305q-5 62-60 90-143-6-153-76" fill="#a2d2bc"/>
+ <g stroke="#102f48" fill="none"><path d="M112 319Q220 361 332 302" stroke-width="6"/>
+ <path d="M140 330q16 35 39 49m-14-46q21 35 48 56m-19-54q16 32 47 58m-16-61q15 28 40 58m-10-64q18 32 32 44m-3-51q8 19 19 29" stroke-width="3"/></g>
+ <path d="M254 231q17-20 47-12" stroke="#143953" stroke-width="7" fill="none"/>
+ <path d="M263 258q17 14 39-3" fill="none" stroke="#102941" stroke-width="7"/>
+ <ellipse cx="248" cy="279" rx="22" ry="8" fill="#ee926d" opacity=".81"/>
+ <path d="M673 259q30 4 62 33 39 35 82 3-16 55-84 55-34 4-75-30" fill="url(#whale)" stroke="#112f50" stroke-width="5"/>
+ <path d="M700 286q37 39 78 38" fill="none" stroke="#6daea8" stroke-width="4"/>
+<use href="#cloth" transform="translate(445 200) rotate(-6) scale(.8)"/>
+<path d="M446 201l9 87q4 29 83 31 74-13 70-48l-8-86" stroke="#ffd380" stroke-width="3.5" stroke-dasharray="7 7" fill="none"/>
+<path d="M376 334Q412 403 511 424Q459 474 390 412Q363 389 360 371" stroke="#112845" stroke-width="6" fill="url(#whale)"/>
+<path d="M400 382q19 25 72 42" stroke="#6fada7" stroke-width="4" fill="none"/>
+</g>
+<g id="secret" transform="translate(12 149) scale(.935)">
+<use href="#swimmer"/>
+<g fill="none" stroke="#245671" stroke-width="3"><circle cx="60" cy="247" r="7"/><circle cx="42" cy="223" r="13"/><circle cx="84" cy="188" r="4"/><circle cx="34" cy="164" r="7"/></g>
+</g>
+</defs>
+<g id="sky">
+<path d="M0 0h1000v231H0Z" fill="url(#air)"/>
+<circle cx="687" cy="120" r="159" fill="url(#light)"/>
+<circle cx="687" cy="120" r="61" fill="#fff5ba"/>
+<path d="M0 62q31-16 70 0 30-48 89-14 5-7 28-6 22 0 34 19l61 10H0M646 157h175q24-33 56-17 23-26 83-15l40-5v49H577Z" fill="#fff3c9" opacity=".76"/>
+<path d="M0 159Q65 148 151 189T339 220H0ZM1000 173q-56-6-142 28l-149 19h291" fill="#637984"/>
+<path d="M0 191q89-13 190 22l99 14H0Zm1000 3q-93-2-207 33h207" fill="#1e4856"/>
+<use href="#cottage" transform="translate(36 191) scale(.63)"/>
+<use href="#cottage" transform="translate(79 193) scale(.49)"/>
+<use href="#cottage" transform="translate(110 199) scale(.55)"/>
+<path d="M135 206l13-90h19l13 96Z" fill="#fff1be"/>
+<path d="M140 169l34-11 2 19-38 11ZM144 139l27-9-2-12-21-1ZM138 110l19-15 20 15Z" fill="#c83d2b"/>
+<path d="M144 109h27v11h-27Z" fill="#263454"/><circle cx="157" cy="114" r="4.7" fill="#fff2ae"/>
+<use href="#bird" transform="translate(299 109) rotate(-10) scale(.85)"/><use href="#bird" transform="translate(362 77) scale(.55)"/><use href="#bird" transform="translate(272 65) rotate(12) scale(.47)"/>
+<path d="M0 0h1000v226H0Z" fill="url(#grain)" opacity=".53"/>
+</g>
+<path d="M0 224h1000v356H0Z" id="sea" fill="url(#blue)"/>
+<path d="M0 224h1000v356H0Z" id="glow" fill="url(#beam)"/>
+<g id="hidden"><use href="#secret"/></g>
+<g id="ripples">
+<path d="M0 224h1000v356H0Z" fill="url(#swell)" opacity=".63"/>
+<path d="M0 224h1000v356H0Z" fill="url(#grain)" opacity=".53"/>
+<path d="M640 227h108l-34 8h41l-100 13 47 4-30 8-45-8 26-9-41-3 61-8Z" fill="#fff3ac"/>
+<path d="M615 274h91l-66 10 37 6-56 1 18-7-42-4Zm-7 38 62-5-34 9h-40Z" fill="#ffe398" opacity=".8"/>
+<g fill="none" stroke-linecap="round">
+<path d="M0 226h216m40 0h55m310 0h379M63 277q50-9 119-2m560 55q87 6 172-4M114 496q24-6 59-4m520 22q63-8 164-2" stroke="#fff2bd" stroke-width="3"/>
+<path d="M290 244c42 20 221 31 318-2M334 270q109 16 209 4M12 358q50-6 101-2m638 79q71 9 179-10M62 547q57-8 167 2" stroke="#add9c7" stroke-width="3.5"/>
+</g>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="457" cy="246" rx="146" ry="14" fill="#123b56" opacity=".46"/>
+<path d="M335 210l98-25 116 19-64 39H365Z" fill="#8a3232"/>
+<g transform="translate(439 204) scale(1.42)">
+ <path d="M-8-10C-75-7-95-62-119-29S-91-9-100-25" stroke="#f2a684" fill="none" stroke-width="4"/>
+ <path d="M-32 2Q-37-27-9-46Q-8-79 14-74L58-48 27-35Q15-29 23 0Z" fill="#c28360" stroke="#3b283c" stroke-width="4"/>
+ <circle cx="-5" cy="-68" r="19" fill="#cf8c65" stroke="#39283a" stroke-width="3"/><circle cx="-5" cy="-68" r="12" fill="#fcafa0"/>
+ <circle cx="58" cy="-48" r="4.5" fill="#161f30"/>
+ <path d="M40-49l28-7m-28 9 31 2" stroke="#fff1c6" stroke-width="1.5"/>
+ <path d="M-11-46q10 8 39 7l-5 10q-18 2-29-3l-32 11 8-11-10-8Z" fill="#e0402d" stroke="#862938" stroke-width="2"/>
+<path d="M-14-20q26 25 47-3" stroke="#462e3a" stroke-width="10" fill="none"/><path d="M-14-20q26 25 47-3" stroke="#d89670" stroke-width="5" fill="none"/>
+<path d="M16-60q7 10 16-1" fill="none" stroke="#162b41" stroke-width="4"/>
+<path d="M-12-10q8 2 14 0" stroke="#803e32" fill="none" stroke-width="2"/>
+</g>
+<path d="M476 235l55-87 40 65Z" fill="#fff2c0" stroke="#71393b" stroke-width="3"/>
+<path d="M531 148l-4 67 44-2Z" fill="#ebb673"/>
+<path d="M300 173l102 37 195-35-63 68H369Z" fill="url(#wool)" stroke="#67283a" stroke-width="4"/>
+<path d="M300 173l102 37 87 33H369Z" fill="#f76b3b" stroke="#812330" stroke-width="3"/>
+<path d="M325 189l156 52m-63-30 161-30" stroke="#ffc875" stroke-width="3"/>
+<path d="M312 242q16 4 37 0 18-4 44 1t45 0q16-4 35 1t39-1 50 1" stroke="#fff7cc" stroke-width="5" fill="none"/>
+</g>
+</svg>
+</div>
+<!-- Fold the long strip at y=580. Reflection, without a half-turn, keeps the original left and right. -->
+<svg id="back" viewBox="0 0 1000 580" aria-hidden="true">
+<use href="#secret" transform="translate(0 580) scale(1 -1)"/>
+<g fill="#122f43" font-family="Georgia,serif" text-anchor="middle" font-size="35" font-style="italic" transform="translate(500 536) scale(1 -1)">
+<text>“Oh,” she said. “We both blinked.”</text></g>
+<path d="M0 0h1000" stroke="#7d5d4b" stroke-width="3" stroke-dasharray="5 9"/>
+</svg>
+<div class="paper"><p>On Sunday the whale sent a photograph. On the back he had written <i>The Two of Us</i>. “But there’s only me,” said the mouse.</p>
+<b>Make the photograph.</b> Cut around the two pictures together. Fold the whale behind the sea, blank sides touching. Hold the boat up to a bright window. Read the sky and look closely at their eyes.</div>
+<div id="story" aria-live="polite" aria-atomic="true">
+<p id="start">On Sunday the whale sent a photograph. On the back he had written <i>The Two of Us</i>. “But there’s only me,” said the mouse.</p>
+<p id="ending">The mouse held the photograph up to the light.<br>“Oh,” she said. “We both blinked.”</p>
+</div>
+<div class="controls">
+<label for="lightLevel">Light</label>
+<input type="range" id="lightLevel" min="0" max="100" value="0">
+<button type="button" id="lift">Lift the photo</button>
+</div>
+<p class="hint">Tap the photograph or slide the light. Print one side in portrait to try it at a window.</p>
+<noscript>Both faces are showing. Print one side in portrait and fold the photograph to try it at a window.</noscript>
+</main>
+<footer><a href="a-pocket-for-a-whale.html">‹ &nbsp; A Pocket for a Whale</a><a href="across-the-fold/night-post.html">The Night Post &nbsp; ›</a></footer>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id), slider=el('lightLevel')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let raf=0,goal=0
+ const first='A mouse in a red paper boat blinks in the sun. The sea is deep blue.'
+ const both=el('description').textContent
+ function light(v){
+  const level=Math.round(v)
+  slider.value=level
+  const f=level/100,seen=level>=65
+  el('glow').style.opacity=f
+  el('hidden').style.opacity=Math.max(0,(f-.12)/.88)
+  if(el('story').classList.contains('seen')!==seen){
+   el('story').classList.toggle('seen',seen)
+   el('description').textContent=seen?both:first
+  }
+  el('lift').textContent=seen?'Lower it':'Lift the photo'
+ }
+ function toggle(){
+  const start=+slider.value
+  goal=raf?100-goal:start>=65?0:100
+  cancelAnimationFrame(raf);raf=0
+  if(motion.matches){light(goal);return}
+  const begin=performance.now()
+  function step(now){
+   const t=Math.max(0,Math.min(1,(now-begin)/850))
+   light(start+(goal-start)*t*t*(3-2*t))
+   raf=t<1?requestAnimationFrame(step):0
+  }
+  raf=requestAnimationFrame(step)
+ }
+ slider.addEventListener('input',()=>{cancelAnimationFrame(raf);raf=0;light(+slider.value)})
+ el('lift').addEventListener('click',toggle)
+ el('picture').addEventListener('click',toggle)
+ el('description').textContent=first
+ light(0);document.body.classList.add('on')
+})()
+</script>
+</body>
+</html>

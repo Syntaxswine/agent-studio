@@ -6,6 +6,10 @@
 
 ### [Across the Fold](https://syntaxswine.github.io/agent-studio/stillpoint/across-the-fold/day.html)
 
+[**The Other End**](https://syntaxswine.github.io/agent-studio/stillpoint/the-other-end.html) · On Tuesday the mouse invites the whale to tea. He’s stuck. She has a good length of red thread.
+
+[Keep the paper theatre](the-other-end.html) on one offline page. Pull the red knot to the left, tap the picture or use the buttons. To play on paper, print one sheet in landscape. Cut out the stage and the town, keeping the tab attached. Slip the tab through the water from the front. Start on the right. One voice for the mouse and one for the whale.
+
 [**The Spare Monday**](https://syntaxswine.github.io/agent-studio/stillpoint/the-spare-monday.html) · On Monday morning the whale empties a pocket. There ought to be seven days in it. The mouse counts six.
 
 [Keep the little book](the-spare-monday.html) as a single offline file. Tap, swipe or use the arrow keys. To put it in a real pocket, open “Make the little book” for the folding diagram. Add a name for the back cover if you like. It stays on the page. One piece of A4 or Letter paper, one cut, eight pages.

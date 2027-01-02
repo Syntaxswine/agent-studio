@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112f38">
+<title>The Other End · Across the Fold</title>
+<style>
+*{box-sizing:border-box}
+:root{--cream:#ffefcd;--navy:#143c47;--sun:#ffcb73;--thread:#ff8562;color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 36%,#225965,#113841 59%,#0e2c36);color:var(--cream);font:17px/1.55 Georgia,'Times New Roman',serif}
+header,footer{width:min(1100px,92%);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:18px 0}
+header,footer,summary,button,.tag,#step{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.045em}
+a,summary{color:inherit;text-underline-offset:5px;text-decoration-color:#fff4}
+a:hover,summary:hover{color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:5px}
+.tag{color:#ffce85;text-transform:uppercase;letter-spacing:.18em;text-align:center;font-size:11px;margin:0}
+h1{font-weight:400;font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.03;margin:6px auto 19px;text-align:center;letter-spacing:-.043em}
+main{max-width:1050px;margin:auto;text-align:center;width:96%}
+.defs{width:0;height:0;position:absolute;overflow:hidden}
+#stage{display:block;width:100%;touch-action:pan-y;cursor:grab;border:6px solid var(--cream);border-radius:5px;box-shadow:0 2px #bda578,0 18px 30px #02151d60;background:#ffd88d;user-select:none}
+#stage:active{cursor:grabbing}
+#story{min-height:3.15em;display:grid;align-content:center;font-size:clamp(1.24rem,2.55vw,1.79rem);line-height:1.36;margin:12px auto 5px;max-width:38em;text-wrap:balance}
+#story span{display:block}
+#controls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;margin:auto;gap:18px;max-width:720px;width:92%}
+button{background:none;color:var(--cream);border:1px solid #efebcd88;padding:12px 17px;border-radius:99px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--cream)}
+#next{background:var(--cream);color:var(--navy);min-width:116px}
+#next:hover{background:var(--sun)}
+input{margin:0;appearance:none;width:100%;min-width:0;height:44px;cursor:ew-resize;background:linear-gradient(to right,#fd714e,#f3704d) center/100% 4px no-repeat}
+input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;background:#d74e32;border-radius:100%;border:5px double #ffedc4;box-shadow:0 0 0 3px #153841}
+input::-moz-range-thumb{width:18px;height:18px;background:#d74e32;border-radius:100%;border:5px double #ffedc4}
+#step{display:block;font-weight:400;letter-spacing:.055em;color:#f5d497;margin:12px auto 18px}
+details{border-block:1px solid #ffefcd40;text-align:left;max-width:720px;margin:auto;padding:12px 4px}
+summary{cursor:pointer;padding:5px 0;text-align:center}
+details p{margin:8px 0}
+#sheet{display:none}
+footer{padding-bottom:30px}
+@media(max-width:610px){
+ header{padding:17px 0 24px}#controls{gap:10px;width:96%}button{padding:9px 12px}
+ #story{min-height:5.7em;margin:9px auto 2px;width:97%}
+ #next{min-width:92px}#stage{border-width:3px}#step{font-size:11px}
+ details{margin:0 9px}footer{font-size:11px}
+}
+@media(min-width:950px) and (max-height:850px){header{padding:11px 0}main{width:min(95%,108vh)}h1{font-size:43px;margin-bottom:14px}#story{font-size:23px}}
+@page{size:landscape;margin:0}
+@media print{
+ html,body{width:100%;height:100%;min-height:0;background:#fff;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main,footer,header{display:none}
+ #sheet{display:block;width:100%;height:99.5%;font-family:Georgia,'Times New Roman',serif;color:#153844}
+}
+</style>
+</head>
+<body>
+<header><a href="across-the-fold/day.html">‹ &nbsp; Across the Fold</a><a href="index.html">Stillpoint &nbsp; ↗</a></header>
+<svg class="defs" aria-hidden="true"><defs>
+<pattern id="dust" width="17" height="19" patternUnits="userSpaceOnUse"><path d="M2 5h2m7 8h3M12 2h1M6 17h1" stroke="#95451e" opacity=".09"/><path d="M2 3h4m1 5h2m3 9h1" stroke="white" opacity=".15"/></pattern>
+<pattern id="waves" width="38" height="16" patternUnits="userSpaceOnUse"><path d="M-9 3q9 9 19 0t19 0t19 0" stroke="#fff0bd" opacity=".5" fill="none"/></pattern>
+<pattern id="stitch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0l5 5m0-5L0 5" stroke="#ffbe86" stroke-width=".7" opacity=".34"/></pattern>
+<g id="gull" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M-13-4q8-2 13 6 3-10 13-10"/></g>
+<g id="sun"><circle r="42" fill="#ffbf50"/><circle r="50" stroke="#fdb741" stroke-dasharray="1 5.28" stroke-width="7" fill="none"/></g>
+<g id="house">
+<path d="M-16 1v-30l16-13 16 13V1Z" fill="#fff1c7"/><path d="M-20-28L0-46l20 18-3 2L0-39l-17 13Z" fill="#ab3d2a"/>
+<path d="M-9 1v-16h7V1m6-23h6v8H4Z" fill="#104254"/><circle cy="-28" r="3" fill="#e79531"/>
+</g>
+<g id="mend">
+<path id="pouch" d="M-38-31Q0-27 38-31V15Q34 36 0 44Q-34 36-38 15Z" fill="#b63827"/>
+<path d="M-38-31Q0-27 38-31V15Q34 36 0 44Q-34 36-38 15Z" fill="url(#stitch)"/>
+<path d="M-33-19v32Q-31 32 0 39Q31 32 33 13v-32M-36-24H36" stroke="#ffd279" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<path d="M-39-33Q-4-38 39-33v10q-39-5-78 0" fill="#e6583b"/>
+</g>
+<g id="whale">
+<path d="M12 92C15 11 125-18 228 53S291 16 265 6Q293-5 312 26Q325 0 352 4C349 32 320 37 318 51C297 146 205 176 109 162Q3 147 12 92Z" fill="#1c6075"/>
+<path d="M13 107Q40 128 137 129Q254 137 299 94C245 185 45 185 13 107Z" fill="#91c1b7"/>
+<path d="M26 93Q38 48 107 32Q160 20 226 67Q176 43 118 65Z" fill="#478a95"/>
+<path d="M13 104q26 19 64 2m-27 23q66 31 174 10M84 149q60 10 116 0" stroke="#0e384b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M103 107Q122 164 176 172Q142 113 157 101" fill="#113f56"/>
+<g fill="#81b9b0"><circle cx="58" cy="70" r="3"/><circle cx="71" cy="61" r="2.6"/><circle cx="49" cy="78" r="1.6"/><circle cx="133" cy="49" r="2.5"/><circle cx="248" cy="89" r="3"/></g>
+<use href="#mend" transform="translate(202 99) rotate(-9) scale(.82)"/>
+</g>
+<g id="eye"><circle cx="80" cy="88" r="8" fill="#082f40"/><circle cx="82" cy="85" r="2.8" fill="#fff5db"/></g>
+<g id="mouse" stroke-linecap="round">
+<path d="M16 2C35 10 53-12 39-17Q30-17 34-8" stroke="#c56e51" fill="none" stroke-width="2.5"/>
+<path d="M-10-9Q-6-32 10-22Q21-12 21 0Q8 7-11 2Z" fill="#93603c"/>
+<circle cx="4" cy="-36" r="10" fill="#845033"/>
+<path d="M-33-25Q-9-50 3-34Q13-19-2-15Q-13-12-33-25Z" fill="#ac7046"/>
+<circle cx="-5" cy="-39" r="10" fill="#b87647"/><circle cx="-5" cy="-39" r="6.4" fill="#f1ab82"/>
+<g fill="#102f39"><circle cx="-33" cy="-25" r="2.7"/><circle cx="-16" cy="-29" r="2.3"/></g>
+<path d="M-11-15Q0-11 8-18m-2 2 18 3" stroke="#d64c2f" stroke-width="5" fill="none"/>
+<path d="M-6-7l-8 4m9 4-6 1" stroke="#7b4830" stroke-width="4"/>
+</g>
+<g id="star"><path d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="currentColor"/></g>
+<linearGradient id="evening" x2="0" y2="1"><stop stop-color="#448795"/><stop offset=".43" stop-color="#8fb7ad"/><stop offset=".78" stop-color="#ffcf88"/><stop offset="1" stop-color="#f39969"/></linearGradient>
+<linearGradient id="deep" x2="0" y2="1"><stop stop-color="#318793"/><stop offset="1" stop-color="#0f4353"/></linearGradient>
+<pattern id="chop" patternUnits="userSpaceOnUse" width="119" height="34">
+ <path d="M-1 4q14 1 25-2m24 18h36m-76 4h5m80-13h18m-13 18h5m-70-16h13" stroke="#a6d7bf" fill="none" stroke-linecap="round" opacity=".5" stroke-width="2"/>
+</pattern>
+<pattern id="spray" width="41" height="41" patternUnits="userSpaceOnUse">
+ <path d="M6 6h10m2 10h15M2 35h8m12-4h16" stroke="#ffc466" stroke-linecap="round" stroke-width="3.5"/>
+</pattern>
+<g id="cloud" fill="#fff2cf">
+ <path d="M0 0Q11-11 27-6Q42-39 68-19Q93-55 114-15Q129-19 140-7Q164-9 168 0Z"/>
+ <path d="M-13 4h37m58 4h65" stroke="#fff2cf" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="lantern">
+ <path d="M-23 0l9-95h28L23 0" fill="#ffefc2"/>
+ <path d="M-16-73H16l2 21h-36ZM-20-31h40l2 21h-44Z" fill="#cb442d"/>
+ <path d="M7-95h7L23 0H12Z" fill="#823d2c" opacity=".18"/>
+ <path d="M-19-96v-27h38v27Z" fill="#123f50"/>
+ <path d="M-14-100v-18h28v18Z" fill="#ffd469"/>
+ <path d="M-25-123L0-143l25 20Zm0 27h50v7h-50Zm21 96v-16a5 5 0 0 1 10 0V0Z" fill="#123746"/>
+ <path d="M0-140v-23" stroke="#113240" stroke-width="3"/>
+ <path d="M0-163q-23-2-37 8l37 1Z" fill="#d1452e"/>
+ <path d="M0-111v5" stroke="#fffce5" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="world">
+ <rect width="940" height="258" fill="url(#evening)"/>
+ <circle cx="446" cy="164" r="98" fill="#ffe5a0" opacity=".33"/>
+ <circle cx="446" cy="164" r="84" fill="#ffe69f"/>
+ <circle cx="446" cy="164" r="75" fill="#ffecb2"/>
+ <g opacity=".67"><use href="#cloud" transform="translate(105 106) scale(1.08)"/><use href="#cloud" transform="translate(604 90) scale(.84)"/><use href="#cloud" transform="translate(25 151) scale(.43)"/><use href="#cloud" transform="translate(489 166) scale(.6)"/></g>
+ <g color="#194c5a"><use href="#gull" transform="translate(285 72) rotate(-15) scale(1.24)"/><use href="#gull" transform="translate(311 93) rotate(9) scale(.7)"/><use href="#gull" transform="translate(461 145) rotate(6)"/><use href="#gull" transform="translate(420 162) scale(.56)"/></g>
+ <g color="#fff0c6" fill="#fff0c6"><use href="#star" x="66" y="61"/><use href="#star" x="136" y="33"/><use href="#star" x="852" y="68"/><use href="#star" x="572" y="39"/><circle cx="674" cy="32" r="2.4"/><circle cx="161" cy="51" r="2"/><circle cx="379" cy="38" r="2.5"/><circle cx="881" cy="35" r="2"/></g>
+ <path d="M0 136Q103 165 127 187t116 17l132 46H0Zm940 14q-27-25-58 15t-86 23q-70-12-134 27t-141 29l419 3Z" fill="#7b9686"/>
+ <path d="M0 186q66 16 94 40t155 15v14H0Zm940 24q-42-23-89 4t-122 26l211 15Z" fill="#366b70"/>
+ <rect y="244" width="940" height="156" fill="url(#deep)"/>
+ <path d="M0 245h940" stroke="#fff0b6" stroke-width="4"/>
+ <path d="M386 248l114-1 26 16-69 5 42 11-29 11 42 6-32 16 9 13-103 43 20-46-52-17 52-25-30-8 13-13-25-1Z" fill="url(#spray)" opacity=".9"/>
+ <rect y="250" width="940" height="150" fill="url(#chop)"/>
+ <g transform="translate(330 190) scale(-.91 .91)"><use href="#whale"/><use href="#eye"/></g>
+ <g stroke="#ffefd0" stroke-linecap="round" fill="none">
+  <path d="M218 211q-8-53-45-53m43 54q-20-32-41-24m49 20q4-37 24-42" stroke-width="4.5"/>
+  <path d="M161 157l-5 3m14 28-3 3m86-25 5 3m-34-23 2-5" stroke-width="6"/>
+ </g>
+ <path d="M0 326q29-15 53-2t59 0 52 0 64 0 56 0 58 3l5 34H0Z" fill="#20697a"/>
+ <path d="M0 326q29-15 53-2t59 0 52 0 64 0 56 0 58 3" stroke="#a5d5c1" stroke-width="3" fill="none"/>
+ <path d="M50 340h65m48 11h54m60-11h35" stroke="#8fc0b6" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="hill">
+ <path d="M46 285q28-99 99-76 42-47 104 3l50 73Z" fill="#397477"/>
+</g>
+<g id="frontRow">
+ <use href="#house" transform="translate(138 236) scale(1.13)"/><use href="#house" transform="translate(238 249) scale(1.34)"/>
+ <path d="M42 283q36-52 57-54 49 20 92-6t88 34l24 28Z" fill="#61846b"/>
+ <use href="#house" transform="translate(270 275) scale(.95)"/><use href="#house" transform="translate(201 271) scale(1.17)"/><use href="#house" transform="translate(113 275) scale(1.22)"/>
+ <g fill="#ec9e3a"><path d="M133 278v-38l22-19 22 19v38Z"/><path d="M219 280v-35l17-14 17 14v35Z"/></g>
+ <path d="M129 241l26-24 26 24m34 4 21-17 21 17" stroke="#93402e" stroke-width="7" stroke-linejoin="round" fill="none"/>
+ <path d="M140 277v-20h10v20m9-24v10h10v-10m56 21v-18h9v18m5-21v9h8v-9" fill="#123746"/>
+ <path d="M5 283l291-10-30 42-178 10-65-13Z" fill="#123f4d"/>
+ <path d="M5 283l291-10" stroke="#813f2b" stroke-width="8" stroke-linecap="round"/>
+ <path d="M19 298l258-9m-239 20 229-11" stroke="#266378" stroke-width="4"/>
+ <path d="M94 284l8 37m88-38 8 34m41-38 8 33" stroke="#0a3140" stroke-width="8"/>
+ <path d="M12 312q27 12 49 2t54 1 61-2 65-1 54-3l-18 16-220 5Z" fill="#3d8785"/>
+ <path d="M12 312q27 12 49 2t54 1 61-2 65-1 54-3" stroke="#c3dfc1" fill="none" stroke-width="3"/>
+ <use href="#mouse" transform="translate(43 278) scale(1.16)"/>
+ <path d="M0 268l43-2" stroke="#cd382a" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="37" cy="266" r="5" fill="#794331"/>
+</g>
+<g id="village"><use href="#hill"/><use href="#lantern" transform="translate(188 226) scale(.91)"/><use href="#frontRow"/></g>
+<g id="tea"><path d="M12-26C48-34 31-9 15-9" stroke="#ae3425" stroke-width="5" fill="none"/><path d="M-23-29H22Q22-1 12 0H-12Q-23-4-23-29" fill="#d34b2e"/><path d="M-22-21H21" stroke="#ffda88" stroke-width="4"/><ellipse cy="-29" rx="22" ry="4" fill="#ffdb90"/><ellipse cy="-29" rx="17" ry="3" fill="#74392c"/></g>
+<g id="foam">
+ <path d="M0 370q27-23 56-4t56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0v45H0Z" fill="#123f4f"/>
+ <path d="M0 370q27-23 56-4t56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0" stroke="#8bbfb3" stroke-width="3" fill="none"/>
+ <rect y="370" width="940" height="30" fill="url(#waves)" opacity=".53"/>
+</g>
+</defs></svg>
+<main>
+<p class="tag">A Tuesday paper theatre</p><h1>The Other End</h1>
+<svg id="stage" viewBox="0 0 940 400" role="img" aria-label="The mouse stands on the quay. A red thread stretches across the sea to the whale.">
+ <defs><clipPath id="frame"><rect width="940" height="400"/></clipPath></defs>
+ <g clip-path="url(#frame)">
+  <use href="#world"/>
+  <path id="yarn" d="M318 284Q470 349 625 268" stroke="#d73525" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path id="glint" d="M318 284Q470 349 625 268" stroke="#ffb564" stroke-width="1.5" stroke-dasharray="3 6" fill="none"/>
+  <g id="port" transform="translate(625 0)"><use href="#village"/></g>
+  <g id="teaTime" opacity="0"><use href="#tea" transform="translate(222 215) scale(.96)"/></g>
+  <use href="#foam"/>
+  <rect width="940" height="400" fill="url(#dust)"/>
+ </g>
+</svg>
+<div id="story" aria-live="polite" aria-atomic="true"><span>“Come over for tea,” called the mouse.</span><span>“I’m stuck,” called the whale.</span></div>
+<div id="controls">
+ <button id="again" type="button" aria-label="Start again">↺ &nbsp;Again</button>
+ <input type="range" aria-label="Pull the red thread" id="pull" min="0" max="100" value="0" dir="rtl">
+ <button id="next" type="button">Pull once</button>
+</div>
+<small id="step">Slide the knot to the left or tap the picture.</small>
+<details><summary>Make the paper theatre &nbsp; ✂</summary>
+<p>One sheet of A4 or Letter. A little stiff paper is especially good. Print in landscape, on one side. The extra harbour at the bottom slips into the long slit in the water. Move the tab from behind.</p>
+<p>Read the mouse in the smallest voice you have. Give the whale the other one.</p>
+<button id="print" type="button">Print the theatre</button>
+</details>
+<noscript><p>“Hold tight,” said the mouse. She gave the thread one good pull. The whale stayed exactly where he was. The lighthouse came over for tea. So did the rest of the harbour. You can still play on paper by printing this page.</p></noscript>
+</main>
+<footer><a href="the-spare-monday.html">‹ &nbsp; The Spare Monday</a><a href="across-the-fold/night-post.html">The Night Post &nbsp; ›</a></footer>
+
+<!-- Physical play. The 76-unit tongue travels 280 units between slot stops. -->
+<svg id="sheet" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" aria-label="A paper theatre with a sliding town, a script and cutting guides">
+ <g transform="translate(30 28)">
+  <svg width="940" height="400" viewBox="0 0 940 400" overflow="hidden">
+   <use href="#world"/><use href="#foam"/>
+   <path d="M318 284Q327 269 345 268H633" fill="none" stroke="#ce3322" stroke-width="5"/>
+   <rect width="940" height="400" fill="url(#dust)"/>
+   <g fill="#ffefca" text-anchor="middle" font-size="14" font-weight="bold" letter-spacing="1.5">
+    <text x="470" y="391">THE OTHER END   ·   ACROSS THE FOLD</text>
+   </g>
+  </svg>
+  <rect width="940" height="400" fill="none" stroke="#173743" stroke-width="1.3"/>
+  <path d="M411 333H767" stroke="#fff1c2" stroke-width="5"/>
+  <path d="M411 333H767" stroke="#152d38" stroke-width="2"/>
+  <g fill="#162d38" stroke="#fff1c2"><circle cx="411" cy="333" r="3.2"/><circle cx="767" cy="333" r="3.2"/></g>
+ </g>
+ <g transform="translate(35 294)">
+  <path d="M0 333V216L119 171l37 2 9-29h44l9 29 42 8 41 42v110H142v48H66v-48Z" fill="#f9e9c1" stroke="#133742" stroke-width="1.9"/>
+  <use href="#hill"/><use href="#lantern" transform="translate(188 226) scale(.46)"/><use href="#frontRow"/>
+  <path d="M66 333h76" fill="none" stroke="#cb3d2c" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="104" y="365" text-anchor="middle" fill="#173b43" font-weight="bold" font-size="18">← TAB</text>
+ </g>
+ <g fill="#143642" font-size="16">
+  <text x="44" y="458" font-size="12" letter-spacing="1.3" font-weight="bold">CUT OUT</text>
+  <path d="M87 465q1 7 9 11l-8 1m8-1-2-8" fill="none" stroke="#173c46" stroke-width="1.4"/>
+  <text x="365" y="464" font-size="25" font-weight="bold">The Other End</text>
+  <text x="366" y="487" font-size="12" font-weight="bold" letter-spacing="1.4" fill="#a93527">A PAPER THEATRE FOR TWO VOICES</text>
+  <text x="366" y="515">“Come over for tea,” called the mouse.</text>
+  <text x="366" y="539">“I’m stuck,” called the whale.</text>
+  <text x="366" y="563">“Hold tight. I’ll pull you in.”</text>
+  <text x="366" y="587">Then she gave it one good pull.</text>
+  <text x="366" y="611">The whale didn’t move an inch.</text>
+  <text x="366" y="635">The lighthouse came over for tea.</text>
+  <text x="366" y="659" font-style="italic">So did the rest of the harbour.</text>
+  <path d="M657 455v211" stroke="#b2b7a0" stroke-width="1.3"/>
+  <g transform="translate(682 0)" font-size="15">
+   <text y="466" font-size="14" font-weight="bold" fill="#a93527" letter-spacing="1.4">SET THE STAGE</text>
+   <text y="495">1. Cut out the sea and the town.</text>
+   <text y="516">Keep the tab attached to the town.</text>
+   <text y="544">2. Ask a grown-up to slit the sea</text>
+   <text y="565">along the black line, dot to dot.</text>
+   <text y="593">3. Slip the tab through from the front.</text>
+   <text y="614">Slide it all the way to the right.</text>
+   <text y="642">4. Read aloud. On “pull”, move the tab</text>
+   <text y="663">left from behind. Watch the lighthouse.</text>
+  </g>
+ </g>
+</svg>
+<script>
+(()=>{
+ const get=id=>document.getElementById(id),pull=get('pull'),stage=get('stage'),next=get('next')
+ const scenes=[
+  ['“Come over for tea,” called the mouse.','“I’m stuck,” called the whale.','Pull once'],
+  ['“Hold tight,” said the mouse.','“I’ll pull you in.”','Take up slack'],
+  ['The mouse planted both feet on the quay.','She gave one good pull.','Heave!'],
+  ['The whale didn’t move an inch.','The lighthouse, on the other hand …','Closer'],
+  ['The lighthouse came over for tea.','So did the rest of the harbour.','Read again']
+ ]
+ const stops=[0,20,40,67,100],motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let page=-1,frame=0,target=0
+ function show(amount){
+  const n=Math.max(0,Math.min(100,Math.round(amount)))
+  pull.value=n
+  const step=n===0?0:n<29?1:n<53?2:n<96?3:4
+  // Slack goes first. One end stays pinned to the whale's lip.
+  const x=625-280*Math.max(0,n-32)/68
+  get('port').setAttribute('transform','translate('+x+' 0)')
+  const sag=Math.max(0,1-n/32)*70+6
+  const path='M318 284Q'+((318+x)*.5)+' '+(276+sag)+' '+x+' 268'
+  for(const piece of ['yarn','glint'])get(piece).setAttribute('d',path)
+  get('teaTime').setAttribute('opacity',Math.max(0,(n-95)/5))
+  pull.setAttribute('aria-valuetext',n+' percent pulled, scene '+(step+1)+' of 5')
+  if(step===page)return
+  page=step
+  const [a,b,label]=scenes[step]
+  get('story').innerHTML='<span>'+a+'</span><span>'+b+'</span>'
+  next.textContent=label
+  get('step').textContent=(page+1)+' / 5   ·   '+(page===4?'Slide the knot back to send the harbour home.':'Pull the knot left or tap the picture.')
+  stage.setAttribute('aria-label',page<3?'The mouse on the quay holds a red thread stretching across the sea to the whale.':page===3?'The houses and the lighthouse begin to slide to the left.':'The harbour has crossed the sea. A cup of tea balances on the whale’s head.')
+ }
+ function direct(n){cancelAnimationFrame(frame);frame=0;show(n);target=+pull.value}
+ function move(n){
+  cancelAnimationFrame(frame)
+  target=n
+  const from=+pull.value,then=performance.now()
+  if(motion.matches||from===n||n===0)return direct(n)
+  function tick(now){
+   const k=Math.min(1,Math.max(0,(now-then)/640))
+   show(from+(n-from)*k*k*(3-2*k))
+   if(k<1)frame=requestAnimationFrame(tick)
+   else frame=0
+  }
+  frame=requestAnimationFrame(tick)
+ }
+ function advance(){
+  const a=frame?target:+pull.value
+  move(a>=96?0:stops.find(v=>v>a&&v>=stops[page+1])??100)
+ }
+ let drag=null
+ stage.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return
+  direct(+pull.value)
+  drag={id:e.pointerId,x:e.clientX,start:+pull.value,active:false}
+  stage.setPointerCapture(e.pointerId)
+ })
+ stage.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  const dx=drag.x-e.clientX
+  if(Math.abs(dx)>4)drag.active=true
+  if(drag.active)direct(drag.start+dx*100/(stage.getBoundingClientRect().width*.4))
+ })
+ stage.addEventListener('pointerup',e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  if(!drag.active)advance()
+  drag=null
+ })
+ stage.addEventListener('lostpointercapture',()=>{drag=null})
+ get('again').onclick=()=>direct(0)
+ next.onclick=advance
+ pull.oninput=()=>direct(+pull.value)
+ get('print').onclick=()=>window.print()
+ show(0)
+})()
+</script>
+</body></html>
